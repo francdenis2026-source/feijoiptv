@@ -6525,7 +6525,7 @@
         "tipo": "site",
         "regiao": "BR",
         "url": "https://globoplay.globo.com/tv-globo/ao-vivo/7832875/",
-        "desc": "Abre o Globoplay oficial. A disponibilidade da TV Globo varia conforme a região e a conta."
+        "desc": "Abre a TV Globo ao vivo no Globoplay oficial. Sinal regional conforme localização e disponibilidade; pode exigir Conta Globo."
       },
       {
         "id": "globonews-oficial",
@@ -7067,6 +7067,36 @@
         "audios": [
           "pt"
         ]
+      },
+      {
+        "id": "history-brasil-oficial",
+        "numero": 582,
+        "nome": "History Channel Brasil",
+        "cat": "historia",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://painel.play.uol.com.br/stream/1242-history",
+        "desc": "History em português: abre a transmissão oficial no UOL Play. Necessita conta e plano que inclua o canal."
+      },
+      {
+        "id": "history-2-brasil-oficial",
+        "numero": 583,
+        "nome": "History 2 Brasil",
+        "cat": "historia",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://painel.play.uol.com.br/stream/1241-h2",
+        "desc": "History 2 em português: abre a transmissão oficial no UOL Play. Necessita conta e plano que inclua o canal."
+      },
+      {
+        "id": "globo-sua-regiao",
+        "numero": 584,
+        "nome": "Globo — Sua Região",
+        "cat": "regionais",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://globoplay.globo.com/categorias/sua-regiao/",
+        "desc": "Abre a seção regional oficial do Globoplay, com Acre, Distrito Federal, São Paulo e outros estados. O sinal ao vivo depende da disponibilidade regional e da conta; não é uma fonte HLS independente."
       }
     ]
   },
