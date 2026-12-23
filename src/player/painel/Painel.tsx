@@ -600,7 +600,6 @@ export default function Painel() {
               ["TV ao vivo", conta("tv")],
               ["Rádios", conta("radio")],
               ["Filmes e desenhos", conta("filme")],
-              ["Canais do YouTube", conta("youtube")],
               ["Atalhos oficiais", conta("site")],
               ...(online
                 ? ([
@@ -1023,12 +1022,7 @@ export default function Painel() {
             onClick={() =>
               baixar(
                 "iptvfeijo.m3u",
-                escreverM3U(
-                  db.canais.map((c) =>
-                    c.logo?.startsWith("/") ? { ...c, logo: location.origin + c.logo } : c,
-                  ),
-                  db.categorias,
-                ),
+                escreverM3U(db.canais, db.categorias, location.origin),
                 "audio/x-mpegurl",
               )
             }

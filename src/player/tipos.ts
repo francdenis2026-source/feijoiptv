@@ -8,6 +8,8 @@ export interface Canal {
   regiao: string;
   url: string;
   logo?: string;
+  /** Logotipo claro: pede cartão escuro. */
+  escuro?: boolean;
   desc?: string;
   lic?: string;
   geo?: boolean;

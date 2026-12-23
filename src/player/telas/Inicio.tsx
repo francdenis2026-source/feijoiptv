@@ -135,7 +135,7 @@ function Destaque({ tela }: { tela: Tela }) {
               <Foto nome={tela === "filmes" ? "filmes" : tv.skin.id} />
               {c.logo && !filme && (
                 <img
-                  className="selo-canal"
+                  className={"selo-canal" + (c.escuro ? " escura" : "")}
                   key={c.id}
                   src={c.logo}
                   alt=""

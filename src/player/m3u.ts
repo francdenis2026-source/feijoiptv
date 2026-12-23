@@ -57,7 +57,9 @@ export function lerM3U(txt: string): ItemM3U[] {
 }
 const limpo = (s: unknown) => String(s ?? "").replace(/["\r\n]/g, " ");
 /* Atalhos de site e YouTube não são sinais diretos: ficam fora da lista. */
-export function escreverM3U(canais: Canal[], cats: Categoria[]) {
+/** `base` completa os endereços do próprio site, para a lista abrir em outros aplicativos. */
+export function escreverM3U(canais: Canal[], cats: Categoria[], base: string) {
+  const inteiro = (u = "") => (u.startsWith("/") ? base + u : u);
   const nomes = new Map(cats.map((c) => [c.id, c.nome]));
   return (
     "#EXTM3U\n" +
@@ -65,7 +67,7 @@ export function escreverM3U(canais: Canal[], cats: Categoria[]) {
       .filter((c) => c.tipo !== "site" && c.tipo !== "youtube" && !c.oculto)
       .map(
         (c) =>
-          `#EXTINF:-1 tvg-id="${limpo(c.id)}" tvg-chno="${c.numero || ""}" tvg-logo="${limpo(c.logo)}" tvg-country="${limpo(c.regiao)}" group-title="${limpo(nomes.get(c.cat) || c.cat)}",${limpo(c.nome)}\n${c.url}`,
+          `#EXTINF:-1 tvg-id="${limpo(c.id)}" tvg-chno="${c.numero || ""}" tvg-logo="${limpo(inteiro(c.logo))}" tvg-country="${limpo(c.regiao)}" group-title="${limpo(nomes.get(c.cat) || c.cat)}",${limpo(c.nome)}\n${inteiro(c.url)}`,
       )
       .join("\n") +
     "\n"

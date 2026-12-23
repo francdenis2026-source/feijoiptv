@@ -16,11 +16,13 @@ describe("player", () => {
       expect(sha256(t)).toBe(createHash("sha256").update(t).digest("hex"));
   });
   it("lê de volta a lista M3U que escreve", () => {
-    const lidos = lerM3U(escreverM3U(db.canais, db.categorias));
+    const lidos = lerM3U(escreverM3U(db.canais, db.categorias, "https://site.com"));
     const esperados = db.canais.filter(
       (c) => c.tipo !== "site" && c.tipo !== "youtube" && !c.oculto,
     );
-    expect(lidos.map((x) => x.url)).toEqual(esperados.map((c) => c.url));
+    expect(lidos.map((x) => x.url)).toEqual(
+      esperados.map((c) => (c.url.startsWith("/") ? "https://site.com" + c.url : c.url)),
+    );
   });
   it("não repete número nem id, e toda categoria existe", () => {
     const cats = new Set(db.categorias.map((c) => c.id));

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PainelRouteImport } from './routes/painel'
+import { Route as SomDifusoraRouteImport } from './routes/som.difusora'
 import { Route as TvSplatRouteImport } from './routes/tv.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const PainelRoute = PainelRouteImport.update({
   path: '/painel',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SomDifusoraRoute = SomDifusoraRouteImport.update({
+  id: '/som/difusora',
+  path: '/som/difusora',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TvSplatRoute = TvSplatRouteImport.update({
   id: '/tv/$',
   path: '/tv/$',
@@ -32,30 +38,34 @@ const TvSplatRoute = TvSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/painel': typeof PainelRoute
+  '/som/difusora': typeof SomDifusoraRoute
   '/tv/$': typeof TvSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/painel': typeof PainelRoute
+  '/som/difusora': typeof SomDifusoraRoute
   '/tv/$': typeof TvSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/painel': typeof PainelRoute
+  '/som/difusora': typeof SomDifusoraRoute
   '/tv/$': typeof TvSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/painel' | '/tv/$'
+  fullPaths: '/' | '/painel' | '/som/difusora' | '/tv/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/painel' | '/tv/$'
-  id: '__root__' | '/' | '/painel' | '/tv/$'
+  to: '/' | '/painel' | '/som/difusora' | '/tv/$'
+  id: '__root__' | '/' | '/painel' | '/som/difusora' | '/tv/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PainelRoute: typeof PainelRoute
+  SomDifusoraRoute: typeof SomDifusoraRoute
   TvSplatRoute: typeof TvSplatRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PainelRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/som/difusora': {
+      id: '/som/difusora'
+      path: '/som/difusora'
+      fullPath: '/som/difusora'
+      preLoaderRoute: typeof SomDifusoraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tv/$': {
       id: '/tv/$'
       path: '/tv/$'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PainelRoute: PainelRoute,
+  SomDifusoraRoute: SomDifusoraRoute,
   TvSplatRoute: TvSplatRoute,
 }
 export const routeTree = rootRouteImport

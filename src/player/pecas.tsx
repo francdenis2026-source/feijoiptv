@@ -232,7 +232,9 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
       onClick={() => (ao ?? tv.abrir)(c)}
       {...eventos}
     >
-      <span className={"capa" + (c.logo && c.tipo !== "filme" ? " clara" : "")}>
+      <span
+        className={"capa" + (c.logo && c.tipo !== "filme" ? (c.escuro ? " escura" : " clara") : "")}
+      >
         <Figura c={c} />
         {favorito && <Heart className="coracao" aria-label="Favorito" />}
         <span className="vidro">

@@ -3724,6 +3724,12 @@ main.volta {
   filter: drop-shadow(0 0 0.8rem var(--ac));
 }
 
+/* logotipo branco pede fundo escuro */
+.capa.escura,
+.selo-canal.escura {
+  background: #23283a;
+}
+
 /* rádio: a animação aparece antes mesmo de tocar */
 .amostra-som,
 .amostra-som canvas {
