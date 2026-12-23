@@ -490,6 +490,34 @@
   height: 7.1rem;
 }
 
+/* busca com vídeo tocando: a miniatura fica ao lado dos resultados */
+.v-busca {
+  position: relative;
+}
+.com-previa {
+  padding-right: 24rem;
+}
+.ao-lado {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 22rem;
+}
+.ao-lado .previa {
+  aspect-ratio: 16 / 9;
+}
+.com-previa .procurar {
+  flex-wrap: wrap;
+  gap: 0.7rem 0;
+}
+.com-previa .campo.grande {
+  width: 100%;
+  margin: 0;
+}
+.previa {
+  cursor: pointer;
+}
+
 /* ---------- placa: o logotipo em tamanho de lista ---------- */
 .placa {
   display: flex;
@@ -764,6 +792,14 @@
   .fila .cartao {
     width: auto;
     margin: 0;
+  }
+  .com-previa {
+    padding-right: 0;
+  }
+  .ao-lado {
+    position: static;
+    width: 100%;
+    margin-bottom: 0.7rem;
   }
   .canal-osd {
     flex-wrap: nowrap;

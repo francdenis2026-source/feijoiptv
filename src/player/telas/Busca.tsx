@@ -1,7 +1,7 @@
 import { Heart, Search, SearchX, X } from "lucide-react";
 import { useDeferredValue, useRef, useState } from "react";
 import { semAcento, useTv } from "../contexto";
-import { Cartao, Filtros, Vazio } from "../pecas";
+import { Cartao, Filtros, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 
 const TIPOS = [
@@ -33,20 +33,21 @@ export function Busca() {
       (!termo ||
         semAcento(`${c.nome} ${cat.get(c.cat)} ${c.regiao} ${c.desc ?? ""}`).includes(termo)),
   );
-  const vistos = tv.recentes
-    .map((id) => tv.visiveis.find((c) => c.id === id))
-    .filter((c): c is Canal => !!c);
-  const mostraVistos = f === "tudo" && !termo && vistos.length > 0;
-  const lista = mostraVistos ? vistos : achados.slice(0, 80);
+  const lista = achados.slice(0, 80);
   const titulo = termo
     ? `${achados.length} ${achados.length === 1 ? "resultado" : "resultados"}`
     : f === "favoritos"
       ? "Seus favoritos"
-      : mostraVistos
-        ? "Vistos por último"
-        : "Todos os canais";
+      : f === "tudo"
+        ? "Todos os canais"
+        : TIPOS.find((x) => x.id === f)!.nome;
   return (
-    <div className="v-busca">
+    <div className={"v-busca" + (tv.atual ? " com-previa" : "")}>
+      {tv.atual && (
+        <aside className="ao-lado">
+          <Previa vazio="" />
+        </aside>
+      )}
       <div className="procurar">
         <label className="campo grande">
           <Search aria-hidden="true" />

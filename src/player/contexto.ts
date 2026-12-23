@@ -50,6 +50,10 @@ export interface Tv {
   setCat(tela: string, id: string): void;
   /** Abre em tela inteira (ou leva ao site oficial). */
   abrir(c: Canal): void;
+  /** Abre o canal e põe o navegador em tela cheia. */
+  abrirCheio(c: Canal): void;
+  /** Um clique: toca na miniatura, sem sair do guia. */
+  prever(c: Canal): void;
   /** Toca sem sair da tela atual. */
   tocarAqui(c: Canal): void;
   setCheio(v: boolean): void;

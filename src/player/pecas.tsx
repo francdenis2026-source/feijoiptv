@@ -18,10 +18,11 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type ReactNode,
 } from "react";
 import { sobreIdiomas } from "./idiomas";
-import { ehClipe, subtitulo, useTv, type Grupo } from "./contexto";
+import { ehClipe, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
 import { focar } from "./foco";
 import { useMotor } from "./motor";
 import { foto } from "./skins";
@@ -266,6 +267,20 @@ export function Figura({ c, nome = false }: { c: Canal; nome?: boolean }) {
 }
 const atraso = (i: number) => ({ "--i": Math.min(i, 14) }) as CSSProperties;
 
+/* O segundo clique vale pela posição do mouse: ao tocar, a tela pode se mexer embaixo dele. */
+let anterior: { em: number; x: number; y: number; c: Canal } | null = null;
+/** Um clique toca na miniatura, dois abrem em tela cheia. No controle remoto, OK abre direto. */
+function clicar(e: MouseEvent, c: Canal, tv: Tv, ao?: (c: Canal) => void) {
+  if (e.detail === 0) return (ao ?? tv.abrir)(c);
+  const a = anterior;
+  if (a && e.timeStamp - a.em < 450 && Math.hypot(e.clientX - a.x, e.clientY - a.y) < 30) {
+    anterior = null;
+    return tv.abrirCheio(a.c);
+  }
+  anterior = { em: e.timeStamp, x: e.clientX, y: e.clientY, c };
+  (ao ?? tv.prever)(c);
+}
+
 function useCanal(c: Canal) {
   const tv = useTv();
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -309,7 +324,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
       type="button"
       className={"cartao f" + (c.tipo === "filme" ? " filme" : "") + (tocando ? " tocando" : "")}
       style={atraso(i)}
-      onClick={() => (ao ?? tv.abrir)(c)}
+      onClick={(e) => clicar(e, c, tv, ao)}
       {...eventos}
     >
       <span className="capa" style={pintar(c)}>
@@ -335,7 +350,7 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
       type="button"
       className={"linha f" + (tocando ? " tocando" : "")}
       style={atraso(i)}
-      onClick={() => (ao ?? tv.abrir)(c)}
+      onClick={(e) => clicar(e, c, tv, ao)}
       {...eventos}
     >
       <span className="num">
@@ -424,7 +439,12 @@ export function Previa({ vazio }: { vazio: string }) {
       </div>
     );
   return (
-    <div className="previa" id="previa" onClick={() => tv.setCheio(true)}>
+    <div
+      className="previa"
+      id="previa"
+      title="Abrir em tela cheia"
+      onClick={() => tv.atual && tv.abrirCheio(tv.atual)}
+    >
       <span className="legenda">
         <Tocando /> {tv.atual.nome}
       </span>

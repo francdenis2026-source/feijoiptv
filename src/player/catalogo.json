@@ -718,19 +718,6 @@
         "cor": "#301512"
       },
       {
-        "id": "13-kids",
-        "numero": 49,
-        "nome": "13 Kids",
-        "cat": "infantil",
-        "tipo": "tv",
-        "regiao": "CL · HD",
-        "url": "https://origin.dpsgo.com/ssai/event/LhHrVtyeQkKZ-Ye_xEU75g/master.m3u8",
-        "logo": "https://i.imgur.com/m6y9AMe.png",
-        "desc": "Canal ao vivo. Em espanhol.",
-        "cor": "#e3ede9",
-        "tom": "#123025"
-      },
-      {
         "id": "pop-kids",
         "numero": 50,
         "nome": "Pop Kids",
@@ -3088,18 +3075,6 @@
         "tom": "#232634"
       },
       {
-        "id": "tv-alianca-catarinense",
-        "numero": 233,
-        "nome": "TV Aliança Catarinense",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "SC",
-        "url": "https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8",
-        "logo": "https://i.imgur.com/eqmOhtP.png",
-        "altura": 480,
-        "cor": "#301216"
-      },
-      {
         "id": "adesso-tv",
         "numero": 234,
         "nome": "Adesso TV",
@@ -3731,19 +3706,6 @@
         "logo": "https://i.imgur.com/3CEijac.png",
         "desc": "Canal ao vivo. Em espanhol.",
         "cor": "#232634"
-      },
-      {
-        "id": "13-cultura",
-        "numero": 288,
-        "nome": "13 Cultura",
-        "cat": "latinos",
-        "tipo": "tv",
-        "regiao": "CL · HD",
-        "url": "https://origin.dpsgo.com/ssai/event/GI-9cp_bT8KcerLpZwkuhw/master.m3u8",
-        "logo": "https://i.imgur.com/49QkKWv.png",
-        "desc": "Canal ao vivo. Em espanhol.",
-        "cor": "#ede9e3",
-        "tom": "#1d2436"
       },
       {
         "id": "13-realities",

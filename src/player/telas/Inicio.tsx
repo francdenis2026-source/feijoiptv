@@ -1,4 +1,4 @@
-import { ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
+import { Expand, ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ehClipe,
@@ -27,6 +27,7 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
   const fav = tv.favoritos.includes(c.id);
   const ponto = tv.pontos[c.id];
   const idiomas = sobreIdiomas(c);
+  const toca = tv.atual?.id === c.id;
   return (
     <div className="ficha">
       <div className="entra" key={c.id}>
@@ -45,15 +46,21 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
       </div>
       {botoes && (
         <div className="botoes" data-trava="1">
-          <button type="button" className="bt pri f" onClick={() => tv.abrir(c)}>
-            {c.tipo === "site" ? <ExternalLink /> : <Play />}
-            {c.tipo === "site"
-              ? "Abrir site oficial"
-              : ponto
-                ? "Continuar em " + tempo(ponto)
-                : "Assistir"}
+          <button
+            type="button"
+            className="bt pri f"
+            onClick={() => (toca ? tv.abrirCheio(c) : tv.abrir(c))}
+          >
+            {toca ? <Expand /> : c.tipo === "site" ? <ExternalLink /> : <Play />}
+            {toca
+              ? "Tela cheia"
+              : c.tipo === "site"
+                ? "Abrir site oficial"
+                : ponto
+                  ? "Continuar em " + tempo(ponto)
+                  : "Assistir"}
           </button>
-          {!!ponto && (
+          {!!ponto && !toca && (
             <button
               type="button"
               className="bt f"
@@ -196,7 +203,9 @@ function Destaque({ tela }: { tela: Tela }) {
   const g = gs.find((x) => x.id === tv.cats[tela]) ?? gs.find((x) => !PESSOAIS.includes(x.id));
   const vez = useVez(g);
   if (!g) return <SemCanais />;
+  /* com vídeo na miniatura, o texto ao lado é sempre o do que está tocando */
   const c =
+    tv.atual ||
     (vez.mudou && vez.lista[vez.i]) ||
     gs.flatMap((x) => x.itens).find((x) => x.id === tv.foco?.id) ||
     g.itens[0]!;
@@ -259,7 +268,7 @@ export function Inicio() {
   const gs = gruposDe("inicio", tv.db, tv.visiveis);
   const g = gs.find((x) => x.id === tv.cats["inicio"]) ?? gs[0];
   if (!g) return <SemCanais />;
-  const c = (tv.foco && g.itens.find((x) => x.id === tv.foco?.id)) || g.itens[0]!;
+  const c = tv.atual || (tv.foco && g.itens.find((x) => x.id === tv.foco?.id)) || g.itens[0]!;
   const filtros = () => (
     <Filtros rotulo="Categorias" itens={gs} sel={g.id} ao={(id) => tv.setCat("inicio", id)} />
   );

@@ -50,7 +50,14 @@ import { ListaCanais } from "./telas/ListaCanais";
 import { Radio } from "./telas/Radio";
 import { Controles, Reprodutor } from "./telas/Reprodutor";
 import { Sobre } from "./telas/Sobre";
-import { alternarTelaCheia, podeTelaCheia, telaCheiaNoPrimeiroToque } from "./tela-cheia";
+import {
+  alternarTelaCheia,
+  emTelaCheia,
+  entrarTelaCheia,
+  noAplicativo,
+  podeTelaCheia,
+  telaCheiaNoPrimeiroToque,
+} from "./tela-cheia";
 import type { Canal } from "./tipos";
 import "./player.css";
 import "./quadro.css";
@@ -157,9 +164,13 @@ export default function App() {
     gravar("recentes", r);
     Motor.tocar(c, c.tipo === "filme" ? pontos.current[c.id] : 0);
   };
+  const cheiaPeloClique = useRef(false);
   const setCheio = (v: boolean) => {
     setCheioCru(v);
     if (v) return;
+    /* a tela cheia que o clique duplo abriu fecha junto com o vídeo */
+    if (cheiaPeloClique.current && emTelaCheia()) void alternarTelaCheia();
+    cheiaPeloClique.current = false;
     guardarPonto();
     const c = Motor.atual ?? atual;
     if (c) {
@@ -222,6 +233,22 @@ export default function App() {
     irTela: setTela,
     setCat: (t, id) => setCats((x) => ({ ...x, [t]: id })),
     abrir,
+    abrirCheio: (c) => {
+      if (c.tipo !== "site" && !noAplicativo() && podeTelaCheia() && !emTelaCheia()) {
+        cheiaPeloClique.current = true;
+        entrarTelaCheia().catch(() => {});
+      }
+      abrir(c);
+    },
+    prever: (c) => {
+      if (c.tipo === "site") return abrir(c);
+      if (atual?.id === c.id && Motor.estado !== "erro" && Motor.estado !== "parado") return;
+      tocar(c);
+      if (!ler("dica-clique", false)) {
+        gravar("dica-clique", true);
+        aviso("Clique duas vezes para abrir em tela cheia");
+      }
+    },
     tocarAqui: (c) => {
       if (atual?.id === c.id && Motor.estado !== "erro" && Motor.estado !== "parado")
         Motor.alternar();
