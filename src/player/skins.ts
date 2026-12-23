@@ -15,7 +15,7 @@ export const SKINS: [Skin, ...Skin[]] = [
     nome: "Via Láctea",
     desc: "Céu estrelado e dourado",
     formato: "fileiras",
-    anima: "rio",
+    anima: "galaxia",
     cores: ["#08090e", "#f6b94a", "#ee9cc6"],
   },
   {
@@ -61,11 +61,18 @@ export const FORMATOS: Opcao<Formato>[] = [
   ["televisor", "Televisor", "Um aparelho de TV com seletor"],
 ];
 export const ANIMACOES: Opcao<Estilo>[] = [
+  ["galaxia", "Galáxia", "Estrelas que giram em 3D"],
+  ["aurora", "Aurora", "Cortinas de luz no céu"],
+  ["vagalumes", "Vaga-lumes", "Seguem a sua mão na mata"],
+  ["chuva", "Chuva na floresta", "Gotas, raios e ondas na água"],
+  ["tunel", "Túnel de luz", "Viagem no ritmo da música"],
+  ["relevo", "Relevo", "Montanhas feitas de som"],
   ["rio", "Banzeiro", "Ondas do rio"],
   ["acai", "Cacho de açaí", "Frutos que balançam"],
   ["seringueira", "Seringueira", "Anéis da árvore"],
   ["estrela", "Estrela", "A estrela da bandeira"],
   ["espectro", "Espectro", "Barras de som"],
+  ["rodizio", "Rodízio", "Troca a cada 30 segundos"],
 ];
 export const foto = (n: string) => `${import.meta.env.BASE_URL}img/fotos/${n}.jpg`;
 

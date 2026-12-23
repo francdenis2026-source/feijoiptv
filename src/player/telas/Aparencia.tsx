@@ -212,7 +212,7 @@ export function Aparencia() {
           <h1>{skinDe(skin).nome}</h1>
           <p>
             {secao === "anima"
-              ? ANIMACOES.find((a) => a[0] === anima)?.[1]
+              ? `${ANIMACOES.find((a) => a[0] === anima)?.[1]}. Mexa e clique na prévia: ela responde.`
               : `${skinDe(skin).desc}. Formato ${FORMATOS.find((f) => f[0] === formato)?.[1]}.`}
           </p>
         </div>
