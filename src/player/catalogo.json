@@ -425,7 +425,8 @@
         "logo": "https://i.imgur.com/JMnxswq.png",
         "desc": "Desenhos animados, em inglês.",
         "altura": 720,
-        "cor": "#17313f"
+        "cor": "#17313f",
+        "oculto": true
       },
       {
         "id": "kartoon-channel",
@@ -477,7 +478,10 @@
         "url": "https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8",
         "logo": "https://i.imgur.com/WxLHBwu.png",
         "altura": 1080,
-        "audios": ["en", "es"],
+        "audios": [
+          "en",
+          "es"
+        ],
         "cor": "#e3e7ed",
         "tom": "#17273f"
       },
@@ -514,7 +518,9 @@
         "url": "https://d2t1w90tnft92.cloudfront.net/Mr_Bean_Animated.m3u8",
         "logo": "https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#ede3e4",
         "tom": "#301216"
       },
@@ -528,7 +534,9 @@
         "url": "https://dq2a9ghraf7sw.cloudfront.net/Moonbug.m3u8",
         "logo": "https://i.imgur.com/auecTS3.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e4e3ed",
         "tom": "#1c173f"
       },
@@ -542,7 +550,9 @@
         "url": "https://dv8lsrd8fecw9.cloudfront.net/master.m3u8",
         "logo": "https://i.imgur.com/J9iWjWL.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -555,7 +565,9 @@
         "url": "https://dh18i7whff86v.cloudfront.net/index.m3u8",
         "logo": "https://i.imgur.com/xePwW13.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301216"
       },
       {
@@ -568,7 +580,9 @@
         "url": "https://dl74gpgmnb7i8.cloudfront.net/pocketwatch_GameOn.m3u8",
         "logo": "https://i.imgur.com/T0V90Lz.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -581,7 +595,9 @@
         "url": "https://d3a0tomzw8z726.cloudfront.net/Ryan_and_Friends.m3u8",
         "logo": "https://i.imgur.com/jcIprmt.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#ede9e3",
         "tom": "#1d2436"
       },
@@ -595,7 +611,9 @@
         "url": "https://janson-supersimplesongs-1-us.roku.wurl.tv/playlist.m3u8",
         "logo": "https://i.imgur.com/3k4F7O9.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#fdfefd",
         "tom": "#301216",
         "cheia": true
@@ -660,7 +678,9 @@
         "url": "https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8",
         "logo": "https://i.imgur.com/M40b4YI.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301512"
       },
       {
@@ -686,7 +706,8 @@
         "logo": "https://i.imgur.com/3iWzQqw.png",
         "desc": "Programas infantis clássicos. Em inglês.",
         "altura": 1080,
-        "cor": "#17313f"
+        "cor": "#17313f",
+        "oculto": true
       },
       {
         "id": "big-buck-bunny",
@@ -993,7 +1014,9 @@
         "url": "https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8",
         "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/MovieSphere.us.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#652d90",
         "tom": "#30173f",
         "cheia": true
@@ -1020,9 +1043,12 @@
         "url": "https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8",
         "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/9/92/Great%21_Movies_logo_2021.svg/500px-Great%21_Movies_logo_2021.svg.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e9e3ed",
-        "tom": "#30173f"
+        "tom": "#30173f",
+        "oculto": true
       },
       {
         "id": "great-romance",
@@ -1034,9 +1060,12 @@
         "url": "https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8",
         "logo": "https://www.freeview.co.uk/sites/default/files/styles/255_wide/public/2023-09/GREAT-Christmas-logo.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e9e3ed",
-        "tom": "#30173f"
+        "tom": "#30173f",
+        "oculto": true
       },
       {
         "id": "true-crime",
@@ -1048,7 +1077,9 @@
         "url": "https://b6cca454.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9UcnVlQ3JpbWVVS2Zyb21DQlNSZWFsaXR5X0hMUw/playlist.m3u8",
         "logo": "https://raw.githubusercontent.com/dp247/mediaportal-uk-logos/master/TV/True-Crime-UK.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -1085,7 +1116,8 @@
         "desc": "Filmes de ação. Em inglês.",
         "altura": 1080,
         "cor": "#ede3e4",
-        "tom": "#301216"
+        "tom": "#301216",
+        "oculto": true
       },
       {
         "id": "amc-thrillers",
@@ -1098,7 +1130,9 @@
         "logo": "https://i.imgur.com/EVD0aIt.png",
         "desc": "Filmes de suspense. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -1112,7 +1146,9 @@
         "logo": "https://i.imgur.com/5pOZQB4.png",
         "desc": "Clássicos do cinema. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1138,7 +1174,9 @@
         "url": "https://gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8",
         "logo": "https://i.imgur.com/xaCyyDd.png",
         "desc": "Filmes dos anos 80. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#17273f"
       },
       {
@@ -1165,7 +1203,9 @@
         "logo": "https://i.imgur.com/FxYhME9.png",
         "desc": "Ficção científica. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#010405",
         "tom": "#122d30",
         "cheia": true
@@ -1181,7 +1221,8 @@
         "logo": "https://i.imgur.com/Hiz2OyC.png",
         "desc": "Cinema mexicano. Em espanhol.",
         "altura": 1080,
-        "cor": "#301512"
+        "cor": "#301512",
+        "oculto": true
       },
       {
         "id": "filmex-clasico",
@@ -1194,7 +1235,8 @@
         "logo": "https://i.imgur.com/D3dj4mv.png",
         "desc": "Clássicos do cinema mexicano. Em espanhol.",
         "altura": 1080,
-        "cor": "#301512"
+        "cor": "#301512",
+        "oculto": true
       },
       {
         "id": "filmrise-western",
@@ -1207,7 +1249,9 @@
         "logo": "https://provider-static.plex.tv/epg/cms/production/924cac96-f0da-4eea-aab9-87c708a87f99/FilmRise_Western_1500x1000_Light_Logo.png",
         "desc": "Faroeste. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1221,7 +1265,9 @@
         "logo": "https://i.imgur.com/H2hD4vT.png",
         "desc": "Cinema independente. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1248,8 +1294,11 @@
         "logo": "https://provider-static.plex.tv/epg/cms/production/29af70d1-d3ba-4a16-bc4d-bd99e7e7def4/hallmark-movies-and-more_color.png",
         "desc": "Filmes para a família. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
-        "cor": "#301512"
+        "legendas": [
+          "en"
+        ],
+        "cor": "#301512",
+        "oculto": true
       },
       {
         "id": "maverick-black-cinema",
@@ -1276,7 +1325,9 @@
         "logo": "https://provider-static.plex.tv/epg/cms/production/f162df8b-6532-43fe-9202-83a658090651/OuterSphere_1500x1000_Logo_Dark_-_Chris_Connors__1_.png",
         "desc": "Ficção científica. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -1304,7 +1355,8 @@
         "desc": "Filmes para a família. Em inglês.",
         "altura": 1080,
         "cor": "#e3e5ed",
-        "tom": "#232634"
+        "tom": "#232634",
+        "oculto": true
       },
       {
         "id": "runtime-espanol",
@@ -1330,7 +1382,9 @@
         "logo": "https://www.bgr.com/bgr/entertainment/freevee-added-5-spooky-new-live-channels-just-in-time-for-halloween/Scares-by-Shudder.jpg",
         "desc": "Filmes de terror. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#2c0a0b",
         "tom": "#301512",
         "cheia": true
@@ -1345,7 +1399,9 @@
         "url": "https://linear-1080.frequency.stream/dist/cineverse/1080/hls/master/playlist.m3u8",
         "desc": "Clássicos restaurados. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"]
+        "legendas": [
+          "en"
+        ]
       },
       {
         "id": "the-asylum",
@@ -1358,7 +1414,9 @@
         "logo": "https://i.imgur.com/dx9tt1B.png",
         "desc": "Filmes de ação e monstros. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1372,7 +1430,8 @@
         "logo": "https://i.imgur.com/JCpFAll.png",
         "desc": "Cinema de festival. Em inglês.",
         "altura": 1080,
-        "cor": "#232634"
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "wedotv-movies",
@@ -1385,8 +1444,11 @@
         "logo": "https://i.imgur.com/GYw6dpI.png",
         "desc": "Filmes variados. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
-        "cor": "#232634"
+        "legendas": [
+          "en"
+        ],
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "wu-tang-collection",
@@ -1437,7 +1499,9 @@
         "logo": "https://i.postimg.cc/8c78JM28/image.png",
         "desc": "Esporte radical e aventura.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#30121e"
       },
       {
@@ -1554,7 +1618,9 @@
         "url": "https://d1e9r0b71zfwk7.cloudfront.net/playlist.m3u8",
         "logo": "https://i.imgur.com/kcmHcSx.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1566,7 +1632,10 @@
         "regiao": "CH · HD",
         "url": "https://amg00735-videosolutions-amg00735c15-wedotv-eu-1915.playouts.now.amagi.tv/playlist/amg00735-videosolutionsagfast-wedoamor-wedotveu/playlist.m3u8",
         "logo": "https://cdn-01.watch4.com/01/1720621000_wedo-amor_white_logo.png",
-        "legendas": ["es", "en"],
+        "legendas": [
+          "es",
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1604,7 +1673,8 @@
         "url": "https://lukentvlive.vgcdn.net/v1/master/cef183924f24adfa3d5d7601c3a17769082c0c2b/Revn/index.m3u8",
         "logo": "https://i.imgur.com/VUhqVgG.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "cor": "#301216"
+        "cor": "#301216",
+        "oculto": true
       },
       {
         "id": "fear-factor",
@@ -1617,7 +1687,9 @@
         "logo": "https://i.imgur.com/CIYnLWz.png",
         "desc": "Provas de coragem. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -1631,8 +1703,11 @@
         "logo": "https://i.imgur.com/P9eT0O9.png",
         "desc": "Disputa na cozinha com Gordon Ramsay. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
-        "cor": "#301512"
+        "legendas": [
+          "en"
+        ],
+        "cor": "#301512",
+        "oculto": true
       },
       {
         "id": "mythbusters",
@@ -1645,7 +1720,8 @@
         "logo": "https://i.imgur.com/wzzjvcH.png",
         "desc": "Os Caçadores de Mitos. Em inglês.",
         "altura": 1080,
-        "cor": "#1d2436"
+        "cor": "#1d2436",
+        "oculto": true
       },
       {
         "id": "survivor",
@@ -1659,7 +1735,8 @@
         "desc": "Disputa de sobrevivência. Em inglês.",
         "altura": 1080,
         "cor": "#ede7e3",
-        "tom": "#1d2436"
+        "tom": "#1d2436",
+        "oculto": true
       },
       {
         "id": "duck-dynasty",
@@ -1672,7 +1749,8 @@
         "logo": "https://i.imgur.com/vMcSlwm.png",
         "desc": "A família dos patos. Em inglês.",
         "altura": 1080,
-        "cor": "#232634"
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "danger-tv",
@@ -1685,7 +1763,9 @@
         "logo": "https://i.imgur.com/4aTk45R.png",
         "desc": "Aventura e resgate. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301512"
       },
       {
@@ -1698,7 +1778,9 @@
         "url": "https://wurlcineverse.global.transmit.live/hls/678863ef58870f59fceabf94/v1/cinedigm_entertainment_corp_thebobrosschannel_1/vizio_us/latest/main/hls/playlist.m3u8",
         "desc": "Aulas de pintura. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"]
+        "legendas": [
+          "en"
+        ]
       },
       {
         "id": "this-old-house",
@@ -1724,7 +1806,9 @@
         "logo": "https://i.imgur.com/ai1P06C.png",
         "desc": "Casas pequenas. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#17313f"
       },
       {
@@ -1738,7 +1822,9 @@
         "logo": "https://i.imgur.com/qcTNvNU.png",
         "desc": "Bastidores e entretenimento. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -1785,7 +1871,9 @@
         "url": "https://wurlspacemob.global.transmit.live/hls/6791101f0b2848c81efe74d7/v1/answermedia_monsterjam_1/vizio_us/latest/main/hls/playlist.m3u8",
         "logo": "https://images-1.rakuten.tv/storage/global-live-channel/translation/artwork/0734ee9d-7417-4f53-a092-e29d6e8146ee-width200-quality90.jpeg",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -1822,7 +1910,9 @@
         "url": "https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8",
         "logo": "https://i.imgur.com/V562tpO.png",
         "desc": "Canal ao vivo. Em espanhol.",
-        "legendas": ["es"],
+        "legendas": [
+          "es"
+        ],
         "cor": "#e7e3ed",
         "tom": "#26173f"
       },
@@ -1849,7 +1939,9 @@
         "url": "https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8",
         "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/FUELTV.at.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e3e5ed",
         "tom": "#232634"
       },
@@ -1903,7 +1995,8 @@
         "logo": "https://dtil.tmsimg.com/assets/s143133_ld_h15_aa.png?lock=720x540",
         "desc": "Versão indiana do canal History. Em inglês.",
         "altura": 1080,
-        "cor": "#1d2436"
+        "cor": "#1d2436",
+        "oculto": true
       },
       {
         "id": "history-hit",
@@ -1916,7 +2009,9 @@
         "logo": "https://i.imgur.com/ulHoqlP.png",
         "desc": "Documentários de história. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#122d30"
       },
       {
@@ -1943,9 +2038,12 @@
         "logo": "https://i.imgur.com/gEraSp5.png",
         "desc": "Documentários de história e ciência. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e3eced",
-        "tom": "#122d30"
+        "tom": "#122d30",
+        "oculto": true
       },
       {
         "id": "wedotv-big-stories",
@@ -1958,7 +2056,11 @@
         "logo": "https://i.imgur.com/6uB2U0y.png",
         "desc": "Grandes documentários. Em inglês.",
         "altura": 1080,
-        "legendas": ["en", "it", "de"],
+        "legendas": [
+          "en",
+          "it",
+          "de"
+        ],
         "cor": "#232634"
       },
       {
@@ -1972,7 +2074,9 @@
         "logo": "https://i.imgur.com/rKWLv48.png",
         "desc": "Antiguidades e suas histórias. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -1986,7 +2090,9 @@
         "logo": "https://i.imgur.com/De3khrX.png",
         "desc": "Mistérios sem solução. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -2000,9 +2106,12 @@
         "logo": "https://i.imgur.com/8j2npVc.png",
         "desc": "Casos resolvidos pela ciência. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#ede3e4",
-        "tom": "#301216"
+        "tom": "#301216",
+        "oculto": true
       },
       {
         "id": "cold-case-files",
@@ -2015,8 +2124,11 @@
         "logo": "https://i.imgur.com/mowSfj6.png",
         "desc": "Casos arquivados reabertos. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
-        "cor": "#1d2436"
+        "legendas": [
+          "en"
+        ],
+        "cor": "#1d2436",
+        "oculto": true
       },
       {
         "id": "crime-360",
@@ -2029,7 +2141,9 @@
         "logo": "https://i.imgur.com/IjtaG1m.png",
         "desc": "Investigação policial. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -2043,7 +2157,9 @@
         "logo": "https://i.imgur.com/8mAJuut.png",
         "desc": "Reportagens investigativas. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -2057,7 +2173,9 @@
         "logo": "https://i.imgur.com/dDVZ5Vd.png",
         "desc": "Crimes reais. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301512"
       },
       {
@@ -2071,7 +2189,9 @@
         "logo": "https://yt3.googleusercontent.com/CRP3YudPa55QypbDnIvuh3erLZTsn2HK8ESR-2fJFFiLJVf7US2CKQELCKK_UowmHA3wCjAdxg=s512-c-k-c0x00ffffff-no-rj",
         "desc": "Julgamentos e investigações. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#0e1d3c",
         "tom": "#17273f",
         "cheia": true
@@ -2087,7 +2207,9 @@
         "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Vice_TV_logo.svg/960px-Vice_TV_logo.svg.png",
         "desc": "Documentários e reportagens. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e3e5ed",
         "tom": "#232634"
       },
@@ -2102,8 +2224,11 @@
         "logo": "https://i.imgur.com/IwJ5Pnc.png",
         "desc": "Universo The Walking Dead. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
-        "cor": "#232634"
+        "legendas": [
+          "en"
+        ],
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "baywatch",
@@ -2116,7 +2241,8 @@
         "logo": "https://i.imgur.com/c2esKHg.png",
         "desc": "A série S.O.S. Malibu. Em inglês.",
         "altura": 1080,
-        "cor": "#1d2436"
+        "cor": "#1d2436",
+        "oculto": true
       },
       {
         "id": "doctor-who-classico",
@@ -2129,7 +2255,9 @@
         "logo": "https://i.imgur.com/JIqJQQM.png",
         "desc": "Episódios clássicos. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e3e9ed",
         "tom": "#17313f"
       },
@@ -2144,7 +2272,8 @@
         "logo": "https://provider-static.plex.tv/epg/cms/production/6f31f52b-2b65-49eb-91e5-52e07edd1927/DesignatedSurvivor_Plex_1500x1000_Logo_Dark.png",
         "desc": "Drama político. Em inglês.",
         "altura": 1080,
-        "cor": "#232634"
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "z-nation",
@@ -2170,7 +2299,9 @@
         "logo": "https://i.imgur.com/VFqfyfY.png",
         "desc": "Mistério britânico. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -2184,7 +2315,8 @@
         "logo": "https://images.pluto.tv/channels/666021cccb3ea10008406866/colorLogoPNG.png",
         "desc": "Série policial. Em inglês.",
         "altura": 1080,
-        "cor": "#1d2436"
+        "cor": "#1d2436",
+        "oculto": true
       },
       {
         "id": "universal-crime",
@@ -2197,7 +2329,9 @@
         "logo": "https://i.imgur.com/OwSlGMu.png",
         "desc": "Séries policiais clássicas. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#ede3e4",
         "tom": "#301216"
       },
@@ -2223,7 +2357,9 @@
         "logo": "https://i.imgur.com/VXZgrNy.png",
         "desc": "Comédia com Charlie Sheen. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301512"
       },
       {
@@ -2237,7 +2373,8 @@
         "logo": "https://provider-static.plex.tv/epg/cms/production/3acd803e-a5e3-430c-a34e-508123d2bd95/TheConners_1500x1000_Logo_Dark.png",
         "desc": "Comédia em família. Em inglês.",
         "altura": 1080,
-        "cor": "#1d2436"
+        "cor": "#1d2436",
+        "oculto": true
       },
       {
         "id": "the-carol-burnett-show",
@@ -2264,7 +2401,9 @@
         "logo": "https://provider-static.plex.tv/epg/cms/production/028c779c-2a24-4782-a9e4-f66614e170df/FilmRise_ClassicTV_1500x1000_Dark_Logo.png",
         "desc": "Séries clássicas. Em inglês.",
         "altura": 720,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -2278,7 +2417,8 @@
         "logo": "https://i.imgur.com/2LSdcga.png",
         "desc": "Comédia sobre filmes antigos. Em inglês.",
         "altura": 1080,
-        "cor": "#232634"
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "dark-matter-tv",
@@ -2291,7 +2431,9 @@
         "logo": "https://i.imgur.com/9K8T3ND.png",
         "desc": "Ficção científica e terror. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301512"
       },
       {
@@ -2305,7 +2447,9 @@
         "logo": "https://haunt-tv.com/wp-content/uploads/2022/09/haunt-tv-logo.png",
         "desc": "Histórias sobrenaturais. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -2319,8 +2463,11 @@
         "logo": "https://i.imgur.com/KdBr6rG.png",
         "desc": "Caçadores de fantasmas. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
-        "cor": "#232634"
+        "legendas": [
+          "en"
+        ],
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "todo-novelas",
@@ -2394,7 +2541,9 @@
         "url": "https://d1kx9y4yhe8h6h.cloudfront.net/playlist.m3u8",
         "logo": "https://i.imgur.com/x57klfS.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -2432,7 +2581,9 @@
         "url": "https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8",
         "logo": "https://i.imgur.com/gJ9eMaG.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -2481,7 +2632,9 @@
         "url": "https://linear-600.frequency.stream/dist/xumo/600/hls/master/playlist.m3u8",
         "logo": "https://i.imgur.com/UKfimFD.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301512"
       },
       {
@@ -2519,7 +2672,9 @@
         "url": "https://rakutenaa-blueskyent-lovepetsemea-rakuten-ikc4q.amagi.tv/playlist/rakutenAA-blueskyent-lovepetsemea-rakuten/playlist.m3u8",
         "logo": "https://lovepetstv.com/wp-content/uploads/2022/12/LovePets_Logo_SecondaryColor.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"]
+        "legendas": [
+          "en"
+        ]
       },
       {
         "id": "travelxp",
@@ -2531,7 +2686,9 @@
         "url": "https://b3cc72d0160f4e168712e880c78c4dcc.mediatailor.us-east-1.amazonaws.com/v1/master/44f73ba4d03e9607dcd9bebdcb8494d86964f1d8/RakutenTV-pt_TravelXP/playlist.m3u8",
         "logo": "https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/Travelxp.in.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#da143b",
         "tom": "#301216",
         "cheia": true
@@ -2547,7 +2704,8 @@
         "logo": "https://i.imgur.com/Brry7cZ.png",
         "desc": "Vida selvagem. Em inglês.",
         "altura": 1080,
-        "cor": "#232634"
+        "cor": "#232634",
+        "oculto": true
       },
       {
         "id": "love-the-planet",
@@ -2561,7 +2719,8 @@
         "desc": "Natureza. Em inglês.",
         "altura": 1080,
         "cor": "#e3e9ed",
-        "tom": "#17313f"
+        "tom": "#17313f",
+        "oculto": true
       },
       {
         "id": "terra-mater-wild",
@@ -2610,7 +2769,8 @@
         "tipo": "tv",
         "regiao": "FR · HD",
         "url": "https://amg01131-tracetv-amg01131c4-stirr-us-4390.playouts.now.amagi.tv/playlist.m3u8",
-        "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Trace_Brasil_logo.PNG"
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Trace_Brasil_logo.PNG",
+        "oculto": true
       },
       {
         "id": "trace-urban",
@@ -2736,7 +2896,8 @@
         "logo": "https://upload.wikimedia.org/wikipedia/en/d/dd/The_Country_Network_Logo.png",
         "desc": "Canal ao vivo. Em inglês.",
         "cor": "#e3e9ed",
-        "tom": "#17313f"
+        "tom": "#17313f",
+        "oculto": true
       },
       {
         "id": "deluxe-dance",
@@ -3411,7 +3572,9 @@
         "logo": "https://i.imgur.com/P30Ty2d.png",
         "desc": "Cultura e natureza do Japão. Em inglês.",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#301216"
       },
       {
@@ -3779,7 +3942,9 @@
         "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8",
         "logo": "https://i.imgur.com/MNKkgfa.png",
         "altura": 1080,
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e3e7ed",
         "tom": "#17273f"
       },
@@ -3863,7 +4028,9 @@
         "url": "https://b638a299.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDTmV3c19ITFM/playlist.m3u8",
         "logo": "https://dtil.tmsimg.com/assets/s158142_ld_h15_aa.png?lock=720x540",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#ede4e3",
         "tom": "#301512"
       },
@@ -3877,7 +4044,9 @@
         "url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
         "logo": "https://i.imgur.com/MNKkgfa.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#e3e7ed",
         "tom": "#17273f"
       },
@@ -3903,7 +4072,9 @@
         "url": "https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8",
         "logo": "https://i.imgur.com/BrW7gk8.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#232634"
       },
       {
@@ -3916,8 +4087,17 @@
         "url": "https://ztnr.rtve.es/ztnr/1694255.m3u8",
         "logo": "https://i.ibb.co/21sXZ3GT/24h.png",
         "desc": "Canal ao vivo. Em espanhol.",
-        "legendas": ["es", "en", "gl", "ca", "eu"],
-        "audios": ["es", "original"],
+        "legendas": [
+          "es",
+          "en",
+          "gl",
+          "ca",
+          "eu"
+        ],
+        "audios": [
+          "es",
+          "original"
+        ],
         "cor": "#ede3e4",
         "tom": "#301216"
       },
@@ -4240,7 +4420,9 @@
         "url": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001",
         "logo": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/nbc-news-now-uk.png",
         "desc": "Canal ao vivo. Em inglês.",
-        "legendas": ["en"],
+        "legendas": [
+          "en"
+        ],
         "cor": "#1d2436"
       },
       {
@@ -6158,7 +6340,9 @@
         "logo": "https://i.imgur.com/mrXMW7H.png",
         "altura": 1080,
         "desc": "Notícias e documentários, dublados e legendados em espanhol.",
-        "legendas": ["es"],
+        "legendas": [
+          "es"
+        ],
         "cor": "#eef0f4",
         "tom": "#17273f"
       },
@@ -6173,7 +6357,11 @@
         "logo": "https://i.imgur.com/49ZENis.png",
         "altura": 1080,
         "desc": "Comédia da TV pública da Catalunha, com legenda em espanhol.",
-        "legendas": ["es", "en", "ca"],
+        "legendas": [
+          "es",
+          "en",
+          "ca"
+        ],
         "cor": "#241019",
         "tom": "#4a1430"
       },
@@ -6282,7 +6470,8 @@
         "regiao": "BR",
         "url": "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8",
         "altura": 720,
-        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar.",
+        "oculto": true
       },
       {
         "id": "cultura-fast",
@@ -6303,17 +6492,6 @@
         "tipo": "tv",
         "regiao": "BR",
         "url": "https://video24.mais.uol.com.br/live/6146.m3u8",
-        "altura": 1080,
-        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
-      },
-      {
-        "id": "tv-camara-2",
-        "numero": 535,
-        "nome": "TV Câmara 2",
-        "cat": "noticias",
-        "tipo": "tv",
-        "regiao": "DF",
-        "url": "https://stream3.camara.gov.br/tv2/manifest.m3u8",
         "altura": 1080,
         "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
       },
@@ -6408,6 +6586,487 @@
         "regiao": "BR",
         "url": "https://www.canalsaude.fiocruz.br/channels/50?sfnsn=wiwspmo",
         "desc": "Abre o canal ao vivo no site oficial da Fiocruz."
+      },
+      {
+        "id": "pluto-br-30600",
+        "numero": 545,
+        "nome": "MTV Com o Ex",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30600/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-18737",
+        "numero": 546,
+        "nome": "Pluto TV Cine Drama",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/18737/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29203",
+        "numero": 547,
+        "nome": "Tokusato",
+        "cat": "infantil",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29203/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30717",
+        "numero": 548,
+        "nome": "Filmes Suspense",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30717/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-28775",
+        "numero": 549,
+        "nome": "NCIS",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/28775/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30706",
+        "numero": 550,
+        "nome": "Comedy Central South Park",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30706/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-28777",
+        "numero": 551,
+        "nome": "MTV Are you the One?",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/28777/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-25956",
+        "numero": 552,
+        "nome": "Jornada nas Estrelas - Voyager",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/25956/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-19758",
+        "numero": 553,
+        "nome": "MacGyver",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/19758/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-28820",
+        "numero": 554,
+        "nome": "Diff’rent Strokes Arnold",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/28820/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29275",
+        "numero": 555,
+        "nome": "Pluto TV Cine Romance",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29275/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-28724",
+        "numero": 556,
+        "nome": "Pluto TV Aliens",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/28724/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-19923",
+        "numero": 557,
+        "nome": "MasterChef",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/19923/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30626",
+        "numero": 558,
+        "nome": "Numbers",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30626/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30728",
+        "numero": 559,
+        "nome": "Pluto TV Cine Família",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30728/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-28754",
+        "numero": 560,
+        "nome": "Jornada nas Estrelas - Deep Space Nine",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/28754/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-28758",
+        "numero": 561,
+        "nome": "Jornada nas Estrelas - A Nova Geração",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/28758/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30715",
+        "numero": 562,
+        "nome": "Pluto TV Cine Inspiração",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30715/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29001",
+        "numero": 563,
+        "nome": "Pluto TV Séries Drama",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29001/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-20538",
+        "numero": 564,
+        "nome": "Pluto TV Séries Comédia",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/20538/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29835",
+        "numero": 565,
+        "nome": "Pluto TV Séries Ação",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29835/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29335",
+        "numero": 566,
+        "nome": "Pluto TV Cine Comédia Romântica",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29335/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30713",
+        "numero": 567,
+        "nome": "Pluto TV Cine Sucessos",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30713/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29288",
+        "numero": 568,
+        "nome": "Pluto TV Bang Bang",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29288/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29267",
+        "numero": 569,
+        "nome": "Pluto TV Filmes Aventura",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29267/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29322",
+        "numero": 570,
+        "nome": "Pluto TV Filmes de Luta",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29322/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29611",
+        "numero": 571,
+        "nome": "Pluto TV Filmes Nacionais",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29611/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29332",
+        "numero": 572,
+        "nome": "Pluto TV Netmovies",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29332/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-19573",
+        "numero": 573,
+        "nome": "Pluto TV Séries Criminais",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/19573/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30735",
+        "numero": 574,
+        "nome": "Pluto TV Ficção Científica",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30735/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30725",
+        "numero": 575,
+        "nome": "Pluto TV Filmes Ação",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30725/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-25916",
+        "numero": 576,
+        "nome": "Pluto TV Séries Novelescas",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/25916/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-29389",
+        "numero": 577,
+        "nome": "Pluto TV Séries Sci-Fi",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/29389/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30172",
+        "numero": 578,
+        "nome": "Pluto TV Desenhos Clássicos",
+        "cat": "infantil",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30172/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-18672",
+        "numero": 579,
+        "nome": "Pluto TV Cine Clássicos",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/18672/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-19446",
+        "numero": 580,
+        "nome": "Pluto TV Cine Crime",
+        "cat": "filmes",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/19446/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
+      },
+      {
+        "id": "pluto-br-30771",
+        "numero": 581,
+        "nome": "Pluto TV Anime Ação",
+        "cat": "infantil",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://pluto.tv/br/watch/live-tv/30771/",
+        "desc": "Programação linear em português, conforme catálogo. Abre o canal gratuito no site oficial Pluto TV; disponibilidade sujeita à região e à programação.",
+        "audios": [
+          "pt"
+        ]
       }
     ]
   },
