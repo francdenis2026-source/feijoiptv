@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as AovivoGazetaAlertaRouteImport } from './routes/aovivo.gazeta-alerta'
+import { Route as AovivoTvGazetaRouteImport } from './routes/aovivo.tv-gazeta'
 import { Route as SomDifusoraRouteImport } from './routes/som.difusora'
 import { Route as SomFeijoRouteImport } from './routes/som.feijo'
 import { Route as TvSplatRouteImport } from './routes/tv.$'
@@ -29,6 +30,11 @@ const PainelRoute = PainelRouteImport.update({
 const AovivoGazetaAlertaRoute = AovivoGazetaAlertaRouteImport.update({
   id: '/aovivo/gazeta-alerta',
   path: '/aovivo/gazeta-alerta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AovivoTvGazetaRoute = AovivoTvGazetaRouteImport.update({
+  id: '/aovivo/tv-gazeta',
+  path: '/aovivo/tv-gazeta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SomDifusoraRoute = SomDifusoraRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/painel': typeof PainelRoute
   '/aovivo/gazeta-alerta': typeof AovivoGazetaAlertaRoute
+  '/aovivo/tv-gazeta': typeof AovivoTvGazetaRoute
   '/som/difusora': typeof SomDifusoraRoute
   '/som/feijo': typeof SomFeijoRoute
   '/tv/$': typeof TvSplatRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/painel': typeof PainelRoute
   '/aovivo/gazeta-alerta': typeof AovivoGazetaAlertaRoute
+  '/aovivo/tv-gazeta': typeof AovivoTvGazetaRoute
   '/som/difusora': typeof SomDifusoraRoute
   '/som/feijo': typeof SomFeijoRoute
   '/tv/$': typeof TvSplatRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/painel': typeof PainelRoute
   '/aovivo/gazeta-alerta': typeof AovivoGazetaAlertaRoute
+  '/aovivo/tv-gazeta': typeof AovivoTvGazetaRoute
   '/som/difusora': typeof SomDifusoraRoute
   '/som/feijo': typeof SomFeijoRoute
   '/tv/$': typeof TvSplatRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/painel'
     | '/aovivo/gazeta-alerta'
+    | '/aovivo/tv-gazeta'
     | '/som/difusora'
     | '/som/feijo'
     | '/tv/$'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/painel'
     | '/aovivo/gazeta-alerta'
+    | '/aovivo/tv-gazeta'
     | '/som/difusora'
     | '/som/feijo'
     | '/tv/$'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/painel'
     | '/aovivo/gazeta-alerta'
+    | '/aovivo/tv-gazeta'
     | '/som/difusora'
     | '/som/feijo'
     | '/tv/$'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PainelRoute: typeof PainelRoute
   AovivoGazetaAlertaRoute: typeof AovivoGazetaAlertaRoute
+  AovivoTvGazetaRoute: typeof AovivoTvGazetaRoute
   SomDifusoraRoute: typeof SomDifusoraRoute
   SomFeijoRoute: typeof SomFeijoRoute
   TvSplatRoute: typeof TvSplatRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/aovivo/gazeta-alerta'
       fullPath: '/aovivo/gazeta-alerta'
       preLoaderRoute: typeof AovivoGazetaAlertaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aovivo/tv-gazeta': {
+      id: '/aovivo/tv-gazeta'
+      path: '/aovivo/tv-gazeta'
+      fullPath: '/aovivo/tv-gazeta'
+      preLoaderRoute: typeof AovivoTvGazetaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/som/difusora': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PainelRoute: PainelRoute,
   AovivoGazetaAlertaRoute: AovivoGazetaAlertaRoute,
+  AovivoTvGazetaRoute: AovivoTvGazetaRoute,
   SomDifusoraRoute: SomDifusoraRoute,
   SomFeijoRoute: SomFeijoRoute,
   TvSplatRoute: TvSplatRoute,

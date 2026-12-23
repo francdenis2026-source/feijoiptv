@@ -109,6 +109,17 @@
         "desc": "Emissora de Rio Branco, ao vivo."
       },
       {
+        "id": "tv-gazeta",
+        "numero": 522,
+        "nome": "TV Gazeta (Record)",
+        "cat": "acre",
+        "tipo": "youtube",
+        "regiao": "AC",
+        "url": "/aovivo/tv-gazeta",
+        "logo": "https://yt3.googleusercontent.com/UR9ic3RudL6VsNSkTlWej1XAcICrZEn-fwkDH_qhA_0fSNERdnA8KoF0T53MKvDPZLW4OVCR5x8=s900-c-k-c0x00ffffff-no-rj",
+        "desc": "Afiliada da Record em Rio Branco. A transmissão ao vivo ou a mais recente da emissora."
+      },
+      {
         "id": "gazeta-alerta",
         "numero": 2,
         "nome": "Gazeta Alerta",
