@@ -6272,6 +6272,142 @@
         "desc": "Missas e programas católicos, de Curitiba.",
         "cor": "#eef0f4",
         "tom": "#3d2a5c"
+      },
+      {
+        "id": "canal-libras",
+        "numero": 532,
+        "nome": "Canal Libras",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://canallibras-stream.ebc.com.br/mux_video_ts/index-1.m3u8",
+        "altura": 720,
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+      },
+      {
+        "id": "cultura-fast",
+        "numero": 533,
+        "nome": "Cultura Fast",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8",
+        "altura": 720,
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+      },
+      {
+        "id": "canal-uol",
+        "numero": 534,
+        "nome": "Canal UOL",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://video24.mais.uol.com.br/live/6146.m3u8",
+        "altura": 1080,
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+      },
+      {
+        "id": "tv-camara-2",
+        "numero": 535,
+        "nome": "TV Câmara 2",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "DF",
+        "url": "https://stream3.camara.gov.br/tv2/manifest.m3u8",
+        "altura": 1080,
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+      },
+      {
+        "id": "tve-rs",
+        "numero": 536,
+        "nome": "TVE RS",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "RS",
+        "url": "https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8",
+        "altura": 1080,
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+      },
+      {
+        "id": "tv-latinasat",
+        "numero": 537,
+        "nome": "TV LatinaSat",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://www.latinasat.com.br/hls/live/stream/index.m3u8",
+        "altura": 720,
+        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
+      },
+      {
+        "id": "rede-globo-oficial",
+        "numero": 538,
+        "nome": "Rede Globo",
+        "cat": "abertas",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://globoplay.globo.com/tv-globo/ao-vivo/7832875/",
+        "desc": "Abre o Globoplay oficial. A disponibilidade da TV Globo varia conforme a região e a conta."
+      },
+      {
+        "id": "globonews-oficial",
+        "numero": 539,
+        "nome": "GloboNews",
+        "cat": "noticias",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://globoplay.globo.com/transmissoes/6461772/",
+        "desc": "Abre o Globoplay oficial; pode exigir assinatura."
+      },
+      {
+        "id": "globoplay-novelas-oficial",
+        "numero": 540,
+        "nome": "Globoplay Novelas",
+        "cat": "series",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://globoplay.globo.com/globoplay-novelas/ao-vivo/8904966/",
+        "desc": "Abre o Globoplay oficial; pode exigir assinatura."
+      },
+      {
+        "id": "band-oficial",
+        "numero": 541,
+        "nome": "Band",
+        "cat": "abertas",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://www.band.com.br/ao-vivo",
+        "desc": "Abre a transmissão no site oficial da Band."
+      },
+      {
+        "id": "tv-senado-oficial",
+        "numero": 542,
+        "nome": "TV Senado",
+        "cat": "noticias",
+        "tipo": "site",
+        "regiao": "DF",
+        "url": "https://www12.senado.leg.br/tv?idcanal=0y_XtGnalUA",
+        "desc": "Abre o portal oficial da TV Senado."
+      },
+      {
+        "id": "tv-justica-oficial",
+        "numero": 543,
+        "nome": "TV Justiça",
+        "cat": "noticias",
+        "tipo": "site",
+        "regiao": "DF",
+        "url": "https://www.tvjusticamais.jus.br/",
+        "desc": "Abre a plataforma oficial TV Justiça+."
+      },
+      {
+        "id": "canal-saude-oficial",
+        "numero": 544,
+        "nome": "Canal Saúde",
+        "cat": "educacao",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://www.canalsaude.fiocruz.br/channels/50?sfnsn=wiwspmo",
+        "desc": "Abre o canal ao vivo no site oficial da Fiocruz."
       }
     ]
   },
