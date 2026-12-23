@@ -26,31 +26,41 @@ import { noAplicativo, useTelaCheia } from "./tela-cheia";
 import type { Canal } from "./tipos";
 import { animar, type Estilo } from "./visual";
 
-/** A marca: um F de três faixas que correm como o Rio Envira. */
+/** A marca: dois F inclinados, Feijo e Flix, que também são o "avançar" do controle remoto. */
 export function Simbolo({ fundo = true }: { fundo?: boolean }) {
   const id = useId().replace(/\W/g, "");
-  const cores = [
-    ["#ff9d2e", "#ffd25e"],
-    ["#d81e6b", "#ff6a4d"],
-    ["#5a1fb0", "#a14bff"],
-  ];
   return (
-    <svg viewBox={fundo ? "-2 -3 70 70" : "11 6 44 52"} aria-hidden="true">
-      <defs>
-        {cores.map(([a, b], i) => (
-          <linearGradient key={a} id={id + i} x2={i < 2 ? 1 : 0} y2={i < 2 ? 0 : 1}>
-            <stop stopColor={a} />
-            <stop offset="1" stopColor={b} />
-          </linearGradient>
-        ))}
-      </defs>
-      {fundo && <rect x="-2" y="-3" width="70" height="70" rx="17" fill="#210f31" />}
-      <path className="p1" d="M13 15h13v31c0 5-4 9-13 10z" fill={`url(#${id}2)`} />
-      <path className="p2" d="M13 13C25 3 35 20 53 9v11C36 32 25 15 13 26z" fill={`url(#${id}0)`} />
-      <path className="p3" d="M13 33c10-8 17 4 31-4v11c-13 9-21-4-31 5z" fill={`url(#${id}1)`} />
+    <svg viewBox={fundo ? "-5.7 -8.5 82 82" : "4 12 63.2 41"} aria-hidden="true">
+      {fundo && <rect x="-5.7" y="-8.5" width="82" height="82" rx="20" fill="#1c0f2a" />}
+      {/* o vão entre as letras é recortado, para funcionar sobre qualquer fundo */}
+      <mask id={id} maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="90">
+        <path d="M-10-10H90V80H-10z" fill="#fff" />
+        <path d={EFE} transform="translate(6) skewX(-8)" stroke="#000" strokeWidth="8" />
+      </mask>
+      <g mask={`url(#${id})`}>
+        <path
+          className="p2"
+          d={EFE}
+          transform="translate(29) skewX(-8)"
+          fill="#ff5a36"
+          stroke="#ff5a36"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+      </g>
+      <path
+        className="p1"
+        d={EFE}
+        transform="translate(6) skewX(-8)"
+        fill="#ffc03d"
+        stroke="#ffc03d"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
+const EFE = "M7 14H36.5L29 25H18V30.5H26.5L19.5 41H18V51H7z";
 /** "FeijoFlix" vira Feijo + Flix, em duas cores. */
 export function partesDoNome(n: string): [string, string] {
   const m = /^(.+[a-zà-ú])([A-Z].*)$/.exec(n) ?? /^(.+ )(\S+)$/.exec(n);
@@ -61,7 +71,7 @@ export function Marca({ nome, ao, href }: { nome: string; ao?: () => void; href?
   const [a, b] = partesDoNome(nome);
   const dentro = (
     <>
-      <Simbolo />
+      <Simbolo fundo={false} />
       <span>
         {a}
         <b>{b}</b>

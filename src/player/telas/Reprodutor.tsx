@@ -2,6 +2,7 @@
 import {
   ArrowLeft,
   AudioWaveform,
+  Captions,
   Heart,
   ListVideo,
   LoaderCircle,
@@ -21,6 +22,7 @@ import { focar } from "../foco";
 import { Motor, useMotor, type Encaixe } from "../motor";
 import { BotaoIcone, BotaoTelaCheia, Marca } from "../pecas";
 import { ANIMACOES } from "../skins";
+import { EscolhaIdioma } from "./EscolhaIdioma";
 
 const ENCAIXES: [Encaixe, string][] = [
   ["contain", "original"],
@@ -224,6 +226,21 @@ export function Reprodutor() {
                 onChange={(e) => Motor.volume(+e.target.value)}
               />
             </div>
+          )}
+          {(m.idiomas.audios.length > 1 || m.idiomas.legendas.length > 0) && (
+            <BotaoIcone
+              Icone={Captions}
+              texto="Idioma"
+              ligado={m.idiomas.legenda !== "nao"}
+              ao={() =>
+                tv.dialogo({
+                  titulo: "Áudio e legenda",
+                  texto: "",
+                  botoes: [["Fechar"]],
+                  extra: <EscolhaIdioma />,
+                })
+              }
+            />
           )}
           <BotaoIcone
             Icone={Heart}

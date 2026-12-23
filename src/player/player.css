@@ -348,8 +348,8 @@ h2.entra {
   margin-right: 2rem;
 }
 #tv .marca svg {
-  width: 2.7rem;
-  height: 2.7rem;
+  width: 3.1rem;
+  height: 2rem;
   margin-right: 0.7rem;
 }
 .marca b {
@@ -2454,7 +2454,7 @@ h2.entra {
   transform: scale(1.05);
 }
 .intro-par {
-  --f: 6.9rem;
+  --f: 5rem;
   display: flex;
   align-items: center;
   animation: abre-par 0.95s 1.1s cubic-bezier(0.75, 0, 0.15, 1) backwards;
@@ -2467,7 +2467,7 @@ h2.entra {
 .intro-marca {
   position: relative;
   flex: none;
-  width: calc(var(--f) * 0.846);
+  width: calc(var(--f) * 1.54);
   height: var(--f);
   animation: abre-marca 0.95s 1.1s cubic-bezier(0.75, 0, 0.15, 1) backwards;
 }
@@ -2483,39 +2483,26 @@ h2.entra {
   width: 100%;
   height: 100%;
 }
-/* cada faixa se desenrola no próprio sentido */
-.intro-marca .p1 {
-  animation: faixa-sobe 0.75s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+/* o primeiro F entra em velocidade; o segundo se solta dele, como um avanço */
+#tv .intro-marca svg {
+  overflow: visible;
 }
-.intro-marca .p2 {
-  animation: faixa-corre 0.85s 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+.intro-marca svg > .p1 {
+  animation: f-entra 0.6s 0.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-.intro-marca .p3 {
-  animation: faixa-corre 0.85s 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+.intro-marca svg > g .p2 {
+  animation: f-solta 0.6s 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
-@keyframes faixa-sobe {
+@keyframes f-entra {
   from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    translate: -46px 0;
   }
 }
-@keyframes faixa-corre {
+@keyframes f-solta {
   from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.feixe {
-  fill: rgba(255, 255, 255, 0.6);
-  animation: feixe 0.9s 2.05s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-}
-@keyframes feixe {
-  to {
-    transform: translateX(100px);
+    opacity: 0;
+    translate: -23px 0;
   }
 }
 /* a janela do nome anda colada no símbolo; o texto desliza de dentro dela */
@@ -2532,7 +2519,7 @@ h2.entra {
 }
 @keyframes abre-nome {
   from {
-    transform: translateX(calc(var(--f) * -0.423));
+    transform: translateX(calc(var(--f) * -0.77));
   }
 }
 .intro-nome span {
@@ -2568,7 +2555,7 @@ h2.entra {
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .intro-par {
-    --f: 5.2rem;
+    --f: 3.5rem;
   }
   .intro-nome {
     margin-left: 0.7rem;
@@ -4467,4 +4454,94 @@ button.marca:focus-visible {
   outline: 0.2rem solid var(--ac);
   outline-offset: 0.3rem;
   border-radius: 0.8rem;
+}
+
+/* ---------- legenda e idioma ---------- */
+.falas {
+  position: absolute;
+  z-index: 2;
+  left: 6%;
+  right: 6%;
+  bottom: 7%;
+  text-align: center;
+  pointer-events: none;
+  transition: bottom 0.3s;
+}
+.falas span {
+  display: inline-block;
+  max-width: 46rem;
+  padding: 0.3rem 1rem 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: pre-line;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.74);
+}
+/* na prévia do guia a legenda só atrapalha; com os controles abertos ela sobe */
+#tv:not(.cheio) .falas {
+  display: none;
+}
+#tv:has(#osd.on) .falas {
+  bottom: 15.5rem;
+}
+.idiomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-bottom: 1.2rem;
+}
+.idiomas > div {
+  flex: 1 1 15rem;
+}
+.idiomas > p {
+  flex: 1 0 100%;
+  min-height: 1.6em;
+  margin: 0.4rem 0 0;
+  font-size: 1.1rem;
+}
+.idiomas h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.15rem;
+}
+.idioma {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 0.3rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  font-size: 1.2rem;
+  text-align: left;
+  color: var(--txt);
+  background: var(--sup2);
+}
+.idioma svg {
+  margin-right: 0.7rem;
+  opacity: 0;
+}
+.idioma.ativa {
+  font-weight: 600;
+  box-shadow: inset 0 0 0 0.14rem var(--ac);
+}
+.idioma.ativa svg {
+  color: var(--ac);
+  opacity: 1;
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  .falas span {
+    font-size: 1.35rem;
+  }
+}
+/* o traço do ícone de legenda some se for preenchido */
+#tv .ligado .lucide-captions {
+  fill: none;
+  color: inherit;
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  /* o telefone já tem botões de volume; com o de idioma na tela, o de som sai */
+  #osd .comandos:has(.lucide-captions) .volume {
+    display: none;
+  }
 }

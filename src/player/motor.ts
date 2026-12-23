@@ -1,6 +1,7 @@
 /* Motor de reprodução. Escolhe sozinho: AVPlay (Samsung), ExoPlayer (app Android) ou hls.js/<video> (web e LG). */
 import type HlsTipo from "hls.js";
 import { useSyncExternalStore } from "react";
+import { ligarIdiomas, SEM_IDIOMAS, type Idiomas } from "./idiomas";
 import type { Canal } from "./tipos";
 
 export type Estado =
@@ -40,6 +41,8 @@ let pronto = false;
 let medido: HTMLVideoElement | null = null;
 let lido = 0;
 let volume = 1;
+let idiomas: Idiomas = SEM_IDIOMAS;
+let linguas: ReturnType<typeof ligarIdiomas> | null = null;
 let mudo = false;
 
 const ouvintes = new Set<() => void>();
@@ -49,11 +52,12 @@ interface Foto {
   denovo: boolean;
   volume: number;
   mudo: boolean;
+  idiomas: Idiomas;
 }
-let foto: Foto = { estado: "parado", altura: 0, denovo: false, volume: 1, mudo: false };
+let foto: Foto = { estado: "parado", altura: 0, denovo: false, volume: 1, mudo: false, idiomas };
 
 function publicar(denovo = false) {
-  foto = { estado: Motor.estado, altura: Motor.altura, denovo, volume, mudo };
+  foto = { estado: Motor.estado, altura: Motor.altura, denovo, volume, mudo, idiomas };
   ouvintes.forEach((f) => f());
 }
 function dizer(e: Estado, i: Info = {}) {
@@ -84,6 +88,8 @@ function falhou(motivo: string) {
 function desmontar() {
   limparVigia();
   analisador = null;
+  linguas?.desligar();
+  linguas = null;
   hls?.destroy();
   hls = null;
   if (video) {
@@ -177,8 +183,16 @@ async function abrirWeb(c: Canal, comCors: boolean) {
         maxBufferLength: 30,
         backBufferLength: 30,
         capLevelToPlayerSize: false,
+        renderTextTracksNatively: false,
       });
       hls = h;
+      if (palco) {
+        linguas = ligarIdiomas(h, v, palco, c, (i) => {
+          idiomas = i;
+          publicar(foto.denovo);
+        });
+        linguas.ouvir(Hls.Events);
+      }
       let recuperou = false;
       h.on(Hls.Events.FRAG_LOADED, (_, d) => {
         Motor.medida.bytes += d.frag.stats.loaded;
@@ -478,6 +492,8 @@ export const Motor = {
     }
     publicar();
   },
+  audio: (id: string) => linguas?.audio(id),
+  legenda: (id: string) => linguas?.legenda(id),
   ajuste(a: Encaixe) {
     ajuste = a;
     if (video) video.style.objectFit = a;

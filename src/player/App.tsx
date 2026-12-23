@@ -657,7 +657,7 @@ export default function App() {
           <div id="dialogo">
             <div className="caixa" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
               <h2 id="dlg-t">{dialogo.titulo}</h2>
-              <p>{dialogo.texto}</p>
+              {dialogo.texto && <p>{dialogo.texto}</p>}
               {dialogo.extra}
               <div className="botoes" data-trava="1">
                 {dialogo.botoes.map(([t, ao], i) => (

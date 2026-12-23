@@ -78,16 +78,6 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
         <div className="intro-par">
           <div className="intro-marca">
             <Simbolo fundo={false} />
-            <svg className="intro-brilho" viewBox="11 6 44 52" aria-hidden="true">
-              <clipPath id="f-inteiro">
-                <path d="M13 15h13v31c0 5-4 9-13 10z" />
-                <path d="M13 13C25 3 35 20 53 9v11C36 32 25 15 13 26z" />
-                <path d="M13 33c10-8 17 4 31-4v11c-13 9-21-4-31 5z" />
-              </clipPath>
-              <g clipPath="url(#f-inteiro)">
-                <path className="feixe" d="M-14 0h11L-19 64h-11z" />
-              </g>
-            </svg>
           </div>
           <p className="intro-nome">
             <span>
