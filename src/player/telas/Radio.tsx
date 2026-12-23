@@ -9,8 +9,8 @@ import {
 } from "lucide-react";
 import { gruposDe, useTv } from "../contexto";
 import { useMotor } from "../motor";
-import { BotaoIcone, Filtros, Foto, Linha, Vazio } from "../pecas";
-import { ANIMACOES } from "../skins";
+import { Animacao, BotaoIcone, Filtros, Foto, Linha, Vazio } from "../pecas";
+import { ANIMACOES, CORES } from "../skins";
 
 export function Radio() {
   const tv = useTv();
@@ -38,7 +38,16 @@ export function Radio() {
   return (
     <div className="v-radio">
       <section className={"aparelho" + (r ? " ligada" : "")}>
-        {r ? <div className="previa" id="previa" /> : <Foto nome="radio" />}
+        {r ? (
+          <div className="previa" id="previa" />
+        ) : (
+          <>
+            <Foto nome="radio" />
+            <div className="amostra-som" key={tv.anima}>
+              <Animacao estilo={tv.anima} cores={CORES[tv.skin.id] ?? CORES["envira"]!} demo />
+            </div>
+          </>
+        )}
         <div className="painel-radio">
           <div className="entra" key={r?.id ?? "nada"}>
             <p className="cat">
@@ -66,7 +75,7 @@ export function Radio() {
                   aria-label={toca ? "Pausar" : "Tocar"}
                   onClick={() => tv.tocarAqui(r)}
                 >
-                  {toca ? <Pause /> : <Play />}
+                  {toca ? <Pause key="p" /> : <Play key="t" />}
                 </button>
                 <BotaoIcone Icone={SkipForward} texto="Próxima" ao={() => tv.vizinho(1)} />
                 <BotaoIcone

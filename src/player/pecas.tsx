@@ -255,7 +255,16 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
       onClick={() => (ao ?? tv.abrir)(c)}
       {...eventos}
     >
-      <span className="num">{tocando ? <Tocando parado={estado !== "tocando"} /> : c.numero}</span>
+      <span className="num">
+        {tocando ? (
+          <Tocando parado={estado !== "tocando"} />
+        ) : (
+          <>
+            <span>{c.numero}</span>
+            <Play />
+          </>
+        )}
+      </span>
       <span className="nome">{c.nome}</span>
       {favorito && <Heart className="coracao" aria-label="Favorito" />}
       <span className="sub">{subtitulo(c)}</span>

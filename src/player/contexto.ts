@@ -13,6 +13,8 @@ export interface Pref {
   filtro?: string | undefined;
   qualidade?: string | undefined;
   inicio?: string | undefined;
+  /** Sem escolha, segue o ajuste de movimento do aparelho. */
+  movimento?: string | undefined;
 }
 export type Botao = [texto: string, ao?: () => void];
 export interface Dialogo {
@@ -34,6 +36,7 @@ export interface Tv {
   skin: Skin;
   formato: Formato;
   anima: Estilo;
+  calmo: boolean;
   favoritos: string[];
   recentes: string[];
   pontos: Record<string, number>;

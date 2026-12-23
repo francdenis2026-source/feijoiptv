@@ -1,34 +1,95 @@
-/* Interação com o ponteiro: cartões inclinam, a luz segue o mouse, a foto do destaque tem profundidade
-   e cada toque solta uma onda. Tudo por variáveis de CSS, sem redesenhar a tela. */
+/* Interação: cartões inclinam, botões puxam para o mouse, o toque solta uma onda, o favorito solta faíscas
+   e a capa escolhida voa até ocupar a tela. Fica parado quando #tv tem a classe "calmo". */
 const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado";
+const IMAS = ".bt, .icone, .bola, .tocar, .tecla";
+const ONDAS = ".bt, .icone, .bola, .tecla, .filtro, .linha, .opcao";
+
+const tela = () => document.getElementById("tv");
+const calmo = () => !!tela()?.classList.contains("calmo");
+
+function acompanhar(seletor: string, x: string, y: string) {
+  let ultimo: HTMLElement | null = null;
+  return (alvoDoMouse: Element, cx: number, cy: number) => {
+    const alvo = alvoDoMouse.closest<HTMLElement>(seletor);
+    if (alvo !== ultimo) {
+      ultimo?.style.removeProperty(x);
+      ultimo?.style.removeProperty(y);
+      ultimo = alvo;
+    }
+    if (!alvo) return;
+    const r = alvo.getBoundingClientRect();
+    alvo.style.setProperty(x, ((cx - r.left) / r.width - 0.5).toFixed(3));
+    alvo.style.setProperty(y, ((cy - r.top) / r.height - 0.5).toFixed(3));
+  };
+}
+
+function faiscas(b: Element) {
+  const r = b.querySelector(".lucide-heart")!.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const f = document.createElement("i");
+    f.className = "faisca";
+    f.style.left = r.left + r.width / 2 + "px";
+    f.style.top = r.top + r.height / 2 + "px";
+    tela()?.appendChild(f);
+    const a = (i / 12) * Math.PI * 2;
+    const d = 34 + (i % 3) * 16;
+    f.animate(
+      [
+        { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+        {
+          transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(0)`,
+          opacity: 0,
+        },
+      ],
+      { duration: 650, easing: "cubic-bezier(.1,.8,.3,1)" },
+    ).onfinish = () => f.remove();
+  }
+}
+
+/** A capa cresce do lugar dela até a tela inteira, por cima do vídeo que está abrindo. */
+function voar(capa: Element) {
+  const r = capa.getBoundingClientRect();
+  const copia = capa.cloneNode(true) as HTMLElement;
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (!document.getElementById("osd")) return; // abriu um aviso, não o vídeo
+      copia.classList.add("voo");
+      tela()?.appendChild(copia);
+      const fim = { left: "0px", top: "0px", width: innerWidth + "px", height: innerHeight + "px" };
+      copia.animate(
+        [
+          {
+            left: r.left + "px",
+            top: r.top + "px",
+            width: r.width + "px",
+            height: r.height + "px",
+            opacity: 1,
+          },
+          { ...fim, opacity: 1, offset: 0.6 },
+          { ...fim, opacity: 0 },
+        ],
+        { duration: 720, easing: "cubic-bezier(.3,.8,.2,1)", fill: "forwards" },
+      ).onfinish = () => copia.remove();
+    }),
+  );
+}
 
 export function ligarMovimento() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
-  const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let ultimo: HTMLElement | null = null;
   let quadro = 0;
-  const soltar = (e: HTMLElement | null) => {
-    e?.style.removeProperty("--px");
-    e?.style.removeProperty("--py");
-  };
+  const inclinar = acompanhar(VIVOS, "--px", "--py");
+  const puxar = acompanhar(IMAS, "--mx", "--my");
   const mexer = (e: PointerEvent) => {
-    if (!fino || e.pointerType === "touch") return;
+    if (e.pointerType === "touch" || calmo()) return;
     cancelAnimationFrame(quadro);
     quadro = requestAnimationFrame(() => {
-      const alvo = (e.target as Element).closest?.<HTMLElement>(VIVOS) ?? null;
-      if (alvo !== ultimo) soltar(ultimo);
-      ultimo = alvo;
-      if (!alvo) return;
-      const r = alvo.getBoundingClientRect();
-      alvo.style.setProperty("--px", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-      alvo.style.setProperty("--py", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      if (!(e.target instanceof Element)) return;
+      inclinar(e.target, e.clientX, e.clientY);
+      puxar(e.target, e.clientX, e.clientY);
     });
   };
-  const tocar = (e: PointerEvent) => {
-    const b = (e.target as Element).closest?.<HTMLElement>(
-      ".bt, .icone, .bola, .tocar, .tecla, .filtro, .aba, .linha, .opcao",
-    );
-    if (!b) return;
+  const apertar = (e: PointerEvent) => {
+    const b = (e.target as Element).closest?.<HTMLElement>(ONDAS);
+    if (!b || calmo()) return;
     const r = b.getBoundingClientRect();
     const o = document.createElement("span");
     const d = Math.max(r.width, r.height) * 2.2;
@@ -37,11 +98,22 @@ export function ligarMovimento() {
     o.addEventListener("animationend", () => o.remove());
     b.appendChild(o);
   };
+  /* vale para mouse, toque e controle remoto; na captura, antes de a tela mudar */
+  const clicar = (e: MouseEvent) => {
+    if (calmo() || !(e.target instanceof Element)) return;
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.querySelector(".lucide-heart") && !b.matches(".ligado, .cartao, .linha")) faiscas(b);
+    const capa = b.matches(".cartao") && b.querySelector(".capa");
+    if (capa) voar(capa);
+  };
   document.addEventListener("pointermove", mexer, { passive: true });
-  document.addEventListener("pointerdown", tocar, { passive: true });
+  document.addEventListener("pointerdown", apertar, { passive: true });
+  document.addEventListener("click", clicar, true);
   return () => {
     cancelAnimationFrame(quadro);
     document.removeEventListener("pointermove", mexer);
-    document.removeEventListener("pointerdown", tocar);
+    document.removeEventListener("pointerdown", apertar);
+    document.removeEventListener("click", clicar, true);
   };
 }

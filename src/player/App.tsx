@@ -58,6 +58,9 @@ const PARTES: Record<Tela, () => React.JSX.Element> = {
   sobre: Sobre,
 };
 
+const MENOS = matchMedia("(prefers-reduced-motion: reduce)");
+const ordem = (t: Tela) => TELAS.findIndex((x) => x.id === t);
+
 function Relogio() {
   const [h, setH] = useState(() => new Date());
   useEffect(() => {
@@ -115,6 +118,8 @@ export default function App() {
   const skin = skinDe(pref.skin ?? cfg.skin);
   const formato = pref.formato ?? skin.formato;
   const anima = pref.anima ?? skin.anima;
+  const calmo = pref.movimento ? pref.movimento === "calmo" : MENOS.matches;
+  const [rumo, setRumo] = useState("");
 
   const aviso = useCallback((t: string) => {
     setRecado(t);
@@ -189,6 +194,7 @@ export default function App() {
     skin,
     formato,
     anima,
+    calmo,
     favoritos,
     recentes,
     pontos: pontos.current,
@@ -494,7 +500,12 @@ export default function App() {
   const toca = motor.estado === "tocando" || motor.estado === "carregando";
   return (
     <Contexto.Provider value={tv}>
-      <div id="tv" data-skin={skin.id} data-formato={formato} className={cheio ? "cheio" : ""}>
+      <div
+        id="tv"
+        data-skin={skin.id}
+        data-formato={formato}
+        className={(cheio ? "cheio" : "") + (calmo ? " calmo" : "")}
+      >
         <div id="palco" ref={palco}>
           {atual?.tipo === "radio" && <Ondas />}
         </div>
@@ -509,6 +520,7 @@ export default function App() {
                 itens={TELAS}
                 sel={tela}
                 ao={(t) => {
+                  setRumo(ordem(t) > ordem(tela) ? "vai" : "volta");
                   setTela(t);
                   setFoco(null);
                 }}
@@ -516,7 +528,7 @@ export default function App() {
               <Relogio />
               <BotaoTelaCheia />
             </header>
-            <main key={tela + (tela === "inicio" ? formato : "")}>
+            <main className={atual ? "" : rumo} key={tela + (tela === "inicio" ? formato : "")}>
               <Parte />
             </main>
             <footer className="rodape">

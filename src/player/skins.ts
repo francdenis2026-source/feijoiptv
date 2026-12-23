@@ -68,3 +68,12 @@ export const ANIMACOES: Opcao<Estilo>[] = [
   ["espectro", "Espectro", "Barras de som"],
 ];
 export const foto = (n: string) => `${import.meta.env.BASE_URL}img/fotos/${n}.jpg`;
+
+/* mesmas cores de --v0 a --v3 em player.css */
+export const CORES: Record<string, string[]> = {
+  envira: ["#08090e", "#3a1c3d", "#f6b94a", "#ee9cc6"],
+  acai: ["#1c0a24", "#5d2a70", "#b9e34a", "#7d9b4e"],
+  seringal: ["#efe7d6", "#2f6b43", "#a03f1a", "#6b7f4a"],
+  acre: ["#04331c", "#e4322b", "#ffd21f", "#1d9a5a"],
+  pilha: ["#16110c", "#c7421a", "#ff8a1e", "#ffc56b"],
+};

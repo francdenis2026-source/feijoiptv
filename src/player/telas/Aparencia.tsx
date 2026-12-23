@@ -13,7 +13,16 @@ import { useTv, type Pref } from "../contexto";
 import { Motor } from "../motor";
 import { gravar, ler, Nucleo } from "../nucleo";
 import { Animacao, Filtros, Simbolo } from "../pecas";
-import { ANIMACOES, FORMATOS, foto, skinDe, SKINS, type Formato, type Opcao } from "../skins";
+import {
+  ANIMACOES,
+  CORES,
+  FORMATOS,
+  foto,
+  skinDe,
+  SKINS,
+  type Formato,
+  type Opcao,
+} from "../skins";
 import type { Estilo } from "../visual";
 
 const SECOES = [
@@ -42,6 +51,11 @@ const QUALIDADE: Opcao[] = [
 const INICIO: Opcao[] = [
   ["guia", "Mostrar o guia", "Começa na lista de canais"],
   ["ultimo", "Último canal", "Volta para onde você parou"],
+];
+
+const MOVIMENTO: Opcao[] = [
+  ["completo", "Completo", "Tudo se mexe e reage"],
+  ["calmo", "Reduzido", "Quase sem movimento"],
 ];
 
 /** Miniatura do player com a skin e o formato escolhidos. */
@@ -129,15 +143,6 @@ function Miniatura({
     </div>
   );
 }
-/* mesmas cores de --v0 a --v3 em player.css */
-const CORES: Record<string, string[]> = {
-  envira: ["#08090e", "#3a1c3d", "#f6b94a", "#ee9cc6"],
-  acai: ["#1c0a24", "#5d2a70", "#b9e34a", "#7d9b4e"],
-  seringal: ["#efe7d6", "#2f6b43", "#a03f1a", "#6b7f4a"],
-  acre: ["#04331c", "#e4322b", "#ffd21f", "#1d9a5a"],
-  pilha: ["#16110c", "#c7421a", "#ff8a1e", "#ffc56b"],
-};
-
 export function Aparencia() {
   const tv = useTv();
   const [secao, setSecao] = useState<Secao>("skin");
@@ -222,7 +227,17 @@ export function Aparencia() {
               sel: tv.skin.id,
             })}
           {secao === "formato" && Opcoes({ lista: FORMATOS, chave: "formato", sel: tv.formato })}
-          {secao === "anima" && Opcoes({ lista: ANIMACOES, chave: "anima", sel: tv.anima })}
+          {secao === "anima" && (
+            <>
+              {Opcoes({ titulo: "No rádio", lista: ANIMACOES, chave: "anima", sel: tv.anima })}
+              {Opcoes({
+                titulo: "Movimento do aplicativo",
+                lista: MOVIMENTO,
+                chave: "movimento",
+                sel: tv.calmo ? "calmo" : "completo",
+              })}
+            </>
+          )}
           {secao === "imagem" && (
             <>
               {Opcoes({

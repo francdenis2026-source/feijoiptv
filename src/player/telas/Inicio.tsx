@@ -1,5 +1,6 @@
 import { ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
-import { gruposDe, subtitulo, tempo, useTv, type Tela } from "../contexto";
+import { useEffect, useRef, useState } from "react";
+import { gruposDe, subtitulo, tempo, useTv, type Grupo, type Tela } from "../contexto";
 import { Cartao, Fila, Filtros, Foto, Linha, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 
@@ -65,17 +66,52 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
   );
 }
 
+/** Sem ninguém mexendo, o destaque passa pelos canais da categoria. Para com o mouse ou o foco nele. */
+function useVez(g: Grupo | undefined) {
+  const tv = useTv();
+  const heroi = useRef<HTMLElement>(null);
+  const lista = g?.itens.slice(0, 8) ?? [];
+  const inicio = Math.max(
+    0,
+    lista.findIndex((x) => x.id === tv.foco?.id),
+  );
+  const [vez, setVez] = useState(0);
+  const n = lista.length;
+  const anda = !tv.atual && !tv.cheio && !tv.calmo && n > 1;
+  useEffect(() => setVez(0), [g?.id, tv.foco?.id]);
+  useEffect(() => {
+    if (!anda) return;
+    const t = setInterval(() => {
+      const h = heroi.current;
+      if (!document.hidden && !h?.matches(":hover") && !h?.contains(document.activeElement))
+        setVez((v) => v + 1);
+    }, PASSO);
+    return () => clearInterval(t);
+  }, [anda, g?.id, tv.foco?.id, vez]);
+  return {
+    heroi,
+    lista,
+    anda,
+    i: n ? (inicio + vez) % n : 0,
+    ir: (k: number) => setVez(k - inicio + n),
+    mudou: vez > 0,
+  };
+}
+const PASSO = 6000;
+
 /** Destaque grande no topo e uma categoria por vez embaixo. Serve para TV e para filmes. */
 function Destaque({ tela }: { tela: Tela }) {
   const tv = useTv();
   const gs = gruposDe(tela, tv.db, tv.visiveis);
   const g = gs.find((x) => x.id === tv.cats[tela]) ?? gs[0];
+  const vez = useVez(g);
   if (!g) return <SemCanais />;
-  const c = (tv.foco && g.itens.find((x) => x.id === tv.foco?.id)) || g.itens[0]!;
+  const c =
+    (vez.mudou && vez.lista[vez.i]) || g.itens.find((x) => x.id === tv.foco?.id) || g.itens[0]!;
   const filme = c.tipo === "filme";
   return (
     <div className={"destaque " + tela}>
-      <section className="heroi">
+      <section className="heroi" ref={vez.heroi}>
         <div className="texto">
           {filme && c.logo && (
             <>
@@ -107,9 +143,29 @@ function Destaque({ tela }: { tela: Tela }) {
                   onError={(e) => (e.currentTarget.hidden = true)}
                 />
               )}
+              {!c.logo && !filme && (
+                <span className={"selo-canal nome-canal letreiro t" + (c.numero % 5)} key={c.id}>
+                  <b>{c.nome}</b>
+                </span>
+              )}
             </>
           )}
         </div>
+        {vez.anda && (
+          <div className="passos" aria-hidden="true">
+            {vez.lista.map((x, k) => (
+              <button
+                type="button"
+                key={x.id + (k === vez.i)}
+                tabIndex={-1}
+                className={k === vez.i ? "on" : ""}
+                onClick={() => vez.ir(k)}
+              >
+                <i style={{ animationDuration: PASSO + "ms" }} />
+              </button>
+            ))}
+          </div>
+        )}
       </section>
       <Filtros
         rotulo="Categorias"

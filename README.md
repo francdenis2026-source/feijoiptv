@@ -7,6 +7,14 @@ TV e rádio abertas em um só lugar. Feito em Feijó, no Acre. Desenvolvido por 
 - Canais e textos de fábrica: `src/player/catalogo.json`. Links antigos em `/tv/` levam para `/`.
 - Este repositório é público: nunca coloque aqui códigos de ativação, senhas ou a chave do APK.
 
+## Publicar na Cloudflare
+
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), abra Workers e crie um projeto importando este repositório.
+2. Nome do projeto: `iptvfeijo`. Branch: `main`.
+3. Comando de build: `bun run build`. Comando de deploy: `bunx wrangler@4 deploy --config .output/server/wrangler.json --name iptvfeijo`.
+
+Depois disso, cada envio para a `main` publica sozinho.
+
 This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://feijoiptv.lovable.app
