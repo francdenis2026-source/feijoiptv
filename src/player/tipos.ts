@@ -1,0 +1,65 @@
+export type Tipo = "tv" | "radio" | "filme" | "youtube" | "site";
+export interface Canal {
+  id: string;
+  numero: number;
+  nome: string;
+  cat: string;
+  tipo: Tipo;
+  regiao: string;
+  url: string;
+  logo?: string;
+  desc?: string;
+  lic?: string;
+  geo?: boolean;
+  oculto?: boolean;
+  altura?: number;
+}
+export interface Categoria {
+  id: string;
+  nome: string;
+}
+export interface Config {
+  nome: string;
+  dev: string;
+  dono: string;
+  cidade: string;
+  frase: string;
+  contato: string;
+  skin: string;
+}
+export interface Catalogo {
+  versao: number;
+  config: Config;
+  categorias: Categoria[];
+  canais: Canal[];
+}
+export interface CodigoLocal {
+  h: string;
+  dono: boolean;
+}
+
+/** Ponte do aplicativo Android (ExoPlayer). */
+export interface PonteAndroid {
+  tocar(url: string, tipo: string, ms: number): void;
+  parar(): void;
+  pausar(): void;
+  continuar(): void;
+  buscar(ms: number): void;
+  area(x: number, y: number, w: number, h: number): void;
+  ajuste(a: string): void;
+  qualidade(q: string): void;
+  abrirSite(url: string): void;
+  sair(): void;
+}
+declare global {
+  interface Window {
+    EnviraNativo?: PonteAndroid;
+    /* APIs da Samsung não têm tipos publicados. */
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    webapis?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    tizen?: any;
+    Motor?: unknown;
+    voltar?: () => boolean;
+  }
+}

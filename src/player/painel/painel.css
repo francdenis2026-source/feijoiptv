@@ -1,0 +1,765 @@
+@font-face {
+  font-family: Brico;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../../assets/fontes/bricolage-grotesque-latin-800-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../../assets/fontes/figtree-latin-400-normal.woff2) format("woff2");
+}
+@font-face {
+  font-family: Figtree;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../../assets/fontes/figtree-latin-600-normal.woff2) format("woff2");
+}
+#painel {
+  --bg: #08090e;
+  --sup: #141722;
+  --sup2: #222737;
+  --txt: #f5f4f1;
+  --txt2: #a9adba;
+  --ac: #f6b94a;
+  --acTxt: #1c1303;
+  --fio: rgba(255, 255, 255, 0.1);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--txt);
+  font:
+    400 15px/1.45 Figtree,
+    sans-serif;
+  color-scheme: dark;
+}
+#painel :is(h1, h2),
+#painel .marca {
+  font-family: Brico, sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+#painel h1 {
+  font-size: 30px;
+}
+#painel h2 {
+  font-size: 19px;
+}
+#painel svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#painel button,
+#painel a {
+  cursor: pointer;
+}
+#painel :focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+#painel .marca {
+  display: flex;
+  align-items: center;
+  font-size: 21px;
+}
+#painel .marca svg {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+}
+#painel .marca b {
+  color: var(--ac);
+}
+#painel p {
+  color: var(--txt2);
+}
+#painel .fraco {
+  color: var(--txt2);
+  font-size: 14px;
+}
+@keyframes p-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes p-cresce {
+  from {
+    width: 0;
+  }
+}
+@keyframes p-roda {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.roda {
+  animation: p-roda 0.9s linear infinite;
+}
+
+/* entrada */
+.entrada {
+  flex: 1;
+  display: flex;
+  gap: 18px;
+  padding: 22px;
+  min-height: 0;
+}
+.entrada > * {
+  border-radius: 20px;
+  animation: p-sobe 0.5s backwards;
+}
+.capa-entrada {
+  position: relative;
+  flex: 1.05;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #030305 65% center / cover;
+  overflow: hidden;
+}
+.capa-entrada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(3, 3, 5, 0.82), rgba(3, 3, 5, 0.1) 80%);
+}
+.capa-entrada > * {
+  position: relative;
+}
+#painel .capa-entrada h1 {
+  font-size: 46px;
+}
+#painel .capa-entrada p {
+  color: #dcdce2;
+  margin: 6px 0 18px;
+  font-size: 17px;
+}
+#painel .capa-entrada .fraco {
+  margin: 18px 0 0;
+  font-size: 14px;
+}
+.medida {
+  width: min(400px, 100%);
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(12, 13, 20, 0.72);
+  border: 1px solid var(--fio);
+  animation: p-sobe 0.5s backwards;
+}
+.medida span {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.medida i {
+  display: block;
+  height: 5px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: var(--ac);
+  animation: p-cresce 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.acesso {
+  flex: 1;
+  padding: 0 clamp(24px, 6vw, 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--sup);
+  border: 1px solid var(--fio);
+  animation-delay: 0.08s !important;
+}
+.cadeado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  background: var(--sup2);
+  color: var(--ac);
+}
+#painel .cadeado svg {
+  width: 26px;
+  height: 26px;
+}
+#painel .acesso h2 {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+.acesso label {
+  margin: 24px 0 7px;
+  font-weight: 600;
+}
+.senha {
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 16px;
+  background: var(--bg);
+  border: 1px solid var(--fio);
+  border-radius: 13px;
+}
+.senha:focus-within {
+  border-color: var(--ac);
+  box-shadow: 0 0 0 1px var(--ac);
+}
+.senha > svg {
+  color: var(--ac);
+}
+#painel .senha input {
+  flex: 1;
+  min-width: 0;
+  height: 56px;
+  padding: 0 14px;
+  font-size: 24px;
+  letter-spacing: 0.35em;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+#painel .erro {
+  min-height: 24px;
+  margin: 8px 0;
+  color: #ffb4a2;
+}
+.acesso .b {
+  justify-content: center;
+  height: 50px;
+  margin: 0 0 10px;
+}
+
+/* estrutura */
+#painel > aside {
+  width: 232px;
+  flex: none;
+  padding: 20px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  background: var(--sup);
+  border-right: 1px solid var(--fio);
+}
+#painel > aside .marca {
+  padding: 0 8px 20px;
+}
+#painel nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+#painel nav button,
+.sair {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 3px;
+  border-radius: 11px;
+  font-weight: 600;
+  color: var(--txt2);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+#painel nav svg,
+.sair svg {
+  margin-right: 12px;
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.4, 1);
+}
+#painel nav button:hover,
+.sair:hover {
+  color: var(--txt);
+  background: var(--sup2);
+}
+#painel nav button:hover svg {
+  transform: scale(1.2) rotate(-8deg);
+}
+#painel nav .on {
+  background: var(--sup2);
+  color: var(--txt);
+}
+#painel nav .on svg {
+  color: var(--ac);
+}
+#painel > aside p {
+  padding: 12px 12px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--fio);
+  font-size: 14px;
+}
+#painel > aside p b {
+  color: var(--txt);
+}
+#painel > main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+  animation: p-sobe 0.35s;
+}
+.cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  min-height: 44px;
+  margin-bottom: 18px;
+}
+
+/* peças */
+.b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  margin-right: 8px;
+  border-radius: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--sup2);
+  border: 1px solid var(--fio);
+  transition:
+    transform 0.2s,
+    filter 0.2s;
+}
+.b:hover:not(:disabled) {
+  filter: brightness(1.18);
+  transform: translateY(-1px);
+}
+.b:active {
+  transform: scale(0.97);
+}
+.b:disabled {
+  opacity: 0.45;
+}
+.b.pri {
+  background: var(--ac);
+  color: var(--acTxt);
+  border-color: transparent;
+}
+.b.pri:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.b.per {
+  background: #5a1d1a;
+  color: #ffd9d2;
+}
+.ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--txt2);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.ic:hover {
+  background: var(--sup2);
+  color: var(--txt);
+}
+.ic.per:hover {
+  background: #5a1d1a;
+  color: #ffd9d2;
+}
+.arquivo {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.arquivo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#painel :is(input:not([type="checkbox"], [type="file"]), select, textarea) {
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1px solid var(--fio);
+  color: var(--txt);
+}
+#painel textarea {
+  display: block;
+  width: 100%;
+  height: 130px;
+  margin: 12px 0;
+  padding: 12px 13px;
+  resize: vertical;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+}
+#painel ::placeholder {
+  color: #8b90a0;
+  opacity: 1;
+}
+.modo {
+  flex: none;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  border-radius: 13px;
+  background: #35280f;
+  color: #ffe2ab;
+}
+.modo.on {
+  background: #10321f;
+  color: #b9f0cd;
+}
+.numeros {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.numeros div {
+  padding: 16px 18px;
+  border-radius: 15px;
+  background: var(--sup);
+  border: 1px solid var(--fio);
+  animation: p-sobe 0.45s backwards;
+}
+.numeros b {
+  display: block;
+  font:
+    800 36px/1 Brico,
+    sans-serif;
+}
+.numeros span {
+  color: var(--txt2);
+}
+.bloco {
+  flex: none;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: var(--sup);
+  border: 1px solid var(--fio);
+}
+.bloco > p {
+  margin: 5px 0 14px;
+}
+.bloco > .fraco {
+  margin: 14px 0;
+}
+.trilha {
+  height: 6px;
+  margin-bottom: 16px;
+  border-radius: 3px;
+  background: var(--sup2);
+  overflow: hidden;
+}
+.trilha i {
+  display: block;
+  height: 100%;
+  background: var(--ac);
+  transition: width 0.3s;
+}
+.junto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.junto input:not([type="file"]) {
+  flex: 0 1 380px;
+  min-width: 0;
+}
+.peneira {
+  display: flex;
+  gap: 10px;
+  flex: none;
+  margin-bottom: 14px;
+}
+.peneira input {
+  flex: 1;
+  min-width: 0;
+}
+.tabela {
+  flex: 1 1 auto;
+  min-height: 180px;
+  overflow: auto;
+  border-radius: 16px;
+  background: var(--sup);
+  border: 1px solid var(--fio);
+}
+#painel table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#painel th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--txt2);
+  background: var(--sup2);
+}
+#painel td {
+  padding: 9px 14px;
+  border-top: 1px solid var(--fio);
+}
+#painel tbody tr {
+  transition: background-color 0.15s;
+}
+#painel tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.off td:not(.ac) {
+  opacity: 0.5;
+}
+.canal small {
+  display: block;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--txt2);
+}
+.ac {
+  text-align: right;
+  white-space: nowrap;
+}
+.ac .b {
+  height: 34px;
+  padding: 0 12px;
+}
+.cod {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.st {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.st.ok {
+  background: #10321f;
+  color: #a4ecc0;
+}
+.st.mal {
+  background: #4a1c18;
+  color: #ffc9bf;
+}
+.nada {
+  margin: auto;
+}
+.campos label,
+.janela label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
+.campos label > :is(input:not([type="checkbox"]), select),
+.janela label > :is(input:not([type="checkbox"]), select) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.duas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.marcar input {
+  margin-right: 8px;
+  accent-color: var(--ac);
+}
+.janela {
+  margin: auto;
+  width: min(560px, 94vw);
+  max-height: 94vh;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--sup);
+  color: var(--txt);
+  border: 1px solid var(--fio);
+  animation: p-sobe 0.3s;
+}
+.janela::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+#painel .janela h2 {
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+.janela footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.janela footer .b:last-child {
+  margin: 0;
+}
+.aviso {
+  position: fixed;
+  z-index: 9;
+  left: 50%;
+  bottom: 26px;
+  max-width: 90vw;
+  transform: translate(-50%, 20px);
+  padding: 12px 20px;
+  border-radius: 24px;
+  font-weight: 600;
+  background: var(--ac);
+  color: var(--acTxt);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+}
+.aviso.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.aviso.mal {
+  background: #7d2720;
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .entrada {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    overflow: auto;
+  }
+  .capa-entrada {
+    flex: none;
+    padding: 18px;
+    gap: 18px;
+  }
+  .medida {
+    display: none;
+  }
+  #painel .capa-entrada h1 {
+    font-size: 32px;
+  }
+  #painel .capa-entrada p {
+    margin: 4px 0 0;
+  }
+  #painel .capa-entrada .fraco {
+    margin-top: 6px;
+  }
+  .acesso {
+    flex: 1;
+    padding: 24px 20px;
+  }
+  #painel {
+    flex-direction: column-reverse;
+  }
+  #painel > aside {
+    width: 100%;
+    flex-direction: row;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--fio);
+  }
+  #painel > aside .marca,
+  #painel > aside p {
+    display: none;
+  }
+  #painel nav {
+    display: flex;
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
+  #painel nav button,
+  .sair {
+    width: auto;
+    flex: none;
+    flex-direction: column;
+    padding: 7px 11px;
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  #painel nav svg,
+  .sair svg {
+    margin: 0 0 4px;
+  }
+  #painel > main {
+    padding: 14px;
+    min-height: 0;
+  }
+  #painel h1 {
+    font-size: 23px;
+  }
+  .peneira {
+    flex-wrap: wrap;
+  }
+  .peneira input {
+    flex: 1 0 100%;
+  }
+  .peneira select {
+    flex: 1;
+    min-width: 0;
+  }
+  .canal small {
+    max-width: 150px;
+  }
+  #painel th:nth-last-child(3):nth-child(4),
+  #painel td:nth-last-child(3):nth-child(4) {
+    display: none;
+  }
+  .numeros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .duas {
+    grid-template-columns: 1fr;
+  }
+  .bloco .b {
+    margin-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #painel * {
+    animation-duration: 0.01s !important;
+    transition: none !important;
+  }
+}
+
+#painel .senha input:not([type="checkbox"], [type="file"]) {
+  height: 56px;
+  padding: 0 14px;
+  background: none;
+  border: 0;
+  outline: 0;
+}
+#painel .bloco textarea {
+  height: 130px;
+}
+/* os botões da janela ficam sempre à vista, mesmo em tela baixa */
+#painel .janela {
+  padding-bottom: 0;
+}
+#painel .janela footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: 12px;
+  padding: 14px 0 20px;
+  background: var(--sup);
+}

@@ -1,0 +1,536 @@
+/* Motor de reprodução. Escolhe sozinho: AVPlay (Samsung), ExoPlayer (app Android) ou hls.js/<video> (web e LG). */
+import type HlsTipo from "hls.js";
+import { useSyncExternalStore } from "react";
+import { Nucleo } from "./nucleo";
+import type { Canal } from "./tipos";
+
+export type Estado =
+  "parado" | "carregando" | "tocando" | "pausado" | "erro" | "fim" | "bloqueado" | "externo";
+export interface Info {
+  motivo?: string;
+  denovo?: boolean;
+  url?: string;
+}
+export interface Area {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+export type Encaixe = "contain" | "cover" | "fill";
+
+let palco: HTMLElement | null = null;
+let video: HTMLVideoElement | null = null;
+let hls: HlsTipo | null = null;
+let quadro: HTMLIFrameElement | null = null;
+let vigia: ReturnType<typeof setTimeout> | undefined;
+let tentativas = 0;
+let vez = 0; // cada troca de canal ganha um número; respostas atrasadas de canais antigos são ignoradas
+let desde = 0;
+let ajuste: Encaixe = "contain";
+let filtro = "none";
+let qualidade = "auto";
+let caixa: Area | null = null;
+let ctx: AudioContext | null = null;
+let analisador: AnalyserNode | null = null;
+let espectro = new Uint8Array(0);
+let gesto = false;
+let tizenAV = false;
+let nativo: Window["EnviraNativo"];
+let pronto = false;
+let volume = 1;
+let mudo = false;
+
+const ouvintes = new Set<() => void>();
+interface Foto {
+  estado: Estado;
+  altura: number;
+  denovo: boolean;
+  volume: number;
+  mudo: boolean;
+}
+let foto: Foto = { estado: "parado", altura: 0, denovo: false, volume: 1, mudo: false };
+
+function publicar(denovo = false) {
+  foto = { estado: Motor.estado, altura: Motor.altura, denovo, volume, mudo };
+  ouvintes.forEach((f) => f());
+}
+function dizer(e: Estado, i: Info = {}) {
+  Motor.estado = e;
+  publicar(!!i.denovo);
+  Motor.aviso(e, i);
+}
+const limparVigia = () => clearTimeout(vigia);
+function vigiar(ms: number) {
+  limparVigia();
+  const v = vez;
+  vigia = setTimeout(() => v === vez && falhou("Sem resposta do sinal."), ms);
+}
+function falhou(motivo: string) {
+  limparVigia();
+  const c = Motor.atual;
+  if (!c) return;
+  desmontar();
+  if (tentativas < 1) {
+    tentativas++;
+    const v = vez;
+    dizer("carregando", { denovo: true });
+    setTimeout(() => v === vez && abrir(c), 1200);
+    return;
+  }
+  dizer("erro", { motivo });
+}
+function desmontar() {
+  limparVigia();
+  analisador = null;
+  hls?.destroy();
+  hls = null;
+  if (video) {
+    const v = video;
+    video = null;
+    v.pause();
+    v.removeAttribute("src");
+    v.load();
+    v.remove();
+  }
+  quadro?.remove();
+  quadro = null;
+  nativo?.parar();
+  if (tizenAV) {
+    try {
+      window.webapis.avplay.stop();
+      window.webapis.avplay.close();
+    } catch {
+      /* já estava parado */
+    }
+  }
+}
+function abrir(c: Canal) {
+  if (c.tipo === "youtube") return abrirYoutube(c);
+  vigiar(25000);
+  if (nativo) return nativo.tocar(c.url, c.tipo, Math.round(desde * 1000));
+  if (tizenAV) return abrirTizen(c);
+  if (location.protocol === "https:" && c.url.startsWith("http:")) {
+    limparVigia();
+    return dizer("erro", {
+      motivo: "Este sinal usa http, e o navegador não o abre dentro de um site seguro.",
+    });
+  }
+  void abrirWeb(c, true);
+}
+
+/* ---------- Web ---------- */
+async function abrirWeb(c: Canal, comCors: boolean) {
+  const meu = vez;
+  const v = document.createElement("video");
+  const ehHls =
+    /m3u8?(\?|$|;)|\/hls\/|manifest/i.test(c.url) && !/\.(mp4|mp3|aac)(\?|$)/i.test(c.url);
+  video = v;
+  v.setAttribute("playsinline", "");
+  v.autoplay = true;
+  v.volume = volume;
+  v.muted = mudo;
+  v.style.objectFit = ajuste;
+  v.style.filter = filtro;
+  const vale = () => meu === vez && video === v;
+  const quando = (n: string, f: () => void) => v.addEventListener(n, () => vale() && f());
+  quando("playing", () => {
+    limparVigia();
+    tentativas = 0;
+    ligarAnalisador(v);
+    dizer("tocando");
+  });
+  quando("pause", () => !v.ended && dizer("pausado"));
+  quando("waiting", () => {
+    if (Motor.estado !== "tocando") return;
+    dizer("carregando");
+    vigiar(20000);
+  });
+  quando("ended", () => dizer("fim"));
+  quando("resize", () => {
+    Motor.altura = v.videoHeight;
+    publicar();
+  });
+  quando("timeupdate", () => {
+    Motor.pos = v.currentTime;
+    Motor.dur = isFinite(v.duration) ? v.duration : 0;
+  });
+  quando("loadedmetadata", () => {
+    if (desde > 5) v.currentTime = desde;
+  });
+  quando("error", () => {
+    if (hls) return;
+    if (comCors && !ehHls) {
+      v.remove();
+      video = null;
+      void abrirWeb(c, false);
+    } else falhou("O sinal não abriu.");
+  });
+  palco?.appendChild(v);
+  if (ehHls) {
+    const { default: Hls } = await import("hls.js");
+    if (!vale()) return;
+    if (Hls.isSupported()) {
+      const h = new Hls({
+        maxBufferLength: 30,
+        backBufferLength: 30,
+        capLevelToPlayerSize: false,
+      });
+      hls = h;
+      let recuperou = false;
+      h.on(Hls.Events.MANIFEST_PARSED, () => {
+        aplicarQualidade();
+        partir(v);
+      });
+      h.on(Hls.Events.ERROR, (_, d) => {
+        if (!vale() || !d.fatal) return;
+        if (d.type === Hls.ErrorTypes.MEDIA_ERROR && !recuperou) {
+          recuperou = true;
+          h.recoverMediaError();
+        } else
+          falhou(
+            d.response?.code
+              ? `A emissora respondeu com erro ${d.response.code}.`
+              : "O sinal não respondeu.",
+          );
+      });
+      h.loadSource(c.url);
+      h.attachMedia(v);
+      return;
+    }
+  }
+  if (!ehHls && comCors && c.tipo === "radio") v.crossOrigin = "anonymous";
+  v.src = c.url;
+  partir(v);
+}
+function partir(v: HTMLVideoElement) {
+  v.play()?.catch((e: Error) => {
+    if (video === v && e.name === "NotAllowedError") {
+      limparVigia();
+      dizer("bloqueado");
+    }
+  });
+}
+function ligarAnalisador(v: HTMLVideoElement) {
+  if (!gesto || analisador || Motor.atual?.tipo !== "radio" || !(hls || v.crossOrigin)) return;
+  try {
+    const x = (ctx ??= new AudioContext());
+    const liga = () => {
+      if (video !== v || analisador || x.state !== "running") return;
+      const a = x.createAnalyser();
+      a.fftSize = 256;
+      a.smoothingTimeConstant = 0.8;
+      x.createMediaElementSource(v).connect(a);
+      a.connect(x.destination);
+      analisador = a;
+      espectro = new Uint8Array(a.frequencyBinCount);
+    };
+    if (x.state === "running") liga();
+    else void x.resume().then(liga);
+  } catch {
+    analisador = null;
+  }
+}
+
+/* ---------- YouTube oficial ---------- */
+function abrirYoutube(c: Canal) {
+  const m = /(?:v=|youtu\.be\/|live\/)([\w-]{11})/.exec(c.url);
+  let u = c.url.includes("/embed/") ? c.url : m ? "https://www.youtube.com/embed/" + m[1] : "";
+  const web = location.protocol.startsWith("http");
+  if (!u || !(nativo || web || Nucleo.base)) return dizer("externo", { url: c.url });
+  u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";
+  if (!nativo && !web) u = Nucleo.base + "/yt.html?u=" + encodeURIComponent(u);
+  const q = document.createElement("iframe");
+  quadro = q;
+  q.allow = "autoplay; encrypted-media; fullscreen";
+  q.tabIndex = -1;
+  q.title = c.nome;
+  q.referrerPolicy = "strict-origin-when-cross-origin";
+  q.src = u;
+  const meu = vez;
+  q.onload = () => meu === vez && dizer("tocando");
+  palco?.appendChild(q);
+}
+function comandoYt(func: string, args: unknown[] = []) {
+  quadro?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+}
+
+/* ---------- Samsung Tizen ---------- */
+function abrirTizen(c: Canal) {
+  const a = window.webapis.avplay;
+  const meu = vez;
+  const vale = () => meu === vez;
+  const erro = () => vale() && falhou("O sinal não abriu.");
+  try {
+    a.open(c.url);
+    a.setListener({
+      onbufferingstart: () => {
+        if (!vale()) return;
+        dizer("carregando");
+        vigiar(20000);
+      },
+      onbufferingcomplete: () => {
+        if (!vale()) return;
+        limparVigia();
+        dizer("tocando");
+      },
+      oncurrentplaytime: (t: number) => {
+        if (!vale()) return;
+        Motor.pos = t / 1000;
+        if (Motor.estado === "carregando") {
+          limparVigia();
+          dizer("tocando");
+        }
+      },
+      onstreamcompleted: () => vale() && dizer("fim"),
+      onerror: erro,
+    });
+    retanguloTizen();
+    a.prepareAsync(() => {
+      if (!vale()) return;
+      try {
+        const d = a.getDuration();
+        Motor.dur = d > 0 && c.tipo === "filme" ? d / 1000 : 0;
+        for (const s of a.getCurrentStreamInfo())
+          if (s.type === "VIDEO") Motor.altura = +JSON.parse(s.extra_info).Height || 0;
+      } catch {
+        /* a TV não informou os detalhes */
+      }
+      const toca = () => {
+        a.play();
+        limparVigia();
+        dizer("tocando");
+      };
+      if (desde > 5) a.seekTo(desde * 1000, toca, toca);
+      else toca();
+    }, erro);
+  } catch {
+    erro();
+  }
+}
+function retanguloTizen() {
+  try {
+    const k = 1920 / window.innerWidth;
+    const r = caixa ?? { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight };
+    const a = window.webapis.avplay;
+    a.setDisplayRect(
+      Math.round(r.x * k),
+      Math.round(r.y * k),
+      Math.round(r.w * k),
+      Math.round(r.h * k),
+    );
+    a.setDisplayMethod(
+      ajuste === "fill"
+        ? "PLAYER_DISPLAY_MODE_FULL_SCREEN"
+        : ajuste === "cover"
+          ? "PLAYER_DISPLAY_MODE_ZOOM_THREE_QUARTERS"
+          : "PLAYER_DISPLAY_MODE_LETTER_BOX",
+    );
+  } catch {
+    /* sem vídeo aberto */
+  }
+}
+function aplicarQualidade() {
+  if (!hls) return;
+  const l = hls.levels;
+  let k = -1;
+  if (qualidade === "maxima") k = l.length - 1;
+  if (qualidade === "economia" && l.length) {
+    const alt = (i: number) => l[i]?.height || 0;
+    k = 0;
+    l.forEach((_, i) => {
+      if ((alt(i) <= 480 && alt(i) >= alt(k)) || alt(k) > 480) k = i;
+    });
+  }
+  hls.currentLevel = k;
+}
+
+export const Motor = {
+  estado: "parado" as Estado,
+  atual: null as Canal | null,
+  pos: 0,
+  dur: 0,
+  altura: 0,
+  /** A tela troca esta função para reagir às mudanças. */
+  aviso: (_e: Estado, _i: Info): void => {},
+  web: () => !nativo && !tizenAV,
+  iniciar(el: HTMLElement) {
+    palco = el;
+    if (pronto) return;
+    pronto = true;
+    nativo = window.EnviraNativo;
+    tizenAV = !!window.webapis?.avplay;
+    if (tizenAV) {
+      const o = document.createElement("object");
+      o.type = "application/avplayer";
+      o.style.cssText = "width:100%;height:100%";
+      el.appendChild(o);
+    }
+    for (const n of ["keydown", "pointerdown", "touchstart"])
+      window.addEventListener(
+        n,
+        () => {
+          gesto = true;
+          if (ctx?.state === "suspended") void ctx.resume();
+        },
+        true,
+      );
+    window.Motor = Motor; // o app Android chama Motor.evento
+  },
+  tocar(c: Canal, de = 0) {
+    vez++;
+    desmontar();
+    Motor.atual = c;
+    Motor.pos = Motor.dur = Motor.altura = 0;
+    desde = de;
+    tentativas = 0;
+    dizer("carregando");
+    abrir(c);
+  },
+  parar() {
+    vez++;
+    Motor.atual = null;
+    desmontar();
+    dizer("parado");
+  },
+  alternar() {
+    if (!Motor.atual) return;
+    const toca = Motor.estado === "tocando" || Motor.estado === "carregando";
+    if (quadro) {
+      comandoYt(toca ? "pauseVideo" : "playVideo");
+      dizer(toca ? "pausado" : "tocando");
+    } else if (nativo) {
+      if (toca) nativo.pausar();
+      else nativo.continuar();
+    } else if (tizenAV) {
+      try {
+        if (toca) window.webapis.avplay.pause();
+        else window.webapis.avplay.play();
+        dizer(toca ? "pausado" : "tocando");
+      } catch {
+        /* ainda abrindo */
+      }
+    } else if (video) {
+      if (video.paused) partir(video);
+      else video.pause();
+    }
+  },
+  irPara(alvo: number) {
+    if (!Motor.dur) return;
+    const t = Math.max(0, Math.min(Motor.dur - 1, alvo));
+    Motor.pos = t;
+    if (nativo) nativo.buscar(Math.round(t * 1000));
+    else if (tizenAV) {
+      try {
+        window.webapis.avplay.seekTo(t * 1000);
+      } catch {
+        /* ainda abrindo */
+      }
+    } else if (video) video.currentTime = t;
+  },
+  buscar: (delta: number) => Motor.irPara(Motor.pos + delta),
+  /** null ocupa a tela toda. */
+  area(r: Area | null) {
+    caixa = r;
+    if (!palco) return;
+    const s = palco.style;
+    s.left = r ? r.x + "px" : "0";
+    s.top = r ? r.y + "px" : "0";
+    s.width = r ? r.w + "px" : "100%";
+    s.height = r ? r.h + "px" : "100%";
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    if (nativo)
+      nativo.area(
+        ...(r ? ([r.x / W, r.y / H, r.w / W, r.h / H] as const) : ([0, 0, 1, 1] as const)),
+      );
+    if (tizenAV) retanguloTizen();
+  },
+  volume(v: number, m = false) {
+    volume = Math.max(0, Math.min(1, v));
+    mudo = m;
+    if (video) {
+      video.volume = volume;
+      video.muted = mudo;
+    }
+    if (quadro) {
+      comandoYt("setVolume", [Math.round(volume * 100)]);
+      comandoYt(mudo ? "mute" : "unMute");
+    }
+    publicar();
+  },
+  ajuste(a: Encaixe) {
+    ajuste = a;
+    if (video) video.style.objectFit = a;
+    nativo?.ajuste(a);
+    if (tizenAV) retanguloTizen();
+  },
+  filtro(f: string) {
+    filtro = f;
+    if (video) video.style.filter = f;
+  },
+  qualidade(q: string) {
+    if (q === qualidade) return;
+    qualidade = q;
+    aplicarQualidade();
+    nativo?.qualidade(q);
+    if (tizenAV)
+      try {
+        window.webapis.avplay.setStreamingProperty(
+          "ADAPTIVE_INFO",
+          q === "economia"
+            ? "STARTBITRATE=LOWEST|SKIPBITRATE=LOWEST"
+            : q === "maxima"
+              ? "STARTBITRATE=HIGHEST"
+              : "STARTBITRATE=AVERAGE",
+        );
+      } catch {
+        /* vale no próximo canal */
+      }
+  },
+  /** Espectro real do áudio quando o navegador deixa; senão a animação usa um ritmo próprio. */
+  espectro() {
+    if (!analisador || Motor.estado !== "tocando") return null;
+    analisador.getByteFrequencyData(espectro);
+    return espectro;
+  },
+  evento(
+    e: Estado | "tempo",
+    i: { pos?: number; dur?: number; altura?: number; motivo?: string } = {},
+  ) {
+    if (!Motor.atual || quadro) return;
+    if (e === "tempo") {
+      Motor.pos = i.pos ?? 0;
+      Motor.dur = Motor.atual.tipo === "filme" ? (i.dur ?? 0) : 0;
+      if (i.altura && i.altura !== Motor.altura) {
+        Motor.altura = i.altura;
+        publicar();
+      }
+      return;
+    }
+    if (e === "erro") return falhou(i.motivo || "O sinal não abriu.");
+    if (e === "tocando") {
+      limparVigia();
+      tentativas = 0;
+    }
+    if (e === "carregando") vigiar(25000);
+    dizer(e);
+  },
+  suspender() {
+    if (tizenAV) window.webapis.avplay.suspend();
+  },
+  restaurar() {
+    if (tizenAV && Motor.atual && !quadro) window.webapis.avplay.restore();
+  },
+};
+
+const ouvir = (f: () => void) => {
+  ouvintes.add(f);
+  return () => ouvintes.delete(f);
+};
+export const useMotor = () =>
+  useSyncExternalStore(
+    ouvir,
+    () => foto,
+    () => foto,
+  );

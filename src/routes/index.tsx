@@ -1,17 +1,18 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 
-// O IPTVFeijó é um app estático em public/tv: o mesmo código roda na web, no APK e na TV Samsung.
+// O player usa tela, som e memória do aparelho: só existe no navegador.
+const App = lazy(() => import("@/player/App"));
+const descricao = "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.";
+
 export const Route = createFileRoute("/")({
-  beforeLoad: () => {
-    throw redirect({ href: "/tv/index.html" });
-  },
+  ssr: false,
+  component: () => (
+    <Suspense fallback={null}>
+      <App />
+    </Suspense>
+  ),
   head: () => ({
-    meta: [
-      { title: "IPTVFeijó" },
-      {
-        name: "description",
-        content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
-      },
-    ],
+    meta: [{ title: "IPTVFeijó" }, { name: "description", content: descricao }],
   }),
 });

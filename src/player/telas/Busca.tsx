@@ -1,0 +1,98 @@
+import { Heart, Search, SearchX, X } from "lucide-react";
+import { useDeferredValue, useRef, useState } from "react";
+import { semAcento, useTv } from "../contexto";
+import { Cartao, Filtros, Vazio } from "../pecas";
+import type { Canal } from "../tipos";
+
+const TIPOS = [
+  { id: "favoritos", nome: "Favoritos" },
+  { id: "tudo", nome: "Tudo" },
+  { id: "tv", nome: "TV" },
+  { id: "radio", nome: "Rádio" },
+  { id: "filme", nome: "Filmes e desenhos" },
+] as const;
+type Filtro = (typeof TIPOS)[number]["id"];
+
+export function Busca() {
+  const tv = useTv();
+  const [q, setQ] = useState("");
+  const [f, setF] = useState<Filtro>(tv.favoritos.length ? "favoritos" : "tudo");
+  const campo = useRef<HTMLInputElement>(null);
+  const termo = semAcento(useDeferredValue(q).trim());
+  const cat = new Map(tv.db.categorias.map((c) => [c.id, c.nome]));
+  const doTipo = (c: Canal) =>
+    f === "tudo" ||
+    (f === "favoritos"
+      ? tv.favoritos.includes(c.id)
+      : f === "tv"
+        ? c.tipo === "tv" || c.tipo === "youtube" || c.tipo === "site"
+        : c.tipo === f);
+  const achados = tv.visiveis.filter(
+    (c) =>
+      doTipo(c) &&
+      (!termo ||
+        semAcento(`${c.nome} ${cat.get(c.cat)} ${c.regiao} ${c.desc ?? ""}`).includes(termo)),
+  );
+  const vistos = tv.recentes
+    .map((id) => tv.visiveis.find((c) => c.id === id))
+    .filter((c): c is Canal => !!c);
+  const mostraVistos = f === "tudo" && !termo && vistos.length > 0;
+  const lista = mostraVistos ? vistos : achados.slice(0, 80);
+  const titulo = termo
+    ? `${achados.length} ${achados.length === 1 ? "resultado" : "resultados"}`
+    : f === "favoritos"
+      ? "Seus favoritos"
+      : mostraVistos
+        ? "Vistos por último"
+        : "Todos os canais";
+  return (
+    <div className="v-busca">
+      <div className="procurar">
+        <label className="campo grande">
+          <Search aria-hidden="true" />
+          <input
+            ref={campo}
+            className="f"
+            value={q}
+            onChange={(e) => {
+              if (!q && f === "favoritos") setF("tudo");
+              setQ(e.target.value);
+            }}
+            placeholder="Nome do canal, rádio ou filme"
+            aria-label="Buscar canal, rádio ou filme"
+          />
+          {q && (
+            <button
+              type="button"
+              className="icone f"
+              aria-label="Limpar busca"
+              onClick={() => {
+                setQ("");
+                campo.current?.focus();
+              }}
+            >
+              <X />
+            </button>
+          )}
+        </label>
+        <Filtros rotulo="Mostrar" itens={[...TIPOS]} sel={f} ao={setF} />
+      </div>
+      <h2 aria-live="polite">{lista.length ? titulo : ""}</h2>
+      {lista.length ? (
+        <div className="grade rola" key={f + (termo ? "q" : "")}>
+          {lista.map((c, i) => (
+            <Cartao key={c.id} c={c} i={i} />
+          ))}
+        </div>
+      ) : f === "favoritos" && !termo ? (
+        <Vazio Icone={Heart} titulo="Guarde aqui o que você mais assiste">
+          Escolha um canal e toque em “Favoritar”. Ele aparece nesta tela.
+        </Vazio>
+      ) : (
+        <Vazio Icone={SearchX} titulo={`Nada encontrado para “${q}”`}>
+          Confira a escrita ou escolha “Tudo” para procurar em todos os canais.
+        </Vazio>
+      )}
+    </div>
+  );
+}

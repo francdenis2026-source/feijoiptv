@@ -1,0 +1,595 @@
+/* O player: escolhe a tela, manda no vídeo e escuta teclado e controle remoto. */
+import {
+  Clapperboard,
+  Expand,
+  Info,
+  Palette,
+  Pause,
+  Play,
+  Radio as IconeRadio,
+  Search,
+  Tv as IconeTv,
+  type LucideIcon,
+} from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  Contexto,
+  gruposDe,
+  telaDe,
+  type Dialogo,
+  type Pref,
+  type Tela,
+  useTv,
+  type Tv,
+} from "./contexto";
+import { camada, focar, focarPrimeiro, mover, type Direcao } from "./foco";
+import { Motor, useMotor, type Area } from "./motor";
+import { ligarMovimento } from "./movimento";
+import { ativado, gravar, iniciar, ler, Nucleo } from "./nucleo";
+import { Animacao, BotaoTelaCheia, Filtros, Marca, Tocando } from "./pecas";
+import { skinDe } from "./skins";
+import { ligarOffline } from "./offline";
+import { Abertura } from "./telas/Abertura";
+import { Aparencia } from "./telas/Aparencia";
+import { Ativacao } from "./telas/Ativacao";
+import { Busca } from "./telas/Busca";
+import { Filmes, Inicio } from "./telas/Inicio";
+import { Radio } from "./telas/Radio";
+import { Controles, Reprodutor } from "./telas/Reprodutor";
+import { Sobre } from "./telas/Sobre";
+import { alternarTelaCheia, podeTelaCheia, telaCheiaNoPrimeiroToque } from "./tela-cheia";
+import type { Canal } from "./tipos";
+import "./player.css";
+
+const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
+  { id: "inicio", nome: "Início", Icone: IconeTv },
+  { id: "radio", nome: "Rádio", Icone: IconeRadio },
+  { id: "filmes", nome: "Filmes", Icone: Clapperboard },
+  { id: "busca", nome: "Buscar", Icone: Search },
+  { id: "aparencia", nome: "Aparência", Icone: Palette },
+  { id: "sobre", nome: "Sobre", Icone: Info },
+];
+const PARTES: Record<Tela, () => React.JSX.Element> = {
+  inicio: Inicio,
+  radio: Radio,
+  filmes: Filmes,
+  busca: Busca,
+  aparencia: Aparencia,
+  sobre: Sobre,
+};
+
+function Relogio() {
+  const [h, setH] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setH(new Date()), 5000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <time className="relogio">
+      {h.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
+    </time>
+  );
+}
+function abrirFora(u: string, aviso: (t: string) => void) {
+  if (!/^https?:\/\//i.test(u)) return;
+  if (window.EnviraNativo) return window.EnviraNativo.abrirSite(u);
+  if (window.tizen?.ApplicationControl) {
+    const t = window.tizen;
+    t.application.launchAppControl(
+      new t.ApplicationControl("http://tizen.org/appcontrol/operation/view", u),
+      null,
+      null,
+      () => aviso("Abra no navegador da TV: " + u),
+    );
+    return;
+  }
+  window.open(u, "_blank", "noopener");
+}
+
+export default function App() {
+  const [fase, setFase] = useState<"abertura" | "ativar" | "guia">("abertura");
+  const [db, setDb] = useState(() => ler("db", null) ?? ler("cache", null) ?? Nucleo.db);
+  const [tela, setTela] = useState<Tela>("inicio");
+  const [cats, setCats] = useState<Record<string, string>>({});
+  const [atual, setAtual] = useState<Canal | null>(null);
+  const [foco, setFoco] = useState<Canal | null>(null);
+  const [cheio, setCheioCru] = useState(false);
+  const [pref, setPref] = useState<Pref>(() => ler("pref", {}));
+  const [favoritos, setFavoritos] = useState<string[]>(() => ler("favoritos", []));
+  const [recentes, setRecentes] = useState<string[]>(() => ler("recentes", []));
+  const [dialogo, setDialogo] = useState<Dialogo | null>(null);
+  const [recado, setRecado] = useState("");
+  const [digitos, setDigitos] = useState("");
+  const pontos = useRef<Record<string, number>>(ler("pontos", {}));
+  const palco = useRef<HTMLDivElement>(null);
+  const fundo = useRef<HTMLDivElement>(null);
+  const relogios = useRef<{
+    aviso?: ReturnType<typeof setTimeout>;
+    dig?: ReturnType<typeof setTimeout>;
+  }>({});
+  const motor = useMotor();
+  useEffect(ligarOffline, []);
+
+  const cfg = db.config;
+  const visiveis = useMemo(() => db.canais.filter((c) => !c.oculto), [db]);
+  const skin = skinDe(pref.skin ?? cfg.skin);
+  const formato = pref.formato ?? skin.formato;
+  const anima = pref.anima ?? skin.anima;
+
+  const aviso = useCallback((t: string) => {
+    setRecado(t);
+    clearTimeout(relogios.current.aviso);
+    relogios.current.aviso = setTimeout(() => setRecado(""), 3200);
+  }, []);
+  const guardarPonto = useCallback(() => {
+    const c = Motor.atual;
+    if (c?.tipo !== "filme" || !Motor.dur) return;
+    if (Motor.pos > 30 && Motor.pos < Motor.dur - 60) pontos.current[c.id] = Math.floor(Motor.pos);
+    else delete pontos.current[c.id];
+    gravar("pontos", pontos.current);
+  }, []);
+  const tocar = (c: Canal) => {
+    guardarPonto();
+    setAtual(c);
+    gravar("ultimo", c.id);
+    const r = [c.id, ...recentes.filter((x) => x !== c.id)].slice(0, 16);
+    setRecentes(r);
+    gravar("recentes", r);
+    Motor.tocar(c, c.tipo === "filme" ? pontos.current[c.id] : 0);
+  };
+  const setCheio = (v: boolean) => {
+    setCheioCru(v);
+    if (v) return;
+    guardarPonto();
+    const c = Motor.atual ?? atual;
+    if (c) {
+      setFoco(c);
+      const t = tela === "busca" ? tela : telaDe(c);
+      if (t !== "busca" && !(tela === "filmes" && c.tipo === "tv")) {
+        setTela(t);
+        setCats((x) => ({ ...x, [t]: c.cat }));
+      }
+    }
+    setTimeout(() => {
+      const alvo = c && document.querySelector<HTMLElement>(`[data-canal="${CSS.escape(c.id)}"]`);
+      if (alvo) focar(alvo);
+      else focarPrimeiro();
+    }, 30);
+  };
+  const abrir = (c: Canal) => {
+    if (c.tipo === "site")
+      return setDialogo({
+        titulo: c.nome,
+        texto: (c.desc || "Abre no site oficial da emissora.") + " " + c.url,
+        botoes: [["Abrir site oficial", () => abrirFora(c.url, aviso)], ["Voltar"]],
+      });
+    if (atual?.id !== c.id || Motor.estado === "erro" || Motor.estado === "parado") tocar(c);
+    setCheio(true);
+  };
+  const vizinho = (d: 1 | -1) => {
+    if (!atual) return;
+    const l = gruposDe(telaDe(atual), db, visiveis)
+      .flatMap((g) => g.itens)
+      .filter((c) => c.tipo !== "site" && (atual.tipo !== "filme" || c.tipo === "filme"));
+    const i = l.findIndex((c) => c.id === atual.id);
+    const c = l[(i + d + l.length) % l.length];
+    if (c) tocar(c);
+  };
+  const parar = () => {
+    guardarPonto();
+    Motor.parar();
+    setAtual(null);
+    if (cheio) setCheio(false);
+  };
+  const tv: Tv = {
+    db,
+    cfg,
+    visiveis,
+    pref,
+    skin,
+    formato,
+    anima,
+    favoritos,
+    recentes,
+    pontos: pontos.current,
+    atual,
+    foco,
+    cheio,
+    tela,
+    cats,
+    setFoco,
+    irTela: setTela,
+    setCat: (t, id) => setCats((x) => ({ ...x, [t]: id })),
+    abrir,
+    tocarAqui: (c) => {
+      if (atual?.id === c.id && Motor.estado !== "erro" && Motor.estado !== "parado")
+        Motor.alternar();
+      else tocar(c);
+    },
+    setCheio,
+    vizinho,
+    favoritar: (c) => {
+      const tem = favoritos.includes(c.id);
+      const l = tem ? favoritos.filter((x) => x !== c.id) : [...favoritos, c.id];
+      setFavoritos(l);
+      gravar("favoritos", l);
+      aviso(tem ? "Tirado dos favoritos" : "Adicionado aos favoritos");
+    },
+    mudar: (p) => {
+      const n = { ...pref, ...p };
+      gravar("pref", n);
+      const d = document as Document & { startViewTransition?: (f: () => void) => void };
+      /* troca de skin com transição suave, se o navegador souber fazer */
+      if (p.skin && d.startViewTransition && !atual) d.startViewTransition(() => setPref(n));
+      else setPref(n);
+    },
+    dialogo: setDialogo,
+    aviso,
+    telaCheia: () => {
+      if (podeTelaCheia()) return void alternarTelaCheia();
+      setDialogo({
+        titulo: "Tela cheia no iPhone",
+        texto:
+          "O Safari do iPhone não deixa um site ocupar a tela toda. Toque em Compartilhar e em “Adicionar à Tela de Início”. Pelo ícone, o player abre em tela cheia.",
+        botoes: [["Entendi"]],
+      });
+    },
+  };
+
+  /* ---------- partida ---------- */
+  const pronto = useRef<Promise<void>>(undefined);
+  useEffect(() => {
+    if (palco.current) Motor.iniciar(palco.current);
+    pronto.current ??= iniciar().then(() => setDb(Nucleo.db));
+    try {
+      const teclas =
+        "0 1 2 3 4 5 6 7 8 9 ChannelUp ChannelDown MediaPlayPause MediaPlay MediaPause MediaStop MediaFastForward MediaRewind ColorF2Yellow";
+      if (window.tizen?.tvinputdevice)
+        teclas.split(" ").forEach((k) => window.tizen.tvinputdevice.registerKey(k));
+    } catch {
+      /* TV sem alguma dessas teclas */
+    }
+    const semToque = telaCheiaNoPrimeiroToque();
+    const semMovimento = ligarMovimento();
+    return () => {
+      semToque();
+      semMovimento();
+      Motor.parar();
+    };
+  }, []);
+  const entrar = useCallback(() => setFase("guia"), []);
+  const depoisDaAbertura = () =>
+    void pronto.current?.then(() => setFase(ativado() ? "guia" : "ativar"));
+  useEffect(() => {
+    if (fase !== "guia") return;
+    const u = visiveis.find((c) => c.id === ler("ultimo", ""));
+    if (pref.inicio === "ultimo" && u && u.tipo !== "site") abrir(u);
+    else setTimeout(focarPrimeiro, 60);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao entrar
+  }, [fase]);
+  useEffect(() => {
+    Motor.ajuste(pref.ajuste ?? "contain");
+    Motor.filtro(pref.filtro ?? "none");
+    Motor.qualidade(pref.qualidade ?? "auto");
+  }, [pref]);
+
+  /* ---------- avisos do motor ---------- */
+  Motor.aviso = (e, i) => {
+    const c = Motor.atual;
+    if (!c) return;
+    if (e === "fim") {
+      delete pontos.current[c.id];
+      gravar("pontos", pontos.current);
+      Motor.parar();
+      setAtual(null);
+      setCheio(false);
+    }
+    if (e === "externo") {
+      parar();
+      setDialogo({
+        titulo: c.nome,
+        texto: "Este canal abre no YouTube.",
+        botoes: [
+          [
+            "Abrir no YouTube",
+            () => abrirFora(c.url.replace("/embed/videoseries", "/playlist"), aviso),
+          ],
+          ["Voltar"],
+        ],
+      });
+    }
+    if (e === "erro") {
+      if (!cheio) return aviso(c.nome + " não respondeu.");
+      setDialogo({
+        titulo: c.nome + " está fora do ar",
+        texto:
+          i.motivo +
+          (c.geo ? " Este sinal só abre no Brasil." : " Pode ser uma pausa da emissora."),
+        botoes: [
+          ["Próximo canal", () => vizinho(1)],
+          ["Tentar de novo", () => tocar(c)],
+          ["Voltar ao guia", () => setCheio(false)],
+        ],
+      });
+    }
+  };
+
+  /* ---------- o vídeo atrás do guia ---------- */
+  /* #fundo é uma parede com um buraco no lugar da prévia: assim funciona também com o vídeo nativo das TVs. */
+  const ultima = useRef("");
+  const encaixar = useCallback(() => {
+    const f = fundo.current;
+    const pa = palco.current;
+    if (!f || !pa) return;
+    const p = cheio ? null : document.getElementById("previa");
+    let r: Area | null = null;
+    if (!cheio) {
+      const b = p?.getBoundingClientRect();
+      r = b?.width
+        ? { x: b.left, y: b.top, w: b.width, h: b.height }
+        : { x: -9, y: -9, w: 2, h: 2 };
+    }
+    const chave = JSON.stringify(r);
+    if (chave === ultima.current) return;
+    ultima.current = chave;
+    f.style.display = r ? "block" : "none";
+    if (r)
+      f.style.cssText = `display:block;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+    Motor.area(r);
+  }, [cheio]);
+  useLayoutEffect(encaixar);
+  useEffect(() => {
+    window.addEventListener("resize", encaixar);
+    document.addEventListener("animationend", encaixar);
+    document.addEventListener("transitionend", encaixar);
+    const t = setInterval(encaixar, 700);
+    return () => {
+      window.removeEventListener("resize", encaixar);
+      document.removeEventListener("animationend", encaixar);
+      document.removeEventListener("transitionend", encaixar);
+      clearInterval(t);
+    };
+  }, [encaixar]);
+
+  /* ---------- diálogo ---------- */
+  const antes = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!dialogo) return;
+    antes.current = document.activeElement as HTMLElement | null;
+    focar(document.querySelector<HTMLElement>("#dialogo .f"));
+  }, [dialogo]);
+  const fechar = (ao?: () => void) => {
+    setDialogo(null);
+    const a = antes.current;
+    setTimeout(() => a?.isConnected && camada().contains(a) && focar(a), 0);
+    ao?.();
+  };
+
+  /* ---------- controle remoto e teclado ---------- */
+  const sair = () => {
+    if (!window.EnviraNativo && !window.tizen) return false;
+    setDialogo({
+      titulo: `Sair do ${cfg.nome}?`,
+      texto: "Você pode voltar quando quiser. O aplicativo continua ativado.",
+      botoes: [
+        [
+          "Sair",
+          () => {
+            Motor.parar();
+            if (window.EnviraNativo) window.EnviraNativo.sair();
+            else window.tizen.application.getCurrentApplication().exit();
+          },
+        ],
+        ["Ficar"],
+      ],
+    });
+    return true;
+  };
+  const voltar = () => {
+    if (dialogo) {
+      fechar(motor.estado === "erro" ? dialogo.botoes.at(-1)?.[1] : undefined);
+      return true;
+    }
+    if (fase !== "guia") return sair();
+    if (cheio) {
+      if (Controles.visiveis && motor.estado === "tocando") Controles.esconder();
+      else setCheio(false);
+      return true;
+    }
+    if (tela !== "inicio") {
+      setTela("inicio");
+      setTimeout(focarPrimeiro, 30);
+      return true;
+    }
+    return sair();
+  };
+  const digitar = (n: string) => {
+    const d = (digitos + n).slice(-3);
+    setDigitos(d);
+    clearTimeout(relogios.current.dig);
+    relogios.current.dig = setTimeout(() => {
+      setDigitos("");
+      const c = visiveis.find((x) => x.numero === +d);
+      if (c) acoes.current.abrir(c);
+      else aviso("Não existe canal " + +d);
+    }, 1400);
+  };
+  const tecla = (e: KeyboardEvent) => {
+    const k = e.keyCode;
+    const a = document.activeElement as HTMLInputElement | null;
+    const escreve = a?.tagName === "INPUT" && a.type !== "range";
+    if (fase === "abertura" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === 10009 || k === 461 || k === 27 || (k === 8 && !escreve && fase === "guia")) {
+      if (voltar()) e.preventDefault();
+      return;
+    }
+    const dir = ({ 37: "left", 38: "up", 39: "right", 40: "down" } as Record<number, Direcao>)[k];
+    const noVideo = cheio && !dialogo;
+    if (dir) {
+      const h = dir === "left" || dir === "right";
+      if (escreve && h) return;
+      e.preventDefault();
+      if (noVideo) {
+        if (!Controles.visiveis) {
+          if (dir === "up") vizinho(1);
+          else if (dir === "down") vizinho(-1);
+          else {
+            Controles.mostrar();
+            if (atual?.tipo === "filme") {
+              Motor.buscar(dir === "right" ? 15 : -15);
+              focar(document.getElementById("prog"));
+            }
+          }
+          return;
+        }
+        Controles.mostrar();
+        if (h && a?.id === "prog") return Motor.buscar(dir === "right" ? 15 : -15);
+      }
+      return mover(dir);
+    }
+    if (fase !== "guia") return;
+    if (k === 13 && noVideo && !Controles.visiveis) {
+      e.preventDefault();
+      return Controles.mostrar();
+    }
+    if (k === 32 && noVideo) {
+      e.preventDefault();
+      return Motor.alternar();
+    }
+    if (escreve) return;
+    if (/^\d$/.test(e.key) || (k >= 48 && k <= 57))
+      return digitar(/^\d$/.test(e.key) ? e.key : String(k - 48));
+    if (k === 70) return tv.telaCheia();
+    if (k === 77 && Motor.web()) return Motor.volume(motor.volume || 1, !motor.mudo);
+    if (!atual) return;
+    if ([10252, 179, 415, 19].includes(k)) Motor.alternar();
+    else if (k === 413 || k === 178) parar();
+    else if ([427, 33, 10233].includes(k)) vizinho(1);
+    else if ([428, 34, 10232].includes(k)) vizinho(-1);
+    else if ((k === 417 || k === 412) && cheio) Motor.buscar(k === 417 ? 30 : -30);
+    else if (k === 405) tv.favoritar(atual);
+    else return;
+    e.preventDefault();
+  };
+  const acoes = useRef({ tecla, voltar, abrir, guardarPonto });
+  acoes.current = { tecla, voltar, abrir, guardarPonto };
+  useEffect(() => {
+    const t = (e: KeyboardEvent) => acoes.current.tecla(e);
+    const v = () => {
+      if (document.hidden) {
+        acoes.current.guardarPonto();
+        Motor.suspender();
+      } else Motor.restaurar();
+    };
+    window.voltar = () => acoes.current.voltar(); // botão Voltar do app Android
+    document.addEventListener("keydown", t);
+    document.addEventListener("visibilitychange", v);
+    return () => {
+      document.removeEventListener("keydown", t);
+      document.removeEventListener("visibilitychange", v);
+    };
+  }, []);
+
+  const Parte = PARTES[tela];
+  const toca = motor.estado === "tocando" || motor.estado === "carregando";
+  return (
+    <Contexto.Provider value={tv}>
+      <div id="tv" data-skin={skin.id} data-formato={formato} className={cheio ? "cheio" : ""}>
+        <div id="palco" ref={palco}>
+          {atual?.tipo === "radio" && <Ondas />}
+        </div>
+        <div id="fundo" ref={fundo} />
+        {fase === "guia" && (
+          <div id="app">
+            <header className="topo">
+              <Marca nome={cfg.nome} />
+              <Filtros
+                rotulo="Telas"
+                classe="abas"
+                itens={TELAS}
+                sel={tela}
+                ao={(t) => {
+                  setTela(t);
+                  setFoco(null);
+                }}
+              />
+              <Relogio />
+              <BotaoTelaCheia />
+            </header>
+            <main key={tela + (tela === "inicio" ? formato : "")}>
+              <Parte />
+            </main>
+            <footer className="rodape">
+              {atual ? (
+                <div className="mini" data-trava="1">
+                  <Tocando parado={motor.estado !== "tocando"} />
+                  <b>{atual.nome}</b>
+                  <button
+                    type="button"
+                    className="icone f"
+                    aria-label={toca ? "Pausar" : "Continuar"}
+                    onClick={Motor.alternar}
+                  >
+                    {toca ? <Pause /> : <Play />}
+                  </button>
+                  <button
+                    type="button"
+                    className="icone f"
+                    aria-label="Ampliar"
+                    onClick={() => setCheio(true)}
+                  >
+                    <Expand />
+                  </button>
+                </div>
+              ) : (
+                <span className="dica">OK abre · Voltar sai · Números trocam de canal</span>
+              )}
+              <span className="credito">
+                {cfg.nome}, desenvolvido por <b>{cfg.dev}</b> em <b>{cfg.cidade}</b>
+              </span>
+            </footer>
+          </div>
+        )}
+        {cheio && atual && <Reprodutor />}
+        {fase === "ativar" && <Ativacao cfg={cfg} ao={entrar} />}
+        {fase === "abertura" && <Abertura cfg={cfg} ao={depoisDaAbertura} />}
+        {dialogo && (
+          <div id="dialogo">
+            <div className="caixa" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+              <h2 id="dlg-t">{dialogo.titulo}</h2>
+              <p>{dialogo.texto}</p>
+              {dialogo.extra}
+              <div className="botoes" data-trava="1">
+                {dialogo.botoes.map(([t, ao], i) => (
+                  <button
+                    type="button"
+                    key={t}
+                    className={"bt f" + (i ? "" : " pri")}
+                    onClick={() => fechar(ao)}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        {digitos && <div id="digito">{digitos}</div>}
+        <div id="aviso" className={recado ? "on" : ""} role="status">
+          {recado}
+        </div>
+      </div>
+    </Contexto.Provider>
+  );
+}
+
+/** As cores da animação vêm da skin em uso. */
+function Ondas() {
+  const { anima, skin } = useTv();
+  const [cores, setCores] = useState(["#08090e", "#3a1c3d", "#f6b94a", "#ee9cc6"]);
+  useLayoutEffect(() => {
+    const s = getComputedStyle(document.getElementById("tv")!);
+    setCores(["--v0", "--v1", "--v2", "--v3"].map((k) => s.getPropertyValue(k).trim()));
+  }, [skin.id]);
+  return <Animacao estilo={anima} cores={cores} />;
+}

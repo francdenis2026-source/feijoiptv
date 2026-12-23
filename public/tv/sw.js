@@ -1,6 +1,10 @@
-/* Deixa o aplicativo abrir mesmo com internet ruim. Vídeo e API nunca passam por aqui. */
-var V='iptvfeijo-1',ARQ=['./','css/player.css','lib/hls.min.js','js/config.js','js/dados.js','js/m3u.js','js/sha256.js','js/nucleo.js','js/motor.js','js/visual.js','js/player.js','manifest.webmanifest','img/icone-192.png','img/fotos/envira.jpg','img/fotos/ativar.jpg','fontes/bricolage-grotesque-latin-600-normal.woff2','fontes/bricolage-grotesque-latin-800-normal.woff2','fontes/figtree-latin-400-normal.woff2','fontes/figtree-latin-600-normal.woff2'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(ARQ);}).then(function(){return self.skipWaiting();}));});
-self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();}));});
-self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\/api\/|\.m3u$/.test(u.pathname))return;
-  e.respondWith(fetch(e.request).then(function(r){if(r.ok&&!r.redirected){var c=r.clone();caches.open(V).then(function(x){x.put(e.request,c);});}return r;}).catch(function(){return caches.match(e.request.mode==='navigate'&&!/painel/.test(u.pathname)?'./':e.request,{ignoreSearch:true});}));});
+/* Aposenta o serviço da versão antiga, que morava em /tv/, e libera a memória dela. */
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    self.registration
+      .unregister()
+      .then(() => self.clients.matchAll({ type: "window" }))
+      .then((l) => l.forEach((c) => c.navigate("/"))),
+  );
+});

@@ -1,0 +1,381 @@
+/* Peças usadas em várias telas. */
+import {
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Maximize,
+  Minimize,
+  Play,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import { subtitulo, useTv, type Grupo } from "./contexto";
+import { focar } from "./foco";
+import { useMotor } from "./motor";
+import { foto } from "./skins";
+import { noAplicativo, useTelaCheia } from "./tela-cheia";
+import type { Canal } from "./tipos";
+import { animar, type Estilo } from "./visual";
+
+/** A marca: um F em que o braço do meio é o botão de play. */
+export function Simbolo({ fundo = true }: { fundo?: boolean }) {
+  return (
+    <svg viewBox={fundo ? "0 0 64 64" : "10 8 46 48"} aria-hidden="true">
+      {fundo && <rect width="64" height="64" rx="15" fill="#14161f" />}
+      <path
+        className="p1"
+        d="M17 12h5a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"
+        fill="#f6b94a"
+      />
+      <path className="p2" d="M17 12h31a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H17z" fill="#f6b94a" />
+      <path
+        className="p3"
+        d="M30 31.4c0-2.6 2.7-4.2 5-2.9l14.4 8.3c2.3 1.3 2.3 4.6 0 5.900L35 51c-2.3 1.3-5-.3-5-2.900z"
+        fill="#ff4f3a"
+      />
+    </svg>
+  );
+}
+/** "IPTVFeijó" vira IPTV + Feijó, em duas cores. */
+export function partesDoNome(n: string): [string, string] {
+  const m = /^(.*[A-Z])([A-Z][^A-Z ]+)$/.exec(n) ?? /^(.+ )(\S+)$/.exec(n);
+  return m ? [m[1]!, m[2]!] : [n, ""];
+}
+export function Marca({ nome }: { nome: string }) {
+  const [a, b] = partesDoNome(nome);
+  return (
+    <div className="marca">
+      <Simbolo />
+      <span>
+        {a}
+        <b>{b}</b>
+      </span>
+    </div>
+  );
+}
+
+export function BotaoTelaCheia({ grande = false }: { grande?: boolean }) {
+  const tv = useTv();
+  const cheia = useTelaCheia();
+  if (noAplicativo()) return null;
+  const texto = cheia ? "Sair da tela cheia" : "Tela cheia";
+  const Icone = cheia ? Minimize : Maximize;
+  return (
+    <button
+      type="button"
+      className={"icone f telacheia" + (grande ? " grande" : "")}
+      aria-label={texto}
+      title={texto}
+      onClick={tv.telaCheia}
+    >
+      <Icone />
+    </button>
+  );
+}
+export function BotaoIcone({
+  Icone,
+  texto,
+  ligado,
+  ao,
+  id,
+}: {
+  Icone: LucideIcon;
+  texto: string;
+  ligado?: boolean;
+  ao: () => void;
+  id?: string;
+}) {
+  return (
+    <button
+      type="button"
+      id={id}
+      className={"acao f" + (ligado ? " ligado" : "")}
+      aria-label={texto}
+      onClick={ao}
+    >
+      <span className="bola">
+        <Icone />
+      </span>
+      <small>{texto}</small>
+    </button>
+  );
+}
+
+/** Barrinhas que mostram o que está tocando. */
+export function Tocando({ parado = false }: { parado?: boolean }) {
+  return (
+    <span className={"eq" + (parado ? " parado" : "")} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+    </span>
+  );
+}
+
+/** Fileira de filtros com o marcador que desliza até o escolhido. */
+export function Filtros<T extends string>({
+  itens,
+  sel,
+  ao,
+  rotulo,
+  classe = "filtros",
+}: {
+  itens: { id: T; nome: string; Icone?: LucideIcon }[];
+  sel: T;
+  ao: (id: T) => void;
+  rotulo: string;
+  classe?: string;
+}) {
+  const caixa = useRef<HTMLDivElement>(null);
+  const [marca, setMarca] = useState<CSSProperties>({ opacity: 0 });
+  useLayoutEffect(() => {
+    const medir = () => {
+      const e = caixa.current?.querySelector<HTMLElement>(".ativa");
+      if (e)
+        setMarca({
+          width: e.offsetWidth,
+          height: e.offsetHeight,
+          transform: `translate(${e.offsetLeft}px,${e.offsetTop}px)`,
+        });
+    };
+    medir();
+    const o = new ResizeObserver(medir);
+    if (caixa.current) o.observe(caixa.current);
+    void document.fonts.ready.then(medir);
+    return () => o.disconnect();
+  }, [sel, itens.length]);
+  return (
+    <div
+      className={classe + " rola"}
+      ref={caixa}
+      data-trava="1"
+      data-grupo
+      role="group"
+      aria-label={rotulo}
+    >
+      <span className="marcador" style={marca} />
+      {itens.map((o) => (
+        <button
+          type="button"
+          key={o.id}
+          className={"filtro f" + (o.id === sel ? " ativa" : "")}
+          aria-pressed={o.id === sel}
+          onClick={(e) => {
+            ao(o.id);
+            focar(e.currentTarget);
+          }}
+        >
+          {o.Icone && <o.Icone />}
+          <span>{o.nome}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Logotipo ou capa; sem imagem, um letreiro com o nome do canal. */
+function Figura({ c }: { c: Canal }) {
+  const [falhou, setFalhou] = useState(false);
+  if (!c.logo || falhou)
+    return (
+      <span className={"letreiro t" + (c.numero % 5)}>
+        <b>{c.nome}</b>
+        <small>{c.numero || ""}</small>
+      </span>
+    );
+  return (
+    <img
+      src={c.logo}
+      alt=""
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      className={c.tipo === "filme" ? "poster" : "logo"}
+      onError={() => setFalhou(true)}
+    />
+  );
+}
+const atraso = (i: number) => ({ "--i": Math.min(i, 14) }) as CSSProperties;
+
+function useCanal(c: Canal) {
+  const tv = useTv();
+  const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(espera.current), []);
+  return {
+    tv,
+    tocando: tv.atual?.id === c.id,
+    favorito: tv.favoritos.includes(c.id),
+    eventos: {
+      "data-canal": c.id,
+      onFocus: () => tv.setFoco(c),
+      onMouseEnter: () => {
+        espera.current = setTimeout(() => tv.setFoco(c), 140);
+      },
+      onMouseLeave: () => clearTimeout(espera.current),
+    },
+  };
+}
+export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => void }) {
+  const { tv, tocando, favorito, eventos } = useCanal(c);
+  const estado = useMotor().estado;
+  return (
+    <button
+      type="button"
+      className={"cartao f" + (c.tipo === "filme" ? " filme" : "") + (tocando ? " tocando" : "")}
+      style={atraso(i)}
+      onClick={() => (ao ?? tv.abrir)(c)}
+      {...eventos}
+    >
+      <span className={"capa" + (c.logo && c.tipo !== "filme" ? " clara" : "")}>
+        <Figura c={c} />
+        {favorito && <Heart className="coracao" aria-label="Favorito" />}
+        <span className="vidro">
+          {tocando ? <Tocando parado={estado !== "tocando"} /> : <Play />}
+        </span>
+      </span>
+      <span className="nome">{c.nome}</span>
+      <span className="sub">{subtitulo(c)}</span>
+    </button>
+  );
+}
+export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => void }) {
+  const { tv, tocando, favorito, eventos } = useCanal(c);
+  const estado = useMotor().estado;
+  return (
+    <button
+      type="button"
+      className={"linha f" + (tocando ? " tocando" : "")}
+      style={atraso(i)}
+      onClick={() => (ao ?? tv.abrir)(c)}
+      {...eventos}
+    >
+      <span className="num">{tocando ? <Tocando parado={estado !== "tocando"} /> : c.numero}</span>
+      <span className="nome">{c.nome}</span>
+      {favorito && <Heart className="coracao" aria-label="Favorito" />}
+      <span className="sub">{subtitulo(c)}</span>
+    </button>
+  );
+}
+
+/** Fileira que desliza para os lados, com setas no computador. */
+export function Fila({ g, ao }: { g: Grupo; ao?: (c: Canal) => void }) {
+  const r = useRef<HTMLDivElement>(null);
+  const [pontas, setPontas] = useState([true, true]);
+  const medir = () => {
+    const e = r.current;
+    if (e) {
+      const a = e.scrollLeft < 8;
+      const b = e.scrollLeft + e.clientWidth > e.scrollWidth - 8;
+      setPontas((p) => (p[0] === a && p[1] === b ? p : [a, b]));
+    }
+  };
+  useEffect(() => {
+    medir();
+    const o = new ResizeObserver(medir);
+    if (r.current) o.observe(r.current);
+    return () => o.disconnect();
+  }, [g.id, g.itens.length]);
+  const andar = (d: number) => r.current?.scrollBy({ left: d * r.current.clientWidth * 0.8 });
+  return (
+    <div className="fila-caixa">
+      <div className="fila rola" ref={r} data-trava="1" key={g.id} onScroll={medir}>
+        {g.itens.map((c, i) => (
+          <Cartao key={c.id} c={c} i={i} {...(ao ? { ao } : {})} />
+        ))}
+      </div>
+      {!pontas[0] && (
+        <button
+          type="button"
+          className="seta esq"
+          tabIndex={-1}
+          aria-label="Anteriores"
+          onClick={() => andar(-1)}
+        >
+          <ChevronLeft />
+        </button>
+      )}
+      {!pontas[1] && (
+        <button
+          type="button"
+          className="seta dir"
+          tabIndex={-1}
+          aria-label="Próximos"
+          onClick={() => andar(1)}
+        >
+          <ChevronRight />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** O lugar do vídeo dentro do guia. Fica transparente: o vídeo de verdade está atrás. */
+export function Previa({ vazio }: { vazio: string }) {
+  const tv = useTv();
+  if (!tv.atual)
+    return (
+      <div className="previa sem">
+        <Foto nome={vazio} />
+        <p>{tv.cfg.frase}</p>
+      </div>
+    );
+  return (
+    <div className="previa" id="previa" onClick={() => tv.setCheio(true)}>
+      <span className="legenda">
+        <Tocando /> {tv.atual.nome}
+      </span>
+    </div>
+  );
+}
+export function Foto({ nome }: { nome: string }) {
+  return <div className="foto" key={nome} style={{ backgroundImage: `url(${foto(nome)})` }} />;
+}
+export function Animacao({
+  estilo,
+  cores,
+  demo,
+}: {
+  estilo: Estilo;
+  cores: string[];
+  demo?: boolean;
+}) {
+  const r = useRef<HTMLCanvasElement>(null);
+  const vivo = useRef({ estilo, cores });
+  vivo.current = { estilo, cores };
+  useEffect(
+    () =>
+      r.current
+        ? animar(
+            r.current,
+            () => vivo.current.estilo,
+            () => vivo.current.cores,
+            demo,
+          )
+        : undefined,
+    [demo],
+  );
+  return <canvas ref={r} aria-hidden="true" />;
+}
+export function Vazio({
+  Icone,
+  titulo,
+  children,
+}: {
+  Icone: LucideIcon;
+  titulo: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="vazio">
+      <Icone />
+      <h2>{titulo}</h2>
+      <p>{children}</p>
+    </div>
+  );
+}
