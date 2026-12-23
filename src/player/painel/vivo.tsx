@@ -128,7 +128,14 @@ export function faz(quando: string, agora: string) {
 export const dataHora = (s: string) =>
   new Date(s).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 export const dia = (s: string) => new Date(s).toLocaleDateString("pt-BR");
-export const nomeDe = (a: Aparelho) => a.apelido || a.nome || "Aparelho";
+/** O aparelho se registra como "Maria · TV Samsung". */
+const partes = (a: Aparelho) => {
+  const i = a.nome.indexOf(" · ");
+  return i < 0 ? ["", a.nome] : [a.nome.slice(0, i), a.nome.slice(i + 3)];
+};
+export const modeloDe = (a: Aparelho) => partes(a)[1] || "Aparelho";
+/** Quem usa: o nome dado pelo administrador vale mais que o digitado no aparelho. */
+export const nomeDe = (a: Aparelho) => a.apelido || partes(a)[0] || modeloDe(a);
 export const contaDe = (v: Vivo, a: Aparelho) => v.codigos.find((c) => c.codigo === a.codigo);
 export const vendo = (a: Aparelho) => a.online && a.estado === "tocando";
 export const situacaoAparelho = (a: Aparelho): [string, string] =>

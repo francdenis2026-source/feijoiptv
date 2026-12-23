@@ -155,6 +155,9 @@ export const codigoLocal = (codigo: string) => {
   return CODIGOS.find((c) => c.h === h) ?? null;
 };
 export const codigosDeFabrica = CODIGOS.filter((c) => !c.dono).length;
+/** Nome de quem usa, dito na primeira vez e lembrado neste aparelho. */
+export const quemUsa = () => ler<string>("quem", "");
+
 export async function ativar(codigo: string) {
   let chave: string | undefined;
   if (Nucleo.online) {
@@ -162,7 +165,7 @@ export async function ativar(codigo: string) {
     const r = await rpc<{ chave?: string; erro?: string }>("tv_ativar", {
       p_codigo: codigo,
       p_aparelho: aparelho,
-      p_nome: nomeAparelho(f),
+      p_nome: [quemUsa(), nomeAparelho(f)].filter(Boolean).join(" · "),
       p_info: f,
     });
     if (!r.chave) throw new ErroBanco(r.erro || "O código não foi aceito.");

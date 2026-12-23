@@ -1,7 +1,7 @@
-import { Check, Delete, LoaderCircle, ShieldCheck } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, Delete, LoaderCircle, Pencil, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { focar } from "../foco";
-import { ativar, type Motivo } from "../nucleo";
+import { ativar, gravar, quemUsa, type Motivo } from "../nucleo";
 import { BotaoTelaCheia, Marca } from "../pecas";
 import { foto } from "../skins";
 import type { Config } from "../tipos";
@@ -24,8 +24,24 @@ export function Ativacao({
   const [codigo, setCodigo] = useState("");
   const [estado, setEstado] = useState<"digitando" | "conferindo" | "certo">("digitando");
   const [erro, setErro] = useState(impedido ? PORQUE[impedido] : "");
+  const [nome, setNome] = useState(quemUsa);
+  /* o nome vem antes do código: assim o aparelho já entra na lista com o dono */
+  const [passo, setPasso] = useState<"nome" | "codigo">(nome ? "codigo" : "nome");
+  const campo = useRef<HTMLInputElement>(null);
   const cinco = useRef<HTMLButtonElement>(null);
-  useEffect(() => focar(cinco.current), []);
+  useEffect(() => {
+    if (passo === "nome") campo.current?.focus();
+    else focar(cinco.current);
+  }, [passo]);
+  const seguir = (e: FormEvent) => {
+    e.preventDefault();
+    const limpo = nome.replace(/[·<>]/g, "").replace(/\s+/g, " ").trim();
+    if (limpo.length < 2) return setErro("Escreva seu nome para continuar.");
+    gravar("quem", limpo);
+    setNome(limpo);
+    setErro("");
+    setPasso("codigo");
+  };
 
   const por = (n: string) => {
     if (estado !== "digitando") return;
@@ -51,6 +67,7 @@ export function Ativacao({
   const acoes = useRef({ por, apagar });
   acoes.current = { por, apagar };
   useEffect(() => {
+    if (passo !== "codigo") return;
     const t = (e: KeyboardEvent) => {
       if (/^\d$/.test(e.key)) acoes.current.por(e.key);
       else if (e.key === "Backspace") acoes.current.apagar();
@@ -59,7 +76,7 @@ export function Ativacao({
     };
     window.addEventListener("keydown", t);
     return () => window.removeEventListener("keydown", t);
-  }, []);
+  }, [passo]);
   return (
     <div id="ativar" style={{ backgroundImage: `url(${foto("ativar")})` }}>
       <div className="canto">
@@ -67,72 +84,110 @@ export function Ativacao({
       </div>
       <div className="texto">
         <Marca nome={cfg.nome} />
-        <h1>Digite seu código</h1>
-        <p>Use o código de 6 dígitos que você recebeu. Você ativa este aparelho uma única vez.</p>
+        <h1>{passo === "nome" ? "Qual é o seu nome?" : "Digite seu código"}</h1>
+        <p>
+          {passo === "nome"
+            ? "Este aparelho fica registrado com ele. Na próxima tela você digita o código."
+            : "Use o código de 6 dígitos que você recebeu. Você ativa este aparelho uma única vez."}
+        </p>
         <p className="assina">
           {cfg.frase}
           <br />
           Desenvolvido por <b>{cfg.dev}</b>, {cfg.cidade}
         </p>
+        {passo === "codigo" && (
+          <button type="button" className="so-adm f" onClick={() => setPasso("nome")}>
+            <Pencil /> Sou {nome}
+          </button>
+        )}
         <a className="so-adm f" href="/painel">
           <ShieldCheck /> Entrar como administrador
         </a>
       </div>
-      <div className={"teclado " + estado}>
-        <div
-          className={"casas" + (erro ? " treme" : "")}
-          aria-label={`${codigo.length} de 6 dígitos`}
-          role="status"
-        >
-          {Array.from({ length: 6 }, (_, i) => (
-            <span
-              key={i}
-              className={"casa" + (i === codigo.length ? " vez" : "") + (codigo[i] ? " cheia" : "")}
-            >
-              {codigo[i]}
-            </span>
-          ))}
-        </div>
-        <div className="teclas">
-          {[..."123456789"].map((n) => (
+      {passo === "nome" ? (
+        <form className="teclado quem" onSubmit={seguir}>
+          <label htmlFor="quem">Seu nome</label>
+          <input
+            id="quem"
+            ref={campo}
+            className={"f" + (erro ? " treme" : "")}
+            value={nome}
+            onChange={(e) => {
+              setNome(e.target.value);
+              setErro("");
+            }}
+            maxLength={32}
+            autoComplete="name"
+            autoCapitalize="words"
+            enterKeyHint="next"
+            placeholder="Maria da Silva"
+          />
+          <button className="tecla seguir f">
+            Continuar <ArrowRight />
+          </button>
+          <p className="resposta" role="alert">
+            {erro}
+          </p>
+        </form>
+      ) : (
+        <div className={"teclado " + estado}>
+          <div
+            className={"casas" + (erro ? " treme" : "")}
+            aria-label={`${codigo.length} de 6 dígitos`}
+            role="status"
+          >
+            {Array.from({ length: 6 }, (_, i) => (
+              <span
+                key={i}
+                className={
+                  "casa" + (i === codigo.length ? " vez" : "") + (codigo[i] ? " cheia" : "")
+                }
+              >
+                {codigo[i]}
+              </span>
+            ))}
+          </div>
+          <div className="teclas">
+            {[..."123456789"].map((n) => (
+              <button
+                type="button"
+                key={n}
+                ref={n === "5" ? cinco : undefined}
+                className="tecla f"
+                onClick={() => por(n)}
+              >
+                {n}
+              </button>
+            ))}
             <button
               type="button"
-              key={n}
-              ref={n === "5" ? cinco : undefined}
-              className="tecla f"
-              onClick={() => por(n)}
+              className="tecla peq f"
+              onClick={() => estado === "digitando" && setCodigo("")}
             >
-              {n}
+              Limpar
             </button>
-          ))}
-          <button
-            type="button"
-            className="tecla peq f"
-            onClick={() => estado === "digitando" && setCodigo("")}
-          >
-            Limpar
-          </button>
-          <button type="button" className="tecla f" onClick={() => por("0")}>
-            0
-          </button>
-          <button type="button" className="tecla f" aria-label="Apagar" onClick={apagar}>
-            <Delete />
-          </button>
+            <button type="button" className="tecla f" onClick={() => por("0")}>
+              0
+            </button>
+            <button type="button" className="tecla f" aria-label="Apagar" onClick={apagar}>
+              <Delete />
+            </button>
+          </div>
+          <p className="resposta" role="alert">
+            {estado === "conferindo" && (
+              <>
+                <LoaderCircle className="gira" /> Conferindo…
+              </>
+            )}
+            {estado === "certo" && (
+              <span className="ok">
+                <Check /> Código aceito
+              </span>
+            )}
+            {erro}
+          </p>
         </div>
-        <p className="resposta" role="alert">
-          {estado === "conferindo" && (
-            <>
-              <LoaderCircle className="gira" /> Conferindo…
-            </>
-          )}
-          {estado === "certo" && (
-            <span className="ok">
-              <Check /> Código aceito
-            </span>
-          )}
-          {erro}
-        </p>
-      </div>
+      )}
     </div>
   );
 }

@@ -21,6 +21,7 @@ import {
   dataHora,
   duracao,
   faz,
+  modeloDe,
   nomeDe,
   plural,
   Selo,
@@ -51,7 +52,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
       passa(a, agora) &&
       (!t ||
         semAcento(
-          `${nomeDe(a)} ${contaDe(v, a)?.nome} ${a.codigo} ${a.ip} ${a.canal_nome} ${a.info.sistema}`,
+          `${nomeDe(a)} ${a.nome} ${contaDe(v, a)?.nome} ${a.codigo} ${a.ip} ${a.canal_nome} ${a.info.sistema}`,
         ).includes(t)),
   );
   const a = v.aparelhos.find((x) => x.id === aberto);
@@ -105,7 +106,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
         <input
           type="search"
           aria-label="Buscar aparelhos"
-          placeholder="Buscar por pessoa, código, IP ou canal"
+          placeholder="Buscar por nome, código, IP ou canal"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -189,9 +190,9 @@ export function Aparelhos({ m }: { m: Mesa }) {
                       <button type="button" className="com-icone">
                         <Icone />
                         <span>
-                          <b>{contaDe(v, x)?.nome || nomeDe(x)}</b>
+                          <b>{nomeDe(x)}</b>
                           <small>
-                            {nomeDe(x)}, {x.codigo}
+                            {modeloDe(x)}, {x.codigo}
                           </small>
                         </span>
                       </button>
@@ -230,6 +231,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
             <dl>
               {(
                 [
+                  ["Aparelho", modeloDe(a)],
                   ["Conta", `${contaDe(v, a)?.nome || "Sem nome"} (${a.codigo})`],
                   [
                     "Vendo",
@@ -245,6 +247,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
                   ["Tela", a.info.tela],
                   ["Internet", a.info.rede],
                   ["IP", a.ip + (a.pais ? ` (${a.pais})` : "")],
+                  ["Identificação", a.id.slice(-12).toUpperCase()],
                   ["Ativado", dataHora(a.criado)],
                   ["Visto", dataHora(a.visto)],
                 ] as [string, string | undefined][]
@@ -265,7 +268,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
                 className="b"
                 onClick={() =>
                   m.janela({
-                    titulo: "Nome do aparelho",
+                    titulo: "Nome de quem usa",
                     ok: "Salvar",
                     corpo: (
                       <label>
@@ -273,7 +276,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
                         <input
                           name="nome"
                           defaultValue={a.apelido}
-                          placeholder={a.nome}
+                          placeholder={nomeDe(a)}
                           maxLength={60}
                           autoFocus
                         />

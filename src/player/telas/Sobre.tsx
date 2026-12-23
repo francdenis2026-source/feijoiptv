@@ -89,7 +89,7 @@ export function Sobre() {
       id: "dados",
       nome: "Seus dados",
       texto:
-        "Para manter o serviço e a segurança, guardamos o código usado, o tipo de aparelho, o endereço de internet (IP), o canal aberto e quantos dados ele baixou. Não pedimos nome, documento nem localização. Para apagar tudo, peça a quem passou o seu código.",
+        "Para manter o serviço e a segurança, guardamos o nome que você digitou, o código usado, o tipo de aparelho, o endereço de internet (IP), o canal aberto e quantos dados ele baixou. Não pedimos documento nem localização. Para apagar tudo, peça a quem passou o seu código.",
     },
     {
       id: "direitos",

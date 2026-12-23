@@ -3,7 +3,6 @@ import { useState } from "react";
 import {
   banda,
   Colunas,
-  contaDe,
   dados,
   duracao,
   nomeDe,
@@ -72,7 +71,7 @@ export function Banda({ m }: { m: Mesa }) {
             {lista.slice(0, 40).map((a) => (
               <div key={a.id}>
                 <span>
-                  {contaDe(v, a)?.nome || nomeDe(a)} <b>{dados(a.mes)}</b>
+                  {nomeDe(a)} <b>{dados(a.mes)}</b>
                 </span>
                 <i style={{ width: `${(a.mes / maior) * 100}%` }} />
                 <button

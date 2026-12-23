@@ -9,10 +9,10 @@ import {
 import {
   banda,
   Colunas,
-  contaDe,
   dados,
   duracao,
   faz,
+  modeloDe,
   nomeDe,
   nomeHora,
   Numero,
@@ -72,8 +72,8 @@ export function Geral({ m, ir }: { m: Mesa; ir: (p: "aparelhos" | "seguranca") =
               <button type="button" key={a.id} onClick={() => ir("aparelhos")}>
                 <i className={"ponto" + (vendo(a) ? " on" : "")} />
                 <span>
-                  <b>{contaDe(v, a)?.nome || nomeDe(a)}</b>
-                  <small>{nomeDe(a)}</small>
+                  <b>{nomeDe(a)}</b>
+                  <small>{modeloDe(a)}</small>
                 </span>
                 <span className="dir">
                   <b>{a.canal_nome ?? "No guia"}</b>
