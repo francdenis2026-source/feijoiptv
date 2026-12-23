@@ -254,7 +254,12 @@ function ligarAnalisador(v: HTMLVideoElement) {
 /* ---------- YouTube oficial ---------- */
 function abrirYoutube(c: Canal) {
   const m = /(?:v=|youtu\.be\/|live\/)([\w-]{11})/.exec(c.url);
-  let u = c.url.includes("/embed/") ? c.url : m ? "https://www.youtube.com/embed/" + m[1] : "";
+  let u =
+    c.url.includes("/embed/") || c.url.startsWith("/")
+      ? c.url
+      : m
+        ? "https://www.youtube.com/embed/" + m[1]
+        : "";
   const web = location.protocol.startsWith("http");
   if (!u || !(nativo || web)) return dizer("externo", { url: c.url });
   u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";

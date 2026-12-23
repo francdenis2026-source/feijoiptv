@@ -18,10 +18,10 @@ async function conferir(c: Canal, fim: AbortSignal): Promise<Sinal> {
   const t = setTimeout(parar, 9000);
   fim.addEventListener("abort", parar);
   try {
-    /* rádio não libera a leitura, mas responder já basta */
+    /* rádio e YouTube não liberam a leitura, mas responder já basta */
     const r = await fetch(c.url, {
       signal: corta.signal,
-      mode: c.tipo === "radio" ? "no-cors" : "cors",
+      mode: c.tipo === "radio" || c.tipo === "youtube" ? "no-cors" : "cors",
     });
     return r.ok || r.type === "opaque" ? "sim" : "nao";
   } catch {

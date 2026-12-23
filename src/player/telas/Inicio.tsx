@@ -1,6 +1,6 @@
 import { ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { gruposDe, subtitulo, tempo, useTv, type Grupo, type Tela } from "../contexto";
+import { ehClipe, gruposDe, subtitulo, tempo, useTv, type Grupo, type Tela } from "../contexto";
 import { Cartao, Fila, Filtros, Foto, Linha, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 
@@ -132,8 +132,16 @@ function Destaque({ tela }: { tela: Tela }) {
             <Previa vazio="" />
           ) : (
             <>
-              <Foto nome={tela === "filmes" ? "filmes" : tv.skin.id} />
-              {c.logo && !filme && (
+              <Foto
+                nome={tela === "filmes" ? "filmes" : tv.skin.id}
+                /* nem todo clipe tem a capa grande */
+                cena={
+                  ehClipe(c)
+                    ? c.logo?.replace("mqdefault", c.altura ? "hq720" : "mqdefault")
+                    : undefined
+                }
+              />
+              {c.logo && !filme && !ehClipe(c) && (
                 <img
                   className={"selo-canal" + (c.escuro ? " escura" : "")}
                   key={c.id}

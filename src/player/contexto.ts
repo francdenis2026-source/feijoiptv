@@ -71,11 +71,15 @@ export function useTv() {
 
 export const telaDe = (c: Canal): Tela =>
   c.tipo === "radio" ? "radio" : c.tipo === "filme" ? "filmes" : "inicio";
+/** Clipe do YouTube: a figura é a cena do vídeo, não um logotipo. */
+export const ehClipe = (c: Canal) => c.tipo === "youtube" && !!c.logo?.includes("ytimg.com");
 export const subtitulo = (c: Canal) =>
   c.tipo === "site"
     ? "Site oficial"
     : c.tipo === "youtube"
-      ? "YouTube oficial"
+      ? ehClipe(c)
+        ? c.regiao
+        : "YouTube oficial"
       : c.regiao + ((c.altura ?? 0) >= 720 ? " · HD" : "");
 export const semAcento = (s: string) =>
   s

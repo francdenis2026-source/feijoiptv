@@ -18,7 +18,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { subtitulo, useTv, type Grupo } from "./contexto";
+import { ehClipe, subtitulo, useTv, type Grupo } from "./contexto";
 import { focar } from "./foco";
 import { useMotor } from "./motor";
 import { foto } from "./skins";
@@ -240,7 +240,7 @@ function Figura({ c }: { c: Canal }) {
       alt=""
       loading="lazy"
       referrerPolicy="no-referrer"
-      className={c.tipo === "filme" ? "poster" : "logo"}
+      className={c.tipo === "filme" || ehClipe(c) ? "poster" : "logo"}
       onError={() => setFalhou(true)}
     />
   );
@@ -277,7 +277,10 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
       {...eventos}
     >
       <span
-        className={"capa" + (c.logo && c.tipo !== "filme" ? (c.escuro ? " escura" : " clara") : "")}
+        className={
+          "capa" +
+          (c.logo && c.tipo !== "filme" && !ehClipe(c) ? (c.escuro ? " escura" : " clara") : "")
+        }
       >
         <Figura c={c} />
         {favorito && <Heart className="coracao" aria-label="Favorito" />}
@@ -388,8 +391,9 @@ export function Previa({ vazio }: { vazio: string }) {
     </div>
   );
 }
-export function Foto({ nome }: { nome: string }) {
-  return <div className="foto" key={nome} style={{ backgroundImage: `url(${foto(nome)})` }} />;
+export function Foto({ nome, cena }: { nome: string; cena?: string | undefined }) {
+  const u = cena ?? foto(nome);
+  return <div className="foto" key={u} style={{ backgroundImage: `url(${u})` }} />;
 }
 export function Animacao({
   estilo,
