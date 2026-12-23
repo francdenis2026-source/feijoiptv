@@ -1,6 +1,6 @@
 import { Assinatura } from "../assinatura";
 import { MARCAS } from "../categorias";
-import { Expand, ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
+import { Expand, ExternalLink, Heart, Play, RotateCcw, Search, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   contar,
@@ -14,6 +14,7 @@ import {
   type Tv,
 } from "../contexto";
 import { sobreIdiomas } from "../idiomas";
+import { adiantar, trocar } from "../movimento";
 import { Nucleo } from "../nucleo";
 import { Cartao, Figura, Fila, Filtros, Linha, pintar, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
@@ -107,7 +108,7 @@ function useVez(g: Grupo | undefined) {
     const t = setInterval(() => {
       const h = heroi.current;
       if (!document.hidden && !h?.matches(":hover") && !h?.contains(document.activeElement))
-        setVez((v) => v + 1);
+        trocar("destaque", () => setVez((v) => v + 1));
     }, PASSO);
     return () => clearInterval(t);
   }, [anda, g?.id, tv.foco?.id, vez]);
@@ -116,7 +117,7 @@ function useVez(g: Grupo | undefined) {
     lista,
     anda,
     i: n ? (inicio + vez) % n : 0,
-    ir: (k: number) => setVez(k - inicio + n),
+    ir: (k: number) => trocar("destaque", () => setVez(k - inicio + n)),
     mudou: vez > 0,
   };
 }
@@ -137,6 +138,17 @@ function Lateral({
   const tv = useTv();
   return (
     <aside className="lateral">
+      <button
+        type="button"
+        className="procura f"
+        onClick={() => {
+          tv.irTela("busca");
+          setTimeout(() => document.querySelector<HTMLElement>(".v-busca input")?.focus(), 120);
+        }}
+      >
+        <Search aria-hidden="true" />
+        <span>Buscar canais, filmes, séries</span>
+      </button>
       <Filtros
         rotulo="Categorias"
         classe="categorias"
@@ -151,10 +163,20 @@ function Lateral({
         })}
         sel={sel}
         ao={(id) => {
-          tv.setCat(tela, id);
-          const p = gs.find((x) => x.id === id)?.itens[0];
-          if (p) tv.setFoco(p);
+          if (id === sel) return;
+          const de = gs.findIndex((x) => x.id === sel);
+          const para = gs.findIndex((x) => x.id === id);
+          const p = gs[para]?.itens[0];
+          trocar(
+            tv.atual ? "grade" : "lista",
+            () => {
+              tv.setCat(tela, id);
+              if (p) tv.setFoco(p);
+            },
+            para < de ? -1 : 1,
+          );
         }}
+        perto={(id) => adiantar(gs.find((x) => x.id === id)?.itens ?? [])}
       />
       {resto}
       {!Nucleo.online && <p className="credito">Sem conexão. Canais salvos no aparelho.</p>}

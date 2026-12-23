@@ -1,4 +1,5 @@
 /* Peças usadas em várias telas. */
+import { trocar } from "./movimento";
 import {
   ChevronLeft,
   ChevronRight,
@@ -186,18 +187,33 @@ export function Filtros<T extends string>({
   itens,
   sel,
   ao,
+  perto,
   rotulo,
   classe = "filtros",
 }: {
   itens: { id: T; nome: string; Icone?: LucideIcon; conta?: number; tinta?: string }[];
   sel: T;
   ao: (id: T) => void;
+  /** O mouse ou o foco chegou nesta opção. */
+  perto?: (id: T) => void;
   rotulo: string;
   classe?: string;
 }) {
   const caixa = useRef<HTMLDivElement>(null);
   const [marca, setMarca] = useState<CSSProperties>({ opacity: 0 });
+  const antes = useRef<{ sel: T; topo: number } | null>(null);
   useLayoutEffect(() => {
+    const parada = antes.current?.sel === sel;
+    /* entrou ou saiu uma opção acima da escolhida: a lista fica parada sob os olhos */
+    const c = caixa.current;
+    const ativa = c?.querySelector<HTMLElement>(".ativa");
+    if (c && ativa) {
+      const a = antes.current;
+      const topo = ativa.offsetTop;
+      if (a?.sel === sel && a.topo !== topo && c.scrollTop > 0)
+        c.scrollTo({ top: c.scrollTop + topo - a.topo, behavior: "instant" });
+      antes.current = { sel, topo };
+    }
     const medir = () => {
       const e = caixa.current?.querySelector<HTMLElement>(".ativa");
       if (e)
@@ -205,6 +221,8 @@ export function Filtros<T extends string>({
           width: e.offsetWidth,
           height: e.offsetHeight,
           transform: `translate(${e.offsetLeft}px,${e.offsetTop}px)`,
+          /* a escolha é a mesma, só mudou de lugar: a marca não passeia pelas outras */
+          ...(parada ? { transition: "none" } : {}),
         });
     };
     medir();
@@ -231,8 +249,14 @@ export function Filtros<T extends string>({
           aria-pressed={o.id === sel}
           onClick={(e) => {
             ao(o.id);
-            focar(e.currentTarget);
+            /* com o mouse, a coluna não anda: só a faixa do telefone e o controle remoto centralizam */
+            const c = caixa.current;
+            if (e.detail === 0 || (c && c.scrollWidth > c.clientWidth + 2)) focar(e.currentTarget);
+            else e.currentTarget.focus({ preventScroll: true });
           }}
+          {...(perto
+            ? { onPointerEnter: () => perto(o.id), onFocus: () => perto(o.id) }
+            : undefined)}
         >
           {o.Icone && <o.Icone style={o.tinta ? { color: o.tinta } : undefined} />}
           <span>{o.nome}</span>
@@ -279,7 +303,16 @@ const sigla = (nome: string) => {
 };
 
 /** Logotipo ou capa; sem imagem, as iniciais do canal (ou o título, se for filme). */
-export function Figura({ c, nome = false }: { c: Canal; nome?: boolean }) {
+export function Figura({
+  c,
+  nome = false,
+  ja = false,
+}: {
+  c: Canal;
+  nome?: boolean;
+  /** Está à vista assim que a tela abre: não espera a rolagem para baixar. */
+  ja?: boolean;
+}) {
   const [falhou, setFalhou] = useState(false);
   if (!c.logo || falhou)
     return <span className="letreiro">{nome || c.tipo === "filme" ? c.nome : sigla(c.nome)}</span>;
@@ -287,7 +320,7 @@ export function Figura({ c, nome = false }: { c: Canal; nome?: boolean }) {
     <img
       src={c.logo}
       alt=""
-      loading="lazy"
+      loading={ja ? "eager" : "lazy"}
       referrerPolicy="no-referrer"
       className={c.tipo === "filme" || ehClipe(c) ? "poster" : "logo" + (c.cheia ? " cheia" : "")}
       onError={() => setFalhou(true)}
@@ -297,17 +330,33 @@ export function Figura({ c, nome = false }: { c: Canal; nome?: boolean }) {
 const atraso = (i: number) => ({ "--i": Math.min(i, 14) }) as CSSProperties;
 
 /* O segundo clique vale pela posição do mouse: ao tocar, a tela pode se mexer embaixo dele. */
-let anterior: { em: number; x: number; y: number; c: Canal } | null = null;
+let anterior: { em: number; x: number; y: number; abre: () => void } | null = null;
+/** Se este clique for o segundo de um par, abre em tela cheia. */
+function segundo(e: { timeStamp: number; clientX: number; clientY: number }) {
+  const a = anterior;
+  if (!a || e.timeStamp - a.em > 450 || Math.hypot(e.clientX - a.x, e.clientY - a.y) > 30)
+    return false;
+  anterior = null;
+  a.abre();
+  return true;
+}
+/* No começo da passagem, o navegador entrega o clique à página em vez de entregar ao cartão. */
+const solto = (e: globalThis.MouseEvent) => {
+  if (e.target === document.documentElement) segundo(e);
+};
 /** Um clique toca na miniatura, dois abrem em tela cheia. No controle remoto, OK abre direto. */
 function clicar(e: MouseEvent, c: Canal, tv: Tv, ao?: (c: Canal) => void) {
   if (e.detail === 0) return (ao ?? tv.abrir)(c);
-  const a = anterior;
-  if (a && e.timeStamp - a.em < 450 && Math.hypot(e.clientX - a.x, e.clientY - a.y) < 30) {
-    anterior = null;
-    return tv.abrirCheio(a.c);
-  }
-  anterior = { em: e.timeStamp, x: e.clientX, y: e.clientY, c };
-  (ao ?? tv.prever)(c);
+  if (segundo(e)) return;
+  const este = { em: e.timeStamp, x: e.clientX, y: e.clientY, abre: () => tv.abrirCheio(c) };
+  anterior = este;
+  if (ao) return ao(c);
+  if (tv.atual?.id === c.id || c.tipo === "site") return tv.prever(c);
+  document.addEventListener("click", solto);
+  /* se o segundo clique chegou antes da passagem, a tela cheia já abriu e este não vale mais */
+  trocar("destaque", () => {
+    if (anterior === este) tv.prever(c);
+  });
 }
 
 /** O coração do cartão. No controle remoto, a tecla amarela faz o mesmo. */
@@ -342,7 +391,10 @@ function useCanal(c: Canal) {
       "data-canal": c.id,
       onFocus: () => tv.setFoco(c),
       onMouseEnter: () => {
-        espera.current = setTimeout(() => tv.setFoco(c), 140);
+        espera.current = setTimeout(() => {
+          if (tv.atual || tv.foco?.id === c.id) tv.setFoco(c);
+          else trocar("destaque", () => tv.setFoco(c));
+        }, 140);
       },
       onMouseLeave: () => clearTimeout(espera.current),
     },
@@ -377,7 +429,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
       {...eventos}
     >
       <span className="capa" style={pintar(c)}>
-        <Figura c={c} />
+        <Figura c={c} ja={i < 18} />
         <span className="vidro">
           <Play />
         </span>

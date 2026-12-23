@@ -734,3 +734,108 @@ button.assinatura:focus-visible {
     font-size: 1.5rem;
   }
 }
+
+/* ---------- troca de categoria e de canal ----------
+   A lista antiga se dissolve na nova, que chega do lado para onde a categoria andou. Só o destaque e a grade
+   entram na passagem: o resto da tela segue vivo e clicável. */
+.categorias {
+  overflow-anchor: none;
+}
+.categorias .marcador {
+  transition-duration: 0.22s;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@supports (view-transition-name: none) {
+  :root[data-troca] {
+    view-transition-name: none;
+  }
+  :root:is([data-troca="lista"], [data-troca="destaque"]) .heroi {
+    view-transition-name: destaque;
+  }
+  :root:is([data-troca="lista"], [data-troca="grade"]) .corrida {
+    view-transition-name: grade;
+  }
+  /* a passagem já anima o conjunto; cada peça não se anima de novo por conta própria */
+  .corrida .cartao,
+  .heroi .entra,
+  .heroi .entra > *,
+  .heroi .marca-canal,
+  .vitrine-tv .placa {
+    animation: none;
+  }
+  .heroi .texto {
+    transition: none;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(destaque),
+::view-transition-group(grade) {
+  animation-duration: 0.28s;
+}
+::view-transition-old(destaque),
+::view-transition-new(destaque) {
+  height: 100%;
+}
+/* o que sai apaga depressa, para os textos não se misturarem com os que chegam */
+::view-transition-old(destaque),
+::view-transition-old(grade) {
+  animation: grade-sai 0.11s ease-out both;
+}
+::view-transition-new(destaque) {
+  animation: destaque-chega 0.26s 0.04s ease-out both;
+}
+::view-transition-new(grade) {
+  animation: grade-chega 0.28s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes destaque-chega {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes grade-sai {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes grade-chega {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--sentido, 1) * 14px));
+  }
+}
+
+/* ---------- busca à vista, em cima das categorias ---------- */
+.procura {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-bottom: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--fio);
+  border-radius: 0.7rem;
+  background: var(--sup);
+  color: var(--txt2);
+  font-size: 1.05rem;
+  text-align: left;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.procura span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#tv .procura svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-right: 0.6rem;
+  color: var(--ac);
+}
+.procura:hover {
+  color: var(--txt);
+  border-color: var(--ac);
+}

@@ -10,6 +10,7 @@ const TIPOS = [
   { id: "tv", nome: "TV" },
   { id: "radio", nome: "Rádio" },
   { id: "filme", nome: "Filmes e desenhos" },
+  { id: "series", nome: "Séries" },
   { id: "idiomas", nome: "Dois áudios ou espanhol" },
 ] as const;
 type Filtro = (typeof TIPOS)[number]["id"];
@@ -20,6 +21,7 @@ export function Busca() {
   const [f, setF] = useState<Filtro>(tv.favoritos.length ? "favoritos" : "tudo");
   const campo = useRef<HTMLInputElement>(null);
   const termo = semAcento(useDeferredValue(q).trim());
+  const palavras = termo.split(/\s+/);
   const cat = new Map(tv.db.categorias.map((c) => [c.id, c.nome]));
   const doTipo = (c: Canal) =>
     f === "tudo" ||
@@ -29,12 +31,18 @@ export function Busca() {
         ? c.tipo === "tv" || c.tipo === "youtube" || c.tipo === "site"
         : f === "idiomas"
           ? (c.audios?.length ?? 0) > 1 || !!c.legendas?.includes("es")
-          : c.tipo === f);
+          : f === "filme"
+            ? c.tipo === "filme" || c.cat === "filmes" || c.cat === "infantil"
+            : f === "series"
+              ? c.cat === "series"
+              : c.tipo === f);
   const achados = tv.visiveis.filter(
     (c) =>
       doTipo(c) &&
       (!termo ||
-        semAcento(`${c.nome} ${cat.get(c.cat)} ${c.regiao} ${c.desc ?? ""}`).includes(termo)),
+        palavras.every((p) =>
+          semAcento(`${c.nome} ${cat.get(c.cat)} ${c.regiao} ${c.desc ?? ""}`).includes(p),
+        )),
   );
   const lista = achados.slice(0, 80);
   const titulo = termo
@@ -62,8 +70,8 @@ export function Busca() {
               if (!q && f === "favoritos") setF("tudo");
               setQ(e.target.value);
             }}
-            placeholder="Nome do canal, rádio ou filme"
-            aria-label="Buscar canal, rádio ou filme"
+            placeholder="Canal, filme, série ou rádio"
+            aria-label="Buscar canal, filme, série ou rádio"
           />
           {q && (
             <button

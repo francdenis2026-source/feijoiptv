@@ -1,5 +1,8 @@
 /* Interação: cartões inclinam, botões puxam para o mouse, o toque solta uma onda, o favorito solta faíscas
    e a capa escolhida voa até ocupar a tela. Fica parado quando #tv tem a classe "calmo". */
+import { flushSync } from "react-dom";
+import type { Canal } from "./tipos";
+
 const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado, #osd, #intro";
 const IMAS = ".bt, .icone, .bola, .tocar, .tecla";
 const ONDAS = ".bt, .icone, .bola, .tecla, .filtro, .linha, .opcao";
@@ -72,6 +75,35 @@ function voar(capa: Element) {
       ).onfinish = () => copia.remove();
     }),
   );
+}
+
+type Passagem = { finished: Promise<void> };
+let passagem = 0;
+/** Troca o conteúdo sem deixar a tela vazia: o que estava lá se dissolve no novo.
+    "lista" troca o destaque e a grade; "grade" e "destaque", só um deles. `sentido` diz de onde a grade chega. */
+export function trocar(oque: "lista" | "grade" | "destaque", muda: () => void, sentido = 1) {
+  const d = document as Document & { startViewTransition?: (f: () => void) => Passagem };
+  if (!d.startViewTransition || calmo() || document.hidden) return muda();
+  const h = document.documentElement;
+  const eu = ++passagem;
+  h.dataset["troca"] = oque;
+  h.style.setProperty("--sentido", String(sentido));
+  const fim = () => {
+    if (eu === passagem) delete h.dataset["troca"];
+  };
+  d.startViewTransition(() => flushSync(muda)).finished.then(fim, fim);
+}
+
+const vistos = new Set<string>();
+/** Baixa os logotipos antes do clique, para a categoria já abrir com eles. */
+export function adiantar(canais: Canal[]) {
+  for (const { logo } of canais.slice(0, 18)) {
+    if (!logo || vistos.has(logo)) continue;
+    vistos.add(logo);
+    const i = new Image();
+    i.referrerPolicy = "no-referrer";
+    i.src = logo;
+  }
 }
 
 export function ligarMovimento() {
