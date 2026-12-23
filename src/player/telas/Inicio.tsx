@@ -3,6 +3,7 @@ import { MARCAS } from "../categorias";
 import { Expand, ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  contar,
   ehClipe,
   gruposDe,
   subtitulo,
@@ -157,6 +158,14 @@ function Lateral({
       />
       {resto}
       {!Nucleo.online && <p className="credito">Sem conexão. Canais salvos no aparelho.</p>}
+      <button
+        type="button"
+        className="total f"
+        title="Ver quantos canais há de cada tipo"
+        onClick={() => tv.irTela("sobre")}
+      >
+        <b>{contar(tv.visiveis).total}</b> canais e vídeos
+      </button>
       <Assinatura />
     </aside>
   );

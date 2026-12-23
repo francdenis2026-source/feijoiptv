@@ -1346,3 +1346,30 @@
 .sair-todos:disabled {
   opacity: 0.45;
 }
+
+/* ---------- quantos itens há no catálogo ---------- */
+#painel .soma {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 14px;
+}
+#painel .soma div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+#painel .soma dt {
+  font-size: 13px;
+  color: var(--txt2);
+}
+#painel .soma dd {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#painel .soma div:first-child dd {
+  color: var(--ac);
+}

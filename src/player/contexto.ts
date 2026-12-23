@@ -134,3 +134,17 @@ export const tempo = (s: number) => {
   const p = (n: number) => String(n).padStart(2, "0");
   return (h ? h + ":" + p(m) : m) + ":" + p(Math.floor(s % 60));
 };
+
+/** Quantos itens há de cada tipo, para mostrar o tamanho do catálogo. */
+export function contar(l: Canal[]) {
+  const n = (...t: Canal["tipo"][]) => l.filter((c) => t.includes(c.tipo)).length;
+  return {
+    total: l.length,
+    partes: [
+      { id: "tv", nome: "Canais de TV", n: n("tv", "site") },
+      { id: "radio", nome: "Rádios", n: n("radio") },
+      { id: "clipes", nome: "Clipes", n: n("youtube") },
+      { id: "filmes", nome: "Filmes e desenhos", n: n("filme") },
+    ].filter((p) => p.n > 0),
+  };
+}

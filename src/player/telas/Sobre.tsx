@@ -1,7 +1,7 @@
 import { Monograma } from "../assinatura";
 import { AppWindow, Code2, MessageCircle, Smartphone, Tv as IconeTv } from "lucide-react";
 import { useState } from "react";
-import { useTv } from "../contexto";
+import { contar, useTv } from "../contexto";
 import { Filtros } from "../pecas";
 import { foto } from "../skins";
 
@@ -73,6 +73,7 @@ export function Sobre() {
   ];
   const [tema, setTema] = useState("projeto");
   const [faz, setFaz] = useState<(typeof FAZ)[number]["id"]>("tv");
+  const soma = contar(tv.visiveis);
   const digitos = c.contato.replace(/\D/g, "");
   const link = c.contato.includes("@")
     ? "mailto:" + c.contato
@@ -89,6 +90,18 @@ export function Sobre() {
         />
         <div className="mural-texto">
           <h1>{c.frase}</h1>
+          <dl className="soma" aria-label="Tamanho do catálogo">
+            <div>
+              <dt>No catálogo</dt>
+              <dd>{soma.total}</dd>
+            </div>
+            {soma.partes.map((p) => (
+              <div key={p.id}>
+                <dt>{p.nome}</dt>
+                <dd>{p.n}</dd>
+              </div>
+            ))}
+          </dl>
           <Filtros rotulo="Sobre o projeto" itens={temas} sel={tema} ao={setTema} />
           <p className="entra tema" key={tema}>
             {temas.find((t) => t.id === tema)?.texto}

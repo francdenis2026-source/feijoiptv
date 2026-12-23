@@ -32,6 +32,7 @@ import {
   type ReactNode,
 } from "react";
 import { semAcento } from "../contexto";
+import { contar } from "../contexto";
 import { escreverM3U, lerM3U } from "../m3u";
 import { admin, entrar as entrarNoBanco, ErroBanco, sair as sairDoBanco, sessao } from "../banco";
 import { codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
@@ -637,6 +638,26 @@ export default function Painel() {
             <Plus /> Adicionar canal
           </button>
         </Topo>
+        <dl className="soma" aria-label="Itens cadastrados">
+          <div>
+            <dt>Cadastrados</dt>
+            <dd>{db.canais.length}</dd>
+          </div>
+          {contar(db.canais).partes.map((p) => (
+            <div key={p.id}>
+              <dt>{p.nome}</dt>
+              <dd>{p.n}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>Ocultos</dt>
+            <dd>{db.canais.filter((c) => c.oculto).length}</dd>
+          </div>
+          <div>
+            <dt>Nesta lista</dt>
+            <dd>{filtrados.length}</dd>
+          </div>
+        </dl>
         <div className="peneira">
           <input
             type="search"
