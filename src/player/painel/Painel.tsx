@@ -1,4 +1,4 @@
-/* Painel do dono. Com servidor, tudo vale para todos os aparelhos; sem servidor, só para este. */
+/* Painel do administrador. Com o banco, tudo vale para todos os aparelhos; sem ele, só para este. */
 import {
   ArrowLeft,
   Eye,
@@ -18,6 +18,8 @@ import {
   Trash2,
   Tv,
   Zap,
+  Activity,
+  Mail,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -31,54 +33,43 @@ import {
 } from "react";
 import { semAcento } from "../contexto";
 import { escreverM3U, lerM3U } from "../m3u";
-import {
-  codigoLocal,
-  codigosDeFabrica,
-  gravar,
-  iniciar,
-  ler,
-  Nucleo,
-  ORIGINAL,
-  pedir,
-} from "../nucleo";
+import { admin, entrar as entrarNoBanco, ErroBanco, sair as sairDoBanco, sessao } from "../banco";
+import { codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
 import { ligarOffline } from "../offline";
 import { Marca } from "../pecas";
+import { Aparelhos } from "./Aparelhos";
+import { Banda } from "./Banda";
+import { Contas } from "./Contas";
+import { Geral } from "./Geral";
+import { Seguranca } from "./Seguranca";
+import type { Janela, Mesa, Vivo } from "./vivo";
 import { foto, SKINS } from "../skins";
 import type { Canal, Catalogo, Config, Tipo } from "../tipos";
 import "./painel.css";
 
-interface Codigo {
-  codigo: string;
-  nome: string;
-  limite: number;
-  ativo: boolean;
-  dono?: boolean;
-}
-interface Aparelho {
-  id: string;
-  nome: string;
-  codigo: string;
-  em: string;
-  visto: string;
-}
-interface Tudo extends Catalogo {
-  codigos: Codigo[];
-  aparelhos: Aparelho[];
-}
 interface Saude {
   ok: boolean;
   motivo?: string;
   altura?: number;
 }
 type Pag =
-  "geral" | "canais" | "categorias" | "listas" | "codigos" | "aparelhos" | "player" | "seguranca";
+  | "geral"
+  | "aparelhos"
+  | "contas"
+  | "banda"
+  | "canais"
+  | "categorias"
+  | "listas"
+  | "player"
+  | "seguranca";
 const PAGS: [Pag, string, LucideIcon][] = [
   ["geral", "Visão geral", LayoutDashboard],
-  ["codigos", "Códigos", KeyRound],
+  ["aparelhos", "Aparelhos", MonitorSmartphone],
+  ["contas", "Contas e códigos", KeyRound],
+  ["banda", "Banda", Activity],
   ["canais", "Canais", Tv],
   ["categorias", "Categorias", Shapes],
   ["listas", "Listas M3U", ListMusic],
-  ["aparelhos", "Aparelhos", MonitorSmartphone],
   ["player", "Player", SlidersHorizontal],
   ["seguranca", "Segurança", ShieldCheck],
 ];
@@ -114,13 +105,11 @@ function baixar(nome: string, texto: string, tipo: string) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-const lerToken = () => sessionStorage.getItem("envira.token") ?? "";
-const quando = (s: string) =>
-  new Date(s).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-
 /* ---------- entrada ---------- */
 function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
-  const [codigo, setCodigo] = useState("");
+  const online = Nucleo.online;
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
   const [ver, setVer] = useState(false);
   const [erro, setErro] = useState("");
   const [indo, setIndo] = useState(false);
@@ -129,13 +118,8 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
     setErro("");
     setIndo(true);
     try {
-      if (Nucleo.online) {
-        const r = await pedir<{ token: string }>("/api/admin/entrar", {
-          metodo: "POST",
-          corpo: { codigo },
-        });
-        sessionStorage.setItem("envira.token", r.token);
-      } else if (!codigoLocal(codigo)?.dono)
+      if (online) await entrarNoBanco(email.trim().toLowerCase(), senha);
+      else if (!codigoLocal(senha)?.dono)
         throw new Error("Esse não é o código do dono. Confira os 6 números.");
       await ao();
     } catch (x) {
@@ -174,26 +158,45 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
         <span className="cadeado">
           <ShieldCheck />
         </span>
-        <h2>Painel do dono</h2>
-        <p>Códigos, canais e aparência do {cfg.nome}.</p>
-        <label htmlFor="cod">Código do dono</label>
+        <h2>Painel do administrador</h2>
+        <p>
+          {online
+            ? `Contas, aparelhos e canais do ${cfg.nome}.`
+            : "O banco de dados não respondeu. Com o código do dono, você ajusta os canais só neste aparelho."}
+        </p>
+        {online && (
+          <>
+            <label htmlFor="email">E-mail</label>
+            <div className="senha">
+              <Mail aria-hidden="true" />
+              <input
+                id="email"
+                type="email"
+                autoFocus
+                autoComplete="username"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+          </>
+        )}
+        <label htmlFor="cod">{online ? "Senha" : "Código do dono"}</label>
         <div className="senha">
           <KeyRound aria-hidden="true" />
           <input
             id="cod"
-            autoFocus
+            autoFocus={!online}
             type={ver ? "text" : "password"}
-            inputMode="numeric"
-            maxLength={6}
             autoComplete="current-password"
             required
-            value={codigo}
-            onChange={(e) => setCodigo(e.target.value.replace(/\D/g, ""))}
+            value={senha}
+            onChange={(e) => setSenha(e.target.value)}
           />
           <button
             type="button"
             className="ic"
-            aria-label={ver ? "Esconder código" : "Mostrar código"}
+            aria-label={ver ? "Esconder" : "Mostrar"}
             onClick={() => setVer(!ver)}
           >
             {ver ? <EyeOff /> : <Eye />}
@@ -214,14 +217,6 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
 }
 
 /* ---------- janela ---------- */
-interface Janela {
-  titulo: string;
-  ok: string;
-  corpo: ReactNode;
-  perigo?: boolean;
-  /** false mantém a janela aberta. */
-  ao: (f: FormData) => Promise<unknown> | unknown;
-}
 function Dialogo({ j, fechar }: { j: Janela; fechar: () => void }) {
   const r = useRef<HTMLDialogElement>(null);
   useEffect(() => r.current?.showModal(), []);
@@ -236,9 +231,11 @@ function Dialogo({ j, fechar }: { j: Janela; fechar: () => void }) {
         <h2>{j.titulo}</h2>
         {j.corpo}
         <footer>
-          <button type="button" className="b" onClick={() => r.current?.close()}>
-            Cancelar
-          </button>
+          {!j.so && (
+            <button type="button" className="b" onClick={() => r.current?.close()}>
+              Cancelar
+            </button>
+          )}
           <button className={"b " + (j.perigo ? "per" : "pri")}>{j.ok}</button>
         </footer>
       </form>
@@ -278,7 +275,7 @@ const Tabela = ({ colunas, children }: { colunas: string[]; children: ReactNode 
 
 export default function Painel() {
   const [pronto, setPronto] = useState(false);
-  const [db, setDb] = useState<Tudo | null>(null);
+  const [db, setDb] = useState<Catalogo | null>(null);
   const [pag, setPag] = useState<Pag>("geral");
   const [nota, setNota] = useState<{ t: string; mal: boolean } | null>(null);
   const [janela, setJanela] = useState<Janela | null>(null);
@@ -290,7 +287,8 @@ export default function Painel() {
   const [limite, setLimite] = useState(80);
   const [m3u, setM3u] = useState("");
   const [m3uUrl, setM3uUrl] = useState("");
-  const [conferir, setConferir] = useState("");
+  const [vivo, setVivo] = useState<Vivo | null>(null);
+  const [atrasado, setAtrasado] = useState(false);
   const relogio = useRef<ReturnType<typeof setTimeout>>(undefined);
   const online = Nucleo.online;
 
@@ -299,51 +297,63 @@ export default function Painel() {
     clearTimeout(relogio.current);
     relogio.current = setTimeout(() => setNota(null), mal ? 6000 : 3000);
   }, []);
-  const api = useCallback(
-    async <T,>(metodo: string, caminho: string, corpo?: unknown): Promise<T> => {
-      try {
-        return await pedir<T>("/api/admin/" + caminho, {
-          metodo,
-          corpo,
-          token: lerToken(),
-          espera: 45000,
-        });
-      } catch (e) {
-        if ((e as { status?: number }).status === 401) {
-          sessionStorage.removeItem("envira.token");
-          setDb(null);
-        }
-        throw e;
+  /** Sessão vencida leva de volta à entrada; outros erros sobem para quem pediu. */
+  const banco = useCallback(async <T,>(nome: string, corpo?: Record<string, unknown>) => {
+    try {
+      return await admin<T>(nome, corpo);
+    } catch (e) {
+      const { status } = e as ErroBanco;
+      if (status === 401 || status === 403) {
+        sairDoBanco();
+        setDb(null);
+        setVivo(null);
       }
-    },
-    [],
-  );
+      throw e;
+    }
+  }, []);
+  const atualizar = useCallback(async () => {
+    setVivo(await banco<Vivo>("tv_painel"));
+    setAtrasado(false);
+  }, [banco]);
   const abrir = useCallback(async () => {
+    if (Nucleo.online) await atualizar();
     setDb(
-      Nucleo.online
-        ? await api<Tudo>("GET", "tudo")
-        : {
-            ...structuredClone(ler<Catalogo | null>("db", null) ?? ORIGINAL),
-            codigos: [],
-            aparelhos: [],
-          },
+      structuredClone(Nucleo.online ? Nucleo.db : (ler<Catalogo | null>("db", null) ?? ORIGINAL)),
     );
-  }, [api]);
+  }, [atualizar]);
   useEffect(ligarOffline, []);
   useEffect(() => {
     void iniciar().then(async () => {
-      if (Nucleo.online && lerToken()) await abrir().catch(() => {});
+      if (Nucleo.online && sessao()) await abrir().catch(() => {});
       setPronto(true);
     });
   }, [abrir]);
+  /* tempo real: busca de novo a cada 5 segundos, só com o painel à vista */
+  const dentro = !!vivo;
+  useEffect(() => {
+    if (!dentro) return;
+    let indo = false;
+    const i = setInterval(() => {
+      if (indo || document.hidden) return;
+      indo = true;
+      void atualizar()
+        .catch(() => setAtrasado(true))
+        .finally(() => (indo = false));
+    }, 5000);
+    return () => clearInterval(i);
+  }, [dentro, atualizar]);
 
   /** Aplica a mudança numa cópia e só troca se for salva. */
-  async function mudar(f: (d: Tudo) => void, ok = "Salvo.") {
+  async function mudar(f: (d: Catalogo) => void, ok = "Salvo.") {
     const novo = structuredClone(db!);
     f(novo);
     try {
-      if (online) await api("PUT", "catalogo", soCatalogo(novo));
-      else if (!gravar("db", soCatalogo(novo)))
+      if (online) {
+        const v = await banco<number>("tv_catalogo_salvar", { p_dados: soCatalogo(novo) });
+        gravar("cache", soCatalogo(novo));
+        gravar("cache.versao", v);
+        Nucleo.db = novo;
+      } else if (!gravar("db", soCatalogo(novo)))
         throw new Error("Este navegador não deixou salvar. A memória pode estar cheia.");
       setDb(novo);
       avisar(ok);
@@ -353,20 +363,20 @@ export default function Painel() {
       return false;
     }
   }
-  async function acao<T>(metodo: string, caminho: string, corpo: unknown, ok: (r: T) => string) {
+  const acao: Mesa["acao"] = async (nome, corpo, ok) => {
     try {
-      const r = await api<T>(metodo, caminho, corpo);
-      setDb(await api<Tudo>("GET", "tudo"));
-      avisar(ok(r));
-      return true;
+      const r = await banco<never>(nome, corpo);
+      avisar(typeof ok === "string" ? ok : ok(r));
+      void atualizar().catch(() => {});
+      return r;
     } catch (e) {
       avisar((e as Error).message, true);
-      return false;
+      return undefined;
     }
-  }
+  };
   const sair = () => {
-    if (online) void api("POST", "sair", {}).catch(() => {});
-    sessionStorage.removeItem("envira.token");
+    if (online) sairDoBanco();
+    setVivo(null);
     setDb(null);
   };
   const confirmar = (titulo: string, texto: string, ok: string, ao: () => unknown) =>
@@ -401,12 +411,11 @@ export default function Painel() {
 
   async function testar(c: Canal): Promise<Saude> {
     try {
-      if (online) return await api<Saude>("POST", "testar", { url: c.url });
       const r = await fetch(c.url, { signal: AbortSignal.timeout(12000) });
       void r.body?.cancel();
       return { ok: r.ok, motivo: "HTTP " + r.status };
-    } catch (e) {
-      return { ok: false, motivo: online ? (e as Error).message : "o navegador não alcançou" };
+    } catch {
+      return { ok: false, motivo: "o navegador não alcançou" };
     }
   }
   async function testarTodos() {
@@ -581,228 +590,51 @@ export default function Painel() {
     </header>
   );
 
-  const paginas: Record<Pag, () => ReactNode> = {
-    geral: () => (
-      <>
-        <Topo>
-          <a className="b" href="/">
-            <Play /> Abrir o player
-          </a>
-        </Topo>
-        <div className={"modo" + (online ? " on" : "")}>
-          {online
-            ? "Conectado ao servidor. O que você muda aqui aparece em todos os aparelhos."
-            : "Sem servidor: o que você muda aqui vale só neste aparelho."}
-        </div>
-        <div className="numeros">
-          {(
-            [
-              ["TV ao vivo", conta("tv")],
-              ["Rádios", conta("radio")],
-              ["Filmes e desenhos", conta("filme")],
-              ["Atalhos oficiais", conta("site")],
-              ...(online
-                ? ([
-                    ["Códigos ativos", db.codigos.filter((c) => c.ativo).length],
-                    ["Aparelhos", db.aparelhos.length],
-                  ] as [string, number][])
-                : []),
-            ] as [string, number][]
-          ).map(([t, n], i) => (
-            <div key={t} style={{ animationDelay: `${i * 50}ms` }}>
-              <b>{n}</b>
-              <span>{t}</span>
-            </div>
-          ))}
-        </div>
-        <Bloco titulo="Saúde dos canais">
-          <p>
-            {teste
-              ? `Testando ${teste[0]} de ${teste[1]}…`
-              : testados.length
-                ? `${testados.length} testados. ${falhas} sem resposta.`
-                : "Teste os sinais e veja quais pararam de responder."}
-          </p>
-          <div className="trilha">
-            <i
-              style={{
-                width: `${teste ? (teste[0] / teste[1]) * 100 : testados.length ? 100 : 0}%`,
-              }}
-            />
-          </div>
-          <button className="b pri" disabled={!!teste} onClick={testarTodos}>
-            {teste ? <LoaderCircle className="roda" /> : <Zap />} Testar todos
+  const mesa: Mesa | null = vivo && {
+    v: vivo,
+    acao,
+    confirmar,
+    janela: setJanela,
+    avisar,
+  };
+  /** Páginas que só existem com o banco no ar. */
+  const comBanco = (f: (m: Mesa) => ReactNode) => () => (
+    <>
+      <Topo />
+      {mesa ? (
+        f(mesa)
+      ) : (
+        <div className="bloco guia">
+          <h2>Falta ligar o banco de dados</h2>
+          <ol>
+            <li>Abra o seu projeto no Supabase e entre em SQL Editor.</li>
+            <li>Cole o arquivo iptvfeijo-banco.sql inteiro e clique em Run.</li>
+            <li>Volte aqui e recarregue. O painel passa a pedir seu e-mail e sua senha.</li>
+          </ol>
+          <button className="b pri" onClick={() => location.reload()}>
+            Já fiz, conferir de novo
           </button>
-          {falhas > 0 && (
-            <button
-              className="b"
-              onClick={() => {
-                setSituacao("mal");
-                setPag("canais");
-              }}
-            >
-              Ver os que falharam
-            </button>
-          )}
-          {!online && (
-            <p className="fraco">
-              Alguns sinais bloqueiam o teste pelo navegador, mesmo funcionando no player.
-            </p>
-          )}
-        </Bloco>
-      </>
-    ),
-    codigos: () => (
-      <>
-        <Topo>
-          {online && (
-            <button
-              className="b pri"
-              onClick={() =>
-                setJanela({
-                  titulo: "Criar código",
-                  ok: "Criar código",
-                  corpo: (
-                    <div className="campos">
-                      <Campo
-                        nome="nome"
-                        rotulo="Para quem é"
-                        placeholder="Sala da Maria"
-                        required
-                        autoFocus
-                      />
-                      <Campo
-                        nome="codigo"
-                        rotulo="Código de 6 números"
-                        inputMode="numeric"
-                        pattern="\d{6}"
-                        maxLength={6}
-                        placeholder="Vazio: o sistema sorteia"
-                      />
-                      <Campo
-                        nome="limite"
-                        rotulo="Quantos aparelhos (0 = sem limite)"
-                        type="number"
-                        min={0}
-                        defaultValue={1}
-                      />
-                    </div>
-                  ),
-                  ao: (f) =>
-                    acao<{ codigo: string }>(
-                      "POST",
-                      "codigos",
-                      Object.fromEntries(f),
-                      (r) => "Código criado: " + r.codigo,
-                    ),
-                })
-              }
-            >
-              <Plus /> Criar código
-            </button>
-          )}
-        </Topo>
-        {online ? (
-          <Tabela colunas={["Código", "Para quem", "Aparelhos", "Situação", ""]}>
-            {db.codigos.map((c) => {
-              const n = db.aparelhos.filter((a) => a.codigo === c.codigo).length;
-              return (
-                <tr key={c.codigo} className={c.ativo ? "" : "off"}>
-                  <td className="cod">{c.codigo}</td>
-                  <td>{c.nome}</td>
-                  <td>{n + (c.limite ? " de " + c.limite : ", sem limite")}</td>
-                  <td>
-                    <span className={"st " + (c.ativo ? "ok" : "mal")}>
-                      {c.dono ? "Dono" : c.ativo ? "Ativo" : "Desativado"}
-                    </span>
-                  </td>
-                  <td className="ac">
-                    {!c.dono && (
-                      <>
-                        <button
-                          className="b"
-                          onClick={() =>
-                            acao("PUT", "codigos", { codigo: c.codigo, ativo: !c.ativo }, () =>
-                              c.ativo ? "Código desativado." : "Código ativado.",
-                            )
-                          }
-                        >
-                          {c.ativo ? "Desativar" : "Ativar"}
-                        </button>
-                        <button
-                          className="ic per"
-                          aria-label={"Apagar código " + c.codigo}
-                          onClick={() =>
-                            confirmar(
-                              `Apagar o código ${c.codigo}?`,
-                              n
-                                ? `Os ${n} aparelhos que usam este código vão pedir ativação de novo.`
-                                : "Ninguém está usando este código.",
-                              "Apagar código",
-                              () =>
-                                acao(
-                                  "DELETE",
-                                  "codigos",
-                                  { codigo: c.codigo },
-                                  () => "Código apagado.",
-                                ),
-                            )
-                          }
-                        >
-                          <Trash2 />
-                        </button>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </Tabela>
-        ) : (
-          <>
-            <div className="modo">
-              O site ainda não tem banco de dados. Por isso, criar, bloquear e contar códigos fica
-              desligado. Os códigos que já existem funcionam.
-            </div>
-            <div className="numeros">
-              <div>
-                <b>{codigosDeFabrica}</b>
-                <span>Códigos para entregar</span>
-              </div>
-              <div>
-                <b>1</b>
-                <span>Código do dono</span>
-              </div>
-            </div>
-            <Bloco titulo="Conferir um código">
-              <p>Digite os 6 números para saber se o código é aceito pelo player.</p>
-              <div className="junto">
-                <input
-                  aria-label="Código para conferir"
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={conferir}
-                  onChange={(e) => setConferir(e.target.value.replace(/\D/g, ""))}
-                  placeholder="000000"
-                />
-                {conferir.length === 6 &&
-                  (() => {
-                    const c = codigoLocal(conferir);
-                    return (
-                      <span className={"st " + (c ? "ok" : "mal")}>
-                        {c ? (c.dono ? "Código do dono" : "Código válido") : "Código não existe"}
-                      </span>
-                    );
-                  })()}
-              </div>
-            </Bloco>
-          </>
-        )}
-      </>
-    ),
+        </div>
+      )}
+    </>
+  );
+
+  const paginas: Record<Pag, () => ReactNode> = {
+    geral: comBanco((m) => <Geral m={m} ir={setPag} />),
+    aparelhos: comBanco((m) => <Aparelhos m={m} />),
+    contas: comBanco((m) => <Contas m={m} />),
+    banda: comBanco((m) => <Banda m={m} />),
     canais: () => (
       <>
         <Topo>
+          <button className="b" disabled={!!teste} onClick={testarTodos}>
+            {teste ? <LoaderCircle className="roda" /> : <Zap />}
+            {teste
+              ? `Testando ${teste[0]} de ${teste[1]}`
+              : testados.length
+                ? `Testar de novo (${falhas} sem resposta)`
+                : "Testar todos"}
+          </button>
           <button className="b pri" onClick={() => editar()}>
             <Plus /> Adicionar canal
           </button>
@@ -1048,20 +880,10 @@ export default function Painel() {
               disabled={!m3uUrl.trim()}
               onClick={async () => {
                 try {
-                  setM3u(
-                    online
-                      ? (await api<{ texto: string }>("POST", "baixar", { url: m3uUrl.trim() }))
-                          .texto
-                      : await (await fetch(m3uUrl.trim())).text(),
-                  );
+                  setM3u(await (await fetch(m3uUrl.trim())).text());
                   avisar("Lista carregada. Confira e importe.");
-                } catch (e) {
-                  avisar(
-                    online
-                      ? (e as Error).message
-                      : "Não consegui baixar daqui. Baixe o arquivo e envie abaixo.",
-                    true,
-                  );
+                } catch {
+                  avisar("Não consegui baixar daqui. Baixe o arquivo e envie abaixo.", true);
                 }
               }}
             >
@@ -1089,60 +911,6 @@ export default function Painel() {
             Importar canais
           </button>
         </Bloco>
-        {online && (
-          <Bloco titulo="Playlist pública">
-            <p>Este endereço funciona em qualquer aplicativo que aceite lista M3U.</p>
-            <input
-              readOnly
-              value={Nucleo.base + "/playlist.m3u"}
-              aria-label="Endereço da playlist"
-              onFocus={(e) => e.target.select()}
-            />
-          </Bloco>
-        )}
-      </>
-    ),
-    aparelhos: () => (
-      <>
-        <Topo />
-        {!online ? (
-          <div className="modo">
-            A lista de aparelhos ativados precisa de um banco de dados. O site ainda não tem um.
-          </div>
-        ) : !db.aparelhos.length ? (
-          <p className="nada">
-            Quando alguém digitar um código no player, o aparelho aparece aqui.
-          </p>
-        ) : (
-          <Tabela colunas={["Aparelho", "Código", "Ativado em", "Visto por último", ""]}>
-            {db.aparelhos.map((a) => (
-              <tr key={a.id}>
-                <td className="canal">
-                  <b>{a.nome}</b>
-                  <small>{a.id}</small>
-                </td>
-                <td className="cod">{a.codigo}</td>
-                <td>{quando(a.em)}</td>
-                <td>{quando(a.visto)}</td>
-                <td className="ac">
-                  <button
-                    className="b"
-                    onClick={() =>
-                      confirmar(
-                        "Remover este aparelho?",
-                        "Ele vai pedir um código na próxima vez que abrir.",
-                        "Remover aparelho",
-                        () => acao("DELETE", "aparelhos", { id: a.id }, () => "Aparelho removido."),
-                      )
-                    }
-                  >
-                    Remover
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </Tabela>
-        )}
       </>
     ),
     player: () => {
@@ -1198,98 +966,76 @@ export default function Painel() {
     seguranca: () => (
       <>
         <Topo />
-        {online && (
-          <Bloco titulo="Código do dono">
-            <p>Ele abre este painel. Para quem assiste, crie outros em Códigos.</p>
-            <form
-              className="junto"
-              onSubmit={async (e) => {
-                e.preventDefault();
-                try {
-                  await api("POST", "dono", {
-                    novo: String(new FormData(e.currentTarget).get("novo")),
-                  });
-                  avisar("Código trocado. Entre de novo.");
-                  sair();
-                } catch (x) {
-                  avisar((x as Error).message, true);
-                }
-              }}
-            >
-              <input
-                name="novo"
-                aria-label="Novo código"
-                inputMode="numeric"
-                pattern="\d{6}"
-                maxLength={6}
-                placeholder="6 números"
-                required
-              />
-              <button className="b">Trocar código</button>
-            </form>
-          </Bloco>
-        )}
-        <Bloco titulo="Cópia de segurança">
-          <p>Guarda canais, categorias e textos do player em um arquivo.</p>
-          <button
-            className="b"
-            onClick={() =>
-              baixar(
-                "iptvfeijo-copia.json",
-                JSON.stringify(soCatalogo(db), null, 1),
-                "application/json",
-              )
-            }
-          >
-            Baixar cópia
-          </button>
-          <label className="b arquivo">
-            Restaurar de um arquivo
-            <input
-              type="file"
-              accept=".json"
-              onChange={async (e) => {
-                const campo = e.target;
-                try {
-                  const j = JSON.parse(await campo.files![0]!.text()) as Catalogo;
-                  if (!Array.isArray(j.canais) || !Array.isArray(j.categorias) || !j.config)
-                    throw new Error();
-                  confirmar(
-                    "Restaurar esta cópia?",
-                    `Ela troca os ${db.canais.length} canais atuais por ${j.canais.length}. Os códigos não mudam.`,
-                    "Restaurar cópia",
-                    () => mudar((d) => Object.assign(d, soCatalogo(j)), "Cópia restaurada."),
-                  );
-                } catch {
-                  avisar("Esse arquivo não é uma cópia do player.", true);
-                }
-                campo.value = "";
-              }}
-            />
-          </label>
-        </Bloco>
-        {!online && (
-          <Bloco titulo="Voltar ao original">
-            <p>Desfaz as mudanças feitas neste aparelho.</p>
+        {mesa && <Seguranca m={mesa} />}
+        <div className="duplo">
+          <Bloco titulo="Cópia de segurança">
+            <p>Guarda canais, categorias e textos do player em um arquivo.</p>
             <button
-              className="b per"
+              className="b"
               onClick={() =>
-                confirmar(
-                  "Voltar ao catálogo original?",
-                  "As mudanças feitas neste aparelho serão perdidas.",
-                  "Voltar ao original",
-                  async () => {
-                    gravar("db", null);
-                    await abrir();
-                    avisar("Catálogo original de volta.");
-                  },
+                baixar(
+                  "iptvfeijo-copia.json",
+                  JSON.stringify(soCatalogo(db), null, 1),
+                  "application/json",
                 )
               }
             >
-              Voltar ao original
+              Baixar cópia
             </button>
+            <label className="b arquivo">
+              Restaurar de um arquivo
+              <input
+                type="file"
+                accept=".json"
+                onChange={async (e) => {
+                  const campo = e.target;
+                  try {
+                    const j = JSON.parse(await campo.files![0]!.text()) as Catalogo;
+                    if (!Array.isArray(j.canais) || !Array.isArray(j.categorias) || !j.config)
+                      throw new Error();
+                    confirmar(
+                      "Restaurar esta cópia?",
+                      `Ela troca os ${db.canais.length} canais atuais por ${j.canais.length}. Os códigos não mudam.`,
+                      "Restaurar cópia",
+                      () => mudar((d) => Object.assign(d, soCatalogo(j)), "Cópia restaurada."),
+                    );
+                  } catch {
+                    avisar("Esse arquivo não é uma cópia do player.", true);
+                  }
+                  campo.value = "";
+                }}
+              />
+            </label>
           </Bloco>
-        )}
+          {(!online || !!vivo?.catalogo) && (
+            <Bloco titulo="Voltar ao original">
+              <p>Desfaz as mudanças de canais e textos.</p>
+              <button
+                className="b per"
+                onClick={() =>
+                  confirmar(
+                    "Voltar ao catálogo original?",
+                    "As mudanças de canais, categorias e textos serão perdidas.",
+                    "Voltar ao original",
+                    async () => {
+                      if (online) {
+                        const r = await acao("tv_catalogo_salvar", { p_dados: null }, "Pronto.");
+                        if (r === undefined) return;
+                        gravar("cache", null);
+                        gravar("cache.versao", null);
+                        Nucleo.db = ORIGINAL;
+                      } else gravar("db", null);
+                      await abrir();
+                      avisar("Catálogo original de volta.");
+                    },
+                  )
+                }
+              >
+                Voltar ao original
+              </button>
+            </Bloco>
+          )}
+        </div>
       </>
     ),
   };
@@ -1309,6 +1055,12 @@ export default function Painel() {
             </button>
           ))}
         </nav>
+        {vivo && (
+          <p className={"estado" + (atrasado ? " mal" : "")} role="status">
+            <i className={"ponto" + (atrasado ? "" : " on")} />
+            {atrasado ? "Sem resposta do banco" : "Ao vivo"}
+          </p>
+        )}
         <button className="sair" onClick={sair}>
           <LogOut /> <span>Sair</span>
         </button>

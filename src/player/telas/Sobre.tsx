@@ -86,6 +86,12 @@ export function Sobre() {
         "Os filmes e desenhos estão em domínio público ou têm licença Creative Commons, e vêm do Internet Archive. A licença aparece na ficha de cada título.",
     },
     {
+      id: "dados",
+      nome: "Seus dados",
+      texto:
+        "Para manter o serviço e a segurança, guardamos o código usado, o tipo de aparelho, o endereço de internet (IP), o canal aberto e quantos dados ele baixou. Não pedimos nome, documento nem localização. Para apagar tudo, peça a quem passou o seu código.",
+    },
+    {
       id: "direitos",
       nome: "Direitos",
       texto: `Marcas e conteúdos pertencem às suas emissoras. Se você representa uma delas e quer corrigir ou retirar um link, ${c.contato ? "escreva para " + c.contato : "fale com o desenvolvedor"}. O player usa hls.js (Apache 2.0), ícones Lucide (ISC) e as fontes Bricolage Grotesque e Figtree (OFL).`,

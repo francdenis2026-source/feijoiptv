@@ -1,7 +1,6 @@
 /* Motor de reprodução. Escolhe sozinho: AVPlay (Samsung), ExoPlayer (app Android) ou hls.js/<video> (web e LG). */
 import type HlsTipo from "hls.js";
 import { useSyncExternalStore } from "react";
-import { Nucleo } from "./nucleo";
 import type { Canal } from "./tipos";
 
 export type Estado =
@@ -38,6 +37,8 @@ let gesto = false;
 let tizenAV = false;
 let nativo: Window["EnviraNativo"];
 let pronto = false;
+let medido: HTMLVideoElement | null = null;
+let lido = 0;
 let volume = 1;
 let mudo = false;
 
@@ -143,6 +144,7 @@ async function abrirWeb(c: Canal, comCors: boolean) {
   quando("pause", () => !v.ended && dizer("pausado"));
   quando("waiting", () => {
     if (Motor.estado !== "tocando") return;
+    Motor.medida.travadas++;
     dizer("carregando");
     vigiar(20000);
   });
@@ -178,6 +180,9 @@ async function abrirWeb(c: Canal, comCors: boolean) {
       });
       hls = h;
       let recuperou = false;
+      h.on(Hls.Events.FRAG_LOADED, (_, d) => {
+        Motor.medida.bytes += d.frag.stats.loaded;
+      });
       h.on(Hls.Events.MANIFEST_PARSED, () => {
         aplicarQualidade();
         partir(v);
@@ -237,9 +242,8 @@ function abrirYoutube(c: Canal) {
   const m = /(?:v=|youtu\.be\/|live\/)([\w-]{11})/.exec(c.url);
   let u = c.url.includes("/embed/") ? c.url : m ? "https://www.youtube.com/embed/" + m[1] : "";
   const web = location.protocol.startsWith("http");
-  if (!u || !(nativo || web || Nucleo.base)) return dizer("externo", { url: c.url });
+  if (!u || !(nativo || web)) return dizer("externo", { url: c.url });
   u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";
-  if (!nativo && !web) u = Nucleo.base + "/yt.html?u=" + encodeURIComponent(u);
   const q = document.createElement("iframe");
   quadro = q;
   q.allow = "autoplay; encrypted-media; fullscreen";
@@ -351,6 +355,21 @@ export const Motor = {
   pos: 0,
   dur: 0,
   altura: 0,
+  /** Dados baixados e travadas desde o último sinal de vida. */
+  medida: { bytes: 0, travadas: 0 },
+  /** Rádio e filme sem HLS: o navegador diz quantos bytes já decodificou. */
+  medir() {
+    if (hls || !video) return;
+    const v = video as HTMLVideoElement & {
+      webkitAudioDecodedByteCount?: number;
+      webkitVideoDecodedByteCount?: number;
+    };
+    const total = (v.webkitAudioDecodedByteCount ?? 0) + (v.webkitVideoDecodedByteCount ?? 0);
+    if (v === medido && total > lido) Motor.medida.bytes += total - lido;
+    else if (v !== medido) Motor.medida.bytes += total;
+    medido = v;
+    lido = total;
+  },
   /** A tela troca esta função para reagir às mudanças. */
   aviso: (_e: Estado, _i: Info): void => {},
   web: () => !nativo && !tizenAV,
@@ -524,13 +543,13 @@ export const Motor = {
   },
 };
 
-const ouvir = (f: () => void) => {
+export const ouvirMotor = (f: () => void) => {
   ouvintes.add(f);
-  return () => ouvintes.delete(f);
+  return () => void ouvintes.delete(f);
 };
 export const useMotor = () =>
   useSyncExternalStore(
-    ouvir,
+    ouvirMotor,
     () => foto,
     () => foto,
   );

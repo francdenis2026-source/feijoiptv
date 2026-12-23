@@ -1,15 +1,29 @@
-import { Check, Delete, LoaderCircle } from "lucide-react";
+import { Check, Delete, LoaderCircle, ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { focar } from "../foco";
-import { ativar } from "../nucleo";
+import { ativar, type Motivo } from "../nucleo";
 import { BotaoTelaCheia, Marca } from "../pecas";
 import { foto } from "../skins";
 import type { Config } from "../tipos";
 
-export function Ativacao({ cfg, ao }: { cfg: Config; ao: () => void }) {
+const PORQUE: Record<Motivo, string> = {
+  removido: "Este aparelho foi desligado da plataforma. Digite um código para voltar.",
+  bloqueado: "Este aparelho está bloqueado. Fale com quem passou o código.",
+  vencido: "Seu código venceu. Peça a renovação a quem passou o código.",
+};
+
+export function Ativacao({
+  cfg,
+  impedido,
+  ao,
+}: {
+  cfg: Config;
+  impedido: Motivo | null;
+  ao: () => void;
+}) {
   const [codigo, setCodigo] = useState("");
   const [estado, setEstado] = useState<"digitando" | "conferindo" | "certo">("digitando");
-  const [erro, setErro] = useState("");
+  const [erro, setErro] = useState(impedido ? PORQUE[impedido] : "");
   const cinco = useRef<HTMLButtonElement>(null);
   useEffect(() => focar(cinco.current), []);
 
@@ -60,6 +74,9 @@ export function Ativacao({ cfg, ao }: { cfg: Config; ao: () => void }) {
           <br />
           Desenvolvido por <b>{cfg.dev}</b>, {cfg.cidade}
         </p>
+        <a className="so-adm f" href="/painel">
+          <ShieldCheck /> Entrar como administrador
+        </a>
       </div>
       <div className={"teclado " + estado}>
         <div

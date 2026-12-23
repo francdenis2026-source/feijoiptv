@@ -4,14 +4,13 @@ import {
   LayoutDashboard,
   MonitorCog,
   Palette,
-  Server,
   Settings2,
   ShieldCheck,
 } from "lucide-react";
 import { useState } from "react";
 import { useTv, type Pref } from "../contexto";
 import { Motor } from "../motor";
-import { gravar, ler, Nucleo } from "../nucleo";
+import { Nucleo } from "../nucleo";
 import { Animacao, Filtros, Simbolo } from "../pecas";
 import {
   ANIMACOES,
@@ -147,7 +146,6 @@ export function Aparencia() {
   const tv = useTv();
   const [secao, setSecao] = useState<Secao>("skin");
   const [olhando, setOlhando] = useState<Pref>({});
-  const [servidor, setServidor] = useState(ler("servidor", ""));
   const mudarSecao = (s: Secao) => {
     setSecao(s);
     setOlhando({});
@@ -264,36 +262,15 @@ export function Aparencia() {
                 chave: "inicio",
                 sel: p.inicio ?? "guia",
               })}
-              <h3>Endereço do servidor</h3>
+              <h3>Conexão</h3>
               <p className="nota">
                 {Nucleo.online
-                  ? "Conectado a " + Nucleo.base
-                  : "Sem servidor: o player usa o catálogo que veio com ele."}
+                  ? "Conectado à plataforma. Canais novos chegam sozinhos."
+                  : "Sem conexão com a plataforma: o player usa os canais que vieram com ele."}
               </p>
-              <form
-                className="junto"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const v = servidor.trim();
-                  gravar("servidor", v ? (/^https?:\/\//i.test(v) ? v : "https://" + v) : null);
-                  location.reload();
-                }}
-              >
-                <label className="campo">
-                  <Server aria-hidden="true" />
-                  <input
-                    className="f"
-                    value={servidor}
-                    onChange={(e) => setServidor(e.target.value)}
-                    placeholder="https://tv.seudominio.com.br"
-                    aria-label="Endereço do servidor"
-                  />
-                </label>
-                <button className="bt f">Salvar</button>
-              </form>
               <h3>Administração</h3>
               <a className="bt f" href="/painel">
-                <ShieldCheck /> Painel do dono
+                <ShieldCheck /> Painel do administrador
               </a>
             </>
           )}

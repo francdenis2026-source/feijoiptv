@@ -1,4 +1,5 @@
-/* Guarda preferências, fala com o servidor quando existe e cuida da ativação. */
+/* Guarda preferências, conversa com o banco quando ele responde e cuida da ativação. */
+import { ErroBanco, rpc } from "./banco";
 import embutido from "./catalogo.json";
 import { embaralhar } from "./sha256";
 import type { Catalogo, CodigoLocal } from "./tipos";
@@ -33,92 +34,144 @@ if (!aparelho) {
   aparelho = "ap-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   gravar("aparelho", aparelho);
 }
-function nomeAparelho() {
+/** O que o painel mostra sobre o aparelho. Nada que identifique a pessoa. */
+function ficha() {
   const u = navigator.userAgent;
-  if (/Tizen/i.test(u)) return "TV Samsung";
-  if (/Web0S|webOS/i.test(u)) return "TV LG";
-  if (window.EnviraNativo) return "Android TV / Android";
-  if (/iPhone|iPad/i.test(u)) return "iPhone ou iPad";
-  return /Android/i.test(u) ? "Navegador Android" : "Navegador";
+  const tv = /Tizen|Web0S|webOS|SMART-TV|GoogleTV|AndroidTV|BRAVIA|AFT[A-Z]/i.test(u);
+  const tablet = /iPad|Tablet/i.test(u) || (/Android/i.test(u) && !/Mobile/i.test(u));
+  const movel = /iPhone|Android/i.test(u);
+  const sistema = /Tizen/i.test(u)
+    ? "Tizen"
+    : /Web0S|webOS/i.test(u)
+      ? "webOS"
+      : /iPhone|iPad/i.test(u)
+        ? "iOS"
+        : /Android/i.test(u)
+          ? "Android " + (/Android ([\d.]+)/i.exec(u)?.[1] ?? "")
+          : /Windows/i.test(u)
+            ? "Windows"
+            : /Mac OS/i.test(u)
+              ? "macOS"
+              : "Linux";
+  const navegador = window.EnviraNativo
+    ? "Aplicativo Android"
+    : ((
+        [
+          [/Edg\//, "Edge"],
+          [/OPR\//, "Opera"],
+          [/SamsungBrowser/, "Samsung Internet"],
+          [/Firefox|FxiOS/, "Firefox"],
+          [/Chrome|CriOS/, "Chrome"],
+          [/Safari/, "Safari"],
+        ] as [RegExp, string][]
+      ).find(([r]) => r.test(u))?.[1] ?? "Navegador");
+  const tipo = tv ? "TV" : tablet ? "Tablet" : movel ? "Celular" : "Computador";
+  const rede = (navigator as { connection?: { effectiveType?: string; downlink?: number } })
+    .connection;
+  return {
+    tipo,
+    sistema: sistema.trim(),
+    navegador,
+    tela: `${screen.width} x ${screen.height}`,
+    idioma: navigator.language,
+    fuso: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    rede: rede?.downlink ? `${rede.effectiveType ?? ""} ${rede.downlink} Mbps`.trim() : "",
+  };
 }
+const nomeAparelho = (f: ReturnType<typeof ficha>) =>
+  f.sistema === "Tizen"
+    ? "TV Samsung"
+    : f.sistema === "webOS"
+      ? "TV LG"
+      : `${f.tipo} ${f.sistema.split(" ")[0]}`;
 
-export class ErroServidor extends Error {
-  constructor(
-    m: string,
-    public status = 0,
-  ) {
-    super(m);
-  }
+export type Motivo = "removido" | "bloqueado" | "vencido";
+export interface Ordem {
+  valido: boolean;
+  motivo?: Motivo;
+  economia?: boolean;
+  recado?: string | null;
+  catalogo?: number;
 }
-interface Pedido {
-  metodo?: string;
-  corpo?: unknown;
-  token?: string;
-  espera?: number;
+interface Ativacao {
+  em: number;
+  chave?: string;
 }
-export const Nucleo = { online: false, base: "", db: ORIGINAL };
+export const Nucleo = {
+  /** O banco está instalado e respondeu. */
+  online: false,
+  db: ORIGINAL,
+  impedido: null as Motivo | null,
+};
 
-export async function pedir<T>(caminho: string, o: Pedido = {}): Promise<T> {
-  const headers: Record<string, string> = {};
-  if (o.corpo !== undefined) headers["Content-Type"] = "application/json";
-  if (o.token) headers["Authorization"] = "Bearer " + o.token;
-  const init: RequestInit = { method: o.metodo ?? "GET", headers };
-  if (o.corpo !== undefined) init.body = JSON.stringify(o.corpo);
-  const r = await Promise.race([
-    fetch(Nucleo.base + caminho, init),
-    new Promise<never>((_, no) =>
-      setTimeout(
-        () => no(new ErroServidor("O servidor demorou demais para responder.")),
-        o.espera ?? 10000,
-      ),
-    ),
-  ]);
-  const j = (await r.json().catch(() => null)) as (T & { erro?: string }) | null;
-  if (!r.ok || !j)
-    throw new ErroServidor(j?.erro || `O servidor respondeu com erro ${r.status}.`, r.status);
-  return j;
+/** Busca o catálogo publicado no painel, se houver um mais novo. */
+export async function buscarCatalogo(espera = 8000) {
+  const tenho = ler<Catalogo | null>("cache", null);
+  const r = await rpc<{ versao: number; dados: Catalogo | null }>(
+    "tv_catalogo",
+    { p_versao: tenho ? ler("cache.versao", 0) : 0 },
+    { espera },
+  );
+  if (!r.versao) {
+    gravar("cache", null);
+    gravar("cache.versao", null);
+    Nucleo.db = ORIGINAL;
+  } else if (r.dados) {
+    gravar("cache", r.dados);
+    gravar("cache.versao", r.versao);
+    Nucleo.db = r.dados;
+  } else if (tenho) Nucleo.db = tenho;
 }
-
-/** Sempre termina bem: sem servidor, usa a cópia local. */
+/** Conta ao banco o que está tocando e devolve as ordens do painel. */
+export async function pulsar(d: Record<string, unknown>, fica = false): Promise<Ordem | null> {
+  const chave = ler<Ativacao | null>("ativacao", null)?.chave;
+  if (!chave) return null;
+  const o = await rpc<Ordem>(
+    "tv_pulso",
+    { p_aparelho: aparelho, p_chave: chave, p_d: d },
+    { fica },
+  );
+  Nucleo.impedido = o.valido ? null : (o.motivo ?? "bloqueado");
+  if (o.motivo === "removido") gravar("ativacao", null);
+  return o;
+}
+/** Sempre termina bem: sem o banco, usa a cópia local. */
 export async function iniciar() {
   Nucleo.db = ler<Catalogo | null>("db", null) ?? ler<Catalogo | null>("cache", null) ?? ORIGINAL;
-  Nucleo.base = (ler("servidor", "") || (import.meta.env["VITE_SERVIDOR"] as string) || "").replace(
-    /\/+$/,
-    "",
-  );
-  if (!Nucleo.base) return;
   try {
-    const r = await pedir<{ envira?: boolean }>("/api/ping", { espera: 3000 });
-    if (!r.envira) return;
+    await buscarCatalogo(6000);
     Nucleo.online = true;
-    Nucleo.db = await pedir<Catalogo>("/api/catalogo", { espera: 8000 });
-    gravar("cache", Nucleo.db);
-    if (ativado()) {
-      const e = await pedir<{ bloqueado?: boolean }>(
-        "/api/estado?aparelho=" + encodeURIComponent(aparelho),
-      );
-      if (e.bloqueado) gravar("ativacao", null);
-    }
+    await pulsar({ estado: "parado", info: ficha() });
   } catch {
     /* segue com a cópia local */
   }
 }
-export const ativado = () => !!ler("ativacao", null);
+export function ativado() {
+  const a = ler<Ativacao | null>("ativacao", null);
+  return !!a && !Nucleo.impedido && (!Nucleo.online || !!a.chave);
+}
 export const codigoLocal = (codigo: string) => {
   const h = embaralhar(codigo);
   return CODIGOS.find((c) => c.h === h) ?? null;
 };
 export const codigosDeFabrica = CODIGOS.filter((c) => !c.dono).length;
 export async function ativar(codigo: string) {
-  if (Nucleo.online)
-    await pedir("/api/ativar", {
-      metodo: "POST",
-      corpo: { codigo, aparelho, nome: nomeAparelho() },
+  let chave: string | undefined;
+  if (Nucleo.online) {
+    const f = ficha();
+    const r = await rpc<{ chave?: string; erro?: string }>("tv_ativar", {
+      p_codigo: codigo,
+      p_aparelho: aparelho,
+      p_nome: nomeAparelho(f),
+      p_info: f,
     });
-  else {
+    if (!r.chave) throw new ErroBanco(r.erro || "O código não foi aceito.");
+    chave = r.chave;
+  } else {
     await new Promise((ok) => setTimeout(ok, 250));
     if (!codigoLocal(codigo))
       throw new Error("Código não encontrado. Confira os números e tente de novo.");
   }
-  gravar("ativacao", { em: Date.now(), modo: Nucleo.online ? "servidor" : "local" });
+  Nucleo.impedido = null;
+  gravar("ativacao", chave ? { em: Date.now(), chave } : { em: Date.now() });
 }

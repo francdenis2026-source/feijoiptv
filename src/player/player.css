@@ -465,6 +465,59 @@ h2.entra {
   color: var(--txt);
   font-weight: 600;
 }
+.atalhos {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.sinal {
+  display: flex;
+  align-items: center;
+  margin-right: 0.5rem;
+}
+.sinal::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.55rem;
+  border-radius: 50%;
+  background: var(--txt2);
+}
+.sinal.on::before {
+  background: #4fd38a;
+  animation: respira 2.4s infinite;
+}
+@keyframes respira {
+  50% {
+    opacity: 0.35;
+  }
+}
+.atalho {
+  display: flex;
+  align-items: center;
+  max-width: 20rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.45rem 1rem;
+  border-radius: 1.4rem;
+  font-weight: 600;
+  color: var(--txt);
+  background: var(--sup);
+  border: 1px solid var(--fio);
+}
+.atalho svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-right: 0.5rem;
+  color: var(--ac);
+  transition: transform 0.4s;
+}
+.atalho:hover svg,
+.atalho:focus-visible svg {
+  transform: rotate(-20deg) scale(1.15);
+}
 .mini {
   display: flex;
   align-items: center;
@@ -2699,8 +2752,8 @@ h2.entra {
     flex-wrap: wrap;
     justify-content: center;
   }
-  .dica {
-    display: none;
+  .atalhos {
+    margin-bottom: 0.4rem;
   }
   .mini {
     width: 100%;
@@ -3144,7 +3197,7 @@ h2.entra {
     height: 2.6rem;
     margin-top: 0.3rem;
   }
-  .dica,
+  .sinal,
   .relogio {
     display: none;
   }
@@ -3878,4 +3931,40 @@ main.volta {
   animation-iteration-count: 1 !important;
   transition-property: color, background-color, opacity !important;
   scroll-behavior: auto !important;
+}
+
+/* acesso do administrador na tela do código */
+.so-adm {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.4rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 1.6rem;
+  font-weight: 600;
+  color: #f5f4f1;
+  background: rgba(12, 13, 20, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 0.2s;
+}
+.so-adm:hover {
+  border-color: var(--ac);
+}
+.so-adm svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-right: 0.6rem;
+  color: var(--ac);
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .so-adm {
+    margin-top: 0.7rem;
+    padding: 0.4rem 1rem;
+  }
+  #ativar .resposta {
+    min-height: 1.6rem;
+    margin: 0.4rem 0 0;
+  }
+  #ativar .teclado {
+    padding-bottom: 0.8rem;
+  }
 }

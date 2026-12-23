@@ -2,12 +2,14 @@
 import {
   Clapperboard,
   Expand,
+  History,
   Info,
   Palette,
   Pause,
   Play,
   Radio as IconeRadio,
   Search,
+  Shuffle,
   Tv as IconeTv,
   type LucideIcon,
 } from "lucide-react";
@@ -25,7 +27,17 @@ import {
 import { camada, focar, focarPrimeiro, mover, type Direcao } from "./foco";
 import { Motor, useMotor, type Area } from "./motor";
 import { ligarMovimento } from "./movimento";
-import { ativado, gravar, iniciar, ler, Nucleo } from "./nucleo";
+import {
+  ativado,
+  gravar,
+  iniciar,
+  ler,
+  Nucleo,
+  buscarCatalogo,
+  type Motivo,
+  type Ordem,
+} from "./nucleo";
+import { ligarPulso } from "./pulso";
 import { Animacao, BotaoTelaCheia, Filtros, Marca, Tocando } from "./pecas";
 import { skinDe } from "./skins";
 import { ligarOffline } from "./offline";
@@ -242,6 +254,42 @@ export default function App() {
     },
   };
 
+  const ultimo = visiveis.find((c) => c.id === recentes[0] && c.tipo !== "site");
+  const sortear = () => {
+    const l = visiveis.filter(
+      (c) => c.tipo === (tela === "radio" ? "radio" : tela === "filmes" ? "filme" : "tv"),
+    );
+    const c = l[Math.floor(Math.random() * l.length)];
+    if (c) abrir(c);
+  };
+
+  /* ---------- banco: sinal de vida e ordens do painel ---------- */
+  const [economia, setEconomia] = useState(false);
+  const [impedido, setImpedido] = useState<Motivo | null>(null);
+  const cumprir = useRef<(o: Ordem) => void>(() => {});
+  cumprir.current = (o) => {
+    if (!o.valido) {
+      if (fase !== "guia") return;
+      parar();
+      setDialogo(null);
+      setImpedido(o.motivo ?? "bloqueado");
+      return setFase("ativar");
+    }
+    if (fase === "ativar") {
+      setImpedido(null);
+      setFase("guia");
+    }
+    setEconomia(!!o.economia);
+    if (o.recado)
+      setDialogo({ titulo: "Mensagem para você", texto: o.recado, botoes: [["Entendi"]] });
+    if ((o.catalogo ?? 0) !== ler("cache.versao", 0))
+      void buscarCatalogo()
+        .then(() => setDb(Nucleo.db))
+        .catch(() => {});
+  };
+  const ligado = fase === "guia" || !!impedido;
+  useEffect(() => (ligado ? ligarPulso((o) => cumprir.current(o)) : undefined), [ligado]);
+
   /* ---------- partida ---------- */
   const pronto = useRef<Promise<void>>(undefined);
   useEffect(() => {
@@ -263,9 +311,15 @@ export default function App() {
       Motor.parar();
     };
   }, []);
-  const entrar = useCallback(() => setFase("guia"), []);
+  const entrar = useCallback(() => {
+    setImpedido(null);
+    setFase("guia");
+  }, []);
   const depoisDaAbertura = () =>
-    void pronto.current?.then(() => setFase(ativado() ? "guia" : "ativar"));
+    void pronto.current?.then(() => {
+      setImpedido(Nucleo.impedido);
+      setFase(ativado() ? "guia" : "ativar");
+    });
   useEffect(() => {
     if (fase !== "guia") return;
     const u = visiveis.find((c) => c.id === ler("ultimo", ""));
@@ -276,8 +330,8 @@ export default function App() {
   useEffect(() => {
     Motor.ajuste(pref.ajuste ?? "contain");
     Motor.filtro(pref.filtro ?? "none");
-    Motor.qualidade(pref.qualidade ?? "auto");
-  }, [pref]);
+    Motor.qualidade(economia ? "economia" : (pref.qualidade ?? "auto"));
+  }, [pref, economia]);
 
   /* ---------- avisos do motor ---------- */
   Motor.aviso = (e, i) => {
@@ -554,7 +608,19 @@ export default function App() {
                   </button>
                 </div>
               ) : (
-                <span className="dica">OK abre · Voltar sai · Números trocam de canal</span>
+                <div className="atalhos">
+                  <span className={"sinal" + (Nucleo.online ? " on" : "")}>
+                    {Nucleo.online ? "Conectado" : "Canais salvos no aparelho"}
+                  </span>
+                  {ultimo && (
+                    <button type="button" className="atalho f" onClick={() => abrir(ultimo)}>
+                      <History /> Voltar a {ultimo.nome}
+                    </button>
+                  )}
+                  <button type="button" className="atalho f" onClick={sortear}>
+                    <Shuffle /> Sortear um canal
+                  </button>
+                </div>
               )}
               <span className="credito">
                 {cfg.nome}, desenvolvido por <b>{cfg.dev}</b> em <b>{cfg.cidade}</b>
@@ -563,7 +629,7 @@ export default function App() {
           </div>
         )}
         {cheio && atual && <Reprodutor />}
-        {fase === "ativar" && <Ativacao cfg={cfg} ao={entrar} />}
+        {fase === "ativar" && <Ativacao cfg={cfg} impedido={impedido} ao={entrar} />}
         {fase === "abertura" && <Abertura cfg={cfg} ao={depoisDaAbertura} />}
         {dialogo && (
           <div id="dialogo">

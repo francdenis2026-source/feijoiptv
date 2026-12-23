@@ -11,6 +11,9 @@ export const Route = createFileRoute("/painel")({
     </Suspense>
   ),
   head: () => ({
-    meta: [{ title: "Painel do dono | IPTVFeijó" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: "Painel do administrador | IPTVFeijó" },
+      { name: "robots", content: "noindex" },
+    ],
   }),
 });
