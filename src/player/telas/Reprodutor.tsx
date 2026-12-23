@@ -24,6 +24,7 @@ import { BotaoIcone, BotaoTelaCheia, Figura, Marca, pintar } from "../pecas";
 import { ANIMACOES } from "../skins";
 import { ecoar, Resposta, Sintonia, type Sentido } from "./Sintonia";
 import { EscolhaIdioma } from "./EscolhaIdioma";
+import { Programacao } from "../Programacao";
 
 const ENCAIXES: [Encaixe, string][] = [
   ["contain", "original"],
@@ -219,6 +220,7 @@ export function Reprodutor() {
             {m.altura > 0 && <span className="selo">{m.altura}p</span>}
           </div>
         </div>
+        <Programacao canal={c} />
         {c.tipo === "filme" && <Progresso />}
         <div className="comandos" data-trava="1">
           <BotaoIcone Icone={SkipBack} texto="Anterior" ao={() => ir(-1)} />

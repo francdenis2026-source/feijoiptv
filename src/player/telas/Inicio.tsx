@@ -18,6 +18,7 @@ import { adiantar, trocar } from "../movimento";
 import { Nucleo } from "../nucleo";
 import { Cartao, Figura, Fila, Filtros, Linha, pintar, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
+import { Programacao } from "../Programacao";
 
 function descricao(c: Canal) {
   return (
@@ -41,6 +42,7 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
         </p>
         <h1>{c.nome}</h1>
         <p className="desc">{descricao(c)}</p>
+        <Programacao canal={c} />
         {idiomas && <p className="lic">{idiomas.texto}</p>}
         {(c.lic || c.geo) && (
           <p className="lic">
