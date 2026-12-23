@@ -303,8 +303,8 @@
         "cat": "abertas",
         "tipo": "site",
         "regiao": "BR",
-        "url": "https://globoplay.globo.com/ao-vivo/",
-        "desc": "A Globo só libera o sinal ao vivo no Globoplay. Abre o site oficial."
+        "url": "https://globoplay.globo.com/tv-globo/ao-vivo/6120663/",
+        "desc": "Ao vivo e grátis no Globoplay. Entre com uma Conta Globo e permita a localização."
       },
       {
         "id": "band",
@@ -333,7 +333,7 @@
         "cat": "abertas",
         "tipo": "site",
         "regiao": "BR",
-        "url": "https://www.redetv.uol.com.br/aovivo",
+        "url": "https://www.redetv.uol.com.br/ao-vivo/",
         "desc": "Abre a transmissão no site oficial."
       },
       {
