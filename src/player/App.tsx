@@ -103,21 +103,7 @@ function Relogio() {
     </time>
   );
 }
-function abrirFora(u: string, aviso: (t: string) => void) {
-  if (!/^https?:\/\//i.test(u)) return;
-  if (window.EnviraNativo) return window.EnviraNativo.abrirSite(u);
-  if (window.tizen?.ApplicationControl) {
-    const t = window.tizen;
-    t.application.launchAppControl(
-      new t.ApplicationControl("http://tizen.org/appcontrol/operation/view", u),
-      null,
-      null,
-      () => aviso("Abra no navegador da TV: " + u),
-    );
-    return;
-  }
-  window.open(u, "_blank", "noopener");
-}
+
 
 export default function App() {
   const [fase, setFase] = useState<"abertura" | "ativar" | "guia">("abertura");
@@ -145,7 +131,7 @@ export default function App() {
   useEffect(ligarOffline, []);
 
   const cfg = db.config;
-  const visiveis = useMemo(() => db.canais.filter((c) => !c.oculto), [db]);
+  const visiveis = useMemo(() => db.canais.filter((c) => !c.oculto && c.tipo !== "site"), [db]);
   const skin = skinDe(pref.skin ?? cfg.skin);
   const formato = pref.formato ?? skin.formato;
   const anima = pref.anima ?? skin.anima;
@@ -197,12 +183,7 @@ export default function App() {
     }, 30);
   };
   const abrir = (c: Canal) => {
-    if (c.tipo === "site")
-      return setDialogo({
-        titulo: c.nome,
-        texto: (c.desc || "Abre no site oficial da emissora.") + " " + c.url,
-        botoes: [["Abrir site oficial", () => abrirFora(c.url, aviso)], ["Voltar"]],
-      });
+    if (c.tipo === "site") return aviso("Este conteúdo não tem reprodução interna disponível.");
     if (atual?.id !== c.id || Motor.estado === "erro" || Motor.estado === "parado") tocar(c);
     setCheio(true);
   };
@@ -389,17 +370,7 @@ export default function App() {
     }
     if (e === "externo") {
       parar();
-      setDialogo({
-        titulo: c.nome,
-        texto: "Este canal abre no YouTube.",
-        botoes: [
-          [
-            "Abrir no YouTube",
-            () => abrirFora(c.url.replace("/embed/videoseries", "/playlist"), aviso),
-          ],
-          ["Voltar"],
-        ],
-      });
+      aviso(c.nome + " não pode ser reproduzido no player.");
     }
     if (e === "erro") {
       if (!cheio) return aviso(c.nome + " não respondeu.");
