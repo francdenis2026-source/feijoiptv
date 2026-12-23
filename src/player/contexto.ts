@@ -115,11 +115,15 @@ export function gruposDe(tela: Tela, db: Catalogo, l: Canal[]): Grupo[] {
       .sort((a, b) => +(b.id === "filmes") - +(a.id === "filmes"));
     const aoVivo = porCategoria(
       db.categorias,
-      l.filter((c) => c.tipo === "tv" && (c.cat === "infantil" || c.cat === "variedades")),
+      l.filter(
+        (c) =>
+          (c.tipo === "tv" && (c.cat === "infantil" || c.cat === "variedades" || c.cat === "series")) ||
+          (c.tipo === "site" && (c.cat === "filmes" || c.cat === "series" || c.cat === "infantil")),
+      ),
     ).map((x) => ({
       ...x,
       id: x.id + "-vivo",
-      nome: x.id === "infantil" ? "Desenhos ao vivo" : x.nome,
+      nome: x.id === "infantil" ? "Desenhos ao vivo" : x.id === "filmes" ? "Filmes ao vivo" : x.id === "series" ? "Séries ao vivo" : x.nome,
     }));
     return [...g, ...aoVivo];
   }
