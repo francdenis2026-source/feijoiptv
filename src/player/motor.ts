@@ -265,7 +265,7 @@ function abrirYoutube(c: Canal) {
   u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";
   const q = document.createElement("iframe");
   quadro = q;
-  /* "*": o endereço da TV Gazeta passa por aqui antes de chegar ao YouTube; sem isso o navegador
+  /* "*": um endereço que passe por outro site antes de chegar ao YouTube perde a permissão; sem ela o navegador
      não deixa o vídeo começar sozinho, e o botão dele fica atrás da nossa tela */
   q.allow = "autoplay *; encrypted-media *; fullscreen *";
   q.tabIndex = -1;

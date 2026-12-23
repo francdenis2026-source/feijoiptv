@@ -26,7 +26,6 @@ import {
 export const MARCAS: Record<string, [LucideIcon, string]> = {
   favoritos: [Heart, "#ff5c7a"],
   recentes: [Clock, "#9fb0c8"],
-  acre: [MapPin, "#4fd08a"],
   fremix: [Music, "#ff8a4c"],
   norte: [Trees, "#5ccf9a"],
   abertas: [Tv, "#5aa9ff"],

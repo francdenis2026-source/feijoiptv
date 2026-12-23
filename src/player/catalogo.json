@@ -11,8 +11,8 @@
     },
     "categorias": [
       {
-        "id": "acre",
-        "nome": "Acre"
+        "id": "abertas",
+        "nome": "TV aberta"
       },
       {
         "id": "fremix",
@@ -21,10 +21,6 @@
       {
         "id": "norte",
         "nome": "Amazônia e Norte"
-      },
-      {
-        "id": "abertas",
-        "nome": "TV aberta"
       },
       {
         "id": "noticias",
@@ -97,58 +93,6 @@
     ],
     "canais": [
       {
-        "id": "tv-aldeia",
-        "numero": 1,
-        "nome": "TV Aldeia",
-        "cat": "acre",
-        "tipo": "tv",
-        "regiao": "AC",
-        "url": "https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8",
-        "logo": "https://i.imgur.com/rsfnv4Z.png",
-        "desc": "Emissora de Rio Branco, ao vivo.",
-        "cor": "#1d2436"
-      },
-      {
-        "id": "tv-gazeta",
-        "numero": 522,
-        "nome": "TV Gazeta (Record)",
-        "cat": "acre",
-        "tipo": "youtube",
-        "regiao": "AC",
-        "url": "/aovivo/tv-gazeta",
-        "logo": "https://yt3.googleusercontent.com/UR9ic3RudL6VsNSkTlWej1XAcICrZEn-fwkDH_qhA_0fSNERdnA8KoF0T53MKvDPZLW4OVCR5x8=s900-c-k-c0x00ffffff-no-rj",
-        "desc": "Afiliada da Record em Rio Branco. A transmissão ao vivo ou a mais recente da emissora.",
-        "cor": "#fefefe",
-        "tom": "#232634",
-        "cheia": true
-      },
-      {
-        "id": "gazeta-alerta",
-        "numero": 2,
-        "nome": "Gazeta Alerta",
-        "cat": "acre",
-        "tipo": "youtube",
-        "regiao": "AC",
-        "url": "/aovivo/gazeta-alerta",
-        "logo": "https://yt3.googleusercontent.com/UR9ic3RudL6VsNSkTlWej1XAcICrZEn-fwkDH_qhA_0fSNERdnA8KoF0T53MKvDPZLW4OVCR5x8=s900-c-k-c0x00ffffff-no-rj",
-        "desc": "TV Gazeta, Rio Branco. Ao vivo de segunda a sexta, às 11h45 do Acre. Fora do horário, a última edição.",
-        "cor": "#fefefe",
-        "tom": "#232634",
-        "cheia": true
-      },
-      {
-        "id": "fremix-producoes",
-        "numero": 3,
-        "nome": "Fremix Produções",
-        "cat": "acre",
-        "tipo": "youtube",
-        "regiao": "AC",
-        "url": "https://www.youtube.com/embed/videoseries?list=UULFzsPCs-KB_BTutM05FfkyVg&loop=1",
-        "logo": "https://yt3.googleusercontent.com/U1-ui7ANY4yNhxG6_NgpBAyUInyzCFVvp0xDOBb940YW_UJdFjmVEcuxgmQV2xE8JRN2grhMpH4=s900-c-k-c0x00ffffff-no-rj",
-        "desc": "Todos os clipes da produtora de Franc D'nis, um atrás do outro.",
-        "cor": "#17313f"
-      },
-      {
         "id": "amazon-sat",
         "numero": 4,
         "nome": "Amazon Sat",
@@ -218,7 +162,10 @@
         "tipo": "tv",
         "regiao": "BR",
         "url": "https://tvbrasil-stream.ebc.com.br/index.m3u8",
-        "altura": 720
+        "altura": 720,
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png",
+        "cor": "#0b3d2e",
+        "tom": "#0d4a37"
       },
       {
         "id": "sbt-interior",
@@ -6229,6 +6176,20 @@
         "legendas": ["es", "en", "ca"],
         "cor": "#241019",
         "tom": "#4a1430"
+      },
+      {
+        "id": "kuriakos-cine",
+        "numero": 525,
+        "nome": "Kuriakos Cine",
+        "cat": "religiosos",
+        "tipo": "tv",
+        "regiao": "PT",
+        "url": "https://w2.manasat.com/kcine/smil:kcine.smil/playlist.m3u8",
+        "logo": "https://i.imgur.com/CZViCwB.jpg",
+        "altura": 1080,
+        "desc": "Filmes cristãos em português.",
+        "cor": "#eef0f4",
+        "tom": "#3a1d5c"
       }
     ]
   },

@@ -901,7 +901,7 @@ export default function Painel() {
           </div>
           <textarea
             aria-label="Conteúdo da lista"
-            placeholder={'#EXTM3U\n#EXTINF:-1 group-title="Acre",Nome do canal\nhttps://…'}
+            placeholder={'#EXTM3U\n#EXTINF:-1 group-title="Notícias",Nome do canal\nhttps://…'}
             value={m3u}
             onChange={(e) => setM3u(e.target.value)}
           />
