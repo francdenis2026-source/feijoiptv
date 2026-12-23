@@ -5713,6 +5713,53 @@
         "url": "https://www.youtube.com/embed/PPXQcNOlmMU?list=UULFzsPCs-KB_BTutM05FfkyVg",
         "logo": "https://i.ytimg.com/vi/PPXQcNOlmMU/mqdefault.jpg",
         "desc": "Entrevista da Fremix Produções. Quando acaba, toca o próximo."
+      },
+      {
+        "id": "bem-mais-tv",
+        "numero": 518,
+        "nome": "Bem Mais TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8",
+        "desc": "Cultura e educação.",
+        "logo": "https://bemmaistv.com.br/wp-content/uploads/2025/08/0LASAmOtt4-150x150.jpg",
+        "altura": 1080
+      },
+      {
+        "id": "istv",
+        "numero": 519,
+        "nome": "ISTV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.srvstm.com/sistema7933/sistema7933/playlist.m3u8",
+        "desc": "Música, entrevistas e variedades. Pode sair do ar em alguns horários.",
+        "logo": "https://i.imgur.com/RUKVrOH.png"
+      },
+      {
+        "id": "ntv-nossa-tv",
+        "numero": 520,
+        "nome": "NTV, Nossa TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn.livespanel.com/nossatv/nossatv/playlist.m3u8",
+        "desc": "Programação variada.",
+        "logo": "https://i.imgur.com/n79nkVC.png",
+        "altura": 720
+      },
+      {
+        "id": "kpoptv-play",
+        "numero": 521,
+        "nome": "KpopTV Play",
+        "cat": "musica",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://live.kpoptv.top/cdn/index.m3u8",
+        "desc": "Clipes de K-pop, canal brasileiro.",
+        "logo": "https://i.imgur.com/Tf0vweF.png",
+        "altura": 720
       }
     ]
   },
