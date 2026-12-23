@@ -38,7 +38,7 @@ import {
   type Ordem,
 } from "./nucleo";
 import { ligarPulso } from "./pulso";
-import { Animacao, BotaoTelaCheia, Filtros, Marca, Tocando } from "./pecas";
+import { Animacao, BotaoTelaCheia, Filtros, IrAoPainel, Marca, Tocando } from "./pecas";
 import { skinDe } from "./skins";
 import { ligarOffline } from "./offline";
 import { Abertura } from "./telas/Abertura";
@@ -580,6 +580,7 @@ export default function App() {
                 }}
               />
               <Relogio />
+              <IrAoPainel />
               <BotaoTelaCheia />
             </header>
             <main className={atual ? "" : rumo} key={tela + (tela === "inicio" ? formato : "")}>

@@ -4031,3 +4031,45 @@ main.volta {
     margin-right: 0.4rem;
   }
 }
+
+.canto {
+  display: flex;
+}
+/* discreto até receber o foco ou o mouse */
+.icone.discreto {
+  margin-right: 0.6rem;
+  opacity: 0.5;
+  background: none;
+  border-color: transparent;
+  transition: opacity 0.2s;
+}
+.icone.discreto:hover,
+.icone.discreto:focus {
+  opacity: 1;
+}
+
+/* celular baixo: o destaque encolhe para os cartões caberem inteiros */
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 780px) {
+  .atalhos {
+    display: none;
+  }
+  .destaque:not(.filmes) .heroi .midia {
+    aspect-ratio: auto;
+    height: calc(100vh - 570px);
+    min-height: 0;
+    max-height: 13rem;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 640px) {
+  .rodape .credito,
+  .heroi .desc {
+    display: none;
+  }
+  .rodape:not(:has(.mini)) {
+    min-height: 0;
+    padding: 0;
+  }
+  .destaque:not(.filmes) .heroi .midia {
+    display: none;
+  }
+}

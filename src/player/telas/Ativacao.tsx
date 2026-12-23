@@ -1,8 +1,8 @@
-import { ArrowRight, Check, Delete, LoaderCircle, Pencil, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Delete, LoaderCircle, Pencil } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { focar } from "../foco";
 import { ativar, gravar, quemUsa, type Motivo } from "../nucleo";
-import { BotaoTelaCheia, Marca } from "../pecas";
+import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
 import { foto } from "../skins";
 import type { Config } from "../tipos";
 
@@ -80,6 +80,7 @@ export function Ativacao({
   return (
     <div id="ativar" style={{ backgroundImage: `url(${foto("ativar")})` }}>
       <div className="canto">
+        <IrAoPainel grande />
         <BotaoTelaCheia grande />
       </div>
       <div className="texto">
@@ -100,9 +101,6 @@ export function Ativacao({
             <Pencil /> Sou {nome}
           </button>
         )}
-        <a className="so-adm f" href="/painel">
-          <ShieldCheck /> Entrar como administrador
-        </a>
       </div>
       {passo === "nome" ? (
         <form className="teclado quem" onSubmit={seguir}>

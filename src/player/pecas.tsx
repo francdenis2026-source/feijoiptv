@@ -7,6 +7,7 @@ import {
   Minimize,
   Play,
   type LucideIcon,
+  ShieldCheck,
 } from "lucide-react";
 import {
   useEffect,
@@ -79,6 +80,17 @@ export function BotaoTelaCheia({ grande = false }: { grande?: boolean }) {
     </button>
   );
 }
+/** Entrada discreta do administrador. */
+export const IrAoPainel = ({ grande = false }: { grande?: boolean }) => (
+  <a
+    className={"icone f discreto" + (grande ? " grande" : "")}
+    href="/painel"
+    aria-label="Painel do administrador"
+    title="Painel do administrador"
+  >
+    <ShieldCheck />
+  </a>
+);
 export function BotaoIcone({
   Icone,
   texto,
