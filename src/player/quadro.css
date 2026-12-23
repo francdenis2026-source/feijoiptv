@@ -1,0 +1,831 @@
+/* Moldura do guia: barra de cima, coluna de categorias, destaque curto e grade de canais.
+   Cada canal traz as próprias cores (--cor atrás do logotipo, --tom no destaque). */
+
+/* ---------- barra de cima ---------- */
+.topo {
+  height: 3.4rem;
+}
+.abas .filtro {
+  padding: 0.6rem 1rem;
+  font-size: 1.2rem;
+}
+.abas .marcador {
+  border-radius: 0.6rem;
+  background: var(--sup2);
+}
+.topo .relogio {
+  margin: 0 0 0 0.9rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.topo .icone {
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-left: 0.3rem;
+  border-color: transparent;
+  background: none;
+  color: var(--txt2);
+}
+.topo .icone.discreto {
+  margin-right: 0;
+}
+.topo .icone:hover {
+  color: var(--txt);
+  background: var(--sup2);
+}
+.topo .icone:focus-visible {
+  color: var(--acTxt);
+  background: var(--ac);
+}
+.mini {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 19rem;
+  margin: 0 0.6rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.9rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--sup2);
+}
+.mini .eq {
+  flex: none;
+}
+.mini b {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0.5rem 0 0.7rem;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.topo .mini .icone {
+  width: 2.3rem;
+  height: 2.3rem;
+  margin: 0;
+  background: none;
+  color: var(--txt);
+}
+
+/* ---------- coluna de categorias ---------- */
+.quadro {
+  display: flex;
+  height: 100%;
+}
+.lateral {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 18.5rem;
+  margin-right: 2rem;
+}
+.categorias {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 1.6rem;
+  overflow: hidden auto;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2.4rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 2.4rem), transparent);
+}
+.categorias .filtro {
+  width: 100%;
+  padding: 0.47rem 0.9rem;
+  border-radius: 0.6rem;
+  font-size: 1.15rem;
+  text-align: left;
+}
+.categorias .filtro > span:not(.onda) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.categorias small {
+  margin-left: 0.8rem;
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.categorias .marcador {
+  border-radius: 0.6rem;
+  background: var(--sup2);
+}
+.categorias .marcador::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24%;
+  width: 0.22rem;
+  height: 52%;
+  border-radius: 0.2rem;
+  background: var(--ac);
+}
+.credito {
+  flex: none;
+  margin-top: 0.7rem;
+  padding: 0.7rem 0.9rem 0;
+  border-top: 1px solid var(--fio);
+  font-size: 1rem;
+  color: var(--txt2);
+}
+.credito b {
+  font-weight: 600;
+  color: var(--txt);
+}
+.credito span {
+  display: block;
+}
+.miolo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.corrida {
+  flex: 1;
+  min-height: 0;
+  margin: 1rem -0.6rem 0;
+  padding: 0 0.6rem;
+  overflow: hidden auto;
+}
+.so-grade .corrida {
+  margin-top: 0;
+}
+.titulo {
+  margin: 0.2rem 0 0.1rem;
+  font-size: 1.7rem !important;
+}
+.titulo small {
+  margin-left: 0.5rem;
+  font:
+    400 1.05rem Figtree,
+    sans-serif;
+  letter-spacing: 0;
+  color: var(--txt2);
+}
+.so-grade .lateral .previa {
+  flex: none;
+  height: 10.4rem;
+  margin-top: 0.8rem;
+}
+
+/* ---------- destaque ---------- */
+.heroi {
+  position: relative;
+  display: flex;
+  flex: none;
+  height: 15.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  --txt: #fff;
+  --txt2: rgba(255, 255, 255, 0.78);
+}
+.heroi .texto {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding: 0 2.2rem;
+  color: #fff;
+  background: var(--tom);
+  transition: background-color 0.45s;
+}
+.heroi .ficha {
+  width: 100%;
+}
+.heroi .cat {
+  font-size: 1.1rem;
+  color: var(--txt2);
+}
+.heroi .ficha h1 {
+  margin: 0.45rem 0 0.3rem;
+  font-size: 2.7rem;
+  -webkit-line-clamp: 1;
+}
+.heroi .desc {
+  max-width: 42rem;
+  font-size: 1.15rem;
+  -webkit-line-clamp: 2;
+}
+.heroi .lic {
+  overflow: hidden;
+  margin-top: 0.15rem;
+  font-size: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.heroi .botoes {
+  margin-top: 1rem;
+}
+.heroi .bt {
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.7rem;
+}
+.heroi .bt:not(.pri) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.heroi .previa,
+.marca-canal {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+.marca-canal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--cor);
+  animation: some 0.5s;
+}
+.marca-canal .logo {
+  max-width: 62%;
+  max-height: 58%;
+  object-fit: contain;
+}
+.marca-canal .cheia {
+  max-width: 88%;
+  max-height: 88%;
+}
+.marca-canal .poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.marca-canal .borrao {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(1.6rem) brightness(0.55);
+  transform: scale(1.2);
+}
+.marca-canal .borrao + .poster {
+  width: auto;
+  object-fit: contain;
+}
+.marca-canal .letreiro {
+  padding: 0 2rem;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.passos {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1rem;
+  display: flex;
+}
+.passos button {
+  width: 1.1rem;
+  margin-left: 0.3rem;
+  padding: 0.5rem 0;
+  transition: width 0.3s;
+}
+.passos .on {
+  width: 2.4rem;
+}
+.passos button::before,
+.passos i {
+  display: block;
+  height: 0.22rem;
+  border-radius: 0.2rem;
+}
+.passos button::before {
+  content: "";
+  margin-bottom: -0.22rem;
+  background: #fff;
+  opacity: 0.28;
+}
+.passos i {
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.passos .on i {
+  animation: enche-passo linear forwards;
+}
+.heroi:hover .passos .on i {
+  animation-play-state: paused;
+}
+
+/* ---------- grade e cartões ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.6rem, 1fr));
+  align-content: start;
+  gap: 1.2rem 1.1rem;
+  padding: 0.6rem 0 1.5rem;
+}
+.v-busca .grade {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -0.6rem;
+  padding: 0.6rem 0.6rem 1.4rem;
+  overflow: hidden auto;
+}
+.grade.cartazes {
+  grid-template-columns: repeat(auto-fill, minmax(9.4rem, 1fr));
+}
+.v-busca .grade {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+  animation: surge 0.35s calc(var(--i) * 18ms) ease-out backwards;
+}
+@keyframes surge {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+.capa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.55rem;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: var(--cor);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.22s;
+}
+/* um fio claro separa do fundo os logotipos escuros */
+.capa::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+.cartazes .capa {
+  aspect-ratio: 3 / 4;
+}
+.capa .logo {
+  max-width: 68%;
+  max-height: 56%;
+  object-fit: contain;
+}
+.capa .cheia {
+  max-width: 86%;
+  max-height: 86%;
+}
+.capa .poster,
+.placa .poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.letreiro {
+  font:
+    700 2.1rem/1 Brico,
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.92);
+}
+.cartao.filme .letreiro {
+  padding: 1rem;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  text-align: center;
+}
+.cartao .nome,
+.cartao .sub {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cartao .nome {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.cartao .sub {
+  font-size: 1rem;
+  color: var(--txt2);
+}
+.cartao .coracao {
+  position: absolute;
+  z-index: 1;
+  right: 0.6rem;
+  top: 0.6rem;
+  fill: currentColor;
+  color: var(--ac2);
+  filter: drop-shadow(0 0 0.2rem rgba(0, 0, 0, 0.6));
+}
+.vidro {
+  position: absolute;
+  z-index: 1;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  color: var(--acTxt);
+  background: var(--ac);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: 0.2s;
+}
+.vidro svg {
+  fill: currentColor;
+}
+.vidro .eq {
+  color: inherit;
+}
+.cartao:focus-visible .vidro,
+.cartao:hover .vidro,
+.cartao.tocando .vidro {
+  opacity: 1;
+  transform: none;
+}
+.cartao:focus-visible .capa {
+  transform: scale(1.04);
+  box-shadow: 0 0 0 0.22rem var(--ac);
+}
+.cartao.tocando .capa {
+  box-shadow: 0 0 0 0.16rem var(--ac);
+}
+.cartao:active .capa {
+  transform: scale(0.97);
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .cartao:hover .capa {
+    transform: scale(1.04);
+    box-shadow:
+      0 0 0 0.16rem var(--ac),
+      0 0.8rem 1.6rem rgba(0, 0, 0, 0.35);
+  }
+}
+.fila .cartao {
+  flex: none;
+  width: 12.6rem;
+  margin-right: 1.1rem;
+}
+.seta {
+  height: 7.1rem;
+}
+
+/* ---------- placa: o logotipo em tamanho de lista ---------- */
+.placa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 2.6rem;
+  margin-right: 1.1rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--cor);
+}
+.placa .logo,
+.lc-logo img {
+  max-width: 78%;
+  max-height: 72%;
+  object-fit: contain;
+}
+.placa .cheia {
+  max-width: 100%;
+  max-height: 100%;
+}
+.placa .letreiro {
+  font-size: 1.05rem;
+}
+#tv .linha .num {
+  width: 3.4rem;
+  font:
+    400 1.1rem Figtree,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--txt2);
+}
+.linha .nome {
+  font-size: 1.2rem;
+}
+.lc-logo {
+  padding: 0;
+  overflow: hidden;
+  background: var(--cor);
+}
+.lc-logo.letra {
+  background: var(--tom);
+}
+
+/* ---------- botões: planos, sem relevo ---------- */
+.bt,
+.bt.pri {
+  box-shadow: none;
+}
+.bt.pri::after {
+  animation: none;
+}
+
+/* ---------- controles do player ---------- */
+#osd .barra {
+  padding-top: 7rem;
+}
+.canal-osd {
+  align-items: center;
+}
+.canal-osd .placa {
+  width: 7.2rem;
+  height: 4.3rem;
+  margin-right: 1.4rem;
+  border-radius: 0.8rem;
+}
+.canal-osd .placa .letreiro {
+  font-size: 1.7rem;
+}
+.quem-toca {
+  min-width: 0;
+}
+.canal-osd h1 {
+  font-size: 2.3rem;
+}
+.canal-osd p {
+  overflow: hidden;
+  font-size: 1.15rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.selos {
+  flex: none;
+  padding-left: 1rem;
+}
+.comandos .tocar {
+  animation: none;
+}
+
+/* ---------- miniatura do formato, em Aparência ---------- */
+.miniatura .m-fileiras {
+  flex-direction: row;
+}
+.mm {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.mm .mh {
+  margin-bottom: 0.9rem;
+}
+.mm .mb {
+  margin-top: 0.9rem;
+}
+
+/* ---------- celular em pé e tablet ---------- */
+@media (max-width: 900px) and (orientation: portrait) {
+  #app {
+    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+  #app.com-mini {
+    padding-bottom: calc(8.6rem + env(safe-area-inset-bottom));
+  }
+  .abas .filtro {
+    padding: 0;
+    font-size: 0.86rem;
+  }
+  .topo .relogio,
+  .topo .sorte {
+    display: none;
+  }
+  .mini {
+    position: fixed;
+    z-index: 3;
+    left: 0.7rem;
+    right: 0.7rem;
+    bottom: calc(5rem + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    height: 3.4rem;
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .topo .mini .icone {
+    width: 3rem;
+    height: 3rem;
+  }
+  .quadro {
+    flex-direction: column;
+  }
+  .miolo {
+    display: contents;
+  }
+  .heroi {
+    order: -1;
+    height: 9.6rem;
+  }
+  .heroi:has(.previa) {
+    flex-direction: column-reverse;
+    height: auto;
+  }
+  .heroi:has(.previa) .texto {
+    flex: none;
+    padding: 0.7rem 1rem;
+  }
+  .heroi:has(.previa) :is(.botoes, .desc, .lic, .cat) {
+    display: none;
+  }
+  .heroi .previa {
+    width: 100%;
+    height: auto;
+  }
+  .heroi .texto {
+    padding: 0 0.9rem 0 1.1rem;
+  }
+  .heroi .cat {
+    overflow: hidden;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .heroi .ficha h1 {
+    margin: 0.3rem 0 0;
+    font-size: 1.6rem;
+    line-height: 1.12;
+    -webkit-line-clamp: 2;
+  }
+  .heroi .desc,
+  .heroi .lic,
+  .passos {
+    display: none;
+  }
+  .heroi .botoes {
+    margin-top: 0.7rem;
+  }
+  .heroi .bt {
+    margin-right: 0.4rem;
+    padding: 0.55rem 0.9rem;
+  }
+  /* o coração basta no telefone */
+  .heroi .bt:has(.lucide-heart) {
+    width: 2.7rem;
+    padding: 0;
+    font-size: 0;
+  }
+  .heroi .bt .lucide-heart {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .marca-canal {
+    width: 44%;
+    aspect-ratio: auto;
+  }
+  .marca-canal .letreiro {
+    padding: 0 0.8rem;
+    font-size: 1.4rem;
+  }
+  .lateral {
+    width: auto;
+    margin: 0.8rem 0 0;
+  }
+  .so-grade .lateral {
+    flex-direction: column-reverse;
+    margin-top: 0;
+  }
+  .so-grade .lateral .previa {
+    height: auto;
+    margin: 0 0 0.7rem;
+    aspect-ratio: 16 / 9;
+  }
+  .categorias {
+    display: flex;
+    flex: none;
+    overflow: auto hidden;
+  }
+  .categorias .filtro {
+    width: auto;
+    padding: 0.5rem 0.9rem;
+  }
+  .categorias small {
+    margin-left: 0.45rem;
+    font-size: 0.9rem;
+  }
+  .categorias {
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .categorias .marcador::before,
+  .credito,
+  .corrida > :first-child .titulo {
+    display: none;
+  }
+  .corrida {
+    margin-top: 0.3rem;
+  }
+  .mh span {
+    padding: 0.8rem;
+  }
+  .miniatura b {
+    font-size: 1.2rem;
+  }
+  .mm .mb {
+    height: 1.1rem;
+    margin-top: 0.4rem;
+  }
+  .grade,
+  .v-busca .grade,
+  .fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .grade.cartazes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #tv .linha .num {
+    display: none;
+  }
+  .fila .cartao {
+    width: auto;
+    margin: 0;
+  }
+  .canal-osd {
+    flex-wrap: nowrap;
+  }
+  .canal-osd .placa {
+    width: 5.4rem;
+    height: 3.3rem;
+    margin-right: 0.9rem;
+  }
+  .canal-osd h1 {
+    overflow: hidden;
+    font-size: 1.5rem;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .selos {
+    flex-direction: column;
+    align-items: flex-end;
+    width: auto;
+    margin: 0 0 0 auto;
+    gap: 0.3rem;
+  }
+  .selos .vivo {
+    margin: 0;
+  }
+}
+@media (min-width: 560px) and (max-width: 900px) and (orientation: portrait) {
+  .grade,
+  .v-busca .grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- celular deitado ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topo .sorte {
+    display: none;
+  }
+  .lateral {
+    width: 16rem;
+    margin-right: 1.4rem;
+  }
+  .credito,
+  .heroi .desc,
+  .heroi .lic {
+    display: none;
+  }
+  .heroi {
+    height: 11rem;
+  }
+  .heroi .ficha h1 {
+    font-size: 2.1rem;
+  }
+  .corrida {
+    margin-top: 0.7rem;
+  }
+  .corrida > :first-child .titulo {
+    display: none;
+  }
+}
+
+/* etiqueta da hospedagem: o fim da grade rola para fora dela */
+body:has(#lovable-badge) :is(.corrida, .v-busca .grade) {
+  padding-bottom: 4rem;
+}

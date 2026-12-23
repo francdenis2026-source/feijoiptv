@@ -174,7 +174,7 @@ export function Filtros<T extends string>({
   rotulo,
   classe = "filtros",
 }: {
-  itens: { id: T; nome: string; Icone?: LucideIcon }[];
+  itens: { id: T; nome: string; Icone?: LucideIcon; conta?: number }[];
   sel: T;
   ao: (id: T) => void;
   rotulo: string;
@@ -221,29 +221,45 @@ export function Filtros<T extends string>({
         >
           {o.Icone && <o.Icone />}
           <span>{o.nome}</span>
+          {o.conta != null && <small>{o.conta}</small>}
         </button>
       ))}
     </div>
   );
 }
 
-/** Logotipo ou capa; sem imagem, um letreiro com o nome do canal. */
-function Figura({ c }: { c: Canal }) {
+const TONS = ["#1d2436", "#12302f", "#331a33", "#1a2550", "#17303f"];
+/** Cores da emissora: `--cor` atrás do logotipo e `--tom` no destaque. */
+export const pintar = (c: Canal) => {
+  const tom = c.tom ?? c.cor ?? TONS[c.numero % TONS.length]!;
+  const cor = c.cor ?? (c.logo ? (c.escuro ? "#23283a" : "#eef0f4") : tom);
+  return { "--cor": cor, "--tom": tom } as CSSProperties;
+};
+const COMUNS = /^(tv|rádio|radio|web|fm|am|canal|rede|hd|d[aeo]s?|e)$/i;
+/** "Boas Novas FM" vira "BN"; "P8 Rio Branco" vira "P8". */
+const sigla = (nome: string) => {
+  const p = nome.replace(/[^\p{L}\d\s]/gu, "").split(/\s+/);
+  const w = p.filter((x) => x && !COMUNS.test(x));
+  if (!w.length) return p[0] ?? "";
+  if (w[0]!.length <= 3 || (w.length === 1 && w[0]!.length <= 7)) return w[0]!;
+  return w
+    .slice(0, 2)
+    .map((x) => x[0]!.toUpperCase())
+    .join("");
+};
+
+/** Logotipo ou capa; sem imagem, as iniciais do canal (ou o título, se for filme). */
+export function Figura({ c, nome = false }: { c: Canal; nome?: boolean }) {
   const [falhou, setFalhou] = useState(false);
   if (!c.logo || falhou)
-    return (
-      <span className={"letreiro t" + (c.numero % 5)}>
-        <b>{c.nome}</b>
-        <small>{c.numero || ""}</small>
-      </span>
-    );
+    return <span className="letreiro">{nome || c.tipo === "filme" ? c.nome : sigla(c.nome)}</span>;
   return (
     <img
       src={c.logo}
       alt=""
       loading="lazy"
       referrerPolicy="no-referrer"
-      className={c.tipo === "filme" || ehClipe(c) ? "poster" : "logo"}
+      className={c.tipo === "filme" || ehClipe(c) ? "poster" : "logo" + (c.cheia ? " cheia" : "")}
       onError={() => setFalhou(true)}
     />
   );
@@ -296,12 +312,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
       onClick={() => (ao ?? tv.abrir)(c)}
       {...eventos}
     >
-      <span
-        className={
-          "capa" +
-          (c.logo && c.tipo !== "filme" && !ehClipe(c) ? (c.escuro ? " escura" : " clara") : "")
-        }
-      >
+      <span className="capa" style={pintar(c)}>
         <Figura c={c} />
         {favorito && <Heart className="coracao" aria-label="Favorito" />}
         <span className="vidro">
@@ -336,6 +347,9 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
             <Play />
           </>
         )}
+      </span>
+      <span className="placa" style={pintar(c)} aria-hidden="true">
+        <Figura c={c} />
       </span>
       <span className="nome">{c.nome}</span>
       {favorito && <Heart className="coracao" aria-label="Favorito" />}

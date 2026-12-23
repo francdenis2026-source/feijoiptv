@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { semAcento, subtitulo, useTv } from "../contexto";
 import { focar } from "../foco";
 import { useMotor } from "../motor";
-import { SeloIdioma, Tocando } from "../pecas";
+import { pintar, SeloIdioma, Tocando } from "../pecas";
 import type { Canal } from "../tipos";
 
 type Sinal = "vendo" | "sim" | "nao";
@@ -61,7 +61,7 @@ const TEXTO: Record<Sinal, string> = { vendo: "Conferindo", sim: "No ar", nao: "
 function Logo({ c }: { c: Canal }) {
   const [ruim, setRuim] = useState(false);
   return (
-    <span className={"lc-logo" + (c.escuro ? " escura" : "") + (c.logo && !ruim ? "" : " letra")}>
+    <span className={"lc-logo" + (c.logo && !ruim ? "" : " letra")} style={pintar(c)}>
       {c.logo && !ruim ? (
         <img
           src={c.logo}

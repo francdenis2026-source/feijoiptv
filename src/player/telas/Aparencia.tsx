@@ -90,15 +90,24 @@ function Miniatura({
         <div className={"m-" + formato}>
           {formato === "fileiras" && (
             <>
-              <div className="mh">
-                <span>
-                  <b>{s.nome}</b>
-                  <i className="ml" />
-                  <i className="mb" />
-                </span>
-                {visor}
+              <div className="ms">
+                <i className="on" />
+                <i />
+                <i />
+                <i />
+                <i />
+                <i />
               </div>
-              <div className="mf">{cartoes(6)}</div>
+              <div className="mm">
+                <div className="mh">
+                  <span>
+                    <b>{s.nome}</b>
+                    <i className="mb" />
+                  </span>
+                  {visor}
+                </div>
+                <div className="mg">{cartoes(8)}</div>
+              </div>
             </>
           )}
           {formato === "grade" && (

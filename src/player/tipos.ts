@@ -10,6 +10,12 @@ export interface Canal {
   logo?: string;
   /** Logotipo claro: pede cartão escuro. */
   escuro?: boolean;
+  /** Fundo que combina com o logotipo. */
+  cor?: string;
+  /** Tom escuro da marca, para o destaque. Sem ele, vale `cor`. */
+  tom?: string;
+  /** O logotipo já vem com esse fundo: pode ocupar o cartão todo. */
+  cheia?: boolean;
   desc?: string;
   lic?: string;
   geo?: boolean;

@@ -20,7 +20,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { subtitulo, tempo, useTv } from "../contexto";
 import { focar } from "../foco";
 import { Motor, useMotor, type Encaixe } from "../motor";
-import { BotaoIcone, BotaoTelaCheia, Marca } from "../pecas";
+import { BotaoIcone, BotaoTelaCheia, Figura, Marca, pintar } from "../pecas";
 import { ANIMACOES } from "../skins";
 import { EscolhaIdioma } from "./EscolhaIdioma";
 
@@ -173,11 +173,18 @@ export function Reprodutor() {
       )}
       <div className="barra">
         <div className="entra canal-osd" key={c.id}>
-          <span className="num">{c.numero || ""}</span>
-          <div>
+          <span className="placa" style={pintar(c)} aria-hidden="true">
+            <Figura c={c} />
+          </span>
+          <div className="quem-toca">
             <h1>{c.nome}</h1>
             <p>
-              {[tv.db.categorias.find((x) => x.id === c.cat)?.nome, subtitulo(c), c.lic]
+              {[
+                c.numero ? "Canal " + c.numero : "",
+                tv.db.categorias.find((x) => x.id === c.cat)?.nome,
+                subtitulo(c),
+                c.lic,
+              ]
                 .filter(Boolean)
                 .join(" · ")}
             </p>

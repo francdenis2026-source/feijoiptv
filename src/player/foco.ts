@@ -63,7 +63,12 @@ export function mover(d: Direcao) {
       }
     });
   if (tr && (h || lista)) varre(tr);
-  if (!melhor) varre(c);
+  /* coluna de categorias e grade: para os lados troca de uma para a outra; para cima, sai pelas abas */
+  const regiao = a.closest<HTMLElement>(".lateral, .miolo");
+  if (regiao) {
+    if (!melhor) varre(regiao);
+    if (!melhor) varre((h ? regiao.parentElement : $(".topo", c)) ?? c);
+  } else if (!melhor) varre(c);
   const alvo = melhor as HTMLElement | null;
   if (!alvo) return;
   /* ao entrar num grupo de abas ou filtros, cai no que está aberto */

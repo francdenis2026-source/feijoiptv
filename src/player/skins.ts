@@ -55,8 +55,8 @@ export const skinDe = (id: string | undefined) => SKINS.find((s) => s.id === id)
 
 export type Opcao<T extends string = string> = [id: T, nome: string, desc: string];
 export const FORMATOS: Opcao<Formato>[] = [
-  ["fileiras", "Destaque", "Canal em destaque e fileira por categoria"],
-  ["grade", "Grade", "Categorias ao lado, cartões grandes"],
+  ["fileiras", "Destaque", "Canal em destaque, com categorias ao lado"],
+  ["grade", "Grade", "Só os canais, com o vídeo no canto"],
   ["guia", "Guia", "Lista numerada e vídeo ao lado"],
   ["televisor", "Televisor", "Um aparelho de TV com seletor"],
 ];

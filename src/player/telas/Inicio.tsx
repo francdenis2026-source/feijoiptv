@@ -1,8 +1,18 @@
 import { ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { ehClipe, gruposDe, subtitulo, tempo, useTv, type Grupo, type Tela } from "../contexto";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  ehClipe,
+  gruposDe,
+  subtitulo,
+  tempo,
+  useTv,
+  type Grupo,
+  type Tela,
+  type Tv,
+} from "../contexto";
 import { sobreIdiomas } from "../idiomas";
-import { Cartao, Fila, Filtros, Foto, Linha, Previa, Vazio } from "../pecas";
+import { Nucleo } from "../nucleo";
+import { Cartao, Figura, Fila, Filtros, Linha, pintar, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 
 function descricao(c: Canal) {
@@ -102,95 +112,137 @@ function useVez(g: Grupo | undefined) {
 }
 const PASSO = 6000;
 
-/** Destaque grande no topo e uma categoria por vez embaixo. Serve para TV e para filmes. */
-function Destaque({ tela }: { tela: Tela }) {
+/** Coluna com todas as categorias à vista. No telefone vira uma faixa. */
+function Lateral({
+  tela,
+  gs,
+  sel,
+  resto,
+}: {
+  tela: Tela;
+  gs: Grupo[];
+  sel: string;
+  resto?: ReactNode;
+}) {
   const tv = useTv();
-  const gs = gruposDe(tela, tv.db, tv.visiveis);
-  const g = gs.find((x) => x.id === tv.cats[tela]) ?? gs[0];
-  const vez = useVez(g);
-  if (!g) return <SemCanais />;
-  const c =
-    (vez.mudou && vez.lista[vez.i]) || g.itens.find((x) => x.id === tv.foco?.id) || g.itens[0]!;
-  const filme = c.tipo === "filme";
   return (
-    <div className={"destaque " + tela}>
-      <section className="heroi" ref={vez.heroi}>
-        <div className="texto">
-          {filme && c.logo && (
-            <>
-              <img
-                className="borrao"
-                key={"b" + c.id}
-                src={c.logo}
-                alt=""
-                referrerPolicy="no-referrer"
-              />
-              <img className="cartaz" key={c.id} src={c.logo} alt="" referrerPolicy="no-referrer" />
-            </>
-          )}
-          <Ficha c={c} />
-        </div>
-        <div className="midia">
-          {tv.atual ? (
-            <Previa vazio="" />
-          ) : (
-            <>
-              <Foto
-                nome={tela === "filmes" ? "filmes" : tv.skin.id}
-                /* nem todo clipe tem a capa grande */
-                cena={
-                  ehClipe(c)
-                    ? c.logo?.replace("mqdefault", c.altura ? "hq720" : "mqdefault")
-                    : undefined
-                }
-              />
-              {c.logo && !filme && !ehClipe(c) && (
-                <img
-                  className={"selo-canal" + (c.escuro ? " escura" : "")}
-                  key={c.id}
-                  src={c.logo}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  onError={(e) => (e.currentTarget.hidden = true)}
-                />
-              )}
-              {!c.logo && !filme && (
-                <span className={"selo-canal nome-canal letreiro t" + (c.numero % 5)} key={c.id}>
-                  <b>{c.nome}</b>
-                </span>
-              )}
-            </>
-          )}
-        </div>
-        {vez.anda && (
-          <div className="passos" aria-hidden="true">
-            {vez.lista.map((x, k) => (
-              <button
-                type="button"
-                key={x.id + (k === vez.i)}
-                tabIndex={-1}
-                className={k === vez.i ? "on" : ""}
-                onClick={() => vez.ir(k)}
-              >
-                <i style={{ animationDuration: PASSO + "ms" }} />
-              </button>
-            ))}
-          </div>
-        )}
-      </section>
+    <aside className="lateral">
       <Filtros
         rotulo="Categorias"
-        itens={gs}
-        sel={g.id}
+        classe="categorias"
+        itens={gs.map((x) => ({ id: x.id, nome: x.nome, conta: x.itens.length }))}
+        sel={sel}
         ao={(id) => {
           tv.setCat(tela, id);
           const p = gs.find((x) => x.id === id)?.itens[0];
           if (p) tv.setFoco(p);
         }}
       />
-      <Fila g={g} />
+      {resto}
+      <p className="credito">
+        {!Nucleo.online && <span>Sem conexão. Canais salvos no aparelho.</span>}
+        Por <b>{tv.cfg.dev}</b>, {tv.cfg.cidade}
+      </p>
+    </aside>
+  );
+}
+/** A categoria escolhida. Se ela for curta, as seguintes completam a tela. */
+function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
+  const blocos = [g];
+  let n = g.itens.length;
+  for (const x of gs.slice(gs.indexOf(g) + 1)) {
+    if (n >= 12) break;
+    blocos.push(x);
+    n += x.itens.length;
+  }
+  return (
+    <div className="corrida rola" key={g.id}>
+      {blocos.map((b, k) => (
+        <section key={b.id}>
+          <h2 className="titulo">
+            {b.nome} <small>{b.itens.length === 1 ? "1 opção" : b.itens.length + " opções"}</small>
+          </h2>
+          <div className={"grade" + (b.itens.every((x) => x.tipo === "filme") ? " cartazes" : "")}>
+            {b.itens.map((x, i) => (
+              <Cartao key={x.id} c={x} i={k * 6 + i} />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
+}
+
+/** Quadro ao lado do texto: o vídeo que toca ou a marca do canal. */
+function Quadro({ c }: { c: Canal }) {
+  const tv = useTv();
+  if (tv.atual) return <Previa vazio="" />;
+  /* nem todo clipe tem a capa grande */
+  const cena = ehClipe(c) && c.altura ? c.logo?.replace("mqdefault", "hq720") : c.logo;
+  return (
+    <div className="marca-canal" key={c.id} aria-hidden="true">
+      {c.tipo === "filme" && c.logo && (
+        <img className="borrao" src={c.logo} alt="" referrerPolicy="no-referrer" />
+      )}
+      <Figura c={cena ? { ...c, logo: cena } : c} nome />
+    </div>
+  );
+}
+
+/** Categorias ao lado, um destaque curto e todos os canais da categoria. Serve para TV e filmes. */
+function Destaque({ tela }: { tela: Tela }) {
+  const tv = useTv();
+  const gs = comPessoais(tela, gruposDe(tela, tv.db, tv.visiveis), tv);
+  const g = gs.find((x) => x.id === tv.cats[tela]) ?? gs.find((x) => !PESSOAIS.includes(x.id));
+  const vez = useVez(g);
+  if (!g) return <SemCanais />;
+  const c =
+    (vez.mudou && vez.lista[vez.i]) ||
+    gs.flatMap((x) => x.itens).find((x) => x.id === tv.foco?.id) ||
+    g.itens[0]!;
+  return (
+    <div className="quadro">
+      <Lateral tela={tela} gs={gs} sel={g.id} />
+      <section className="miolo">
+        <section className="heroi" ref={vez.heroi} style={pintar(c)}>
+          <div className="texto">
+            <Ficha c={c} />
+            {vez.anda && (
+              <div className="passos" aria-hidden="true">
+                {vez.lista.map((x, k) => (
+                  <button
+                    type="button"
+                    key={x.id + (k === vez.i)}
+                    tabIndex={-1}
+                    className={k === vez.i ? "on" : ""}
+                    onClick={() => vez.ir(k)}
+                  >
+                    <i style={{ animationDuration: PASSO + "ms" }} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <Quadro c={c} />
+        </section>
+        <Grade g={g} gs={gs} />
+      </section>
+    </div>
+  );
+}
+const PESSOAIS = ["favoritos", "recentes"];
+/** Favoritos e vistos por último entram como categorias quando existem. */
+function comPessoais(tela: Tela, gs: Grupo[], tv: Tv): Grupo[] {
+  const daqui = new Map(gs.flatMap((x) => x.itens).map((c) => [c.id, c]));
+  const pegar = (id: string, nome: string, ids: string[]): Grupo[] => {
+    const itens = ids.map((x) => daqui.get(x)).filter((c): c is Canal => !!c);
+    return itens.length && tela !== "radio" ? [{ id, nome, itens }] : [];
+  };
+  return [
+    ...pegar("favoritos", "Favoritos", tv.favoritos),
+    ...pegar("recentes", "Vistos por último", tv.recentes),
+    ...gs,
+  ];
 }
 const SemCanais = () => (
   <Vazio Icone={IconeTv} titulo="Nenhum canal aqui ainda">
@@ -208,31 +260,15 @@ export function Inicio() {
   const g = gs.find((x) => x.id === tv.cats["inicio"]) ?? gs[0];
   if (!g) return <SemCanais />;
   const c = (tv.foco && g.itens.find((x) => x.id === tv.foco?.id)) || g.itens[0]!;
-  const filtros = (classe?: string) => (
-    <Filtros
-      rotulo="Categorias"
-      itens={gs}
-      sel={g.id}
-      ao={(id) => tv.setCat("inicio", id)}
-      {...(classe ? { classe } : {})}
-    />
+  const filtros = () => (
+    <Filtros rotulo="Categorias" itens={gs} sel={g.id} ao={(id) => tv.setCat("inicio", id)} />
   );
   if (tv.formato === "grade")
     return (
-      <div className="v-grade">
-        <aside>
-          {filtros("filtros vertical")}
-          <Previa vazio={tv.skin.id} />
-        </aside>
-        <section>
-          <h2 key={g.id} className="entra">
-            {g.nome}
-          </h2>
-          <div className="grade rola" key={g.id + "g"}>
-            {g.itens.map((x, i) => (
-              <Cartao key={x.id} c={x} i={i} />
-            ))}
-          </div>
+      <div className="quadro so-grade">
+        <Lateral tela="inicio" gs={gs} sel={g.id} resto={<Previa vazio={tv.skin.id} />} />
+        <section className="miolo">
+          <Grade g={g} gs={gs} />
         </section>
       </div>
     );

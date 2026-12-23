@@ -2,7 +2,6 @@
 import {
   Clapperboard,
   Expand,
-  History,
   Info,
   ListVideo,
   Palette,
@@ -54,6 +53,7 @@ import { Sobre } from "./telas/Sobre";
 import { alternarTelaCheia, podeTelaCheia, telaCheiaNoPrimeiroToque } from "./tela-cheia";
 import type { Canal } from "./tipos";
 import "./player.css";
+import "./quadro.css";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "inicio", nome: "Início", Icone: IconeTv },
@@ -258,7 +258,6 @@ export default function App() {
     },
   };
 
-  const ultimo = visiveis.find((c) => c.id === recentes[0] && c.tipo !== "site");
   const sortear = () => {
     const l = visiveis.filter(
       (c) => c.tipo === (tela === "radio" ? "radio" : tela === "filmes" ? "filme" : "tv"),
@@ -575,7 +574,7 @@ export default function App() {
         </div>
         <div id="fundo" ref={fundo} />
         {fase === "guia" && (
-          <div id="app">
+          <div id="app" className={atual ? "com-mini" : ""}>
             <header className="topo">
               <Marca
                 nome={cfg.nome}
@@ -596,15 +595,7 @@ export default function App() {
                   setFoco(null);
                 }}
               />
-              <Relogio />
-              <IrAoPainel />
-              <BotaoTelaCheia />
-            </header>
-            <main className={atual ? "" : rumo} key={tela + (tela === "inicio" ? formato : "")}>
-              <Parte />
-            </main>
-            <footer className="rodape">
-              {atual ? (
+              {atual && (
                 <div className="mini" data-trava="1">
                   <Tocando parado={motor.estado !== "tocando"} />
                   <b>{atual.nome}</b>
@@ -625,28 +616,32 @@ export default function App() {
                     <Expand />
                   </button>
                 </div>
-              ) : (
-                <div className="atalhos">
-                  <span className={"sinal" + (Nucleo.online ? " on" : "")}>
-                    {Nucleo.online ? "Conectado" : "Canais salvos no aparelho"}
-                  </span>
-                  {ultimo && (
-                    <button type="button" className="atalho f" onClick={() => abrir(ultimo)}>
-                      <History /> Voltar a {ultimo.nome}
-                    </button>
-                  )}
-                  <button type="button" className="atalho f" onClick={() => setLista(true)}>
-                    <ListVideo /> Lista de canais
-                  </button>
-                  <button type="button" className="atalho f" onClick={sortear}>
-                    <Shuffle /> Sortear um canal
-                  </button>
-                </div>
               )}
-              <span className="credito">
-                {cfg.nome}, desenvolvido por <b>{cfg.dev}</b> em <b>{cfg.cidade}</b>
-              </span>
-            </footer>
+              <button
+                type="button"
+                className="icone f plano"
+                aria-label="Lista de canais"
+                title="Lista de canais"
+                onClick={() => setLista(true)}
+              >
+                <ListVideo />
+              </button>
+              <button
+                type="button"
+                className="icone f plano sorte"
+                aria-label="Sortear um canal"
+                title="Sortear um canal"
+                onClick={sortear}
+              >
+                <Shuffle />
+              </button>
+              <IrAoPainel />
+              <BotaoTelaCheia />
+              <Relogio />
+            </header>
+            <main className={atual ? "" : rumo} key={tela + (tela === "inicio" ? formato : "")}>
+              <Parte />
+            </main>
           </div>
         )}
         {cheio && atual && <Reprodutor />}
