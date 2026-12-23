@@ -1168,7 +1168,7 @@
   margin: 0;
   padding: 0 6px;
 }
-.ficha-ap footer .per {
+.ficha-ap footer .per:nth-child(odd) {
   grid-column: span 2;
 }
 .st.neutro {
@@ -1341,4 +1341,11 @@
 }
 #painel > main > .duplo {
   margin: 0;
+}
+.sair-todos {
+  flex: none;
+  white-space: nowrap;
+}
+.sair-todos:disabled {
+  opacity: 0.45;
 }

@@ -1,0 +1,220 @@
+/* Lista viva: abre por cima do vídeo, mostra número e sinal de cada canal e troca sem fechar. */
+import { ExternalLink, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { semAcento, subtitulo, useTv } from "../contexto";
+import { focar } from "../foco";
+import { useMotor } from "../motor";
+import { Tocando } from "../pecas";
+import type { Canal } from "../tipos";
+
+type Sinal = "vendo" | "sim" | "nao";
+const VALE = 5 * 60 * 1000;
+/** Resultado das conferências, guardado por 5 minutos entre uma abertura e outra. */
+const memoria = new Map<string, { sinal: Sinal; em: number }>();
+
+async function conferir(c: Canal, fim: AbortSignal): Promise<Sinal> {
+  const corta = new AbortController();
+  const parar = () => corta.abort();
+  const t = setTimeout(parar, 9000);
+  fim.addEventListener("abort", parar);
+  try {
+    /* rádio não libera a leitura, mas responder já basta */
+    const r = await fetch(c.url, {
+      signal: corta.signal,
+      mode: c.tipo === "radio" ? "no-cors" : "cors",
+    });
+    return r.ok || r.type === "opaque" ? "sim" : "nao";
+  } catch {
+    return "nao";
+  } finally {
+    clearTimeout(t);
+    fim.removeEventListener("abort", parar);
+    corta.abort();
+  }
+}
+function useSinais(itens: Canal[]) {
+  const [, bate] = useState(0);
+  useEffect(() => {
+    const fim = new AbortController();
+    const fila = itens.filter(
+      (c) => c.tipo !== "site" && !(Date.now() - (memoria.get(c.id)?.em ?? 0) < VALE),
+    );
+    const trabalha = async () => {
+      for (let c = fila.shift(); c && !fim.signal.aborted; c = fila.shift()) {
+        const sinal = await conferir(c, fim.signal);
+        if (fim.signal.aborted) return;
+        memoria.set(c.id, { sinal, em: Date.now() });
+        bate((n) => n + 1);
+      }
+    };
+    /* espera a animação de entrada terminar */
+    const t = setTimeout(() => void Promise.all(Array.from({ length: 5 }, trabalha)), 450);
+    return () => {
+      clearTimeout(t);
+      fim.abort();
+    };
+  }, [itens]);
+  return (c: Canal): Sinal => memoria.get(c.id)?.sinal ?? "vendo";
+}
+const TEXTO: Record<Sinal, string> = { vendo: "Conferindo", sim: "No ar", nao: "Sem resposta" };
+
+function Logo({ c }: { c: Canal }) {
+  const [ruim, setRuim] = useState(false);
+  return (
+    <span className={"lc-logo" + (c.escuro ? " escura" : "") + (c.logo && !ruim ? "" : " letra")}>
+      {c.logo && !ruim ? (
+        <img
+          src={c.logo}
+          alt=""
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setRuim(true)}
+        />
+      ) : (
+        c.nome.slice(0, 1)
+      )}
+    </span>
+  );
+}
+
+export function ListaCanais({ fechar }: { fechar: () => void }) {
+  const tv = useTv();
+  const m = useMotor();
+  const { atual, visiveis, db } = tv;
+  const [q, setQ] = useState("");
+  const [so, setSo] = useState(false);
+  const grupos = useMemo(
+    () =>
+      db.categorias
+        .map((g) => ({ ...g, itens: visiveis.filter((c) => c.cat === g.id) }))
+        .filter((g) => g.itens.length),
+    [db, visiveis],
+  );
+  const [cat, setCat] = useState(atual?.cat ?? grupos[0]?.id ?? "");
+  const t = semAcento(q.trim());
+  const itens = useMemo(
+    () =>
+      t
+        ? visiveis
+            .filter((c) => String(c.numero).startsWith(t) || semAcento(c.nome).includes(t))
+            .slice(0, 60)
+        : (grupos.find((g) => g.id === cat)?.itens ?? []),
+    [t, cat, grupos, visiveis],
+  );
+  const sinal = useSinais(itens);
+  const mostra = so ? itens.filter((c) => c.tipo !== "site" && sinal(c) === "sim") : itens;
+  const noAr = itens.filter((c) => c.tipo !== "site" && sinal(c) === "sim").length;
+  const conferindo = itens.some((c) => c.tipo !== "site" && sinal(c) === "vendo");
+  const caixa = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const alvo = caixa.current?.querySelector<HTMLElement>(".lc-canal.agora, .lc-canal");
+    focar(alvo);
+  }, []);
+  /* a categoria aberta fica sempre à vista */
+  useEffect(() => {
+    caixa.current
+      ?.querySelector(".lc-cat.on")
+      ?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [cat]);
+
+  return (
+    <div id="lista" onClick={(e) => e.target === e.currentTarget && fechar()}>
+      <div className="lc" ref={caixa} role="dialog" aria-label="Lista de canais">
+        <header>
+          <div>
+            <h2>Canais</h2>
+            <p role="status">
+              <i className={"lc-luz " + (conferindo ? "vendo" : "sim")} />
+              {conferindo ? "Conferindo o sinal" : `${noAr} no ar`} de {itens.length}
+            </p>
+          </div>
+          <button
+            type="button"
+            className={"lc-so f" + (so ? " on" : "")}
+            aria-pressed={so}
+            onClick={() => setSo(!so)}
+          >
+            Só no ar
+          </button>
+          <button type="button" className="icone f" aria-label="Fechar lista" onClick={fechar}>
+            <X />
+          </button>
+        </header>
+        <label className="lc-busca">
+          <Search />
+          <input
+            className="f"
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Nome ou número do canal"
+            aria-label="Buscar por nome ou número"
+          />
+        </label>
+        <div className="lc-corpo">
+          <nav className="lc-cats rola" data-trava="lista" aria-label="Categorias">
+            {grupos.map((g) => (
+              <button
+                type="button"
+                key={g.id}
+                className={"lc-cat f" + (!t && g.id === cat ? " on" : "")}
+                aria-pressed={!t && g.id === cat}
+                onClick={() => {
+                  setQ("");
+                  setCat(g.id);
+                }}
+              >
+                <span>{g.nome}</span>
+                <b>{g.itens.length}</b>
+              </button>
+            ))}
+          </nav>
+          <div className="lc-canais rola" data-trava="lista" key={t ? "busca" : cat}>
+            {mostra.map((c, i) => {
+              const s = sinal(c);
+              const agora = atual?.id === c.id;
+              return (
+                <button
+                  type="button"
+                  key={c.id}
+                  className={"lc-canal f" + (agora ? " agora" : "")}
+                  style={{ animationDelay: `${Math.min(i, 12) * 28}ms` }}
+                  aria-current={agora || undefined}
+                  onClick={() => tv.abrir(c)}
+                >
+                  <span className="num">{c.numero}</span>
+                  <Logo c={c} />
+                  <span className="lc-nome">
+                    <b>{c.nome}</b>
+                    <small>{subtitulo(c)}</small>
+                  </span>
+                  {agora ? (
+                    <span className="lc-estado">
+                      <Tocando parado={m.estado !== "tocando"} />
+                    </span>
+                  ) : c.tipo === "site" ? (
+                    <ExternalLink />
+                  ) : (
+                    <span className="lc-estado" title={TEXTO[s]}>
+                      <i className={"lc-luz " + s} />
+                      <small>{TEXTO[s]}</small>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+            {!mostra.length && (
+              <p className="lc-nada">
+                {so && conferindo
+                  ? "Conferindo quais estão no ar."
+                  : t
+                    ? "Nenhum canal com esse nome ou número."
+                    : "Nenhum canal desta categoria respondeu agora."}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

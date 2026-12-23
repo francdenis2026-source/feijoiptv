@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   AudioWaveform,
   Heart,
+  ListVideo,
   LoaderCircle,
   Pause,
   Play,
@@ -76,7 +77,7 @@ export function Reprodutor() {
   presoRef.current = preso;
 
   const esconder = useCallback(() => {
-    if (presoRef.current) return;
+    if (presoRef.current || document.getElementById("lista")) return;
     setVisivel(false);
     (document.activeElement as HTMLElement | null)?.blur();
   }, []);
@@ -84,7 +85,8 @@ export function Reprodutor() {
     clearTimeout(relogio.current);
     relogio.current = setTimeout(esconder, 4500);
     setVisivel(true);
-    if (!caixa.current?.contains(document.activeElement)) focar(document.getElementById("btPlay"));
+    if (!document.getElementById("lista") && !caixa.current?.contains(document.activeElement))
+      focar(document.getElementById("btPlay"));
   }, [esconder]);
   useEffect(() => {
     Object.assign(Controles, { mostrar, esconder });
@@ -196,6 +198,7 @@ export function Reprodutor() {
             <BotaoIcone Icone={RotateCw} texto="Avançar 15 s" ao={() => Motor.buscar(15)} />
           )}
           <BotaoIcone Icone={SkipForward} texto="Próximo" ao={() => tv.vizinho(1)} />
+          <BotaoIcone Icone={ListVideo} texto="Canais" ao={() => tv.setLista(true)} />
           <span className="vao" />
           {Motor.web() && (
             <div className="volume">

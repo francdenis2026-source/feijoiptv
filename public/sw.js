@@ -1,5 +1,5 @@
 /* Abre o player mesmo sem internet. Os canais vêm sempre da rede. */
-const CAIXA = "iptvfeijo-2";
+const CAIXA = "feijoflix-1";
 const FIXOS = ["/", "/manifest.webmanifest", "/img/icone-192.png", "/img/fotos/envira.jpg"];
 
 self.addEventListener("install", (e) => {
@@ -16,7 +16,9 @@ self.addEventListener("activate", (e) => {
       .keys()
       .then((l) =>
         Promise.all(
-          l.filter((n) => n.startsWith("iptvfeijo") && n !== CAIXA).map((n) => caches.delete(n)),
+          l
+            .filter((n) => /^(iptvfeijo|feijoflix)/.test(n) && n !== CAIXA)
+            .map((n) => caches.delete(n)),
         ),
       )
       .then(() => self.clients.claim()),

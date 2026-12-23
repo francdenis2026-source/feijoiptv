@@ -137,7 +137,7 @@ export function Sobre() {
           </header>
           <div className="notebook">
             <img
-              src={`${import.meta.env.BASE_URL}img/capa.jpg`}
+              src={`${import.meta.env.BASE_URL}img/capa-feijoflix.jpg`}
               alt={`Tela de apresentação do ${c.nome}`}
             />
             <i />

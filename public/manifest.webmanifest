@@ -1,23 +1,16 @@
 {
-  "name": "IPTVFeijó",
-  "short_name": "IPTVFeijó",
+  "name": "FeijoFlix",
+  "short_name": "FeijoFlix",
   "description": "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
-  "display_override": [
-    "fullscreen",
-    "standalone"
-  ],
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
-  "background_color": "#030305",
+  "background_color": "#0d0615",
   "theme_color": "#08090e",
-  "categories": [
-    "entertainment",
-    "music",
-    "news"
-  ],
+  "categories": ["entertainment", "music", "news"],
   "icons": [
     {
       "src": "/img/icone-192.png",

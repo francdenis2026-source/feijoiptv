@@ -13,6 +13,6 @@ export const Route = createFileRoute("/")({
     </Suspense>
   ),
   head: () => ({
-    meta: [{ title: "IPTVFeijó" }, { name: "description", content: descricao }],
+    meta: [{ title: "FeijoFlix" }, { name: "description", content: descricao }],
   }),
 });

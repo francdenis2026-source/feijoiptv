@@ -7,7 +7,7 @@ import { foto } from "../skins";
 import type { Config } from "../tipos";
 
 const PORQUE: Record<Motivo, string> = {
-  removido: "Este aparelho foi desligado da plataforma. Digite um código para voltar.",
+  removido: "Sua sessão foi encerrada. Digite seu código para entrar de novo.",
   bloqueado: "Este aparelho está bloqueado. Fale com quem passou o código.",
   vencido: "Seu código venceu. Peça a renovação a quem passou o código.",
 };

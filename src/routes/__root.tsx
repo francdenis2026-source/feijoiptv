@@ -27,7 +27,7 @@ function NotFoundComponent() {
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Abrir o IPTVFeijó
+            Abrir o FeijoFlix
           </Link>
         </div>
       </div>
@@ -63,7 +63,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Abrir o IPTVFeijó
+            Abrir o FeijoFlix
           </a>
         </div>
       </div>
@@ -79,23 +79,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "IPTVFeijó" },
+      { title: "FeijoFlix" },
       {
         name: "description",
         content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
       },
       { name: "author", content: "Franc D'nis" },
-      { property: "og:title", content: "IPTVFeijó" },
+      { property: "og:title", content: "FeijoFlix" },
       {
         property: "og:description",
         content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://feijoiptv.lovable.app/img/capa.jpg" },
+      { property: "og:image", content: "https://feijoiptv.lovable.app/img/capa-feijoflix.jpg" },
       { name: "theme-color", content: "#08090e" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "IPTVFeijó" },
+      { name: "apple-mobile-web-app-title", content: "FeijoFlix" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

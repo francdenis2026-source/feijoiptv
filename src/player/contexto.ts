@@ -53,6 +53,8 @@ export interface Tv {
   /** Toca sem sair da tela atual. */
   tocarAqui(c: Canal): void;
   setCheio(v: boolean): void;
+  /** Abre ou fecha a lista de canais por cima da tela. */
+  setLista(v: boolean): void;
   vizinho(d: 1 | -1): void;
   favoritar(c: Canal): void;
   mudar(p: Pref): void;

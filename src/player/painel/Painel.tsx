@@ -853,7 +853,7 @@ export default function Painel() {
             className="b"
             onClick={() =>
               baixar(
-                "iptvfeijo.m3u",
+                "feijoflix.m3u",
                 escreverM3U(db.canais, db.categorias, location.origin),
                 "audio/x-mpegurl",
               )
@@ -974,7 +974,7 @@ export default function Painel() {
               className="b"
               onClick={() =>
                 baixar(
-                  "iptvfeijo-copia.json",
+                  "feijoflix-copia.json",
                   JSON.stringify(soCatalogo(db), null, 1),
                   "application/json",
                 )

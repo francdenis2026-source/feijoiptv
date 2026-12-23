@@ -4,6 +4,7 @@ import {
   Expand,
   History,
   Info,
+  ListVideo,
   Palette,
   Pause,
   Play,
@@ -46,6 +47,7 @@ import { Aparencia } from "./telas/Aparencia";
 import { Ativacao } from "./telas/Ativacao";
 import { Busca } from "./telas/Busca";
 import { Filmes, Inicio } from "./telas/Inicio";
+import { ListaCanais } from "./telas/ListaCanais";
 import { Radio } from "./telas/Radio";
 import { Controles, Reprodutor } from "./telas/Reprodutor";
 import { Sobre } from "./telas/Sobre";
@@ -109,6 +111,7 @@ export default function App() {
   const [atual, setAtual] = useState<Canal | null>(null);
   const [foco, setFoco] = useState<Canal | null>(null);
   const [cheio, setCheioCru] = useState(false);
+  const [lista, setLista] = useState(false);
   const [pref, setPref] = useState<Pref>(() => ler("pref", {}));
   const [favoritos, setFavoritos] = useState<string[]>(() => ler("favoritos", []));
   const [recentes, setRecentes] = useState<string[]>(() => ler("recentes", []));
@@ -225,6 +228,7 @@ export default function App() {
       else tocar(c);
     },
     setCheio,
+    setLista,
     vizinho,
     favoritar: (c) => {
       const tem = favoritos.includes(c.id);
@@ -450,6 +454,11 @@ export default function App() {
       fechar(motor.estado === "erro" ? dialogo.botoes.at(-1)?.[1] : undefined);
       return true;
     }
+    if (lista) {
+      setLista(false);
+      if (!cheio) setTimeout(focarPrimeiro, 30);
+      return true;
+    }
     if (fase !== "guia") return sair();
     if (cheio) {
       if (Controles.visiveis && motor.estado === "tocando") Controles.esconder();
@@ -484,7 +493,7 @@ export default function App() {
       return;
     }
     const dir = ({ 37: "left", 38: "up", 39: "right", 40: "down" } as Record<number, Direcao>)[k];
-    const noVideo = cheio && !dialogo;
+    const noVideo = cheio && !dialogo && !lista;
     if (dir) {
       const h = dir === "left" || dir === "right";
       if (escreve && h) return;
@@ -520,6 +529,7 @@ export default function App() {
     if (/^\d$/.test(e.key) || (k >= 48 && k <= 57))
       return digitar(/^\d$/.test(e.key) ? e.key : String(k - 48));
     if (k === 70) return tv.telaCheia();
+    if (k === 76 || k === 458) return setLista(!lista); // L no teclado, Guia no controle Samsung
     if (k === 77 && Motor.web()) return Motor.volume(motor.volume || 1, !motor.mudo);
     if (!atual) return;
     if ([10252, 179, 415, 19].includes(k)) Motor.alternar();
@@ -618,6 +628,9 @@ export default function App() {
                       <History /> Voltar a {ultimo.nome}
                     </button>
                   )}
+                  <button type="button" className="atalho f" onClick={() => setLista(true)}>
+                    <ListVideo /> Lista de canais
+                  </button>
                   <button type="button" className="atalho f" onClick={sortear}>
                     <Shuffle /> Sortear um canal
                   </button>
@@ -630,6 +643,7 @@ export default function App() {
           </div>
         )}
         {cheio && atual && <Reprodutor />}
+        {lista && fase === "guia" && <ListaCanais fechar={() => acoes.current.voltar()} />}
         {fase === "ativar" && <Ativacao cfg={cfg} impedido={impedido} ao={entrar} />}
         {fase === "abertura" && <Abertura cfg={cfg} ao={depoisDaAbertura} />}
         {dialogo && (

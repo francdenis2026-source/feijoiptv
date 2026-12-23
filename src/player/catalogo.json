@@ -2,7 +2,7 @@
   "db": {
     "versao": 1,
     "config": {
-      "nome": "IPTVFeijó",
+      "nome": "FeijoFlix",
       "dev": "Franc D'nis",
       "dono": "Franc Denis",
       "cidade": "Feijó, Acre",
@@ -351,8 +351,30 @@
         "desc": "Mais de 100 canais gratuitos no site oficial da Pluto TV."
       },
       {
-        "id": "sbt-news",
+        "id": "bandplay",
         "numero": 26,
+        "nome": "Bandplay",
+        "cat": "abertas",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://bandplay.com/",
+        "logo": "",
+        "desc": "Site oficial da Band."
+      },
+      {
+        "id": "tv-gazeta-sp",
+        "numero": 27,
+        "nome": "TV Gazeta São Paulo",
+        "cat": "abertas",
+        "tipo": "site",
+        "regiao": "SP",
+        "url": "https://www.tvgazeta.com.br/aovivo/",
+        "logo": "",
+        "desc": "Transmissão ao vivo no site oficial da emissora."
+      },
+      {
+        "id": "sbt-news",
+        "numero": 28,
         "nome": "SBT News",
         "cat": "noticias",
         "tipo": "tv",
@@ -362,7 +384,7 @@
       },
       {
         "id": "record-news",
-        "numero": 27,
+        "numero": 29,
         "nome": "Record News",
         "cat": "noticias",
         "tipo": "tv",
@@ -373,7 +395,7 @@
       },
       {
         "id": "veja",
-        "numero": 28,
+        "numero": 30,
         "nome": "VEJA+",
         "cat": "noticias",
         "tipo": "tv",
@@ -384,7 +406,7 @@
       },
       {
         "id": "canal-gov",
-        "numero": 29,
+        "numero": 31,
         "nome": "Canal Gov",
         "cat": "noticias",
         "tipo": "tv",
@@ -395,7 +417,7 @@
       },
       {
         "id": "tv-camara",
-        "numero": 30,
+        "numero": 32,
         "nome": "TV Câmara",
         "cat": "noticias",
         "tipo": "tv",
@@ -406,7 +428,7 @@
       },
       {
         "id": "euronews-em-portugues",
-        "numero": 31,
+        "numero": 33,
         "nome": "Euronews em português",
         "cat": "noticias",
         "tipo": "tv",
@@ -417,7 +439,7 @@
       },
       {
         "id": "plena-tv",
-        "numero": 32,
+        "numero": 34,
         "nome": "Plena TV",
         "cat": "noticias",
         "tipo": "tv",
@@ -428,7 +450,7 @@
       },
       {
         "id": "tvideonews",
-        "numero": 33,
+        "numero": 35,
         "nome": "TVídeoNews",
         "cat": "noticias",
         "tipo": "tv",
@@ -439,7 +461,7 @@
       },
       {
         "id": "tv-brics-portuguese",
-        "numero": 34,
+        "numero": 36,
         "nome": "TV BRICS Portuguese",
         "cat": "noticias",
         "tipo": "tv",
@@ -448,8 +470,30 @@
         "logo": "https://i.imgur.com/vLpm8tN.png"
       },
       {
+        "id": "cnn-brasil",
+        "numero": 37,
+        "nome": "CNN Brasil",
+        "cat": "noticias",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://www.cnnbrasil.com.br/ao-vivo/",
+        "logo": "",
+        "desc": "Página ao vivo no site oficial da CNN Brasil."
+      },
+      {
+        "id": "jovem-pan-news",
+        "numero": 38,
+        "nome": "Jovem Pan News",
+        "cat": "noticias",
+        "tipo": "site",
+        "regiao": "BR",
+        "url": "https://jovempan.com.br/ao-vivo/",
+        "logo": "",
+        "desc": "Página ao vivo no site oficial da Jovem Pan."
+      },
+      {
         "id": "toon-goggles",
-        "numero": 35,
+        "numero": 39,
         "nome": "Toon Goggles",
         "cat": "infantil",
         "tipo": "tv",
@@ -461,7 +505,7 @@
       },
       {
         "id": "kartoon-channel",
-        "numero": 36,
+        "numero": 40,
         "nome": "Kartoon Channel",
         "cat": "infantil",
         "tipo": "tv",
@@ -473,7 +517,7 @@
       },
       {
         "id": "zoomoo",
-        "numero": 37,
+        "numero": 41,
         "nome": "ZooMoo",
         "cat": "infantil",
         "tipo": "tv",
@@ -485,7 +529,7 @@
       },
       {
         "id": "ducktv",
-        "numero": 38,
+        "numero": 42,
         "nome": "ducktv",
         "cat": "infantil",
         "tipo": "tv",
@@ -497,7 +541,7 @@
       },
       {
         "id": "babyfirst",
-        "numero": 39,
+        "numero": 43,
         "nome": "BabyFirst",
         "cat": "infantil",
         "tipo": "tv",
@@ -508,7 +552,7 @@
       },
       {
         "id": "baby-shark-tv",
-        "numero": 40,
+        "numero": 44,
         "nome": "Baby Shark TV",
         "cat": "infantil",
         "tipo": "tv",
@@ -519,7 +563,7 @@
       },
       {
         "id": "kuriakos-kids",
-        "numero": 41,
+        "numero": 45,
         "nome": "Kuriakos Kids",
         "cat": "infantil",
         "tipo": "tv",
@@ -529,7 +573,7 @@
       },
       {
         "id": "mr-bean-em-desenho",
-        "numero": 42,
+        "numero": 46,
         "nome": "Mr. Bean em desenho",
         "cat": "infantil",
         "tipo": "tv",
@@ -540,7 +584,7 @@
       },
       {
         "id": "moonbug-kids",
-        "numero": 43,
+        "numero": 47,
         "nome": "Moonbug Kids",
         "cat": "infantil",
         "tipo": "tv",
@@ -551,7 +595,7 @@
       },
       {
         "id": "teletubbies",
-        "numero": 44,
+        "numero": 48,
         "nome": "Teletubbies",
         "cat": "infantil",
         "tipo": "tv",
@@ -562,7 +606,7 @@
       },
       {
         "id": "lego-channel",
-        "numero": 45,
+        "numero": 49,
         "nome": "Lego Channel",
         "cat": "infantil",
         "tipo": "tv",
@@ -573,7 +617,7 @@
       },
       {
         "id": "pocket-watch",
-        "numero": 46,
+        "numero": 50,
         "nome": "pocket.watch",
         "cat": "infantil",
         "tipo": "tv",
@@ -584,7 +628,7 @@
       },
       {
         "id": "ryan-and-friends",
-        "numero": 47,
+        "numero": 51,
         "nome": "Ryan and Friends",
         "cat": "infantil",
         "tipo": "tv",
@@ -595,7 +639,7 @@
       },
       {
         "id": "super-simple-songs",
-        "numero": 48,
+        "numero": 52,
         "nome": "Super Simple Songs",
         "cat": "infantil",
         "tipo": "tv",
@@ -606,7 +650,7 @@
       },
       {
         "id": "ninja-kidz-tv",
-        "numero": 49,
+        "numero": 53,
         "nome": "Ninja Kidz TV",
         "cat": "infantil",
         "tipo": "tv",
@@ -617,7 +661,7 @@
       },
       {
         "id": "kidsflix",
-        "numero": 50,
+        "numero": 54,
         "nome": "KidsFlix",
         "cat": "infantil",
         "tipo": "tv",
@@ -629,7 +673,7 @@
       },
       {
         "id": "smurf-tv",
-        "numero": 51,
+        "numero": 55,
         "nome": "Smurf TV",
         "cat": "infantil",
         "tipo": "tv",
@@ -640,7 +684,7 @@
       },
       {
         "id": "yu-gi-oh-em-espanhol",
-        "numero": 52,
+        "numero": 56,
         "nome": "Yu-Gi-Oh! em espanhol",
         "cat": "infantil",
         "tipo": "tv",
@@ -651,7 +695,7 @@
       },
       {
         "id": "retrocrush",
-        "numero": 53,
+        "numero": 57,
         "nome": "RetroCrush",
         "cat": "infantil",
         "tipo": "tv",
@@ -663,7 +707,7 @@
       },
       {
         "id": "13-kids",
-        "numero": 54,
+        "numero": 58,
         "nome": "13 Kids",
         "cat": "infantil",
         "tipo": "tv",
@@ -674,7 +718,7 @@
       },
       {
         "id": "pop-kids",
-        "numero": 55,
+        "numero": 59,
         "nome": "Pop Kids",
         "cat": "infantil",
         "tipo": "tv",
@@ -685,7 +729,7 @@
       },
       {
         "id": "big-buck-bunny",
-        "numero": 56,
+        "numero": 60,
         "nome": "Big Buck Bunny",
         "cat": "infantil",
         "tipo": "filme",
@@ -697,7 +741,7 @@
       },
       {
         "id": "caminandes-1-llama-drama",
-        "numero": 57,
+        "numero": 61,
         "nome": "Caminandes 1: Llama Drama",
         "cat": "infantil",
         "tipo": "filme",
@@ -709,7 +753,7 @@
       },
       {
         "id": "caminandes-2-gran-dillama",
-        "numero": 58,
+        "numero": 62,
         "nome": "Caminandes 2: Gran Dillama",
         "cat": "infantil",
         "tipo": "filme",
@@ -721,7 +765,7 @@
       },
       {
         "id": "caminandes-3-llamigos",
-        "numero": 59,
+        "numero": 63,
         "nome": "Caminandes 3: Llamigos",
         "cat": "infantil",
         "tipo": "filme",
@@ -733,7 +777,7 @@
       },
       {
         "id": "superman-monstros-mecanicos",
-        "numero": 60,
+        "numero": 64,
         "nome": "Superman: Monstros Mecânicos",
         "cat": "infantil",
         "tipo": "filme",
@@ -745,7 +789,7 @@
       },
       {
         "id": "superman-o-gigante-do-artico",
-        "numero": 61,
+        "numero": 65,
         "nome": "Superman: O Gigante do Ártico",
         "cat": "infantil",
         "tipo": "filme",
@@ -757,7 +801,7 @@
       },
       {
         "id": "popeye-encontra-simbad",
-        "numero": 62,
+        "numero": 66,
         "nome": "Popeye encontra Simbad",
         "cat": "infantil",
         "tipo": "filme",
@@ -769,7 +813,7 @@
       },
       {
         "id": "betty-boop-branca-de-neve",
-        "numero": 63,
+        "numero": 67,
         "nome": "Betty Boop: Branca de Neve",
         "cat": "infantil",
         "tipo": "filme",
@@ -781,7 +825,7 @@
       },
       {
         "id": "gato-felix-o-rei-cole",
-        "numero": 64,
+        "numero": 68,
         "nome": "Gato Félix: O Rei Cole",
         "cat": "infantil",
         "tipo": "filme",
@@ -793,7 +837,7 @@
       },
       {
         "id": "gertie-a-dinossauro",
-        "numero": 65,
+        "numero": 69,
         "nome": "Gertie, a Dinossauro",
         "cat": "infantil",
         "tipo": "filme",
@@ -805,7 +849,7 @@
       },
       {
         "id": "sintel",
-        "numero": 66,
+        "numero": 70,
         "nome": "Sintel",
         "cat": "filmes",
         "tipo": "filme",
@@ -817,7 +861,7 @@
       },
       {
         "id": "tears-of-steel",
-        "numero": 67,
+        "numero": 71,
         "nome": "Tears of Steel",
         "cat": "filmes",
         "tipo": "filme",
@@ -829,7 +873,7 @@
       },
       {
         "id": "limite",
-        "numero": 68,
+        "numero": 72,
         "nome": "Limite",
         "cat": "filmes",
         "tipo": "filme",
@@ -841,7 +885,7 @@
       },
       {
         "id": "metropolis",
-        "numero": 69,
+        "numero": 73,
         "nome": "Metrópolis",
         "cat": "filmes",
         "tipo": "filme",
@@ -853,7 +897,7 @@
       },
       {
         "id": "nosferatu",
-        "numero": 70,
+        "numero": 74,
         "nome": "Nosferatu",
         "cat": "filmes",
         "tipo": "filme",
@@ -865,7 +909,7 @@
       },
       {
         "id": "o-gabinete-do-dr-caligari",
-        "numero": 71,
+        "numero": 75,
         "nome": "O Gabinete do Dr. Caligari",
         "cat": "filmes",
         "tipo": "filme",
@@ -877,7 +921,7 @@
       },
       {
         "id": "a-general",
-        "numero": 72,
+        "numero": 76,
         "nome": "A General",
         "cat": "filmes",
         "tipo": "filme",
@@ -889,7 +933,7 @@
       },
       {
         "id": "sherlock-jr",
-        "numero": 73,
+        "numero": 77,
         "nome": "Sherlock Jr.",
         "cat": "filmes",
         "tipo": "filme",
@@ -901,7 +945,7 @@
       },
       {
         "id": "em-busca-do-ouro",
-        "numero": 74,
+        "numero": 78,
         "nome": "Em Busca do Ouro",
         "cat": "filmes",
         "tipo": "filme",
@@ -913,7 +957,7 @@
       },
       {
         "id": "o-homem-mosca",
-        "numero": 75,
+        "numero": 79,
         "nome": "O Homem-Mosca",
         "cat": "filmes",
         "tipo": "filme",
@@ -925,7 +969,7 @@
       },
       {
         "id": "o-fantasma-da-opera",
-        "numero": 76,
+        "numero": 80,
         "nome": "O Fantasma da Ópera",
         "cat": "filmes",
         "tipo": "filme",
@@ -937,7 +981,7 @@
       },
       {
         "id": "viagem-a-lua",
-        "numero": 77,
+        "numero": 81,
         "nome": "Viagem à Lua",
         "cat": "filmes",
         "tipo": "filme",
@@ -949,7 +993,7 @@
       },
       {
         "id": "o-grande-roubo-do-trem",
-        "numero": 78,
+        "numero": 82,
         "nome": "O Grande Roubo do Trem",
         "cat": "filmes",
         "tipo": "filme",
@@ -961,7 +1005,7 @@
       },
       {
         "id": "jejum-de-amor",
-        "numero": 79,
+        "numero": 83,
         "nome": "Jejum de Amor",
         "cat": "filmes",
         "tipo": "filme",
@@ -973,7 +1017,7 @@
       },
       {
         "id": "a-curva-do-destino",
-        "numero": 80,
+        "numero": 84,
         "nome": "A Curva do Destino",
         "cat": "filmes",
         "tipo": "filme",
@@ -985,7 +1029,7 @@
       },
       {
         "id": "moviesphere",
-        "numero": 81,
+        "numero": 85,
         "nome": "MovieSphere",
         "cat": "filmes",
         "tipo": "tv",
@@ -996,7 +1040,7 @@
       },
       {
         "id": "televisa-telenovelas",
-        "numero": 82,
+        "numero": 86,
         "nome": "Televisa Telenovelas",
         "cat": "filmes",
         "tipo": "tv",
@@ -1007,7 +1051,7 @@
       },
       {
         "id": "great-movies",
-        "numero": 83,
+        "numero": 87,
         "nome": "Great! Movies",
         "cat": "filmes",
         "tipo": "tv",
@@ -1018,7 +1062,7 @@
       },
       {
         "id": "great-romance",
-        "numero": 84,
+        "numero": 88,
         "nome": "Great! Romance",
         "cat": "filmes",
         "tipo": "tv",
@@ -1029,7 +1073,7 @@
       },
       {
         "id": "true-crime",
-        "numero": 85,
+        "numero": 89,
         "nome": "True Crime",
         "cat": "filmes",
         "tipo": "tv",
@@ -1040,7 +1084,7 @@
       },
       {
         "id": "action-hollywood-movies",
-        "numero": 86,
+        "numero": 90,
         "nome": "Action Hollywood Movies",
         "cat": "filmes",
         "tipo": "tv",
@@ -1051,7 +1095,7 @@
       },
       {
         "id": "bbc-drama",
-        "numero": 87,
+        "numero": 91,
         "nome": "BBC Drama",
         "cat": "filmes",
         "tipo": "tv",
@@ -1062,7 +1106,7 @@
       },
       {
         "id": "cindie-tv",
-        "numero": 88,
+        "numero": 92,
         "nome": "Cindie TV",
         "cat": "variedades",
         "tipo": "tv",
@@ -1074,7 +1118,7 @@
       },
       {
         "id": "mytime-movie-network",
-        "numero": 89,
+        "numero": 93,
         "nome": "MyTime Movie Network",
         "cat": "variedades",
         "tipo": "tv",
@@ -1087,7 +1131,7 @@
       },
       {
         "id": "red-bull-tv",
-        "numero": 90,
+        "numero": 94,
         "nome": "Red Bull TV",
         "cat": "variedades",
         "tipo": "tv",
@@ -1099,7 +1143,7 @@
       },
       {
         "id": "terra-viva",
-        "numero": 91,
+        "numero": 95,
         "nome": "Terra Viva",
         "cat": "variedades",
         "tipo": "tv",
@@ -1111,7 +1155,7 @@
       },
       {
         "id": "play-tv",
-        "numero": 92,
+        "numero": 96,
         "nome": "Play TV",
         "cat": "variedades",
         "tipo": "tv",
@@ -1122,7 +1166,7 @@
       },
       {
         "id": "petlovers-tv",
-        "numero": 93,
+        "numero": 97,
         "nome": "Petlovers TV",
         "cat": "variedades",
         "tipo": "tv",
@@ -1133,7 +1177,7 @@
       },
       {
         "id": "failarmy",
-        "numero": 94,
+        "numero": 98,
         "nome": "FailArmy",
         "cat": "variedades",
         "tipo": "tv",
@@ -1145,7 +1189,7 @@
       },
       {
         "id": "lamore-rock-show",
-        "numero": 95,
+        "numero": 99,
         "nome": "Lamore Rock Show",
         "cat": "variedades",
         "tipo": "tv",
@@ -1157,7 +1201,7 @@
       },
       {
         "id": "tv-mais-pet",
-        "numero": 96,
+        "numero": 100,
         "nome": "TV Mais Pet",
         "cat": "variedades",
         "tipo": "tv",
@@ -1167,7 +1211,7 @@
       },
       {
         "id": "tastemade",
-        "numero": 97,
+        "numero": 101,
         "nome": "Tastemade",
         "cat": "variedades",
         "tipo": "tv",
@@ -1179,7 +1223,7 @@
       },
       {
         "id": "gusto-tv",
-        "numero": 98,
+        "numero": 102,
         "nome": "Gusto TV",
         "cat": "variedades",
         "tipo": "tv",
@@ -1190,7 +1234,7 @@
       },
       {
         "id": "bbc-food",
-        "numero": 99,
+        "numero": 103,
         "nome": "BBC Food",
         "cat": "variedades",
         "tipo": "tv",
@@ -1202,7 +1246,7 @@
       },
       {
         "id": "wedotv-amor",
-        "numero": 100,
+        "numero": 104,
         "nome": "wedotv Amor",
         "cat": "variedades",
         "tipo": "tv",
@@ -1213,7 +1257,7 @@
       },
       {
         "id": "azteca-internacional",
-        "numero": 101,
+        "numero": 105,
         "nome": "Azteca Internacional",
         "cat": "variedades",
         "tipo": "tv",
@@ -1224,7 +1268,7 @@
       },
       {
         "id": "dry-bar-comedy",
-        "numero": 102,
+        "numero": 106,
         "nome": "Dry Bar Comedy",
         "cat": "variedades",
         "tipo": "tv",
@@ -1235,7 +1279,7 @@
       },
       {
         "id": "rev-n",
-        "numero": 103,
+        "numero": 107,
         "nome": "Rev'n",
         "cat": "variedades",
         "tipo": "tv",
@@ -1246,7 +1290,7 @@
       },
       {
         "id": "ge-fast",
-        "numero": 104,
+        "numero": 108,
         "nome": "ge Fast",
         "cat": "esportes",
         "tipo": "tv",
@@ -1257,7 +1301,7 @@
       },
       {
         "id": "fifa",
-        "numero": 105,
+        "numero": 109,
         "nome": "FIFA+",
         "cat": "esportes",
         "tipo": "tv",
@@ -1267,7 +1311,7 @@
       },
       {
         "id": "monster-jam",
-        "numero": 106,
+        "numero": 110,
         "nome": "Monster Jam",
         "cat": "esportes",
         "tipo": "tv",
@@ -1278,7 +1322,7 @@
       },
       {
         "id": "introuble",
-        "numero": 107,
+        "numero": 111,
         "nome": "InTrouble",
         "cat": "esportes",
         "tipo": "tv",
@@ -1289,7 +1333,7 @@
       },
       {
         "id": "canal-11-portugal",
-        "numero": 108,
+        "numero": 112,
         "nome": "Canal 11 Portugal",
         "cat": "esportes",
         "tipo": "tv",
@@ -1301,7 +1345,7 @@
       },
       {
         "id": "bein-sports-xtra-em-espanhol",
-        "numero": 109,
+        "numero": 113,
         "nome": "beIN Sports Xtra em espanhol",
         "cat": "esportes",
         "tipo": "tv",
@@ -1312,7 +1356,7 @@
       },
       {
         "id": "bein-sports-xtra",
-        "numero": 110,
+        "numero": 114,
         "nome": "beIN Sports Xtra",
         "cat": "esportes",
         "tipo": "tv",
@@ -1323,7 +1367,7 @@
       },
       {
         "id": "fuel-tv",
-        "numero": 111,
+        "numero": 115,
         "nome": "Fuel TV",
         "cat": "esportes",
         "tipo": "tv",
@@ -1334,7 +1378,7 @@
       },
       {
         "id": "nautical-channel",
-        "numero": 112,
+        "numero": 116,
         "nome": "Nautical Channel",
         "cat": "esportes",
         "tipo": "tv",
@@ -1345,7 +1389,7 @@
       },
       {
         "id": "sport2u",
-        "numero": 113,
+        "numero": 117,
         "nome": "Sport2U",
         "cat": "esportes",
         "tipo": "tv",
@@ -1357,7 +1401,7 @@
       },
       {
         "id": "sportoutdoor-tv",
-        "numero": 114,
+        "numero": 118,
         "nome": "SportOutdoor TV",
         "cat": "esportes",
         "tipo": "tv",
@@ -1368,7 +1412,7 @@
       },
       {
         "id": "wildearth",
-        "numero": 115,
+        "numero": 119,
         "nome": "WildEarth",
         "cat": "natureza",
         "tipo": "tv",
@@ -1379,7 +1423,7 @@
       },
       {
         "id": "inwild",
-        "numero": 116,
+        "numero": 120,
         "nome": "INWILD",
         "cat": "natureza",
         "tipo": "tv",
@@ -1390,7 +1434,7 @@
       },
       {
         "id": "inwonder",
-        "numero": 117,
+        "numero": 121,
         "nome": "InWonder",
         "cat": "natureza",
         "tipo": "tv",
@@ -1401,7 +1445,7 @@
       },
       {
         "id": "intravel",
-        "numero": 118,
+        "numero": 122,
         "nome": "INTRAVEL",
         "cat": "natureza",
         "tipo": "tv",
@@ -1412,7 +1456,7 @@
       },
       {
         "id": "documentary",
-        "numero": 119,
+        "numero": 123,
         "nome": "Documentary+",
         "cat": "natureza",
         "tipo": "tv",
@@ -1424,7 +1468,7 @@
       },
       {
         "id": "bbc-earth",
-        "numero": 120,
+        "numero": 124,
         "nome": "BBC Earth",
         "cat": "natureza",
         "tipo": "tv",
@@ -1435,7 +1479,7 @@
       },
       {
         "id": "cgtn-documentary",
-        "numero": 121,
+        "numero": 125,
         "nome": "CGTN Documentary",
         "cat": "natureza",
         "tipo": "tv",
@@ -1446,7 +1490,7 @@
       },
       {
         "id": "curiosity-now",
-        "numero": 122,
+        "numero": 126,
         "nome": "Curiosity NOW",
         "cat": "natureza",
         "tipo": "tv",
@@ -1458,7 +1502,7 @@
       },
       {
         "id": "adventure-earth",
-        "numero": 123,
+        "numero": 127,
         "nome": "Adventure Earth",
         "cat": "natureza",
         "tipo": "tv",
@@ -1470,7 +1514,7 @@
       },
       {
         "id": "get-factual",
-        "numero": 124,
+        "numero": 128,
         "nome": "Get.factual",
         "cat": "natureza",
         "tipo": "tv",
@@ -1482,7 +1526,7 @@
       },
       {
         "id": "horse-country-tv",
-        "numero": 125,
+        "numero": 129,
         "nome": "Horse & Country TV",
         "cat": "natureza",
         "tipo": "tv",
@@ -1493,7 +1537,7 @@
       },
       {
         "id": "outdoor-america",
-        "numero": 126,
+        "numero": 130,
         "nome": "Outdoor America",
         "cat": "natureza",
         "tipo": "tv",
@@ -1505,7 +1549,7 @@
       },
       {
         "id": "naturetime",
-        "numero": 127,
+        "numero": 131,
         "nome": "NatureTime",
         "cat": "natureza",
         "tipo": "tv",
@@ -1516,7 +1560,7 @@
       },
       {
         "id": "china-en-vivo",
-        "numero": 128,
+        "numero": 132,
         "nome": "China en Vivo",
         "cat": "natureza",
         "tipo": "tv",
@@ -1527,7 +1571,7 @@
       },
       {
         "id": "love-pets",
-        "numero": 129,
+        "numero": 133,
         "nome": "Love Pets",
         "cat": "natureza",
         "tipo": "tv",
@@ -1538,7 +1582,7 @@
       },
       {
         "id": "travelxp",
-        "numero": 130,
+        "numero": 134,
         "nome": "Travelxp",
         "cat": "natureza",
         "tipo": "tv",
@@ -1549,7 +1593,7 @@
       },
       {
         "id": "trace-brazuca",
-        "numero": 131,
+        "numero": 135,
         "nome": "Trace Brazuca",
         "cat": "musica",
         "tipo": "tv",
@@ -1559,7 +1603,7 @@
       },
       {
         "id": "trace-urban",
-        "numero": 132,
+        "numero": 136,
         "nome": "Trace Urban",
         "cat": "musica",
         "tipo": "tv",
@@ -1569,7 +1613,7 @@
       },
       {
         "id": "best-of-dance-tv",
-        "numero": 133,
+        "numero": 137,
         "nome": "Best of Dance TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1580,7 +1624,7 @@
       },
       {
         "id": "dancetv-deep-house-district",
-        "numero": 134,
+        "numero": 138,
         "nome": "DanceTV Deep House District",
         "cat": "musica",
         "tipo": "tv",
@@ -1591,7 +1635,7 @@
       },
       {
         "id": "vevo-pop",
-        "numero": 135,
+        "numero": 139,
         "nome": "Vevo Pop",
         "cat": "musica",
         "tipo": "tv",
@@ -1602,7 +1646,7 @@
       },
       {
         "id": "now-80s",
-        "numero": 136,
+        "numero": 140,
         "nome": "Now 80s",
         "cat": "musica",
         "tipo": "tv",
@@ -1613,7 +1657,7 @@
       },
       {
         "id": "now-90s00s",
-        "numero": 137,
+        "numero": 141,
         "nome": "Now 90s00s",
         "cat": "musica",
         "tipo": "tv",
@@ -1625,7 +1669,7 @@
       },
       {
         "id": "stingray-cityscapes",
-        "numero": 138,
+        "numero": 142,
         "nome": "Stingray Cityscapes",
         "cat": "musica",
         "tipo": "tv",
@@ -1636,7 +1680,7 @@
       },
       {
         "id": "stingray-cozy-cafe",
-        "numero": 139,
+        "numero": 143,
         "nome": "Stingray Cozy Cafe",
         "cat": "musica",
         "tipo": "tv",
@@ -1647,7 +1691,7 @@
       },
       {
         "id": "qwest-tv",
-        "numero": 140,
+        "numero": 144,
         "nome": "Qwest TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1659,7 +1703,7 @@
       },
       {
         "id": "the-country-network",
-        "numero": 141,
+        "numero": 145,
         "nome": "The Country Network",
         "cat": "musica",
         "tipo": "tv",
@@ -1670,7 +1714,7 @@
       },
       {
         "id": "deluxe-dance",
-        "numero": 142,
+        "numero": 146,
         "nome": "Deluxe Dance",
         "cat": "musica",
         "tipo": "tv",
@@ -1681,7 +1725,7 @@
       },
       {
         "id": "muzangala-tv",
-        "numero": 143,
+        "numero": 147,
         "nome": "Muzangala TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1691,7 +1735,7 @@
       },
       {
         "id": "on-fm",
-        "numero": 144,
+        "numero": 148,
         "nome": "ON FM",
         "cat": "musica",
         "tipo": "tv",
@@ -1702,7 +1746,7 @@
       },
       {
         "id": "sol-musica",
-        "numero": 145,
+        "numero": 149,
         "nome": "Sol Musica",
         "cat": "musica",
         "tipo": "tv",
@@ -1713,7 +1757,7 @@
       },
       {
         "id": "trace-latina",
-        "numero": 146,
+        "numero": 150,
         "nome": "Trace Latina",
         "cat": "musica",
         "tipo": "tv",
@@ -1724,7 +1768,7 @@
       },
       {
         "id": "deejay-tv",
-        "numero": 147,
+        "numero": 151,
         "nome": "Deejay TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1735,7 +1779,7 @@
       },
       {
         "id": "rtl-102-5-tv",
-        "numero": 148,
+        "numero": 152,
         "nome": "RTL 102.5 TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1746,7 +1790,7 @@
       },
       {
         "id": "radio-italia-tv",
-        "numero": 149,
+        "numero": 153,
         "nome": "Radio Italia TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1757,7 +1801,7 @@
       },
       {
         "id": "radio-kiss-kiss-tv",
-        "numero": 150,
+        "numero": 154,
         "nome": "Radio Kiss Kiss TV",
         "cat": "musica",
         "tipo": "tv",
@@ -1769,7 +1813,7 @@
       },
       {
         "id": "radiofreccia",
-        "numero": 151,
+        "numero": 155,
         "nome": "RadioFreccia",
         "cat": "musica",
         "tipo": "tv",
@@ -1780,7 +1824,7 @@
       },
       {
         "id": "radio-zeta",
-        "numero": 152,
+        "numero": 156,
         "nome": "Radio Zeta",
         "cat": "musica",
         "tipo": "tv",
@@ -1791,7 +1835,7 @@
       },
       {
         "id": "tv-arapuan",
-        "numero": 153,
+        "numero": 157,
         "nome": "TV Arapuan",
         "cat": "regionais",
         "tipo": "tv",
@@ -1802,7 +1846,7 @@
       },
       {
         "id": "tv-guara",
-        "numero": 154,
+        "numero": 158,
         "nome": "TV Guará",
         "cat": "regionais",
         "tipo": "tv",
@@ -1813,7 +1857,7 @@
       },
       {
         "id": "tcm-10-hd",
-        "numero": 155,
+        "numero": 159,
         "nome": "TCM 10 HD",
         "cat": "regionais",
         "tipo": "tv",
@@ -1823,7 +1867,7 @@
       },
       {
         "id": "tvcom-maceio",
-        "numero": 156,
+        "numero": 160,
         "nome": "TVCOM Maceió",
         "cat": "regionais",
         "tipo": "tv",
@@ -1833,7 +1877,7 @@
       },
       {
         "id": "tv-show-fortaleza",
-        "numero": 157,
+        "numero": 161,
         "nome": "TV Show Fortaleza",
         "cat": "regionais",
         "tipo": "tv",
@@ -1843,7 +1887,7 @@
       },
       {
         "id": "tv-sul-bahia",
-        "numero": 158,
+        "numero": 162,
         "nome": "TV Sul Bahia",
         "cat": "regionais",
         "tipo": "tv",
@@ -1854,7 +1898,7 @@
       },
       {
         "id": "tvcom-df",
-        "numero": 159,
+        "numero": 163,
         "nome": "TVCOM DF",
         "cat": "regionais",
         "tipo": "tv",
@@ -1864,7 +1908,7 @@
       },
       {
         "id": "o-dia-tv",
-        "numero": 160,
+        "numero": 164,
         "nome": "O Dia TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -1875,7 +1919,7 @@
       },
       {
         "id": "tv-petropolis",
-        "numero": 161,
+        "numero": 165,
         "nome": "TV Petrópolis",
         "cat": "regionais",
         "tipo": "tv",
@@ -1886,7 +1930,7 @@
       },
       {
         "id": "tv-mais-marica",
-        "numero": 162,
+        "numero": 166,
         "nome": "TV Mais Maricá",
         "cat": "regionais",
         "tipo": "tv",
@@ -1897,7 +1941,7 @@
       },
       {
         "id": "tv-passo-fundo",
-        "numero": 163,
+        "numero": 167,
         "nome": "TV Passo Fundo",
         "cat": "regionais",
         "tipo": "tv",
@@ -1908,7 +1952,7 @@
       },
       {
         "id": "tv-brusque",
-        "numero": 164,
+        "numero": 168,
         "nome": "TV Brusque",
         "cat": "regionais",
         "tipo": "tv",
@@ -1919,7 +1963,7 @@
       },
       {
         "id": "tv-alianca-catarinense",
-        "numero": 165,
+        "numero": 169,
         "nome": "TV Aliança Catarinense",
         "cat": "regionais",
         "tipo": "tv",
@@ -1930,7 +1974,7 @@
       },
       {
         "id": "adesso-tv",
-        "numero": 166,
+        "numero": 170,
         "nome": "Adesso TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -1940,7 +1984,7 @@
       },
       {
         "id": "araruna-tv",
-        "numero": 167,
+        "numero": 171,
         "nome": "Araruna TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -1950,7 +1994,7 @@
       },
       {
         "id": "com-brasil",
-        "numero": 168,
+        "numero": 172,
         "nome": "COM Brasil",
         "cat": "regionais",
         "tipo": "tv",
@@ -1960,7 +2004,7 @@
       },
       {
         "id": "canal-25-jundiai",
-        "numero": 169,
+        "numero": 173,
         "nome": "Canal 25 Jundiai",
         "cat": "regionais",
         "tipo": "tv",
@@ -1970,7 +2014,7 @@
       },
       {
         "id": "canal-38",
-        "numero": 170,
+        "numero": 174,
         "nome": "Canal 38",
         "cat": "regionais",
         "tipo": "tv",
@@ -1980,7 +2024,7 @@
       },
       {
         "id": "canal-fdr",
-        "numero": 171,
+        "numero": 175,
         "nome": "Canal FDR",
         "cat": "regionais",
         "tipo": "tv",
@@ -1990,7 +2034,7 @@
       },
       {
         "id": "chroma-tv",
-        "numero": 172,
+        "numero": 176,
         "nome": "Chroma TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2000,7 +2044,7 @@
       },
       {
         "id": "conectv-brasil",
-        "numero": 173,
+        "numero": 177,
         "nome": "ConecTV Brasil",
         "cat": "regionais",
         "tipo": "tv",
@@ -2010,7 +2054,7 @@
       },
       {
         "id": "conecta-mais-tv",
-        "numero": 174,
+        "numero": 178,
         "nome": "Conecta Mais TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2020,7 +2064,7 @@
       },
       {
         "id": "conexao-tv",
-        "numero": 175,
+        "numero": 179,
         "nome": "Conexao TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2030,7 +2074,7 @@
       },
       {
         "id": "demais-tv",
-        "numero": 176,
+        "numero": 180,
         "nome": "Demais TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2041,7 +2085,7 @@
       },
       {
         "id": "eutv",
-        "numero": 177,
+        "numero": 181,
         "nome": "EUTV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2051,7 +2095,7 @@
       },
       {
         "id": "fala-litoral",
-        "numero": 178,
+        "numero": 182,
         "nome": "Fala Litoral",
         "cat": "regionais",
         "tipo": "tv",
@@ -2061,7 +2105,7 @@
       },
       {
         "id": "j3news-tv",
-        "numero": 179,
+        "numero": 183,
         "nome": "J3NEWS TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2072,7 +2116,7 @@
       },
       {
         "id": "sou-tv",
-        "numero": 180,
+        "numero": 184,
         "nome": "SOU TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2082,7 +2126,7 @@
       },
       {
         "id": "stz-tv",
-        "numero": 181,
+        "numero": 185,
         "nome": "STZ TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2092,7 +2136,7 @@
       },
       {
         "id": "tv-caravelas",
-        "numero": 182,
+        "numero": 186,
         "nome": "TV Caravelas",
         "cat": "regionais",
         "tipo": "tv",
@@ -2102,7 +2146,7 @@
       },
       {
         "id": "tv-curuca",
-        "numero": 183,
+        "numero": 187,
         "nome": "TV Curuca",
         "cat": "regionais",
         "tipo": "tv",
@@ -2112,7 +2156,7 @@
       },
       {
         "id": "tv-difusao",
-        "numero": 184,
+        "numero": 188,
         "nome": "TV Difusao",
         "cat": "regionais",
         "tipo": "tv",
@@ -2122,7 +2166,7 @@
       },
       {
         "id": "tv-life-america",
-        "numero": 185,
+        "numero": 189,
         "nome": "TV Life America",
         "cat": "regionais",
         "tipo": "tv",
@@ -2132,7 +2176,7 @@
       },
       {
         "id": "tv-zoom",
-        "numero": 186,
+        "numero": 190,
         "nome": "TV Zoom",
         "cat": "regionais",
         "tipo": "tv",
@@ -2142,7 +2186,7 @@
       },
       {
         "id": "tvnbn",
-        "numero": 187,
+        "numero": 191,
         "nome": "TVNBN",
         "cat": "regionais",
         "tipo": "tv",
@@ -2152,7 +2196,7 @@
       },
       {
         "id": "tvitape",
-        "numero": 188,
+        "numero": 192,
         "nome": "TVitape",
         "cat": "regionais",
         "tipo": "tv",
@@ -2162,7 +2206,7 @@
       },
       {
         "id": "uma-tv",
-        "numero": 189,
+        "numero": 193,
         "nome": "UMA TV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2172,7 +2216,7 @@
       },
       {
         "id": "elytv",
-        "numero": 190,
+        "numero": 194,
         "nome": "ElyTV",
         "cat": "regionais",
         "tipo": "tv",
@@ -2182,7 +2226,7 @@
       },
       {
         "id": "tv-cidade-verde-cuiaba",
-        "numero": 191,
+        "numero": 195,
         "nome": "TV Cidade Verde Cuiabá",
         "cat": "regionais",
         "tipo": "tv",
@@ -2192,7 +2236,7 @@
       },
       {
         "id": "tv-guarapari",
-        "numero": 192,
+        "numero": 196,
         "nome": "TV Guarapari",
         "cat": "regionais",
         "tipo": "tv",
@@ -2202,7 +2246,7 @@
       },
       {
         "id": "canal-educacao",
-        "numero": 193,
+        "numero": 197,
         "nome": "Canal Educação",
         "cat": "educacao",
         "tipo": "tv",
@@ -2213,7 +2257,7 @@
       },
       {
         "id": "unisul-tv",
-        "numero": 194,
+        "numero": 198,
         "nome": "UNISUL TV",
         "cat": "educacao",
         "tipo": "tv",
@@ -2223,7 +2267,7 @@
       },
       {
         "id": "tv-ufop",
-        "numero": 195,
+        "numero": 199,
         "nome": "TV UFOP",
         "cat": "educacao",
         "tipo": "tv",
@@ -2233,7 +2277,7 @@
       },
       {
         "id": "nhk-world-japan",
-        "numero": 196,
+        "numero": 200,
         "nome": "NHK World Japan",
         "cat": "educacao",
         "tipo": "tv",
@@ -2245,7 +2289,7 @@
       },
       {
         "id": "tv-aparecida",
-        "numero": 197,
+        "numero": 201,
         "nome": "TV Aparecida",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2256,7 +2300,7 @@
       },
       {
         "id": "tv-pai-eterno",
-        "numero": 198,
+        "numero": 202,
         "nome": "TV Pai Eterno",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2267,7 +2311,7 @@
       },
       {
         "id": "rede-gospel",
-        "numero": 199,
+        "numero": 203,
         "nome": "Rede Gospel",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2278,7 +2322,7 @@
       },
       {
         "id": "tv-universal",
-        "numero": 200,
+        "numero": 204,
         "nome": "TV Universal",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2288,7 +2332,7 @@
       },
       {
         "id": "tv-terceiro-anjo",
-        "numero": 201,
+        "numero": 205,
         "nome": "TV Terceiro Anjo",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2299,7 +2343,7 @@
       },
       {
         "id": "angel-tv",
-        "numero": 202,
+        "numero": 206,
         "nome": "Angel TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2309,7 +2353,7 @@
       },
       {
         "id": "despertar-tv",
-        "numero": 203,
+        "numero": 207,
         "nome": "Despertar TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2319,7 +2363,7 @@
       },
       {
         "id": "fonte-tv",
-        "numero": 204,
+        "numero": 208,
         "nome": "Fonte TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2329,7 +2373,7 @@
       },
       {
         "id": "plenitude-tv",
-        "numero": 205,
+        "numero": 209,
         "nome": "Plenitude TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2339,7 +2383,7 @@
       },
       {
         "id": "rede-impacto-gospel-tv",
-        "numero": 206,
+        "numero": 210,
         "nome": "Rede Impacto Gospel TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2349,7 +2393,7 @@
       },
       {
         "id": "kuriakos-tv",
-        "numero": 207,
+        "numero": 211,
         "nome": "Kuriakos TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2360,7 +2404,7 @@
       },
       {
         "id": "tv-mana-brasil",
-        "numero": 208,
+        "numero": 212,
         "nome": "TV Mana Brasil",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2370,7 +2414,7 @@
       },
       {
         "id": "impd-tv",
-        "numero": 209,
+        "numero": 213,
         "nome": "IMPD TV",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2380,7 +2424,7 @@
       },
       {
         "id": "tv2000-italia",
-        "numero": 210,
+        "numero": 214,
         "nome": "TV2000 Itália",
         "cat": "religiosos",
         "tipo": "tv",
@@ -2391,7 +2435,7 @@
       },
       {
         "id": "perfil-tv",
-        "numero": 211,
+        "numero": 215,
         "nome": "Perfil TV",
         "cat": "latinos",
         "tipo": "tv",
@@ -2402,7 +2446,7 @@
       },
       {
         "id": "net-tv-argentina",
-        "numero": 212,
+        "numero": 216,
         "nome": "Net TV Argentina",
         "cat": "latinos",
         "tipo": "tv",
@@ -2413,7 +2457,7 @@
       },
       {
         "id": "tv-chile",
-        "numero": 213,
+        "numero": 217,
         "nome": "TV+ Chile",
         "cat": "latinos",
         "tipo": "tv",
@@ -2424,7 +2468,7 @@
       },
       {
         "id": "bio-bio-tv",
-        "numero": 214,
+        "numero": 218,
         "nome": "Bio Bio TV",
         "cat": "latinos",
         "tipo": "tv",
@@ -2435,7 +2479,7 @@
       },
       {
         "id": "tvn-3-chile",
-        "numero": 215,
+        "numero": 219,
         "nome": "TVN 3 Chile",
         "cat": "latinos",
         "tipo": "tv",
@@ -2446,7 +2490,7 @@
       },
       {
         "id": "t13-chile",
-        "numero": 216,
+        "numero": 220,
         "nome": "T13 Chile",
         "cat": "latinos",
         "tipo": "tv",
@@ -2458,7 +2502,7 @@
       },
       {
         "id": "13-cultura",
-        "numero": 217,
+        "numero": 221,
         "nome": "13 Cultura",
         "cat": "latinos",
         "tipo": "tv",
@@ -2469,7 +2513,7 @@
       },
       {
         "id": "13-realities",
-        "numero": 218,
+        "numero": 222,
         "nome": "13 Realities",
         "cat": "latinos",
         "tipo": "tv",
@@ -2480,7 +2524,7 @@
       },
       {
         "id": "mega-chile",
-        "numero": 219,
+        "numero": 223,
         "nome": "Mega Chile",
         "cat": "latinos",
         "tipo": "tv",
@@ -2491,7 +2535,7 @@
       },
       {
         "id": "teleformula",
-        "numero": 220,
+        "numero": 224,
         "nome": "TeleFórmula",
         "cat": "latinos",
         "tipo": "tv",
@@ -2502,7 +2546,7 @@
       },
       {
         "id": "adn-noticias",
-        "numero": 221,
+        "numero": 225,
         "nome": "ADN Noticias",
         "cat": "latinos",
         "tipo": "tv",
@@ -2513,7 +2557,7 @@
       },
       {
         "id": "canal-once-mexico",
-        "numero": 222,
+        "numero": 226,
         "nome": "Canal Once México",
         "cat": "latinos",
         "tipo": "tv",
@@ -2524,7 +2568,7 @@
       },
       {
         "id": "estrella-tv",
-        "numero": 223,
+        "numero": 227,
         "nome": "Estrella TV",
         "cat": "latinos",
         "tipo": "tv",
@@ -2535,7 +2579,7 @@
       },
       {
         "id": "tele-10-nayarit",
-        "numero": 224,
+        "numero": 228,
         "nome": "Tele 10 Nayarit",
         "cat": "latinos",
         "tipo": "tv",
@@ -2546,7 +2590,7 @@
       },
       {
         "id": "latina-peru",
-        "numero": 225,
+        "numero": 229,
         "nome": "Latina Peru",
         "cat": "latinos",
         "tipo": "tv",
@@ -2557,7 +2601,7 @@
       },
       {
         "id": "america-teve",
-        "numero": 226,
+        "numero": 230,
         "nome": "América TeVé",
         "cat": "latinos",
         "tipo": "tv",
@@ -2568,7 +2612,7 @@
       },
       {
         "id": "rtp-mundo",
-        "numero": 227,
+        "numero": 231,
         "nome": "RTP Mundo",
         "cat": "mundo",
         "tipo": "tv",
@@ -2577,7 +2621,7 @@
       },
       {
         "id": "dw-espanol",
-        "numero": 228,
+        "numero": 232,
         "nome": "DW Español",
         "cat": "mundo",
         "tipo": "tv",
@@ -2588,7 +2632,7 @@
       },
       {
         "id": "france-24-espanol",
-        "numero": 229,
+        "numero": 233,
         "nome": "France 24 Español",
         "cat": "mundo",
         "tipo": "tv",
@@ -2598,7 +2642,7 @@
       },
       {
         "id": "al-jazeera-english",
-        "numero": 230,
+        "numero": 234,
         "nome": "Al Jazeera English",
         "cat": "mundo",
         "tipo": "tv",
@@ -2609,7 +2653,7 @@
       },
       {
         "id": "telesur",
-        "numero": 231,
+        "numero": 235,
         "nome": "teleSUR",
         "cat": "mundo",
         "tipo": "tv",
@@ -2620,7 +2664,7 @@
       },
       {
         "id": "arirang",
-        "numero": 232,
+        "numero": 236,
         "nome": "Arirang",
         "cat": "mundo",
         "tipo": "tv",
@@ -2631,7 +2675,7 @@
       },
       {
         "id": "porto-canal",
-        "numero": 233,
+        "numero": 237,
         "nome": "Porto Canal",
         "cat": "mundo",
         "tipo": "tv",
@@ -2641,7 +2685,7 @@
       },
       {
         "id": "artv",
-        "numero": 234,
+        "numero": 238,
         "nome": "ARTV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2651,7 +2695,7 @@
       },
       {
         "id": "bbc-news",
-        "numero": 235,
+        "numero": 239,
         "nome": "BBC News",
         "cat": "mundo",
         "tipo": "tv",
@@ -2662,7 +2706,7 @@
       },
       {
         "id": "dw-english",
-        "numero": 236,
+        "numero": 240,
         "nome": "DW English",
         "cat": "mundo",
         "tipo": "tv",
@@ -2673,7 +2717,7 @@
       },
       {
         "id": "cgtn-espanol",
-        "numero": 237,
+        "numero": 241,
         "nome": "CGTN Español",
         "cat": "mundo",
         "tipo": "tv",
@@ -2684,7 +2728,7 @@
       },
       {
         "id": "abc-news-australia",
-        "numero": 238,
+        "numero": 242,
         "nome": "ABC News Austrália",
         "cat": "mundo",
         "tipo": "tv",
@@ -2696,7 +2740,7 @@
       },
       {
         "id": "rtve-24-horas",
-        "numero": 239,
+        "numero": 243,
         "nome": "RTVE 24 Horas",
         "cat": "mundo",
         "tipo": "tv",
@@ -2707,7 +2751,7 @@
       },
       {
         "id": "el-pais-tv",
-        "numero": 240,
+        "numero": 244,
         "nome": "El Pais TV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2718,7 +2762,7 @@
       },
       {
         "id": "africa-24-english",
-        "numero": 241,
+        "numero": 245,
         "nome": "Africa 24 English",
         "cat": "mundo",
         "tipo": "tv",
@@ -2730,7 +2774,7 @@
       },
       {
         "id": "sic-replay",
-        "numero": 242,
+        "numero": 246,
         "nome": "SIC Replay",
         "cat": "mundo",
         "tipo": "tv",
@@ -2740,7 +2784,7 @@
       },
       {
         "id": "sic-alta-definicao",
-        "numero": 243,
+        "numero": 247,
         "nome": "SIC Alta Definição",
         "cat": "mundo",
         "tipo": "tv",
@@ -2750,7 +2794,7 @@
       },
       {
         "id": "assim-e-portugal",
-        "numero": 244,
+        "numero": 248,
         "nome": "Assim é Portugal",
         "cat": "mundo",
         "tipo": "tv",
@@ -2760,7 +2804,7 @@
       },
       {
         "id": "tv-brasil-internacional",
-        "numero": 245,
+        "numero": 249,
         "nome": "TV Brasil Internacional",
         "cat": "mundo",
         "tipo": "tv",
@@ -2772,7 +2816,7 @@
       },
       {
         "id": "ecotv-mocambique",
-        "numero": 246,
+        "numero": 250,
         "nome": "EcoTV Moçambique",
         "cat": "mundo",
         "tipo": "tv",
@@ -2782,7 +2826,7 @@
       },
       {
         "id": "euronews-em-espanhol",
-        "numero": 247,
+        "numero": 251,
         "nome": "Euronews em espanhol",
         "cat": "mundo",
         "tipo": "tv",
@@ -2793,7 +2837,7 @@
       },
       {
         "id": "euronews-em-frances",
-        "numero": 248,
+        "numero": 252,
         "nome": "Euronews em francês",
         "cat": "mundo",
         "tipo": "tv",
@@ -2804,7 +2848,7 @@
       },
       {
         "id": "france-24-francais",
-        "numero": 249,
+        "numero": 253,
         "nome": "France 24 Français",
         "cat": "mundo",
         "tipo": "tv",
@@ -2815,7 +2859,7 @@
       },
       {
         "id": "bloomberg-tv",
-        "numero": 250,
+        "numero": 254,
         "nome": "Bloomberg TV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2826,7 +2870,7 @@
       },
       {
         "id": "cna-international",
-        "numero": 251,
+        "numero": 255,
         "nome": "CNA International",
         "cat": "mundo",
         "tipo": "tv",
@@ -2837,7 +2881,7 @@
       },
       {
         "id": "bfm-tv",
-        "numero": 252,
+        "numero": 256,
         "nome": "BFM TV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2848,7 +2892,7 @@
       },
       {
         "id": "canal-22-mexico",
-        "numero": 253,
+        "numero": 257,
         "nome": "Canal 22 México",
         "cat": "mundo",
         "tipo": "tv",
@@ -2859,7 +2903,7 @@
       },
       {
         "id": "andorra-tv",
-        "numero": 254,
+        "numero": 258,
         "nome": "Andorra TV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2870,7 +2914,7 @@
       },
       {
         "id": "ici-rdi-canada",
-        "numero": 255,
+        "numero": 259,
         "nome": "ICI RDI Canadá",
         "cat": "mundo",
         "tipo": "tv",
@@ -2881,7 +2925,7 @@
       },
       {
         "id": "oe24-austria",
-        "numero": 256,
+        "numero": 260,
         "nome": "oe24 Áustria",
         "cat": "mundo",
         "tipo": "tv",
@@ -2892,7 +2936,7 @@
       },
       {
         "id": "ntv-news-japao",
-        "numero": 257,
+        "numero": 261,
         "nome": "NTV News Japão",
         "cat": "mundo",
         "tipo": "tv",
@@ -2903,7 +2947,7 @@
       },
       {
         "id": "negocios-tv",
-        "numero": 258,
+        "numero": 262,
         "nome": "Negocios TV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2914,7 +2958,7 @@
       },
       {
         "id": "television-canaria",
-        "numero": 259,
+        "numero": 263,
         "nome": "Televisión Canaria",
         "cat": "mundo",
         "tipo": "tv",
@@ -2925,7 +2969,7 @@
       },
       {
         "id": "etb-2",
-        "numero": 260,
+        "numero": 264,
         "nome": "ETB 2",
         "cat": "mundo",
         "tipo": "tv",
@@ -2936,7 +2980,7 @@
       },
       {
         "id": "talktv",
-        "numero": 261,
+        "numero": 265,
         "nome": "TalkTV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2947,7 +2991,7 @@
       },
       {
         "id": "biz-tv",
-        "numero": 262,
+        "numero": 266,
         "nome": "Biz TV",
         "cat": "mundo",
         "tipo": "tv",
@@ -2958,7 +3002,7 @@
       },
       {
         "id": "weathernation",
-        "numero": 263,
+        "numero": 267,
         "nome": "WeatherNation",
         "cat": "mundo",
         "tipo": "tv",
@@ -2969,7 +3013,7 @@
       },
       {
         "id": "al-jazeera-em-arabe",
-        "numero": 264,
+        "numero": 268,
         "nome": "Al Jazeera em árabe",
         "cat": "mundo",
         "tipo": "tv",
@@ -2980,7 +3024,7 @@
       },
       {
         "id": "nbc-news-now",
-        "numero": 265,
+        "numero": 269,
         "nome": "NBC News NOW",
         "cat": "mundo",
         "tipo": "tv",
@@ -2992,7 +3036,7 @@
       },
       {
         "id": "reuters",
-        "numero": 266,
+        "numero": 270,
         "nome": "Reuters",
         "cat": "mundo",
         "tipo": "tv",
@@ -3003,7 +3047,7 @@
       },
       {
         "id": "india-today",
-        "numero": 267,
+        "numero": 271,
         "nome": "India Today",
         "cat": "mundo",
         "tipo": "tv",
@@ -3014,7 +3058,7 @@
       },
       {
         "id": "scripps-news",
-        "numero": 268,
+        "numero": 272,
         "nome": "Scripps News",
         "cat": "mundo",
         "tipo": "tv",
@@ -3025,7 +3069,7 @@
       },
       {
         "id": "usa-today",
-        "numero": 269,
+        "numero": 273,
         "nome": "USA Today",
         "cat": "mundo",
         "tipo": "tv",
@@ -3036,7 +3080,7 @@
       },
       {
         "id": "global-news",
-        "numero": 270,
+        "numero": 274,
         "nome": "Global News",
         "cat": "mundo",
         "tipo": "tv",
@@ -3047,7 +3091,7 @@
       },
       {
         "id": "sabc-news",
-        "numero": 271,
+        "numero": 275,
         "nome": "SABC News",
         "cat": "mundo",
         "tipo": "tv",
@@ -3058,7 +3102,7 @@
       },
       {
         "id": "nacional-da-amazonia",
-        "numero": 272,
+        "numero": 276,
         "nome": "Nacional da Amazônia",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3068,7 +3112,7 @@
       },
       {
         "id": "nacional-do-alto-solimoes",
-        "numero": 273,
+        "numero": 277,
         "nome": "Nacional do Alto Solimões",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3077,7 +3121,7 @@
       },
       {
         "id": "boas-novas-fm",
-        "numero": 274,
+        "numero": 278,
         "nome": "Boas Novas FM",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3086,7 +3130,7 @@
       },
       {
         "id": "web-radio-reis-fm",
-        "numero": 275,
+        "numero": 279,
         "nome": "Web Rádio Reis FM",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3095,7 +3139,7 @@
       },
       {
         "id": "difusora-acreana",
-        "numero": 276,
+        "numero": 280,
         "nome": "Difusora Acreana",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3106,7 +3150,7 @@
       },
       {
         "id": "p8-rio-branco",
-        "numero": 277,
+        "numero": 281,
         "nome": "P8 Rio Branco",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3116,7 +3160,7 @@
       },
       {
         "id": "radio-shekinah",
-        "numero": 278,
+        "numero": 282,
         "nome": "Rádio Shekinah",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3126,7 +3170,7 @@
       },
       {
         "id": "radio-clube-do-para",
-        "numero": 279,
+        "numero": 283,
         "nome": "Rádio Clube do Pará",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3136,7 +3180,7 @@
       },
       {
         "id": "mix-manaus",
-        "numero": 280,
+        "numero": 284,
         "nome": "Mix Manaus",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3146,7 +3190,7 @@
       },
       {
         "id": "verde-oliva-manaus",
-        "numero": 281,
+        "numero": 285,
         "nome": "Verde Oliva Manaus",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3156,7 +3200,7 @@
       },
       {
         "id": "radio-xibe",
-        "numero": 282,
+        "numero": 286,
         "nome": "Rádio Xibé",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3166,7 +3210,7 @@
       },
       {
         "id": "jovem-pan-belem",
-        "numero": 283,
+        "numero": 287,
         "nome": "Jovem Pan Belém",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3176,7 +3220,7 @@
       },
       {
         "id": "arara-azul-fm",
-        "numero": 284,
+        "numero": 288,
         "nome": "Arara Azul FM",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3186,7 +3230,7 @@
       },
       {
         "id": "radio-caipira-de-altamira",
-        "numero": 285,
+        "numero": 289,
         "nome": "Rádio Caipira de Altamira",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3196,7 +3240,7 @@
       },
       {
         "id": "radio-tucupi",
-        "numero": 286,
+        "numero": 290,
         "nome": "Rádio Tucupi",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3206,7 +3250,7 @@
       },
       {
         "id": "radio-folha-roraima",
-        "numero": 287,
+        "numero": 291,
         "nome": "Rádio Folha Roraima",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3216,7 +3260,7 @@
       },
       {
         "id": "universitaria-de-roraima",
-        "numero": 288,
+        "numero": 292,
         "nome": "Universitária de Roraima",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3226,7 +3270,7 @@
       },
       {
         "id": "radio-novo-alvorecer",
-        "numero": 289,
+        "numero": 293,
         "nome": "Rádio Novo Alvorecer",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3236,7 +3280,7 @@
       },
       {
         "id": "radio-kairos-amapa",
-        "numero": 290,
+        "numero": 294,
         "nome": "Rádio Kairós Amapá",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3246,7 +3290,7 @@
       },
       {
         "id": "unitins-fm",
-        "numero": 291,
+        "numero": 295,
         "nome": "Unitins FM",
         "cat": "radio-amazonia",
         "tipo": "radio",
@@ -3256,7 +3300,7 @@
       },
       {
         "id": "cbn-sao-paulo",
-        "numero": 292,
+        "numero": 296,
         "nome": "CBN São Paulo",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3265,7 +3309,7 @@
       },
       {
         "id": "cbn-rio",
-        "numero": 293,
+        "numero": 297,
         "nome": "CBN Rio",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3274,7 +3318,7 @@
       },
       {
         "id": "bandnews-fm",
-        "numero": 294,
+        "numero": 298,
         "nome": "BandNews FM",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3283,7 +3327,7 @@
       },
       {
         "id": "radio-bandeirantes",
-        "numero": 295,
+        "numero": 299,
         "nome": "Rádio Bandeirantes",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3292,7 +3336,7 @@
       },
       {
         "id": "radio-gaucha",
-        "numero": 296,
+        "numero": 300,
         "nome": "Rádio Gaúcha",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3301,7 +3345,7 @@
       },
       {
         "id": "radio-nacional",
-        "numero": 297,
+        "numero": 301,
         "nome": "Rádio Nacional",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3310,7 +3354,7 @@
       },
       {
         "id": "radio-camara",
-        "numero": 298,
+        "numero": 302,
         "nome": "Rádio Câmara",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3319,7 +3363,7 @@
       },
       {
         "id": "radio-senado",
-        "numero": 299,
+        "numero": 303,
         "nome": "Rádio Senado",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3328,7 +3372,7 @@
       },
       {
         "id": "cbn-recife",
-        "numero": 300,
+        "numero": 304,
         "nome": "CBN Recife",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3338,7 +3382,7 @@
       },
       {
         "id": "metropole-salvador",
-        "numero": 301,
+        "numero": 305,
         "nome": "Metrópole Salvador",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3348,7 +3392,7 @@
       },
       {
         "id": "inconfidencia-am",
-        "numero": 302,
+        "numero": 306,
         "nome": "Inconfidência AM",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3358,7 +3402,7 @@
       },
       {
         "id": "radio-globo-rio",
-        "numero": 303,
+        "numero": 307,
         "nome": "Rádio Globo Rio",
         "cat": "radio-noticias",
         "tipo": "radio",
@@ -3367,8 +3411,38 @@
         "logo": ""
       },
       {
+        "id": "bandnews-fm-rio",
+        "numero": 308,
+        "nome": "BandNews FM Rio",
+        "cat": "radio-noticias",
+        "tipo": "radio",
+        "regiao": "RJ",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_RJAAC.aac",
+        "logo": ""
+      },
+      {
+        "id": "bandnews-fm-bh",
+        "numero": 309,
+        "nome": "BandNews FM BH",
+        "cat": "radio-noticias",
+        "tipo": "radio",
+        "regiao": "MG",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_BHAAC.aac",
+        "logo": ""
+      },
+      {
+        "id": "bandnews-fm-salvador",
+        "numero": 310,
+        "nome": "BandNews FM Salvador",
+        "cat": "radio-noticias",
+        "tipo": "radio",
+        "regiao": "BA",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SALAAC.aac",
+        "logo": ""
+      },
+      {
         "id": "forro",
-        "numero": 304,
+        "numero": 311,
         "nome": "Forró",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3377,7 +3451,7 @@
       },
       {
         "id": "sertanejo-hits",
-        "numero": 305,
+        "numero": 312,
         "nome": "Sertanejo Hits",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3386,7 +3460,7 @@
       },
       {
         "id": "sertanejo-raiz",
-        "numero": 306,
+        "numero": 313,
         "nome": "Sertanejo Raiz",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3395,7 +3469,7 @@
       },
       {
         "id": "samba-e-pagode",
-        "numero": 307,
+        "numero": 314,
         "nome": "Samba e Pagode",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3404,7 +3478,7 @@
       },
       {
         "id": "mpb",
-        "numero": 308,
+        "numero": 315,
         "nome": "MPB",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3413,7 +3487,7 @@
       },
       {
         "id": "gospel",
-        "numero": 309,
+        "numero": 316,
         "nome": "Gospel",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3422,7 +3496,7 @@
       },
       {
         "id": "pop-rock-brasil",
-        "numero": 310,
+        "numero": 317,
         "nome": "Pop Rock Brasil",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3431,7 +3505,7 @@
       },
       {
         "id": "acustico",
-        "numero": 311,
+        "numero": 318,
         "nome": "Acústico",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3440,7 +3514,7 @@
       },
       {
         "id": "hunter-pop",
-        "numero": 312,
+        "numero": 319,
         "nome": "Hunter Pop",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3449,7 +3523,7 @@
       },
       {
         "id": "hunter-rock",
-        "numero": 313,
+        "numero": 320,
         "nome": "Hunter Rock",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3458,7 +3532,7 @@
       },
       {
         "id": "hunter-lo-fi",
-        "numero": 314,
+        "numero": 321,
         "nome": "Hunter Lo-Fi",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3467,7 +3541,7 @@
       },
       {
         "id": "hunter-sertanejo",
-        "numero": 315,
+        "numero": 322,
         "nome": "Hunter Sertanejo",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3476,7 +3550,7 @@
       },
       {
         "id": "mix-fm",
-        "numero": 316,
+        "numero": 323,
         "nome": "Mix FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3485,7 +3559,7 @@
       },
       {
         "id": "kiss-fm",
-        "numero": 317,
+        "numero": 324,
         "nome": "Kiss FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3494,7 +3568,7 @@
       },
       {
         "id": "nova-brasil-fm",
-        "numero": 318,
+        "numero": 325,
         "nome": "Nova Brasil FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3503,7 +3577,7 @@
       },
       {
         "id": "saudade-fm",
-        "numero": 319,
+        "numero": 326,
         "nome": "Saudade FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3512,7 +3586,7 @@
       },
       {
         "id": "alvorada-fm",
-        "numero": 320,
+        "numero": 327,
         "nome": "Alvorada FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3521,7 +3595,7 @@
       },
       {
         "id": "mec-fm",
-        "numero": 321,
+        "numero": 328,
         "nome": "MEC FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3531,7 +3605,7 @@
       },
       {
         "id": "nacional-fm",
-        "numero": 322,
+        "numero": 329,
         "nome": "Nacional FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3540,7 +3614,7 @@
       },
       {
         "id": "jovem-pan-florianopolis",
-        "numero": 323,
+        "numero": 330,
         "nome": "Jovem Pan Florianópolis",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3550,7 +3624,7 @@
       },
       {
         "id": "89-a-radio-rock",
-        "numero": 324,
+        "numero": 331,
         "nome": "89 A Rádio Rock",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3560,7 +3634,7 @@
       },
       {
         "id": "antena-1",
-        "numero": 325,
+        "numero": 332,
         "nome": "Antena 1",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3570,7 +3644,7 @@
       },
       {
         "id": "alpha-fm",
-        "numero": 326,
+        "numero": 333,
         "nome": "Alpha FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3580,7 +3654,7 @@
       },
       {
         "id": "alpha-mpb",
-        "numero": 327,
+        "numero": 334,
         "nome": "Alpha MPB",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3590,7 +3664,7 @@
       },
       {
         "id": "radio-reggae-brasil",
-        "numero": 328,
+        "numero": 335,
         "nome": "Rádio Reggae Brasil",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3600,7 +3674,7 @@
       },
       {
         "id": "metropolitana-fm",
-        "numero": 329,
+        "numero": 336,
         "nome": "Metropolitana FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3610,7 +3684,7 @@
       },
       {
         "id": "jb-fm",
-        "numero": 330,
+        "numero": 337,
         "nome": "JB FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3620,7 +3694,7 @@
       },
       {
         "id": "radio-disney",
-        "numero": 331,
+        "numero": 338,
         "nome": "Rádio Disney",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3630,7 +3704,7 @@
       },
       {
         "id": "radio-aparecida",
-        "numero": 332,
+        "numero": 339,
         "nome": "Rádio Aparecida",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3640,7 +3714,7 @@
       },
       {
         "id": "mgt-gospel",
-        "numero": 333,
+        "numero": 340,
         "nome": "MGT Gospel",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3650,7 +3724,7 @@
       },
       {
         "id": "mgt-forro",
-        "numero": 334,
+        "numero": 341,
         "nome": "MGT Forró",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3660,7 +3734,7 @@
       },
       {
         "id": "itapema-fm",
-        "numero": 335,
+        "numero": 342,
         "nome": "Itapema FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3670,7 +3744,7 @@
       },
       {
         "id": "inconfidencia-fm",
-        "numero": 336,
+        "numero": 343,
         "nome": "Inconfidência FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3680,7 +3754,7 @@
       },
       {
         "id": "bahia-fm",
-        "numero": 337,
+        "numero": 344,
         "nome": "Bahia FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3690,7 +3764,7 @@
       },
       {
         "id": "93-fm-rio",
-        "numero": 338,
+        "numero": 345,
         "nome": "93 FM Rio",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3700,7 +3774,7 @@
       },
       {
         "id": "cultura-fm",
-        "numero": 339,
+        "numero": 346,
         "nome": "Cultura FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3710,7 +3784,7 @@
       },
       {
         "id": "cultura-brasil",
-        "numero": 340,
+        "numero": 347,
         "nome": "Cultura Brasil",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3720,7 +3794,7 @@
       },
       {
         "id": "frei-caneca-fm",
-        "numero": 341,
+        "numero": 348,
         "nome": "Frei Caneca FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3730,7 +3804,7 @@
       },
       {
         "id": "clube-fm-recife",
-        "numero": 342,
+        "numero": 349,
         "nome": "Clube FM Recife",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3740,7 +3814,7 @@
       },
       {
         "id": "mundo-livre-fm",
-        "numero": 343,
+        "numero": 350,
         "nome": "Mundo Livre FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3750,7 +3824,7 @@
       },
       {
         "id": "geracao-samba-e-pagode",
-        "numero": 344,
+        "numero": 351,
         "nome": "Geração Samba e Pagode",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3760,7 +3834,7 @@
       },
       {
         "id": "radio-sertanejo-gospel",
-        "numero": 345,
+        "numero": 352,
         "nome": "Rádio Sertanejo Gospel",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3770,7 +3844,7 @@
       },
       {
         "id": "radio-bateu-saudade",
-        "numero": 346,
+        "numero": 353,
         "nome": "Rádio Bateu Saudade",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3780,7 +3854,7 @@
       },
       {
         "id": "bh-fm",
-        "numero": 347,
+        "numero": 354,
         "nome": "BH FM",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3790,7 +3864,7 @@
       },
       {
         "id": "radio-animu-anime",
-        "numero": 348,
+        "numero": 355,
         "nome": "Rádio Animu (anime)",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3800,7 +3874,7 @@
       },
       {
         "id": "rtp-antena-2",
-        "numero": 349,
+        "numero": 356,
         "nome": "RTP Antena 2",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3810,7 +3884,7 @@
       },
       {
         "id": "rtp-antena-3",
-        "numero": 350,
+        "numero": 357,
         "nome": "RTP Antena 3",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3820,7 +3894,7 @@
       },
       {
         "id": "rtp-africa-radio",
-        "numero": 351,
+        "numero": 358,
         "nome": "RTP África rádio",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3830,7 +3904,7 @@
       },
       {
         "id": "rtp-fado",
-        "numero": 352,
+        "numero": 359,
         "nome": "RTP Fado",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3840,7 +3914,7 @@
       },
       {
         "id": "rtp-opera",
-        "numero": 353,
+        "numero": 360,
         "nome": "RTP Ópera",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3850,7 +3924,7 @@
       },
       {
         "id": "rtp-zig-zag-infantil",
-        "numero": 354,
+        "numero": 361,
         "nome": "RTP Zig Zag (infantil)",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3860,7 +3934,7 @@
       },
       {
         "id": "radio-comercial-portugal",
-        "numero": 355,
+        "numero": 362,
         "nome": "Rádio Comercial Portugal",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3870,7 +3944,7 @@
       },
       {
         "id": "comercial-rock",
-        "numero": 356,
+        "numero": 363,
         "nome": "Comercial Rock",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3880,7 +3954,7 @@
       },
       {
         "id": "cidade-fm-portugal",
-        "numero": 357,
+        "numero": 364,
         "nome": "Cidade FM Portugal",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3890,7 +3964,7 @@
       },
       {
         "id": "m80-portugal",
-        "numero": 358,
+        "numero": 365,
         "nome": "M80 Portugal",
         "cat": "radio-musica",
         "tipo": "radio",
@@ -3900,12 +3974,22 @@
       },
       {
         "id": "smooth-fm-portugal",
-        "numero": 359,
+        "numero": 366,
         "nome": "Smooth FM Portugal",
         "cat": "radio-musica",
         "tipo": "radio",
         "regiao": "PT",
         "url": "https://stream-hls.bauermedia.pt/smooth.aac/playlist.m3u8",
+        "logo": ""
+      },
+      {
+        "id": "band-fm",
+        "numero": 367,
+        "nome": "Band FM",
+        "cat": "radio-musica",
+        "tipo": "radio",
+        "regiao": "SP",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/BANDFM_SPAAC.aac",
         "logo": ""
       }
     ]

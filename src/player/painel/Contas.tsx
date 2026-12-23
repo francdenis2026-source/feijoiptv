@@ -44,7 +44,7 @@ const Validade = ({ padrao }: { padrao: number | null }) => (
   </label>
 );
 const convite = (c: string) =>
-  `Seu acesso ao IPTVFeijó está pronto.\nEndereço: ${location.origin}\nCódigo: ${c}`;
+  `Seu acesso ao FeijoFlix está pronto.\nEndereço: ${location.origin}\nCódigo: ${c}`;
 
 export function Contas({ m }: { m: Mesa }) {
   const { v } = m;

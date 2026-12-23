@@ -4,7 +4,7 @@ export type Direcao = "left" | "right" | "up" | "down";
 const $ = (s: string, r: ParentNode = document) => r.querySelector<HTMLElement>(s);
 
 export const camada = (): HTMLElement =>
-  $("#dialogo") ?? $("#ativar") ?? $("#osd") ?? $("#app") ?? document.body;
+  $("#dialogo") ?? $("#lista") ?? $("#ativar") ?? $("#osd") ?? $("#app") ?? document.body;
 
 function rolar(e: HTMLElement) {
   for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {

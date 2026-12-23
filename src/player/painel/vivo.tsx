@@ -26,6 +26,8 @@ export interface Aparelho {
   criado: string;
   visto: string;
   online: boolean;
+  /** Sessão encerrada pelo painel. Falta nos bancos sem o banco/deslogar.sql. */
+  saiu?: boolean;
   hoje: number;
   mes: number;
 }
@@ -141,11 +143,13 @@ export const vendo = (a: Aparelho) => a.online && a.estado === "tocando";
 export const situacaoAparelho = (a: Aparelho): [string, string] =>
   a.bloqueado
     ? ["Bloqueado", "mal"]
-    : vendo(a)
-      ? ["Assistindo", "ok"]
-      : a.online
-        ? ["Online", "ok"]
-        : ["Fora do ar", "neutro"];
+    : a.saiu
+      ? ["Deslogado", "neutro"]
+      : vendo(a)
+        ? ["Assistindo", "ok"]
+        : a.online
+          ? ["Online", "ok"]
+          : ["Fora do ar", "neutro"];
 
 export async function copiar(texto: string) {
   try {

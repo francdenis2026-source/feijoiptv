@@ -1,4 +1,4 @@
--- IPTVFeijó: estrutura do banco no Supabase.
+-- FeijoFlix: estrutura do banco no Supabase.
 -- Cole no SQL Editor do projeto e clique em Run. Pode rodar de novo: não apaga dados.
 -- As tabelas ficam no esquema "tv", que a API não expõe. O site só chama as funções tv_*.
 begin;
@@ -254,6 +254,7 @@ begin
   return jsonb_build_object(
     'agora', now(),
     'aparelhos', (select coalesce(jsonb_agg(to_jsonb(a) - 'ficha' || jsonb_build_object(
+        'saiu', a.ficha = '',
         'online', a.visto > now() - interval '75 seconds' and a.estado <> 'fora',
         'hoje', coalesce((select sum(k.bytes) from tv.consumo k where k.aparelho = a.id and k.hora >= hoje), 0),
         'mes', coalesce((select sum(k.bytes) from tv.consumo k where k.aparelho = a.id and k.hora >= now() - interval '30 days'), 0)
@@ -335,7 +336,10 @@ language plpgsql security definer set search_path = '' as $$
 declare n int;
 begin
   perform tv.exigir();
-  if p_acao = 'remover' then delete from tv.aparelhos where id = any (p_ids);
+  if p_acao = 'sair' then -- encerra a sessão e guarda o histórico; o bloqueio, se houver, continua
+    update tv.aparelhos set ficha = '', estado = 'fora', canal = null, canal_nome = null, canal_desde = null, kbps = 0
+    where id = any (p_ids) and ficha <> '';
+  elsif p_acao = 'remover' then delete from tv.aparelhos where id = any (p_ids);
   elsif p_acao in ('bloquear', 'liberar') then update tv.aparelhos set bloqueado = (p_acao = 'bloquear') where id = any (p_ids);
   elsif p_acao in ('economia', 'normal') then update tv.aparelhos set economia = (p_acao = 'economia') where id = any (p_ids);
   elsif p_acao = 'recado' then update tv.aparelhos set recado = nullif(left(trim(p_valor), 200), '') where id = any (p_ids);
@@ -344,7 +348,7 @@ begin
   get diagnostics n = row_count;
   if n > 0 then
     perform tv.anotar(case when p_acao = 'remover' then 'exclusao' when p_acao in ('bloquear','liberar') then 'bloqueio' else 'aparelho' end,
-      case p_acao when 'remover' then 'Aparelho excluído' when 'bloquear' then 'Aparelho bloqueado' when 'liberar' then 'Aparelho liberado'
+      case p_acao when 'sair' then 'Aparelho deslogado' when 'remover' then 'Aparelho excluído' when 'bloquear' then 'Aparelho bloqueado' when 'liberar' then 'Aparelho liberado'
         when 'economia' then 'Banda limitada' when 'normal' then 'Banda liberada' when 'recado' then 'Mensagem enviada' else 'Aparelho renomeado' end
       || case when n > 1 then ' (' || n || ' aparelhos)' else '' end, p_ids[1]);
   end if;

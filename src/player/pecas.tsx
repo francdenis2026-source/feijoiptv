@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -25,28 +26,34 @@ import { noAplicativo, useTelaCheia } from "./tela-cheia";
 import type { Canal } from "./tipos";
 import { animar, type Estilo } from "./visual";
 
-/** A marca: um F em que o braço do meio é o botão de play. */
+/** A marca: um F de três faixas que correm como o Rio Envira. */
 export function Simbolo({ fundo = true }: { fundo?: boolean }) {
+  const id = useId().replace(/\W/g, "");
+  const cores = [
+    ["#ff9d2e", "#ffd25e"],
+    ["#d81e6b", "#ff6a4d"],
+    ["#5a1fb0", "#a14bff"],
+  ];
   return (
-    <svg viewBox={fundo ? "0 0 64 64" : "10 8 46 48"} aria-hidden="true">
-      {fundo && <rect width="64" height="64" rx="15" fill="#14161f" />}
-      <path
-        className="p1"
-        d="M17 12h5a3 3 0 0 1 3 3v34a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"
-        fill="#f6b94a"
-      />
-      <path className="p2" d="M17 12h31a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H17z" fill="#f6b94a" />
-      <path
-        className="p3"
-        d="M30 31.4c0-2.6 2.7-4.2 5-2.9l14.4 8.3c2.3 1.3 2.3 4.6 0 5.900L35 51c-2.3 1.3-5-.3-5-2.900z"
-        fill="#ff4f3a"
-      />
+    <svg viewBox={fundo ? "-2 -3 70 70" : "11 6 44 52"} aria-hidden="true">
+      <defs>
+        {cores.map(([a, b], i) => (
+          <linearGradient key={a} id={id + i} x2={i < 2 ? 1 : 0} y2={i < 2 ? 0 : 1}>
+            <stop stopColor={a} />
+            <stop offset="1" stopColor={b} />
+          </linearGradient>
+        ))}
+      </defs>
+      {fundo && <rect x="-2" y="-3" width="70" height="70" rx="17" fill="#210f31" />}
+      <path className="p1" d="M13 15h13v31c0 5-4 9-13 10z" fill={`url(#${id}2)`} />
+      <path className="p2" d="M13 13C25 3 35 20 53 9v11C36 32 25 15 13 26z" fill={`url(#${id}0)`} />
+      <path className="p3" d="M13 33c10-8 17 4 31-4v11c-13 9-21-4-31 5z" fill={`url(#${id}1)`} />
     </svg>
   );
 }
-/** "IPTVFeijó" vira IPTV + Feijó, em duas cores. */
+/** "FeijoFlix" vira Feijo + Flix, em duas cores. */
 export function partesDoNome(n: string): [string, string] {
-  const m = /^(.*[A-Z])([A-Z][^A-Z ]+)$/.exec(n) ?? /^(.+ )(\S+)$/.exec(n);
+  const m = /^(.+[a-zà-ú])([A-Z].*)$/.exec(n) ?? /^(.+ )(\S+)$/.exec(n);
   return m ? [m[1]!, m[2]!] : [n, ""];
 }
 export function Marca({ nome }: { nome: string }) {

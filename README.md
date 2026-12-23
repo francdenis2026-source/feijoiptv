@@ -1,4 +1,4 @@
-# IPTVFeijó
+# FeijoFlix
 
 TV e rádio abertas em um só lugar. Feito em Feijó, no Acre. Desenvolvido por Franc D'nis.
 
@@ -12,8 +12,8 @@ TV e rádio abertas em um só lugar. Feito em Feijó, no Acre. Desenvolvido por 
 ## Publicar na Cloudflare
 
 1. Em [dash.cloudflare.com](https://dash.cloudflare.com), abra Workers e crie um projeto importando este repositório.
-2. Nome do projeto: `iptvfeijo`. Branch: `main`.
-3. Comando de build: `bun run build`. Comando de deploy: `bunx wrangler@4 deploy --config .output/server/wrangler.json --name iptvfeijo`.
+2. Nome do projeto: `feijoflix`. Branch: `main`.
+3. Comando de build: `bun run build`. Comando de deploy: `bunx wrangler@4 deploy --config .output/server/wrangler.json --name feijoflix`.
 
 Depois disso, cada envio para a `main` publica sozinho.
 

@@ -2,6 +2,7 @@ import {
   Ban,
   CircleCheck,
   Gauge,
+  LogOut,
   MessageSquare,
   Monitor,
   Pencil,
@@ -34,6 +35,7 @@ const ICONES: Record<string, LucideIcon> = { TV: Tv, Celular: Smartphone, Tablet
 const FILTROS: [string, string, (a: Aparelho, agora: number) => boolean][] = [
   ["todos", "Todos", () => true],
   ["online", "Online", (a) => a.online],
+  ["saiu", "Deslogados", (a) => !!a.saiu],
   ["bloqueado", "Bloqueados", (a) => a.bloqueado],
   ["parado", "Parados há 30 dias", (a, t) => t - Date.parse(a.visto) > 30 * 864e5],
 ];
@@ -70,10 +72,41 @@ export function Aparelhos({ m }: { m: Mesa }) {
   const excluir = (ids: string[]) =>
     m.confirmar(
       ids.length === 1 ? "Excluir este aparelho?" : `Excluir ${ids.length} aparelhos?`,
-      "Ele sai da plataforma em até 30 segundos e vai pedir um código para voltar. Para impedir a volta, use Bloquear.",
+      "Some da lista junto com o apelido e o bloqueio. Para só pedir o código de novo, use Deslogar.",
       "Excluir",
       () => fazer(ids, "remover", "Aparelho excluído.").then(() => setAberto(null)),
     );
+  /* sem o banco/deslogar.sql, a saída é por exclusão: bloqueados ficam de fora para não se soltarem */
+  const guarda = v.aparelhos.some((x) => x.saiu !== undefined);
+  const logados = v.aparelhos.filter((x) => !x.saiu && (guarda || !x.bloqueado));
+  const deslogar = (ids: string[]) => {
+    const alvo = logados.filter((x) => ids.includes(x.id)).map((x) => x.id);
+    if (!alvo.length)
+      return m.avisar(
+        guarda ? "Esses aparelhos já estão deslogados." : "Aparelho bloqueado já está sem acesso.",
+        true,
+      );
+    const todos = alvo.length > 1 && alvo.length === logados.length;
+    const um = alvo.length === 1;
+    m.confirmar(
+      todos
+        ? `Deslogar todos os ${alvo.length} aparelhos?`
+        : um
+          ? `Deslogar ${nomeDe(logados.find((x) => x.id === alvo[0])!)}?`
+          : `Deslogar ${alvo.length} aparelhos?`,
+      `${um ? "A imagem para" : "A imagem para em todos eles"} em até 30 segundos e o player pede o código de novo. O mesmo código continua valendo. ` +
+        (guarda
+          ? "O histórico de uso fica guardado."
+          : "Até entrar de novo, sai desta lista, e o histórico recomeça do zero."),
+      todos ? "Deslogar todos" : "Deslogar",
+      () =>
+        fazer(
+          alvo,
+          guarda ? "sair" : "remover",
+          um ? "Aparelho deslogado." : `${alvo.length} aparelhos deslogados.`,
+        ),
+    );
+  };
   const bloquear = (ids: string[]) =>
     m.confirmar(
       ids.length === 1 ? "Bloquear este aparelho?" : `Bloquear ${ids.length} aparelhos?`,
@@ -122,12 +155,23 @@ export function Aparelhos({ m }: { m: Mesa }) {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="b sair-todos"
+          disabled={!logados.length}
+          onClick={() => deslogar(logados.map((x) => x.id))}
+        >
+          <LogOut /> Deslogar todos
+        </button>
       </div>
       {vivos.length > 0 && (
         <div className="lote">
           <b>{plural(vivos.length, "selecionado", "selecionados")}</b>
           <button className="b" onClick={() => escrever(vivos)}>
             <MessageSquare /> Mensagem
+          </button>
+          <button className="b" onClick={() => deslogar(vivos)}>
+            <LogOut /> Deslogar
           </button>
           <button className="b" onClick={() => bloquear(vivos)}>
             <Ban /> Bloquear
@@ -309,6 +353,11 @@ export function Aparelhos({ m }: { m: Mesa }) {
               ) : (
                 <button className="b" onClick={() => bloquear([a.id])}>
                   <Ban /> Bloquear
+                </button>
+              )}
+              {!a.saiu && (
+                <button className="b" onClick={() => deslogar([a.id])}>
+                  <LogOut /> Deslogar
                 </button>
               )}
               <button className="b per" onClick={() => excluir([a.id])}>
