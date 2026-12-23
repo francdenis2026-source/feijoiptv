@@ -13,7 +13,15 @@ import {
   Tv as IconeTv,
   type LucideIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import {
   Contexto,
   gruposDe,
@@ -61,6 +69,7 @@ import {
 import type { Canal } from "./tipos";
 import "./player.css";
 import "./quadro.css";
+import "./arte.css";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "inicio", nome: "Início", Icone: IconeTv },
@@ -604,6 +613,7 @@ export default function App() {
         data-skin={skin.id}
         data-formato={formato}
         className={(cheio ? "cheio" : "") + (calmo ? " calmo" : "")}
+        style={{ "--letra": pref.letra ?? 1 } as CSSProperties}
       >
         <div id="palco" ref={palco}>
           {atual?.tipo === "radio" && <Ondas />}
@@ -685,7 +695,11 @@ export default function App() {
         {fase === "ativar" && <Ativacao cfg={cfg} impedido={impedido} ao={entrar} />}
         {fase === "abertura" && <Abertura cfg={cfg} ao={depoisDaAbertura} />}
         {dialogo && (
-          <div id="dialogo">
+          <div
+            id="dialogo"
+            className={dialogo.lado ? "de-lado" : ""}
+            onClick={(e) => e.target === e.currentTarget && acoes.current.voltar()}
+          >
             <div className="caixa" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
               <h2 id="dlg-t">{dialogo.titulo}</h2>
               {dialogo.texto && <p>{dialogo.texto}</p>}

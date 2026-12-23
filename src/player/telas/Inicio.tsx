@@ -1,4 +1,6 @@
-import { Anuncio } from "../anuncio";
+import { Assinatura } from "../assinatura";
+import { MARCAS } from "../categorias";
+import { Mosaico } from "../mosaico";
 import { Expand, ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -138,7 +140,15 @@ function Lateral({
       <Filtros
         rotulo="Categorias"
         classe="categorias"
-        itens={gs.map((x) => ({ id: x.id, nome: x.nome, conta: x.itens.length }))}
+        itens={gs.map((x) => {
+          const m = MARCAS[x.id];
+          return {
+            id: x.id,
+            nome: x.nome,
+            conta: x.itens.length,
+            ...(m ? { Icone: m[0], tinta: m[1] } : {}),
+          };
+        })}
         sel={sel}
         ao={(id) => {
           tv.setCat(tela, id);
@@ -148,7 +158,7 @@ function Lateral({
       />
       {resto}
       {!Nucleo.online && <p className="credito">Sem conexão. Canais salvos no aparelho.</p>}
-      <Anuncio />
+      <Assinatura />
     </aside>
   );
 }
@@ -173,7 +183,7 @@ function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
               <Cartao key={x.id} c={x} i={k * 6 + i} />
             ))}
           </div>
-          {k === 0 && <Anuncio fim />}
+          {k === 0 && <Assinatura classe="fim" />}
         </section>
       ))}
     </div>
@@ -186,6 +196,15 @@ function Quadro({ c }: { c: Canal }) {
   if (tv.atual) return <Previa vazio="" />;
   /* nem todo clipe tem a capa grande */
   const cena = ehClipe(c) && c.altura ? c.logo?.replace("mqdefault", "hq720") : c.logo;
+  if (c.tipo !== "filme" && !ehClipe(c))
+    return (
+      <div className="marca-canal vitrine-tv" aria-hidden="true">
+        <Mosaico />
+        <span className="placa" key={c.id}>
+          <Figura c={c} nome />
+        </span>
+      </div>
+    );
   return (
     <div className="marca-canal" key={c.id} aria-hidden="true">
       {c.tipo === "filme" && c.logo && (

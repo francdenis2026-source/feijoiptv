@@ -2,8 +2,9 @@ import { ArrowRight, Check, Delete, LoaderCircle, Pencil } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { focar } from "../foco";
 import { ativar, gravar, quemUsa, type Motivo } from "../nucleo";
+import { Selo } from "../assinatura";
+import { Mosaico } from "../mosaico";
 import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
-import { foto } from "../skins";
 import type { Config } from "../tipos";
 
 const PORQUE: Record<Motivo, string> = {
@@ -80,7 +81,8 @@ export function Ativacao({
     return () => window.removeEventListener("keydown", t);
   }, [passo]);
   return (
-    <div id="ativar" style={{ backgroundImage: `url(${foto("ativar")})` }}>
+    <div id="ativar">
+      <Mosaico />
       <div className="canto">
         <IrAoPainel grande />
         <BotaoTelaCheia grande />
@@ -93,9 +95,9 @@ export function Ativacao({
             ? "Este aparelho fica registrado com ele. Na próxima tela você digita o código."
             : "Use o código de 6 dígitos que você recebeu. Ele funciona em um aparelho por vez: ao entrar aqui, o anterior sai."}
         </p>
-        <p className="assina">
-          Desenvolvido por <b>{cfg.dev}</b>
-        </p>
+        <div className="assinatura">
+          <Selo dev={cfg.dev} texto="Desenvolvimento de aplicativos" />
+        </div>
         {passo === "codigo" && (
           <button type="button" className="so-adm f" onClick={() => setPasso("nome")}>
             <Pencil /> Sou {nome}

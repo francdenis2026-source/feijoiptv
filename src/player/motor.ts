@@ -265,13 +265,56 @@ function abrirYoutube(c: Canal) {
   u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";
   const q = document.createElement("iframe");
   quadro = q;
-  q.allow = "autoplay; encrypted-media; fullscreen";
+  /* "*": o endereço da TV Gazeta passa por aqui antes de chegar ao YouTube; sem isso o navegador
+     não deixa o vídeo começar sozinho, e o botão dele fica atrás da nossa tela */
+  q.allow = "autoplay *; encrypted-media *; fullscreen *";
   q.tabIndex = -1;
   q.title = c.nome;
   q.referrerPolicy = "strict-origin-when-cross-origin";
   q.src = u;
   const meu = vez;
-  q.onload = () => meu === vez && dizer("tocando");
+  /* o YouTube conta o que está fazendo só depois que alguém avisa que está ouvindo */
+  let falou = false;
+  let chama: ReturnType<typeof setInterval> | undefined;
+  const ouvir = (e: MessageEvent) => {
+    if (meu !== vez) return largar();
+    if (e.source !== q.contentWindow || typeof e.data !== "string") return;
+    let s: unknown;
+    try {
+      const d = JSON.parse(e.data) as { event?: string; info?: { playerState?: number } | null };
+      /* antes disso, ele ignora a ordem de tocar */
+      if (d.event === "onReady") comandoYt("playVideo");
+      s = d.info?.playerState;
+    } catch {
+      return;
+    }
+    if (typeof s !== "number") return;
+    falou = true;
+    if (s === 1) {
+      limparVigia();
+      if (Motor.estado !== "tocando") dizer("tocando");
+    } else if (s === 2 && Motor.estado === "tocando") dizer("pausado");
+  };
+  const largar = () => {
+    clearInterval(chama);
+    window.removeEventListener("message", ouvir);
+  };
+  window.addEventListener("message", ouvir);
+  q.onload = () => {
+    if (meu !== vez) return largar();
+    let n = 0;
+    chama = setInterval(() => {
+      if (meu !== vez) return largar();
+      if (Motor.estado !== "carregando" || ++n > 16) return clearInterval(chama);
+      if (falou) comandoYt("playVideo");
+      else q.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', "*");
+    }, 400);
+    /* não começou: mostra o nosso botão, que manda tocar. Sem resposta alguma, confia no YouTube. */
+    vigia = setTimeout(() => {
+      if (meu === vez && Motor.estado === "carregando") dizer(falou ? "bloqueado" : "tocando");
+    }, 7000);
+  };
+  limparVigia();
   palco?.appendChild(q);
 }
 function comandoYt(func: string, args: unknown[] = []) {

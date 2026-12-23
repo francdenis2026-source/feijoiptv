@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Selo } from "../assinatura";
+import { Mosaico } from "../mosaico";
 import { partesDoNome, Simbolo } from "../pecas";
 import type { Config } from "../tipos";
 
@@ -72,7 +74,7 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
   const [a, b] = partesDoNome(cfg.nome);
   return (
     <div id="intro" className={saindo ? "sai" : ""}>
-      <i className="intro-luz" />
+      <Mosaico />
       <div className="intro-cena">
         {/* o símbolo nasce no centro e abre espaço; o nome sai de trás dele */}
         <div className="intro-par">
@@ -87,7 +89,9 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
           </p>
         </div>
         <p className="intro-frase">{cfg.frase}</p>
-        <p className="intro-dev">{cfg.dev}, sites e aplicativos</p>
+        <div className="intro-dev assinatura">
+          <Selo dev={cfg.dev} texto="Sites e aplicativos" />
+        </div>
       </div>
     </div>
   );

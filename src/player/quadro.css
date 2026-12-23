@@ -131,151 +131,6 @@
   color: var(--txt2);
 }
 
-/* ---------- divulgação do desenvolvedor ---------- */
-.anuncio {
-  display: flex;
-  flex: none;
-  align-items: center;
-  width: 100%;
-  margin-top: 0.8rem;
-  padding: 0.8rem 0.9rem;
-  border-radius: 1rem;
-  background: var(--cx, rgba(255, 255, 255, 0.05));
-  color: var(--txt2);
-  text-align: left;
-  transition: background 0.25s;
-}
-.anuncio.fim {
-  display: none;
-}
-.anuncio .desenho {
-  position: relative;
-  flex: none;
-  width: 4.4rem;
-  height: 3.6rem;
-  margin-right: 1rem;
-}
-/* uma só moldura vira navegador, celular, TV e painel */
-.desenho i {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 4.2rem;
-  height: 3rem;
-  border: 2px solid currentColor;
-  border-radius: 0.45rem;
-  transform: translate(-50%, -50%);
-  transition:
-    width 0.7s cubic-bezier(0.7, 0, 0.2, 1),
-    height 0.7s cubic-bezier(0.7, 0, 0.2, 1),
-    border-radius 0.7s;
-}
-.desenho.app i {
-  width: 2rem;
-  height: 3.6rem;
-  border-radius: 0.55rem;
-}
-.desenho.tv i {
-  height: 2.6rem;
-  border-radius: 0.3rem;
-}
-.desenho b {
-  position: absolute;
-  border-radius: 0.2rem;
-  background: currentColor;
-  opacity: 0.55;
-  transition: all 0.7s cubic-bezier(0.7, 0, 0.2, 1);
-}
-.desenho b:nth-child(1) {
-  left: 12%;
-  top: 14%;
-  width: 76%;
-  height: 0.3rem;
-}
-.desenho b:nth-child(2) {
-  left: 12%;
-  top: 40%;
-  width: 34%;
-  height: 40%;
-  background: var(--ac);
-  opacity: 1;
-}
-.desenho b:nth-child(3) {
-  left: 56%;
-  top: 40%;
-  width: 32%;
-  height: 40%;
-}
-.desenho.app b:nth-child(2) {
-  top: 28%;
-  width: 76%;
-  height: 26%;
-}
-.desenho.app b:nth-child(3) {
-  left: 12%;
-  top: 64%;
-  width: 76%;
-  height: 14%;
-}
-.desenho.tv b:nth-child(1) {
-  left: 28%;
-  top: 116%;
-  width: 44%;
-  height: 0.25rem;
-}
-.desenho.tv b:nth-child(2) {
-  left: 40%;
-  top: 28%;
-  width: 20%;
-  height: 44%;
-  border-radius: 50%;
-}
-.desenho.tv b:nth-child(3) {
-  left: 12%;
-  top: 84%;
-  width: 0;
-  height: 0;
-}
-.desenho.painel b:nth-child(1) {
-  width: 16%;
-  height: 72%;
-}
-.desenho.painel b:nth-child(2) {
-  left: 38%;
-  top: 50%;
-  width: 18%;
-  height: 36%;
-}
-.desenho.painel b:nth-child(3) {
-  left: 66%;
-  top: 24%;
-  width: 18%;
-  height: 62%;
-}
-.anuncio .dizeres {
-  flex: 1;
-  min-width: 0;
-  line-height: 1.3;
-}
-.anuncio small,
-.anuncio strong,
-.anuncio em,
-.anuncio .entra {
-  display: block;
-}
-.anuncio small {
-  font-size: 0.95rem;
-}
-.anuncio strong {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--txt);
-}
-.anuncio em {
-  font-size: 0.95rem;
-  font-style: normal;
-}
-
 /* ---------- sintonia: o canal se apresenta enquanto abre ---------- */
 #osd {
   touch-action: pan-y;
@@ -1167,10 +1022,10 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .lateral .anuncio {
+  .lateral .assinatura {
     display: none;
   }
-  .anuncio.fim {
+  .assinatura.fim {
     display: flex;
     margin: 1.6rem 0 0.4rem;
   }
@@ -1257,10 +1112,10 @@
     width: 16rem;
     margin-right: 1.4rem;
   }
-  .lateral .anuncio {
+  .lateral .assinatura {
     display: none;
   }
-  .anuncio.fim {
+  .assinatura.fim {
     display: flex;
     margin: 1.2rem 0 0.4rem;
   }

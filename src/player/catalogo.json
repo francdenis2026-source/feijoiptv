@@ -6199,6 +6199,36 @@
         "logo": "https://i.imgur.com/Tf0vweF.png",
         "altura": 720,
         "cor": "#301216"
+      },
+      {
+        "id": "newsmax-em-espanhol",
+        "numero": 523,
+        "nome": "Newsmax em espanhol",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "EUA",
+        "url": "https://n1ottesorkatv.akamaized.net/hls/live/2113795/Live_1/index.m3u8",
+        "logo": "https://i.imgur.com/mrXMW7H.png",
+        "altura": 1080,
+        "desc": "Notícias e documentários, dublados e legendados em espanhol.",
+        "legendas": ["es"],
+        "cor": "#eef0f4",
+        "tom": "#17273f"
+      },
+      {
+        "id": "plats-bruts",
+        "numero": 524,
+        "nome": "Plats Bruts",
+        "cat": "series",
+        "tipo": "tv",
+        "regiao": "ES",
+        "url": "https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8",
+        "logo": "https://i.imgur.com/49ZENis.png",
+        "altura": 1080,
+        "desc": "Comédia da TV pública da Catalunha, com legenda em espanhol.",
+        "legendas": ["es", "en", "ca"],
+        "cor": "#241019",
+        "tom": "#4a1430"
       }
     ]
   },

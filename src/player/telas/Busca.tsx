@@ -10,6 +10,7 @@ const TIPOS = [
   { id: "tv", nome: "TV" },
   { id: "radio", nome: "Rádio" },
   { id: "filme", nome: "Filmes e desenhos" },
+  { id: "idiomas", nome: "Dois áudios ou espanhol" },
 ] as const;
 type Filtro = (typeof TIPOS)[number]["id"];
 
@@ -26,7 +27,9 @@ export function Busca() {
       ? tv.favoritos.includes(c.id)
       : f === "tv"
         ? c.tipo === "tv" || c.tipo === "youtube" || c.tipo === "site"
-        : c.tipo === f);
+        : f === "idiomas"
+          ? (c.audios?.length ?? 0) > 1 || !!c.legendas?.includes("es")
+          : c.tipo === f);
   const achados = tv.visiveis.filter(
     (c) =>
       doTipo(c) &&

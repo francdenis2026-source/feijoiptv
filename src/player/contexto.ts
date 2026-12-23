@@ -13,6 +13,8 @@ export interface Pref {
   filtro?: string | undefined;
   qualidade?: string | undefined;
   inicio?: string | undefined;
+  /** Tamanho da legenda; 1 é o normal. */
+  letra?: number | undefined;
   /** Sem escolha, segue o ajuste de movimento do aparelho. */
   movimento?: string | undefined;
 }
@@ -22,6 +24,8 @@ export interface Dialogo {
   texto: string;
   botoes: Botao[];
   extra?: ReactNode;
+  /** Abre no canto, sem escurecer o vídeo. */
+  lado?: boolean;
 }
 export interface Grupo {
   id: string;

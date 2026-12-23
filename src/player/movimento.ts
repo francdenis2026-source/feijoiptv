@@ -1,6 +1,6 @@
 /* Interação: cartões inclinam, botões puxam para o mouse, o toque solta uma onda, o favorito solta faíscas
    e a capa escolhida voa até ocupar a tela. Fica parado quando #tv tem a classe "calmo". */
-const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado, #osd";
+const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado, #osd, #intro";
 const IMAS = ".bt, .icone, .bola, .tocar, .tecla";
 const ONDAS = ".bt, .icone, .bola, .tecla, .filtro, .linha, .opcao";
 

@@ -175,7 +175,7 @@ export function Filtros<T extends string>({
   rotulo,
   classe = "filtros",
 }: {
-  itens: { id: T; nome: string; Icone?: LucideIcon; conta?: number }[];
+  itens: { id: T; nome: string; Icone?: LucideIcon; conta?: number; tinta?: string }[];
   sel: T;
   ao: (id: T) => void;
   rotulo: string;
@@ -220,7 +220,7 @@ export function Filtros<T extends string>({
             focar(e.currentTarget);
           }}
         >
-          {o.Icone && <o.Icone />}
+          {o.Icone && <o.Icone style={o.tinta ? { color: o.tinta } : undefined} />}
           <span>{o.nome}</span>
           {o.conta != null && <small>{o.conta}</small>}
         </button>
@@ -229,12 +229,27 @@ export function Filtros<T extends string>({
   );
 }
 
+const canais = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+/** Mistura duas cores: k = 1 é a primeira, k = 0 é a segunda. */
+const misturar = (a: string, b: string, k: number) => {
+  const y = canais(b);
+  return `rgb(${canais(a)
+    .map((v, i) => Math.round(v * k + y[i]! * (1 - k)))
+    .join(",")})`;
+};
 const TONS = ["#1d2436", "#12302f", "#331a33", "#1a2550", "#17303f"];
-/** Cores da emissora: `--cor` atrás do logotipo e `--tom` no destaque. */
+/** Cores da emissora: `--cor` atrás do logotipo, `--tom` na luz e `--fim` no fundo do destaque. */
 export const pintar = (c: Canal) => {
   const tom = c.tom ?? c.cor ?? TONS[c.numero % TONS.length]!;
   const cor = c.cor ?? (c.logo ? (c.escuro ? "#23283a" : "#eef0f4") : tom);
-  return { "--cor": cor, "--tom": tom } as CSSProperties;
+  /* logotipo com fundo próprio pede a cor exata; os outros dividem dois fundos só, um claro e um escuro */
+  const claro = canais(cor).reduce((s, v) => s + v, 0) > 460;
+  const fundo = c.cheia ? cor : claro ? "#eef0f4" : misturar(cor, "#171c29", 0.5);
+  return {
+    "--cor": fundo,
+    "--tom": tom,
+    "--fim": misturar(tom, "#0b0e16", 0.5),
+  } as CSSProperties;
 };
 const COMUNS = /^(tv|rádio|radio|web|fm|am|canal|rede|hd|d[aeo]s?|e)$/i;
 /** "Boas Novas FM" vira "BN"; "P8 Rio Branco" vira "P8". */
@@ -349,16 +364,25 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
     >
       <span className="capa" style={pintar(c)}>
         <Figura c={c} />
-        <Amar c={c} tv={tv} favorito={favorito} />
         <span className="vidro">
-          {tocando ? <Tocando parado={estado !== "tocando"} /> : <Play />}
+          <Play />
         </span>
       </span>
       <span className="nome">{c.nome}</span>
       <span className="sub">
-        <SeloIdioma c={c} />
-        {subtitulo(c)}
+        {tocando ? (
+          <span className="no-ar">
+            <Tocando parado={estado !== "tocando"} />
+            {estado === "tocando" ? "Tocando agora" : estado === "pausado" ? "Pausado" : "Abrindo"}
+          </span>
+        ) : (
+          <>
+            <SeloIdioma c={c} />
+            {subtitulo(c)}
+          </>
+        )}
       </span>
+      <Amar c={c} tv={tv} favorito={favorito} />
     </button>
   );
 }

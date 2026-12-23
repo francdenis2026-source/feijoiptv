@@ -16,6 +16,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Assinatura } from "../assinatura";
 import { subtitulo, tempo, useTv } from "../contexto";
 import { focar } from "../foco";
 import { Motor, useMotor, type Encaixe } from "../motor";
@@ -181,9 +182,7 @@ export function Reprodutor() {
             tv.irTela("inicio");
           }}
         />
-        <p>
-          Por <b>{tv.cfg.dev}</b>
-        </p>
+        <Assinatura ao={() => tv.setCheio(false)} />
         <BotaoTelaCheia grande />
       </div>
       <Resposta />
@@ -269,7 +268,8 @@ export function Reprodutor() {
                 tv.dialogo({
                   titulo: "Áudio e legenda",
                   texto: "",
-                  botoes: [["Fechar"]],
+                  lado: true,
+                  botoes: [["Pronto"]],
                   extra: <EscolhaIdioma />,
                 })
               }

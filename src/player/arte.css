@@ -1,0 +1,676 @@
+/* Direção visual: parede de telas na abertura, destaque de cinema, cartões limpos e janelas compactas. */
+
+/* ---------- parede de telas ---------- */
+.mosaico-tv {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07080c;
+  perspective: 90rem;
+}
+.mosaico-tv::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 50%,
+    rgba(7, 8, 12, 0.86),
+    rgba(7, 8, 12, 0.62) 55%,
+    rgba(7, 8, 12, 0.92)
+  );
+  pointer-events: none;
+}
+.parede {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  margin-left: -75vmax;
+  transform: translateY(-50%) rotateX(calc(16deg - var(--py, 0) * 5deg))
+    rotateY(calc(var(--px, 0) * 7deg)) rotateZ(-7deg);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.linha-tv {
+  display: flex;
+  animation: desliza 40s ease-in-out infinite alternate;
+}
+.linha-tv:nth-child(even) {
+  animation-direction: alternate-reverse;
+}
+@keyframes desliza {
+  from {
+    transform: translateX(-3vmax);
+  }
+  to {
+    transform: translateX(3vmax);
+  }
+}
+.linha-tv i {
+  flex: 1;
+  margin: 0.5vmax;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.7vmax;
+  background: #11141d url("/img/mosaico.webp");
+  background-size: 500% 400%;
+  animation: acende-tela 0.6s calc(var(--em) * 0.13s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes acende-tela {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(1.7);
+  }
+}
+
+/* ---------- abertura ---------- */
+#intro {
+  background: #07080c;
+}
+/* a parede aparece primeiro; depois escurece para a marca entrar */
+#intro .mosaico-tv::after {
+  animation: some 0.9s 0.75s backwards;
+}
+.intro-frase {
+  color: #eceef2;
+}
+.intro-dev {
+  color: #a4a9b6;
+}
+
+/* ---------- entrada do código ---------- */
+#ativar .mosaico-tv::after {
+  background: linear-gradient(90deg, rgba(7, 8, 12, 0.9) 30%, rgba(7, 8, 12, 0.62));
+}
+#ativar::before {
+  display: none;
+}
+
+/* ---------- categorias com ícone ---------- */
+#tv .categorias .filtro svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.75rem;
+}
+.categorias .filtro:not(.ativa):not(:hover) svg {
+  opacity: 0.8;
+}
+.categorias .filtro {
+  padding: 0.52rem 0.8rem;
+}
+
+/* ---------- destaque ---------- */
+.heroi {
+  height: 18rem;
+  border-radius: 1.3rem;
+}
+.heroi .texto {
+  z-index: 1;
+  padding: 0 0 0 2.6rem;
+  background: var(--fim);
+}
+/* a cor do canal entra por cima da borda do vídeo e some aos poucos */
+.heroi .texto::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 70% 130% at 0 0, var(--tom), transparent);
+  opacity: 0.75;
+}
+.heroi .previa::before,
+.marca-canal::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -1px;
+  top: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--fim), transparent);
+  pointer-events: none;
+}
+.heroi .legenda {
+  left: auto;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 1rem;
+  border-radius: 2rem;
+  background: rgba(8, 9, 14, 0.66);
+}
+.heroi .ficha h1 {
+  font-size: 3.3rem;
+  letter-spacing: -0.03em;
+}
+.heroi .bt {
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+}
+.heroi .bt.pri {
+  color: #0b0d13;
+  background: #fff;
+  box-shadow: none;
+}
+.heroi .bt.pri svg {
+  fill: none;
+}
+.heroi .bt:not(.pri):hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.heroi .bt.ligado svg {
+  fill: #ff4d6d;
+  color: #ff4d6d;
+}
+.vitrine-tv {
+  background: var(--fim);
+}
+.vitrine-tv .mosaico-tv::after {
+  background: rgba(7, 8, 12, 0.6);
+}
+.vitrine-tv .mosaico-tv {
+  perspective: 50rem;
+}
+.vitrine-tv .parede {
+  width: 60rem;
+  margin-left: -30rem;
+}
+.vitrine-tv .linha-tv i {
+  margin: 0.25rem;
+  border-radius: 0.4rem;
+}
+.vitrine-tv .placa {
+  position: relative;
+  z-index: 2;
+  width: 17rem;
+  height: 9.6rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.2rem;
+  box-shadow: 0 1.6rem 3.4rem rgba(0, 0, 0, 0.55);
+  transform: perspective(50rem) rotateX(calc(var(--py, 0) * -16deg))
+    rotateY(calc(var(--px, 0) * 16deg));
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: troca-placa 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes troca-placa {
+  from {
+    opacity: 0;
+    transform: perspective(50rem) rotateY(-50deg) scale(0.85);
+  }
+}
+
+/* ---------- cartões: nada cobre o logotipo ---------- */
+.capa {
+  margin-bottom: 0.65rem;
+  border-radius: 1rem;
+}
+.capa::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 90% 70% at 50% 0, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+.capa .logo {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vidro {
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: rgba(8, 9, 14, 0.42);
+  transform: none;
+}
+#tv .vidro svg {
+  box-sizing: content-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.95rem;
+  border-radius: 50%;
+  color: #0b0d13;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.35);
+  transform: scale(0.6);
+  transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+#tv .cartao:hover .vidro svg {
+  transform: none;
+}
+/* no controle remoto o contorno basta, e o logotipo fica à vista */
+.cartao:is(:focus-visible, .tocando):not(:hover) .vidro {
+  opacity: 0;
+}
+.cartao.tocando .capa {
+  box-shadow: 0 0 0 0.16rem #35d07f;
+}
+.cartao .nome,
+.cartao .sub {
+  padding-right: 3rem;
+}
+.no-ar {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: #4ade94;
+}
+.no-ar .eq {
+  margin-right: 0.45rem;
+  color: inherit;
+}
+.no-ar .eq i {
+  background: currentColor;
+}
+.cartao .amar {
+  right: -0.4rem;
+  top: auto;
+  bottom: 0.1rem;
+  background: none;
+  color: var(--txt2);
+}
+.cartao .amar:hover {
+  color: #ff4d6d;
+  background: rgba(255, 77, 109, 0.14);
+}
+#tv .amar svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+@media (hover: none) {
+  .cartao .amar {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+@media (any-hover: hover) and (any-pointer: fine) {
+  .cartao:hover .capa {
+    transform: translateY(-0.3rem) scale(1.03);
+    box-shadow: 0 1.1rem 2.2rem rgba(0, 0, 0, 0.5);
+  }
+  .cartao.tocando:hover .capa {
+    box-shadow:
+      0 0 0 0.16rem #35d07f,
+      0 1.1rem 2.2rem rgba(0, 0, 0, 0.5);
+  }
+  .cartao:hover .capa .logo {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- janelas compactas ---------- */
+#dialogo {
+  background: rgba(4, 5, 9, 0.62);
+}
+.caixa {
+  width: 32rem;
+  padding: 1.7rem;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 0 2.4rem 6rem rgba(0, 0, 0, 0.55);
+  animation: brota 0.32s cubic-bezier(0.2, 1.1, 0.3, 1);
+}
+@keyframes brota {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem) scale(0.94);
+  }
+}
+.caixa h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.7rem !important;
+}
+.caixa > p {
+  margin-bottom: 1.3rem;
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.caixa .bt {
+  padding: 0.7rem 1.35rem;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+}
+#dialogo.de-lado {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 2.6rem 9.5rem;
+  background: none;
+}
+.de-lado .caixa {
+  width: 25rem;
+  max-height: calc(100vh - 11rem);
+  padding: 1.1rem;
+  overflow: hidden auto;
+  color: #fff;
+  background: rgba(15, 17, 25, 0.98);
+  --txt: #fff;
+  --txt2: #a9adba;
+  transform-origin: 80% 100%;
+}
+.de-lado .caixa h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+.de-lado .botoes {
+  justify-content: flex-end;
+}
+.de-lado .bt.pri {
+  padding: 0.55rem 1.3rem;
+  color: #0b0d13;
+  background: #fff;
+}
+.idiomas {
+  gap: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.idiomas > div {
+  flex: 1 0 100%;
+}
+.idiomas h3 {
+  display: flex;
+  align-items: center;
+  margin: 0.2rem 0 0.6rem 0.3rem;
+  font-size: 1.1rem;
+  color: var(--txt2);
+}
+#tv .idiomas h3 svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-right: 0.55rem;
+}
+.idiomas > p:empty {
+  display: none;
+}
+.idioma {
+  margin-bottom: 0.15rem;
+  padding: 0.5rem 0.7rem 0.5rem 0.5rem;
+  border-radius: 0.9rem;
+  font-size: 1.15rem;
+  background: none;
+  transition: background 0.2s;
+}
+.idioma:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.idioma .sigla {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.1rem;
+  margin-right: 0.8rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.idioma .qual {
+  flex: 1;
+  line-height: 1.25;
+}
+.idioma small {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--txt2);
+}
+#tv .idioma svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  transform: scale(0.3) rotate(-40deg);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 1.7, 0.4, 1),
+    opacity 0.2s;
+}
+.idioma.ativa {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+.idioma.ativa .sigla {
+  color: #0b0d13;
+  background: #4ade94;
+}
+#tv .idioma.ativa svg {
+  color: #4ade94;
+  transform: none;
+}
+.idiomas .letras {
+  display: flex;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.07);
+}
+.letras button {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding: 0.45rem 0;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+  color: var(--txt2);
+  transition: background 0.25s;
+}
+.letras b {
+  margin-right: 0.4rem;
+}
+.letras .ativa {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+#tv .falas span {
+  font-size: calc(1.9rem * var(--letra, 1));
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .parede {
+    width: 230vmax;
+    margin-left: -115vmax;
+  }
+  .heroi {
+    height: 11rem;
+    border-radius: 1.2rem;
+  }
+  .heroi .texto {
+    padding-left: 1.2rem;
+  }
+  .heroi:has(.previa) .texto {
+    padding: 0.7rem 1rem;
+  }
+  .heroi .previa::before {
+    display: none;
+  }
+  .heroi .ficha h1 {
+    font-size: 1.8rem;
+  }
+  .heroi .bt {
+    padding: 0.6rem 1.1rem;
+  }
+  .vitrine-tv .placa {
+    width: 8.6rem;
+    height: 5rem;
+    border-radius: 0.9rem;
+  }
+  .vitrine-tv .placa .letreiro {
+    padding: 0;
+    font-size: 1.2rem;
+  }
+  #tv .categorias .filtro svg {
+    margin-right: 0.5rem;
+  }
+  #tv .falas span {
+    font-size: calc(1.35rem * var(--letra, 1));
+  }
+  #dialogo.de-lado {
+    padding: 0 0.8rem 0.8rem;
+  }
+  .de-lado .caixa {
+    width: 100%;
+    max-width: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .heroi {
+    height: 12rem;
+  }
+  .heroi .ficha h1 {
+    font-size: 2.2rem;
+  }
+  #dialogo.de-lado {
+    padding-bottom: 1rem;
+  }
+  .de-lado .caixa {
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+/* ---------- assinatura do desenvolvedor ---------- */
+.assinatura {
+  display: flex;
+  align-items: center;
+  color: var(--txt);
+  text-align: left;
+}
+button.assinatura {
+  padding: 0.35rem 0.7rem 0.35rem 0.4rem;
+  border-radius: 0.8rem;
+  opacity: 0.75;
+  transition: opacity 0.25s;
+}
+button.assinatura:hover,
+button.assinatura:focus-visible {
+  opacity: 1;
+}
+.lateral .assinatura {
+  flex: none;
+  margin-top: 0.7rem;
+}
+#tv .assinatura.fim {
+  display: none;
+}
+.assinatura .dizeres {
+  display: block;
+  margin-left: 0.65rem;
+  line-height: 1.2;
+}
+.assinatura b,
+.assinatura small {
+  display: block;
+  white-space: nowrap;
+}
+.assinatura b {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.assinatura small {
+  font-size: 0.92rem;
+  color: var(--txt2);
+  animation: legenda 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#tv .monograma {
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  overflow: visible;
+}
+.monograma path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: risca 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.monograma .tela-d {
+  opacity: 0.5;
+}
+.monograma circle {
+  fill: var(--ac, #f6b94a);
+  transform-origin: 20.5px 17.5px;
+  animation: ponto 0.4s 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) backwards;
+}
+.assinatura:hover .monograma path {
+  animation-name: risca-de-novo;
+}
+@keyframes risca {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes risca-de-novo {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ponto {
+  from {
+    transform: scale(0);
+  }
+}
+#osd .assinatura {
+  margin-right: 1rem;
+  color: #fff;
+  --txt2: #c3c6cf;
+}
+#ativar .assinatura {
+  margin-top: 1.8rem;
+}
+#ativar .assinatura b {
+  color: #eceef2;
+}
+.intro-dev.assinatura {
+  justify-content: center;
+  margin-top: 1.6rem;
+  color: #eceef2;
+  --txt2: #a4a9b6;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #tv .assinatura.fim {
+    display: flex;
+    margin: 0.4rem auto 0;
+  }
+  #osd .assinatura .dizeres {
+    display: none;
+  }
+}
+
+#tv .dev header .monograma {
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-right: 1.2rem;
+}

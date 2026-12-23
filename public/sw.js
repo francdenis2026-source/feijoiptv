@@ -1,6 +1,12 @@
 /* Abre o player mesmo sem internet. Os canais vêm sempre da rede. */
-const CAIXA = "feijoflix-3";
-const FIXOS = ["/", "/manifest.webmanifest", "/img/icone-192.png", "/img/fotos/envira.jpg"];
+const CAIXA = "feijoflix-4";
+const FIXOS = [
+  "/",
+  "/manifest.webmanifest",
+  "/img/icone-192.png",
+  "/img/fotos/envira.jpg",
+  "/img/mosaico.webp",
+];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
