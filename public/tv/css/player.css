@@ -185,11 +185,13 @@ body[data-skin=seringal] #osd .num{color:#ff9d6e}
 
 /* ativação */
 #ativar{z-index:6;background:#030305 center/cover;color:#eef4ec;display:flex;align-items:center;justify-content:space-between;padding:0 8rem}
-#ativar .texto{width:34rem}
+#ativar:before{content:'';position:absolute;left:0;top:0;width:75%;height:100%;background:linear-gradient(90deg,rgba(3,3,5,.88) 25%,rgba(3,3,5,0))}
+#ativar .texto{position:relative;width:34rem}
+#ativar .teclado{position:relative}
 #ativar .marca{font-size:2.4rem;margin-bottom:2.4rem}
 #ativar h1{font-size:4.8rem;margin-bottom:1rem}
-#ativar p{font-size:1.3rem;color:#d6d6dc;max-width:28rem}
-#ativar .assina{margin-top:3rem;font-size:1.1rem}
+#ativar p{font-size:1.3rem;line-height:1.5;color:#e2e2e8;max-width:29rem}
+#ativar .assina{margin-top:3rem;font-size:1.1rem;line-height:1.6;color:#c4c4cc}
 #ativar .assina b{color:#fff}
 .teclado{width:27rem;padding:2rem;background:rgba(8,9,14,.72);border-radius:1.6rem;box-shadow:inset 0 0 0 .06rem rgba(255,255,255,.14);flex:none}
 .casas{display:flex;justify-content:space-between;margin-bottom:1.1rem}

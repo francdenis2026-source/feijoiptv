@@ -299,7 +299,7 @@
     var a=$('ativar'),c=cfg();a.innerHTML='';a.hidden=false;a.style.backgroundImage='linear-gradient(90deg,rgba(3,3,5,.92),rgba(3,3,5,.6) 28%,rgba(3,3,5,0) 48%),url(img/fotos/ativar.jpg)';
     var ts='123456789'.split('').map(function(n){return el('button',{className:'tecla f',on:function(){teclaCodigo(n);}},[n]);});
     ts.push(el('button',{className:'tecla peq f',on:function(){codigo='';casas('');}},['Limpar']),el('button',{className:'tecla f',on:function(){teclaCodigo('0');}},['0']),el('button',{className:'tecla peq f',on:function(){codigo=codigo.slice(0,-1);casas('');}},['Apagar']));
-    a.appendChild(el('div',{className:'texto'},[marca(),el('h1',{},['Digite seu código']),el('p',{},['São 6 números. Você só precisa ativar uma vez neste aparelho.']),el('p',{className:'assina'},[c.frase,el('br'),'Por ',el('b',{},[c.dev]),', '+c.cidade])]));
+    a.appendChild(el('div',{className:'texto'},[marca(),el('h1',{},['Digite seu código']),el('p',{},['Use o código de 6 dígitos que você recebeu. Você ativa este aparelho uma única vez.']),el('p',{className:'assina'},[c.frase,el('br'),'Desenvolvido por ',el('b',{},[c.dev]),', '+c.cidade])]));
     a.appendChild(el('div',{className:'teclado'},[el('div',{className:'casas'},[0,1,2,3,4,5].map(function(){return el('span',{className:'casa'});})),el('div',{className:'teclas'},ts),el('p',{className:'erro',id:'erroCod',role:'alert'})]));
     casas();focar(ts[4]);}
 

@@ -1,5 +1,5 @@
 /* Gerado por ferramentas/gerar-catalogo.js */
-var DADOS={"versao":1,"config":{"nome":"IPTVFeijó","dev":"Franc D'nis","dono":"Franc Denis","cidade":"Feijó, Acre","frase":"Nasceu em Feijó, na beira do Rio Envira. Do Acre para a sua tela.","contato":"","skin":"envira"},"categorias":[{"id":"acre","nome":"Acre"},
+var DADOS={"versao":1,"config":{"nome":"IPTVFeijó","dev":"Franc D'nis","dono":"Franc Denis","cidade":"Feijó, Acre","frase":"Feito em Feijó, no Acre, para todo o Brasil.","contato":"","skin":"envira"},"categorias":[{"id":"acre","nome":"Acre"},
 {"id":"norte","nome":"Amazônia e Norte"},
 {"id":"abertas","nome":"TV aberta"},
 {"id":"noticias","nome":"Notícias"},

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/painel")({
       { title: "Painel do IPTVFeijó" },
       {
         name: "description",
-        content: "TV e rádio abertas num só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
+        content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
       },
     ],
   }),

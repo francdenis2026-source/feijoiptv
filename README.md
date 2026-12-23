@@ -1,6 +1,6 @@
 # IPTVFeijó
 
-TV e rádio abertas num só lugar. Nasceu em Feijó, no Acre. Desenvolvido por Franc D'nis.
+TV e rádio abertas em um só lugar. Feito em Feijó, no Acre. Desenvolvido por Franc D'nis.
 
 - `/` abre o player e `/painel` abre o painel do dono.
 - O app inteiro fica em `public/tv/` (HTML, CSS e JavaScript puros), para rodar também em TVs antigas.

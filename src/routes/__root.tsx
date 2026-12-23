@@ -82,13 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "IPTVFeijó" },
       {
         name: "description",
-        content: "TV e rádio abertas num só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
+        content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
       },
       { name: "author", content: "Franc D'nis" },
       { property: "og:title", content: "IPTVFeijó" },
       {
         property: "og:description",
-        content: "TV e rádio abertas num só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
+        content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
