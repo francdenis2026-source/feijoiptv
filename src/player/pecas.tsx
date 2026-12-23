@@ -56,17 +56,32 @@ export function partesDoNome(n: string): [string, string] {
   const m = /^(.+[a-zà-ú])([A-Z].*)$/.exec(n) ?? /^(.+ )(\S+)$/.exec(n);
   return m ? [m[1]!, m[2]!] : [n, ""];
 }
-export function Marca({ nome }: { nome: string }) {
+/** Leva ao início: com `ao`, dentro do player; com `href`, vindo de outra página. */
+export function Marca({ nome, ao, href }: { nome: string; ao?: () => void; href?: string }) {
   const [a, b] = partesDoNome(nome);
-  return (
-    <div className="marca">
+  const dentro = (
+    <>
       <Simbolo />
       <span>
         {a}
         <b>{b}</b>
       </span>
-    </div>
+    </>
   );
+  const rotulo = `${nome}, ir para o início`;
+  if (ao)
+    return (
+      <button type="button" className="marca f" aria-label={rotulo} title="Início" onClick={ao}>
+        {dentro}
+      </button>
+    );
+  if (href)
+    return (
+      <a className="marca" href={href} aria-label={rotulo} title="Início">
+        {dentro}
+      </a>
+    );
+  return <div className="marca">{dentro}</div>;
 }
 
 export function BotaoTelaCheia({ grande = false }: { grande?: boolean }) {

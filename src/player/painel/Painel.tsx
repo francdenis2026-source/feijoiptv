@@ -137,7 +137,7 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
   return (
     <div className="entrada">
       <section className="capa-entrada" style={{ backgroundImage: `url(${foto("envira")})` }}>
-        <Marca nome={cfg.nome} />
+        <Marca nome={cfg.nome} href="/" />
         <div>
           <h1>Olá, {cfg.dono.split(" ")[0]}.</h1>
           <p>Seu painel está a um passo.</p>
@@ -1042,7 +1042,7 @@ export default function Painel() {
   return (
     <div id="painel">
       <aside>
-        <Marca nome={db.config.nome} />
+        <Marca nome={db.config.nome} href="/" />
         <nav>
           {PAGS.map(([id, nome, Icone]) => (
             <button

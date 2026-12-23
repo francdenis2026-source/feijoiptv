@@ -577,7 +577,14 @@ export default function App() {
         {fase === "guia" && (
           <div id="app">
             <header className="topo">
-              <Marca nome={cfg.nome} />
+              <Marca
+                nome={cfg.nome}
+                ao={() => {
+                  setRumo("volta");
+                  setTela("inicio");
+                  setFoco(null);
+                }}
+              />
               <Filtros
                 rotulo="Telas"
                 classe="abas"

@@ -141,7 +141,13 @@ export function Reprodutor() {
         >
           <ArrowLeft />
         </button>
-        <Marca nome={tv.cfg.nome} />
+        <Marca
+          nome={tv.cfg.nome}
+          ao={() => {
+            tv.setCheio(false);
+            tv.irTela("inicio");
+          }}
+        />
         <p>
           Por <b>{tv.cfg.dev}</b>, {tv.cfg.cidade}
         </p>
