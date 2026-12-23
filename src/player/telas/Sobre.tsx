@@ -5,24 +5,6 @@ import { useTv } from "../contexto";
 import { Filtros } from "../pecas";
 import { foto } from "../skins";
 
-const MOSAICO = [
-  "radio",
-  "envira",
-  "filmes",
-  "acre",
-  "pilha",
-  "acai",
-  "ativar",
-  "seringal",
-  "envira",
-];
-const NOMES: Record<string, string> = {
-  radio: "Rádio",
-  envira: "TV ao vivo",
-  filmes: "Filmes",
-  pilha: "Rádio de pilha",
-  acai: "Desenhos",
-};
 const FAZ = [
   {
     id: "tv",
@@ -86,7 +68,7 @@ export function Sobre() {
     {
       id: "direitos",
       nome: "Direitos",
-      texto: `Marcas e conteúdos pertencem às suas emissoras. Se você representa uma delas e quer corrigir ou retirar um link, ${c.contato ? "escreva para " + c.contato : "fale com o desenvolvedor"}. As cenas da abertura são de filmes da Blender Foundation (CC BY 3.0), de filmes em domínio público e de fotos livres. O player usa hls.js (Apache 2.0), ícones Lucide (ISC) e as fontes Bricolage Grotesque e Figtree (OFL).`,
+      texto: `Marcas e conteúdos pertencem às suas emissoras. Se você representa uma delas e quer corrigir ou retirar um link, ${c.contato ? "escreva para " + c.contato : "fale com o desenvolvedor"}. O player usa hls.js (Apache 2.0), ícones Lucide (ISC) e as fontes Bricolage Grotesque e Figtree (OFL).`,
     },
   ];
   const [tema, setTema] = useState("projeto");
@@ -100,13 +82,11 @@ export function Sobre() {
   return (
     <div className="v-sobre">
       <section className="mural">
-        <div className="mosaico" aria-hidden="true">
-          {MOSAICO.map((n, i) => (
-            <i key={i} style={{ backgroundImage: `url(${foto(n)})` }}>
-              {NOMES[n] && <span>{NOMES[n]}</span>}
-            </i>
-          ))}
-        </div>
+        <i
+          className="retrato"
+          style={{ backgroundImage: `url(${foto("pilha")})` }}
+          aria-hidden="true"
+        />
         <div className="mural-texto">
           <h1>{c.frase}</h1>
           <Filtros rotulo="Sobre o projeto" itens={temas} sel={tema} ao={setTema} />

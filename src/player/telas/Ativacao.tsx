@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { focar } from "../foco";
 import { ativar, gravar, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
-import { Mosaico } from "../mosaico";
+import { Sala } from "../sala";
 import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
 import type { Config } from "../tipos";
 
@@ -82,7 +82,7 @@ export function Ativacao({
   }, [passo]);
   return (
     <div id="ativar">
-      <Mosaico />
+      <Sala />
       <div className="canto">
         <IrAoPainel grande />
         <BotaoTelaCheia grande />

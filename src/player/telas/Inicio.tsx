@@ -1,6 +1,5 @@
 import { Assinatura } from "../assinatura";
 import { MARCAS } from "../categorias";
-import { Mosaico } from "../mosaico";
 import { Expand, ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -199,7 +198,7 @@ function Quadro({ c }: { c: Canal }) {
   if (c.tipo !== "filme" && !ehClipe(c))
     return (
       <div className="marca-canal vitrine-tv" aria-hidden="true">
-        <Mosaico />
+        <i className="luz" />
         <span className="placa" key={c.id}>
           <Figura c={c} nome />
         </span>

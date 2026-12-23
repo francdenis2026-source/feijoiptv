@@ -1,83 +1,62 @@
-/* Direção visual: parede de telas na abertura, destaque de cinema, cartões limpos e janelas compactas. */
+/* Direção visual: sala de cinema na abertura, destaque de cinema, cartões limpos e janelas compactas. */
 
-/* ---------- parede de telas ---------- */
-.mosaico-tv {
+/* ---------- sala de cinema ---------- */
+.sala {
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #07080c;
-  perspective: 90rem;
+  background: #020203;
 }
-.mosaico-tv::after {
+.sala i {
+  position: absolute;
+  left: -3%;
+  top: -3%;
+  width: 106%;
+  height: 106%;
+  background-size: cover;
+  background-position: 50% 100%;
+  transform: translate(calc(var(--px, 0) * -1.4rem), calc(var(--py, 0) * -0.8rem));
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sala::after {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(
-    ellipse 75% 65% at 50% 50%,
-    rgba(7, 8, 12, 0.86),
-    rgba(7, 8, 12, 0.62) 55%,
-    rgba(7, 8, 12, 0.92)
-  );
-  pointer-events: none;
-}
-.parede {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 150vmax;
-  margin-left: -75vmax;
-  transform: translateY(-50%) rotateX(calc(16deg - var(--py, 0) * 5deg))
-    rotateY(calc(var(--px, 0) * 7deg)) rotateZ(-7deg);
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.linha-tv {
-  display: flex;
-  animation: desliza 40s ease-in-out infinite alternate;
-}
-.linha-tv:nth-child(even) {
-  animation-direction: alternate-reverse;
-}
-@keyframes desliza {
-  from {
-    transform: translateX(-3vmax);
-  }
-  to {
-    transform: translateX(3vmax);
-  }
-}
-.linha-tv i {
-  flex: 1;
-  margin: 0.5vmax;
-  aspect-ratio: 16 / 9;
-  border-radius: 0.7vmax;
-  background: #11141d url("/img/mosaico.webp");
-  background-size: 500% 400%;
-  animation: acende-tela 0.6s calc(var(--em) * 0.13s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-@keyframes acende-tela {
-  0% {
-    opacity: 0;
-    transform: scale(0.86);
-  }
-  45% {
-    opacity: 1;
-    filter: brightness(1.7);
-  }
+  background: linear-gradient(#020203 30%, rgba(2, 2, 3, 0) 75%);
 }
 
 /* ---------- abertura ---------- */
 #intro {
-  background: #07080c;
+  background: #020203;
 }
-/* a parede aparece primeiro; depois escurece para a marca entrar */
-#intro .mosaico-tv::after {
-  animation: some 0.9s 0.75s backwards;
+/* a câmera entra na sala enquanto as poltronas acendem */
+#intro .sala {
+  animation:
+    acende-sala 2.2s 0.25s ease-out backwards,
+    entra-sala 4.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+@keyframes acende-sala {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes entra-sala {
+  from {
+    transform: scale(1.1);
+  }
+}
+/* a marca fica no escuro, acima das poltronas */
+#intro .intro-cena {
+  height: 66%;
+}
+#intro .sala i {
+  top: 17%;
 }
 .intro-frase {
   color: #eceef2;
@@ -87,8 +66,8 @@
 }
 
 /* ---------- entrada do código ---------- */
-#ativar .mosaico-tv::after {
-  background: linear-gradient(90deg, rgba(7, 8, 12, 0.9) 30%, rgba(7, 8, 12, 0.62));
+#ativar .sala::after {
+  background: linear-gradient(rgba(2, 2, 3, 0.86) 45%, rgba(2, 2, 3, 0.35));
 }
 #ativar::before {
   display: none;
@@ -176,19 +155,14 @@
 .vitrine-tv {
   background: var(--fim);
 }
-.vitrine-tv .mosaico-tv::after {
-  background: rgba(7, 8, 12, 0.6);
-}
-.vitrine-tv .mosaico-tv {
-  perspective: 50rem;
-}
-.vitrine-tv .parede {
-  width: 60rem;
-  margin-left: -30rem;
-}
-.vitrine-tv .linha-tv i {
-  margin: 0.25rem;
-  border-radius: 0.4rem;
+/* luz de palco atrás da placa, na cor do canal */
+.vitrine-tv .luz {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 60% 75% at 50% 50%, var(--tom), transparent);
 }
 .vitrine-tv .placa {
   position: relative;
@@ -488,10 +462,6 @@
 }
 
 @media (max-width: 900px) and (orientation: portrait) {
-  .parede {
-    width: 230vmax;
-    margin-left: -115vmax;
-  }
   .heroi {
     height: 11rem;
     border-radius: 1.2rem;
@@ -673,4 +643,9 @@ button.assinatura:focus-visible {
   width: 3.6rem;
   height: 3.6rem;
   margin-right: 1.2rem;
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #intro .intro-cena {
+    height: 58%;
+  }
 }
