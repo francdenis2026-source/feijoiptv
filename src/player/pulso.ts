@@ -1,8 +1,8 @@
-/* Sinal de vida: a cada 30 segundos, e sempre que o canal muda, o aparelho conta o que toca. */
+/* Sinal de vida: a cada 15 segundos, e sempre que o canal muda, o aparelho conta o que toca. */
 import { Motor, ouvirMotor } from "./motor";
-import { Nucleo, pulsar, type Ordem } from "./nucleo";
+import { pulsar, type Ordem } from "./nucleo";
 
-const PASSO = 30000;
+const PASSO = 15000;
 
 /** Liga o envio. Devolve como desligar. */
 export function ligarPulso(ao: (o: Ordem) => void) {
@@ -28,7 +28,7 @@ export function ligarPulso(ao: (o: Ordem) => void) {
     };
   };
   async function enviar() {
-    if (indo || !Nucleo.online) return;
+    if (indo) return; // sem o banco na partida, segue tentando
     indo = true;
     const d = retrato();
     try {

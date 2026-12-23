@@ -76,7 +76,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
       "Excluir",
       () => fazer(ids, "remover", "Aparelho excluído.").then(() => setAberto(null)),
     );
-  /* sem o banco/deslogar.sql, a saída é por exclusão: bloqueados ficam de fora para não se soltarem */
+  /* sem o banco/um-aparelho.sql, a saída é por exclusão: bloqueados ficam de fora para não se soltarem */
   const guarda = v.aparelhos.some((x) => x.saiu !== undefined);
   const logados = v.aparelhos.filter((x) => !x.saiu && (guarda || !x.bloqueado));
   const deslogar = (ids: string[]) => {
@@ -94,7 +94,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
         : um
           ? `Deslogar ${nomeDe(logados.find((x) => x.id === alvo[0])!)}?`
           : `Deslogar ${alvo.length} aparelhos?`,
-      `${um ? "A imagem para" : "A imagem para em todos eles"} em até 30 segundos e o player pede o código de novo. O mesmo código continua valendo. ` +
+      `${um ? "A imagem para" : "A imagem para em todos eles"} em até 15 segundos e o player pede o código de novo. O mesmo código continua valendo. ` +
         (guarda
           ? "O histórico de uso fica guardado."
           : "Até entrar de novo, sai desta lista, e o histórico recomeça do zero."),
@@ -110,7 +110,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
   const bloquear = (ids: string[]) =>
     m.confirmar(
       ids.length === 1 ? "Bloquear este aparelho?" : `Bloquear ${ids.length} aparelhos?`,
-      "A imagem para em até 30 segundos e nenhum código abre o player nele até você liberar.",
+      "A imagem para em até 15 segundos e nenhum código abre o player nele até você liberar.",
       "Bloquear",
       () => fazer(ids, "bloquear", "Aparelho bloqueado."),
     );

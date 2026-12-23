@@ -34,7 +34,6 @@ export interface Config {
   nome: string;
   dev: string;
   dono: string;
-  cidade: string;
   frase: string;
   contato: string;
   skin: string;

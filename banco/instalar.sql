@@ -14,7 +14,7 @@ create table if not exists tv.codigos (
   codigo text primary key check (codigo ~ '^\d{6}$'),
   nome text not null default '',
   nota text not null default '',
-  limite int not null default 1 check (limite >= 0), -- 0 = sem limite
+  limite int not null default 1 check (limite >= 0), -- aparelhos ao mesmo tempo; 0 = sem limite
   dias int check (dias > 0), -- validade contada a partir da primeira ativação
   vence timestamptz,
   ativo boolean not null default true,
@@ -31,6 +31,7 @@ create table if not exists tv.aparelhos (
   info jsonb not null default '{}',
   ip text not null default '',
   pais text not null default '',
+  trocado boolean not null default false, -- saiu porque o código entrou em outro aparelho
   bloqueado boolean not null default false,
   economia boolean not null default false,
   recado text,
@@ -133,6 +134,20 @@ language sql stable set search_path = '' as $$
   select case when not c.ativo then 'bloqueado'
     when c.vence is not null and c.vence < now() then 'vencido' else '' end
 $$;
+-- o código acompanha o último aparelho: ficam as p_vagas sessões mais recentes, as outras saem
+create or replace function tv.soltar(p_codigo text, p_vagas int, p_menos text default null) returns void
+language plpgsql security definer set search_path = '' as $$
+declare velho text;
+begin
+  for velho in
+    update tv.aparelhos set ficha = '', trocado = true, estado = 'fora', canal = null, canal_nome = null, canal_desde = null, kbps = 0
+    where id in (select id from tv.aparelhos where codigo = p_codigo and ficha <> '' and id is distinct from p_menos
+      order by visto desc, id offset greatest(p_vagas, 0))
+    returning id
+  loop
+    perform tv.anotar('aparelho', 'Saiu: o código foi usado em outro aparelho', velho, p_codigo);
+  end loop;
+end $$;
 
 -- ---------- o player ----------
 create or replace function public.tv_ativar(p_codigo text, p_aparelho text, p_nome text default '', p_info jsonb default '{}')
@@ -141,7 +156,6 @@ declare
   c tv.codigos;
   a tv.aparelhos;
   chave text;
-  usados int;
   motivo text;
 begin
   if p_aparelho is null or p_aparelho !~ '^[a-z0-9-]{8,60}$' then
@@ -168,16 +182,12 @@ begin
   if found and a.bloqueado then
     return jsonb_build_object('erro', 'Este aparelho está bloqueado. Fale com quem passou o código.');
   end if;
-  select count(*) into usados from tv.aparelhos where codigo = c.codigo and id <> p_aparelho;
-  if c.limite > 0 and usados >= c.limite then
-    perform tv.anotar('recusa', 'Limite de aparelhos atingido', p_aparelho, c.codigo);
-    return jsonb_build_object('erro', 'Este código já está em uso no número máximo de aparelhos.');
-  end if;
+  if c.limite > 0 then perform tv.soltar(c.codigo, c.limite - 1, p_aparelho); end if;
   chave := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
   insert into tv.aparelhos (id, codigo, ficha, nome, info, ip, pais)
   values (p_aparelho, c.codigo, tv.resumo(chave), left(coalesce(p_nome, ''), 60), tv.info(p_info), tv.ip(), left(tv.cabecalho('cf-ipcountry'), 2))
   on conflict (id) do update set codigo = excluded.codigo, ficha = excluded.ficha, nome = excluded.nome,
-    info = excluded.info, ip = excluded.ip, pais = excluded.pais, visto = now();
+    info = excluded.info, ip = excluded.ip, pais = excluded.pais, trocado = false, visto = now();
   update tv.codigos set usado = now(),
     vence = case when vence is null and dias is not null then now() + make_interval(days => dias) else vence end
   where codigo = c.codigo;
@@ -200,7 +210,10 @@ declare
   num constant text := '^\d{1,12}$';
 begin
   select * into a from tv.aparelhos where id = p_aparelho and ficha = tv.resumo(coalesce(p_chave, '')) for update;
-  if not found then return jsonb_build_object('valido', false, 'motivo', 'removido'); end if;
+  if not found then
+    return jsonb_build_object('valido', false, 'motivo',
+      case when exists (select 1 from tv.aparelhos where id = p_aparelho and trocado) then 'outro' else 'removido' end);
+  end if;
   select * into c from tv.codigos where codigo = a.codigo;
   motivo := case when a.bloqueado then 'bloqueado' else tv.impedimento(c) end;
   if motivo <> '' then
@@ -260,7 +273,7 @@ begin
         'mes', coalesce((select sum(k.bytes) from tv.consumo k where k.aparelho = a.id and k.hora >= now() - interval '30 days'), 0)
       ) order by a.visto desc), '[]') from (select * from tv.aparelhos order by visto desc limit 1000) a),
     'codigos', (select coalesce(jsonb_agg(to_jsonb(c) || jsonb_build_object('situacao', coalesce(nullif(tv.impedimento(c), ''), 'ativo'),
-        'aparelhos', (select count(*) from tv.aparelhos a where a.codigo = c.codigo)) order by c.dono desc, c.criado desc, c.codigo), '[]') from tv.codigos c),
+        'aparelhos', (select count(*) from tv.aparelhos a where a.codigo = c.codigo and a.ficha <> '')) order by c.dono desc, c.criado desc, c.codigo), '[]') from tv.codigos c),
     'horas', (select jsonb_agg(jsonb_build_object('em', h, 'bytes', coalesce(k.b, 0), 'segundos', coalesce(k.s, 0), 'aparelhos', coalesce(k.n, 0), 'travadas', coalesce(k.t, 0)) order by h)
       from generate_series(date_trunc('hour', now()) - interval '23 hours', date_trunc('hour', now()), interval '1 hour') h
       left join (select hora, sum(bytes) b, sum(segundos) s, count(*) n, sum(travadas) t from tv.consumo where hora > now() - interval '25 hours' group by hora) k on k.hora = h),
@@ -315,7 +328,8 @@ begin
     -- renovar conta os dias a partir de agora; vazio tira a validade
     dias = case when p_d ? 'dias' then nullif((p_d ->> 'dias')::int, 0) else dias end,
     vence = case when p_d ? 'dias' then case when usado is null then null else now() + make_interval(days => nullif((p_d ->> 'dias')::int, 0)) end else vence end
-  where codigo = p_codigo;
+  where codigo = p_codigo returning * into c;
+  if c.limite > 0 then perform tv.soltar(c.codigo, c.limite); end if;
   if p_d ? 'ativo' then perform tv.anotar('codigo', case when (p_d ->> 'ativo')::boolean then 'Conta liberada' else 'Conta bloqueada' end, null, p_codigo);
   else perform tv.anotar('codigo', 'Conta editada', null, p_codigo); end if;
 end $$;
@@ -337,7 +351,7 @@ declare n int;
 begin
   perform tv.exigir();
   if p_acao = 'sair' then -- encerra a sessão e guarda o histórico; o bloqueio, se houver, continua
-    update tv.aparelhos set ficha = '', estado = 'fora', canal = null, canal_nome = null, canal_desde = null, kbps = 0
+    update tv.aparelhos set ficha = '', trocado = false, estado = 'fora', canal = null, canal_nome = null, canal_desde = null, kbps = 0
     where id = any (p_ids) and ficha <> '';
   elsif p_acao = 'remover' then delete from tv.aparelhos where id = any (p_ids);
   elsif p_acao in ('bloquear', 'liberar') then update tv.aparelhos set bloqueado = (p_acao = 'bloquear') where id = any (p_ids);

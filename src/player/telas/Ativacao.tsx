@@ -8,6 +8,8 @@ import type { Config } from "../tipos";
 
 const PORQUE: Record<Motivo, string> = {
   removido: "Sua sessão foi encerrada. Digite seu código para entrar de novo.",
+  outro:
+    "Seu código foi usado em outro aparelho, e este saiu. Para voltar a assistir aqui, digite o código de novo.",
   bloqueado: "Este aparelho está bloqueado. Fale com quem passou o código.",
   vencido: "Seu código venceu. Peça a renovação a quem passou o código.",
 };
@@ -89,12 +91,10 @@ export function Ativacao({
         <p>
           {passo === "nome"
             ? "Este aparelho fica registrado com ele. Na próxima tela você digita o código."
-            : "Use o código de 6 dígitos que você recebeu. Você ativa este aparelho uma única vez."}
+            : "Use o código de 6 dígitos que você recebeu. Ele funciona em um aparelho por vez: ao entrar aqui, o anterior sai."}
         </p>
         <p className="assina">
-          {cfg.frase}
-          <br />
-          Desenvolvido por <b>{cfg.dev}</b>, {cfg.cidade}
+          Desenvolvido por <b>{cfg.dev}</b>
         </p>
         {passo === "codigo" && (
           <button type="button" className="so-adm f" onClick={() => setPasso("nome")}>

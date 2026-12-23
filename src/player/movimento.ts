@@ -1,6 +1,6 @@
 /* Interação: cartões inclinam, botões puxam para o mouse, o toque solta uma onda, o favorito solta faíscas
    e a capa escolhida voa até ocupar a tela. Fica parado quando #tv tem a classe "calmo". */
-const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado";
+const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado, #osd";
 const IMAS = ".bt, .icone, .bola, .tocar, .tecla";
 const ONDAS = ".bt, .icone, .bola, .tecla, .filtro, .linha, .opcao";
 
@@ -89,7 +89,7 @@ export function ligarMovimento() {
   };
   const apertar = (e: PointerEvent) => {
     const b = (e.target as Element).closest?.<HTMLElement>(ONDAS);
-    if (!b || calmo()) return;
+    if (!b || calmo() || (e.target as Element).closest(".amar")) return;
     const r = b.getBoundingClientRect();
     const o = document.createElement("span");
     const d = Math.max(r.width, r.height) * 2.2;
@@ -101,6 +101,11 @@ export function ligarMovimento() {
   /* vale para mouse, toque e controle remoto; na captura, antes de a tela mudar */
   const clicar = (e: MouseEvent) => {
     if (calmo() || !(e.target instanceof Element)) return;
+    const amar = e.target.closest(".amar");
+    if (amar) {
+      if (!amar.matches(".ligado")) faiscas(amar);
+      return;
+    }
     const b = e.target.closest("button");
     if (!b) return;
     if (b.querySelector(".lucide-heart") && !b.matches(".ligado, .cartao, .linha")) faiscas(b);

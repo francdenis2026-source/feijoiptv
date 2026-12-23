@@ -281,6 +281,26 @@ function clicar(e: MouseEvent, c: Canal, tv: Tv, ao?: (c: Canal) => void) {
   (ao ?? tv.prever)(c);
 }
 
+/** O coração do cartão. No controle remoto, a tecla amarela faz o mesmo. */
+function Amar({ c, tv, favorito }: { c: Canal; tv: Tv; favorito: boolean }) {
+  const [mexeu, setMexeu] = useState(false);
+  return (
+    <span
+      className={
+        "amar" + (favorito ? " ligado" : "") + (mexeu ? (favorito ? " bate" : " solta") : "")
+      }
+      title={favorito ? "Tirar dos favoritos" : "Favoritar"}
+      onClick={(e) => {
+        e.stopPropagation();
+        setMexeu(true);
+        tv.favoritar(c);
+      }}
+    >
+      <Heart {...(favorito ? { role: "img", "aria-label": "Favorito" } : {})} />
+    </span>
+  );
+}
+
 function useCanal(c: Canal) {
   const tv = useTv();
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -329,7 +349,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
     >
       <span className="capa" style={pintar(c)}>
         <Figura c={c} />
-        {favorito && <Heart className="coracao" aria-label="Favorito" />}
+        <Amar c={c} tv={tv} favorito={favorito} />
         <span className="vidro">
           {tocando ? <Tocando parado={estado !== "tocando"} /> : <Play />}
         </span>
@@ -367,7 +387,7 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
         <Figura c={c} />
       </span>
       <span className="nome">{c.nome}</span>
-      {favorito && <Heart className="coracao" aria-label="Favorito" />}
+      <Amar c={c} tv={tv} favorito={favorito} />
       <span className="sub">
         <SeloIdioma c={c} />
         {subtitulo(c)}

@@ -55,7 +55,7 @@ export function Contas({ m }: { m: Mesa }) {
   const t = semAcento(q.trim());
   const lista = v.codigos.filter(
     (c) =>
-      (!so || (so === "livre" ? !c.aparelhos && !c.dono : c.situacao === so)) &&
+      (!so || (so === "livre" ? !c.usado && !c.dono : c.situacao === so)) &&
       (!t || semAcento(`${c.codigo} ${c.nome} ${c.nota}`).includes(t)),
   );
   const vivos = marcados.filter((x) => v.codigos.some((c) => c.codigo === x));
@@ -132,7 +132,7 @@ export function Contas({ m }: { m: Mesa }) {
               <input name="quantos" type="number" min={1} max={200} defaultValue={1} required />
             </label>
             <label>
-              Aparelhos por código (0 = sem limite)
+              Aparelhos ao mesmo tempo por código (0 = sem limite)
               <input name="limite" type="number" min={0} max={999} defaultValue={1} required />
             </label>
             <Validade padrao={30} />
@@ -184,7 +184,7 @@ export function Contas({ m }: { m: Mesa }) {
           {!c.dono && (
             <div className="duas">
               <label>
-                Aparelhos (0 = sem limite)
+                Aparelhos ao mesmo tempo (0 = sem limite)
                 <input
                   name="limite"
                   type="number"
@@ -226,7 +226,7 @@ export function Contas({ m }: { m: Mesa }) {
     m.confirmar(
       `Bloquear a conta de ${c.nome || c.codigo}?`,
       c.aparelhos
-        ? `A imagem para em até 30 segundos em ${plural(c.aparelhos, "aparelho", "aparelhos")}. Você pode liberar depois.`
+        ? `A imagem para em até 15 segundos em ${plural(c.aparelhos, "aparelho", "aparelhos")}. Você pode liberar depois.`
         : "O código deixa de funcionar até você liberar.",
       "Bloquear conta",
       vai,
@@ -243,7 +243,7 @@ export function Contas({ m }: { m: Mesa }) {
     m.confirmar(
       cs.length === 1 ? `Excluir a conta ${cs[0]}?` : `Excluir ${cs.length} contas?`,
       (n
-        ? `${plural(n, "aparelho sai", "aparelhos saem")} da plataforma em até 30 segundos. `
+        ? `${plural(n, "aparelho sai", "aparelhos saem")} da plataforma em até 15 segundos. `
         : "Nenhum aparelho está usando. ") + "Não dá para desfazer.",
       "Excluir",
       () =>
@@ -298,13 +298,14 @@ export function Contas({ m }: { m: Mesa }) {
                   {achado.situacao === "ativo" ? <ShieldCheck /> : <ShieldX />}
                   {achado.situacao === "ativo"
                     ? cheio
-                      ? "Válido, mas já no limite"
+                      ? "Válido e em uso"
                       : "Válido"
                     : "Conta " + SITUACAO[achado.situacao][0].toLowerCase()}
                 </b>
                 <p>
                   {achado.nome || "Sem nome"}. {plural(achado.aparelhos, "aparelho", "aparelhos")}
                   {achado.limite ? ` de ${achado.limite}` : ", sem limite"}.
+                  {cheio ? " Quem entrar agora tira o aparelho mais antigo." : ""}
                   {achado.vence ? ` Vence em ${dia(achado.vence)}.` : ""}
                 </p>
               </>

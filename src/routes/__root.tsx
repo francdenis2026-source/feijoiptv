@@ -82,13 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "FeijoFlix" },
       {
         name: "description",
-        content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
+        content: "TV, rádio e filmes em um só lugar.",
       },
       { name: "author", content: "Franc D'nis" },
       { property: "og:title", content: "FeijoFlix" },
       {
         property: "og:description",
-        content: "TV e rádio abertas em um só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
+        content: "TV, rádio e filmes em um só lugar.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://feijoiptv.lovable.app/img/capa-feijoflix.jpg" },

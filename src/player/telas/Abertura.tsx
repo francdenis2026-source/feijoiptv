@@ -87,9 +87,7 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
           </p>
         </div>
         <p className="intro-frase">{cfg.frase}</p>
-        <p className="intro-dev">
-          Desenvolvido por {cfg.dev}, {cfg.cidade}
-        </p>
+        <p className="intro-dev">{cfg.dev}, sites e aplicativos</p>
       </div>
     </div>
   );

@@ -1,11 +1,11 @@
 # FeijoFlix
 
-TV e rádio abertas em um só lugar. Feito em Feijó, no Acre. Desenvolvido por Franc D'nis.
+TV, rádio e filmes em um só lugar. Desenvolvido por Franc D'nis.
 
 - `/` abre o player e `/painel` abre o painel do administrador.
 - O player é React com TypeScript e Vite, em `src/player/`. O painel fica em `src/player/painel/`.
 - Canais e textos de fábrica: `src/player/catalogo.json`. Links antigos em `/tv/` levam para `/`.
-- Contas, aparelhos e consumo ficam no Supabase. A estrutura está em `banco/instalar.sql`: rode no SQL Editor de um projeto novo e inclua seu usuário em `tv.admins`.
+- Contas, aparelhos e consumo ficam no Supabase. A estrutura está em `banco/instalar.sql`: rode no SQL Editor de um projeto novo e inclua seu usuário em `tv.admins`. Num banco que já existe, rode `banco/um-aparelho.sql`.
 - Para usar outro banco, defina `VITE_BANCO_URL` e `VITE_BANCO_CHAVE` (a chave publicável) no build.
 - Este repositório é público: nunca coloque aqui códigos de ativação, senhas ou a chave do APK.
 

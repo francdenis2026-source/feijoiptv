@@ -149,9 +149,7 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
               <i style={{ width: `${(q / maior) * 100}%`, animationDelay: `${0.4 + i * 0.12}s` }} />
             </div>
           ))}
-          <p className="fraco">
-            Desenvolvido por {cfg.dev}, {cfg.cidade}
-          </p>
+          <p className="fraco">Desenvolvido por {cfg.dev}</p>
         </div>
       </section>
       <form className="acesso" onSubmit={entrar}>
@@ -919,7 +917,6 @@ export default function Painel() {
         ["frase", "Frase de abertura"],
         ["dev", "Desenvolvedor"],
         ["dono", "Dono da plataforma"],
-        ["cidade", "Cidade"],
         ["contato", "Contato na tela Sobre (WhatsApp ou e-mail)"],
       ];
       return (
@@ -1066,8 +1063,6 @@ export default function Painel() {
         </button>
         <p>
           Por <b>{db.config.dev}</b>
-          <br />
-          {db.config.cidade}
         </p>
       </aside>
       <main key={pag}>{paginas[pag]()}</main>

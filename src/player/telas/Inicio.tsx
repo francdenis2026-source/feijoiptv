@@ -1,3 +1,4 @@
+import { Anuncio } from "../anuncio";
 import { Expand, ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -146,10 +147,8 @@ function Lateral({
         }}
       />
       {resto}
-      <p className="credito">
-        {!Nucleo.online && <span>Sem conexão. Canais salvos no aparelho.</span>}
-        Por <b>{tv.cfg.dev}</b>, {tv.cfg.cidade}
-      </p>
+      {!Nucleo.online && <p className="credito">Sem conexão. Canais salvos no aparelho.</p>}
+      <Anuncio />
     </aside>
   );
 }
@@ -174,6 +173,7 @@ function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
               <Cartao key={x.id} c={x} i={k * 6 + i} />
             ))}
           </div>
+          {k === 0 && <Anuncio fim />}
         </section>
       ))}
     </div>

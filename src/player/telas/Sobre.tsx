@@ -1,12 +1,4 @@
-import {
-  AppWindow,
-  Code2,
-  Globe,
-  MapPin,
-  MessageCircle,
-  Smartphone,
-  Tv as IconeTv,
-} from "lucide-react";
+import { AppWindow, Code2, MessageCircle, Smartphone, Tv as IconeTv } from "lucide-react";
 import { useState } from "react";
 import { useTv } from "../contexto";
 import { Filtros, Simbolo } from "../pecas";
@@ -27,7 +19,6 @@ const NOMES: Record<string, string> = {
   radio: "Rádio",
   envira: "TV ao vivo",
   filmes: "Filmes",
-  acre: "Acre",
   pilha: "Rádio de pilha",
   acai: "Desenhos",
 };
@@ -65,7 +56,7 @@ export function Sobre() {
     {
       id: "projeto",
       nome: "O projeto",
-      texto: `O ${c.nome} organiza em um só lugar sinais de TV e rádio que já estão abertos na internet: emissoras do Acre, da Amazônia, do Brasil e do mundo.`,
+      texto: `O ${c.nome} organiza em um só lugar sinais de TV e rádio que já estão abertos na internet, do Brasil e do mundo.`,
     },
     {
       id: "pirataria",
@@ -116,10 +107,7 @@ export function Sobre() {
           ))}
         </div>
         <div className="mural-texto">
-          <span className="local">
-            <MapPin /> {c.cidade}, Brasil
-          </span>
-          <h1>TV e rádio abertas em um só lugar, feito no Acre.</h1>
+          <h1>{c.frase}</h1>
           <Filtros rotulo="Sobre o projeto" itens={temas} sel={tema} ao={setTema} />
           <p className="entra tema" key={tema}>
             {temas.find((t) => t.id === tema)?.texto}
@@ -154,15 +142,15 @@ export function Sobre() {
           </p>
         </section>
         <section className="conversa">
-          <h2>{link ? "Tem uma ideia? Vamos conversar." : c.frase}</h2>
+          <h2>
+            {link ? "Tem uma ideia? Vamos conversar." : "Sites, aplicativos e sistemas sob medida."}
+          </h2>
           {link ? (
             <a className="bt pri f" href={link} target="_blank" rel="noreferrer">
               <MessageCircle /> {c.contato}
             </a>
           ) : (
-            <p>
-              <Globe /> Dono da plataforma: {c.dono}. {c.cidade}.
-            </p>
+            <p>{c.dev} cria do desenho à publicação, com a marca do cliente.</p>
           )}
         </section>
       </aside>

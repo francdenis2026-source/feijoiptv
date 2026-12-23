@@ -5,7 +5,6 @@ import {
   Captions,
   Heart,
   ListVideo,
-  LoaderCircle,
   Pause,
   Play,
   Proportions,
@@ -22,6 +21,7 @@ import { focar } from "../foco";
 import { Motor, useMotor, type Encaixe } from "../motor";
 import { BotaoIcone, BotaoTelaCheia, Figura, Marca, pintar } from "../pecas";
 import { ANIMACOES } from "../skins";
+import { ecoar, Resposta, Sintonia, type Sentido } from "./Sintonia";
 import { EscolhaIdioma } from "./EscolhaIdioma";
 
 const ENCAIXES: [Encaixe, string][] = [
@@ -105,6 +105,19 @@ export function Reprodutor() {
   }, [preso, mostrar, esconder]);
   Controles.visiveis = visivel;
 
+  /* a cena de abertura entra pelo lado para onde se foi */
+  const sentido = useRef<Sentido>(0);
+  const ir = (d: 1 | -1) => {
+    sentido.current = d;
+    tv.vizinho(d);
+  };
+  useEffect(() => {
+    sentido.current = 0;
+  }, [c.id]);
+  /* no toque, arrastar para o lado troca de canal */
+  const dedo = useRef<{ x: number; y: number } | null>(null);
+  const arrastou = useRef(false);
+
   const toca = m.estado === "tocando" || m.estado === "carregando";
   const fav = tv.favoritos.includes(c.id);
   const girar = <T,>(l: [T, ...unknown[]][], sel: T) =>
@@ -115,13 +128,31 @@ export function Reprodutor() {
       ref={caixa}
       className={(visivel ? "on" : "") + (c.tipo === "radio" ? " radio" : "")}
       onPointerMove={(e) => e.pointerType !== "touch" && mostrar()}
+      onPointerDown={(e) => {
+        arrastou.current = false;
+        dedo.current = null;
+        if ((e.target as Element).closest("button, input")) return;
+        ecoar(e.currentTarget, e.clientX, e.clientY);
+        if (e.pointerType === "touch") dedo.current = { x: e.clientX, y: e.clientY };
+      }}
+      onPointerUp={(e) => {
+        const d = dedo.current;
+        dedo.current = null;
+        if (!d || c.tipo === "filme") return;
+        const dx = e.clientX - d.x;
+        if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(e.clientY - d.y) * 1.5) return;
+        arrastou.current = true;
+        ir(dx < 0 ? 1 : -1);
+      }}
       onClick={(e) => {
+        if (arrastou.current) return;
         if ((e.target as Element).closest("button, input")) return mostrar();
         if (visivel) esconder();
         else mostrar();
       }}
       onDoubleClick={(e) => !(e.target as Element).closest("button, input") && tv.telaCheia()}
     >
+      <Sintonia key={c.id} c={c} sentido={sentido.current} />
       {c.tipo === "radio" && (
         <div className="radio-nome">
           <b>{c.nome}</b>
@@ -129,7 +160,7 @@ export function Reprodutor() {
             {tv.db.categorias.find((x) => x.id === c.cat)?.nome} · {c.regiao}
           </span>
           <small>
-            {tv.cfg.nome}, por {tv.cfg.dev}, {tv.cfg.cidade}
+            {tv.cfg.nome}, por {tv.cfg.dev}
           </small>
         </div>
       )}
@@ -151,16 +182,11 @@ export function Reprodutor() {
           }}
         />
         <p>
-          Por <b>{tv.cfg.dev}</b>, {tv.cfg.cidade}
+          Por <b>{tv.cfg.dev}</b>
         </p>
         <BotaoTelaCheia grande />
       </div>
-      {m.estado === "carregando" && (
-        <div className="espera">
-          <LoaderCircle className="gira" />
-          {m.denovo ? "Tentando de novo…" : "Sintonizando…"}
-        </div>
-      )}
+      <Resposta />
       {m.estado === "bloqueado" && (
         <button
           type="button"
@@ -196,7 +222,7 @@ export function Reprodutor() {
         </div>
         {c.tipo === "filme" && <Progresso />}
         <div className="comandos" data-trava="1">
-          <BotaoIcone Icone={SkipBack} texto="Anterior" ao={() => tv.vizinho(-1)} />
+          <BotaoIcone Icone={SkipBack} texto="Anterior" ao={() => ir(-1)} />
           {c.tipo === "filme" && (
             <BotaoIcone Icone={RotateCcw} texto="Voltar 15 s" ao={() => Motor.buscar(-15)} />
           )}
@@ -212,7 +238,7 @@ export function Reprodutor() {
           {c.tipo === "filme" && (
             <BotaoIcone Icone={RotateCw} texto="Avançar 15 s" ao={() => Motor.buscar(15)} />
           )}
-          <BotaoIcone Icone={SkipForward} texto="Próximo" ao={() => tv.vizinho(1)} />
+          <BotaoIcone Icone={SkipForward} texto="Próximo" ao={() => ir(1)} />
           <BotaoIcone Icone={ListVideo} texto="Canais" ao={() => tv.setLista(true)} />
           <span className="vao" />
           {Motor.web() && (

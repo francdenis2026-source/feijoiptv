@@ -85,7 +85,7 @@ const nomeAparelho = (f: ReturnType<typeof ficha>) =>
       ? "TV LG"
       : `${f.tipo} ${f.sistema.split(" ")[0]}`;
 
-export type Motivo = "removido" | "bloqueado" | "vencido";
+export type Motivo = "removido" | "outro" | "bloqueado" | "vencido";
 export interface Ordem {
   valido: boolean;
   motivo?: Motivo;
@@ -131,8 +131,9 @@ export async function pulsar(d: Record<string, unknown>, fica = false): Promise<
     { p_aparelho: aparelho, p_chave: chave, p_d: d },
     { fica },
   );
+  Nucleo.online = true;
   Nucleo.impedido = o.valido ? null : (o.motivo ?? "bloqueado");
-  if (o.motivo === "removido") gravar("ativacao", null);
+  if (o.motivo === "removido" || o.motivo === "outro") gravar("ativacao", null);
   return o;
 }
 /** Sempre termina bem: sem o banco, usa a cópia local. */

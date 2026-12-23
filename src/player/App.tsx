@@ -245,8 +245,12 @@ export default function App() {
       if (atual?.id === c.id && Motor.estado !== "erro" && Motor.estado !== "parado") return;
       tocar(c);
       if (!ler("dica-clique", false)) {
-        gravar("dica-clique", true);
-        aviso("Clique duas vezes para abrir em tela cheia");
+        /* quem já deu os dois cliques não precisa da dica */
+        setTimeout(() => {
+          if (document.getElementById("osd")) return;
+          gravar("dica-clique", true);
+          aviso("Clique duas vezes para abrir em tela cheia");
+        }, 700);
       }
     },
     tocarAqui: (c) => {
@@ -557,13 +561,18 @@ export default function App() {
     if (k === 70) return tv.telaCheia();
     if (k === 76 || k === 458) return setLista(!lista); // L no teclado, Guia no controle Samsung
     if (k === 77 && Motor.web()) return Motor.volume(motor.volume || 1, !motor.mudo);
+    if (k === 405) {
+      /* amarela: o cartão em foco na lista, ou o canal que está tocando */
+      const id = cheio ? "" : a?.dataset["canal"];
+      const c = visiveis.find((x) => x.id === id) ?? atual;
+      return c && tv.favoritar(c);
+    }
     if (!atual) return;
     if ([10252, 179, 415, 19].includes(k)) Motor.alternar();
     else if (k === 413 || k === 178) parar();
     else if ([427, 33, 10233].includes(k)) vizinho(1);
     else if ([428, 34, 10232].includes(k)) vizinho(-1);
     else if ((k === 417 || k === 412) && cheio) Motor.buscar(k === 417 ? 30 : -30);
-    else if (k === 405) tv.favoritar(atual);
     else return;
     e.preventDefault();
   };

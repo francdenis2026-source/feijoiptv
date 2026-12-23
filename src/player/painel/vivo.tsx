@@ -26,7 +26,7 @@ export interface Aparelho {
   criado: string;
   visto: string;
   online: boolean;
-  /** Sessão encerrada pelo painel. Falta nos bancos sem o banco/deslogar.sql. */
+  /** Sessão encerrada pelo painel. Falta nos bancos sem o banco/um-aparelho.sql. */
   saiu?: boolean;
   hoje: number;
   mes: number;
