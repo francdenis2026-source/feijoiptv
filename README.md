@@ -1,6 +1,10 @@
-# Feijoiptv
+# IPTVFeijó
 
-CRIA UAM PAGINA EM BRANCO
+TV e rádio abertas num só lugar. Nasceu em Feijó, no Acre. Desenvolvido por Franc D'nis.
+
+- `/` abre o player e `/painel` abre o painel do dono.
+- O app inteiro fica em `public/tv/` (HTML, CSS e JavaScript puros), para rodar também em TVs antigas.
+- Este repositório é público: nunca coloque aqui códigos de ativação, senhas ou a chave do APK.
 
 This project was built with [Lovable](https://lovable.dev).
 

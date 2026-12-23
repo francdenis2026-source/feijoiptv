@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>YouTube oficial</title><style>html,body,iframe{margin:0;border:0;width:100%;height:100%;background:#000;display:block;overflow:hidden}</style>
+<body><script>
+/* Ponte para TVs Samsung: o YouTube recusa vídeos incorporados em arquivos locais. Só aceita endereços do YouTube. */
+var u=decodeURIComponent((/[?&]u=([^&]+)/.exec(location.search)||[])[1]||'');
+if(/^https:\/\/www\.youtube\.com\/embed\//.test(u)){var f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen';f.src=u;document.body.appendChild(f);addEventListener('message',function(e){if(e.source===parent&&f.contentWindow)f.contentWindow.postMessage(e.data,'https://www.youtube.com');});}
+</script></body></html>

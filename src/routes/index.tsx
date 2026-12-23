@@ -1,34 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/**
- * Rota raiz: uma página em branco, sem conteúdo.
- *
- * O fundo usa o token semântico `bg-background` (branco no tema claro,
- * escuro no tema escuro) em vez de uma cor fixa, para continuar em branco
- * whatever o tema ativo.
- */
+// O IPTVFeijó é um app estático em public/tv: o mesmo código roda na web, no APK e na TV Samsung.
 export const Route = createFileRoute("/")({
+  beforeLoad: () => {
+    throw redirect({ href: "/tv/index.html" });
+  },
   head: () => ({
     meta: [
-      { title: "Página em Branco" },
+      { title: "IPTVFeijó" },
       {
         name: "description",
-        content:
-          "Uma página em branco, sem conteúdo. Pronta para receber o que você quiser construir.",
+        content: "TV e rádio abertas num só lugar. Feito em Feijó, no Acre, por Franc D'nis.",
       },
-      { property: "og:title", content: "Página em Branco" },
-      {
-        property: "og:description",
-        content:
-          "Uma página em branco, sem conteúdo. Pronta para receber o que você quiser construir.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
 });
-
-function Index() {
-  return <div className="min-h-screen bg-background" aria-label="Página em branco" />;
-}

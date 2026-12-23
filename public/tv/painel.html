@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel — IPTVFeijó</title><meta name="robots" content="noindex"><link rel="icon" href="img/icone-192.png"><link rel="stylesheet" href="css/painel.css"></head>
+<body>
+<form id="entrada">
+  <div class="cx"><img src="img/icone-192.png" alt="" width="64" height="64"><h1>Painel do IPTVFeijó</h1><p>Área do dono da plataforma, Franc Denis.</p>
+  <label for="cod">Código do dono</label><input id="cod" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required>
+  <p id="erroEntrada" class="erro" role="alert"></p><button class="pri">Entrar</button><a href="index.html">Voltar ao player</a></div>
+</form>
+<div id="painel" hidden>
+  <aside><div class="logo"><img src="img/icone-192.png" alt="" width="36" height="36"><span id="nomeP"></span></div><nav id="menu"></nav>
+  <p class="ass">Por <b id="devP"></b><br><span id="cidP"></span></p></aside>
+  <main id="corpo"></main>
+</div>
+<dialog id="dlg"></dialog><div id="nota" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script><script src="js/dados.js"></script><script src="js/m3u.js"></script><script src="js/sha256.js"></script><script src="js/nucleo.js"></script><script src="js/painel.js"></script>
+</body></html>

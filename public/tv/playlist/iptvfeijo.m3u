@@ -1,0 +1,255 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="tv-aldeia" tvg-chno="3" tvg-logo="https://i.imgur.com/rsfnv4Z.png" tvg-country="AC" group-title="Acre",TV Aldeia
+https://stmv1.samcast.com.br/giovane7843/giovane7843/playlist.m3u8
+#EXTINF:-1 tvg-id="amazon-sat" tvg-chno="13" tvg-logo="https://i.imgur.com/7rjCS5i.png" tvg-country="AM" group-title="Amazônia e Norte",Amazon Sat
+https://amazonsat.brasilstream.com.br/hls/amazonsat/index.m3u8
+#EXTINF:-1 tvg-id="tv-a-critica" tvg-chno="14" tvg-logo="https://i.imgur.com/j51rBro.png" tvg-country="AM" group-title="Amazônia e Norte",TV A Crítica
+https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8
+#EXTINF:-1 tvg-id="sic-tv" tvg-chno="15" tvg-logo="https://i.imgur.com/mHxQyB2.png" tvg-country="RO" group-title="Amazônia e Norte",SIC TV
+https://parecisfmlive.brasilstream.com.br/hls/parecisfmlive/index.m3u8
+#EXTINF:-1 tvg-id="rba-tv" tvg-chno="16" tvg-logo="https://i.imgur.com/ZWFxlU1.png" tvg-country="PA" group-title="Amazônia e Norte",RBA TV
+https://cdn.live.br1.jmvstream.com/w/LVW-15748/LVW15748_Yed7yzLuRC/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-brasil" tvg-chno="17" tvg-country="BR" group-title="TV aberta",TV Brasil
+https://tvbrasil-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="sbt-interior" tvg-chno="18" tvg-logo="https://i.imgur.com/IkZfa4j.png" tvg-country="SP" group-title="TV aberta",SBT Interior
+https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-vila-real-record" tvg-chno="19" tvg-logo="https://i.imgur.com/Z1uWe7g.png" tvg-country="MT" group-title="TV aberta",TV Vila Real (Record)
+https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8
+#EXTINF:-1 tvg-id="redetv-mais" tvg-chno="20" tvg-logo="https://i.ibb.co/F0Tm2WP/2103f4c07b851d64b4c96955765a9a95.png" tvg-country="BR" group-title="TV aberta",RedeTV! Mais
+https://cdn.live.br1.jmvstream.com/webtv/AVJ-15235/playlist/playlist.m3u8
+#EXTINF:-1 tvg-id="sbt-cidade-verde" tvg-chno="21" tvg-logo="https://i.imgur.com/tc1ALuu.png" tvg-country="MT" group-title="TV aberta",SBT Cidade Verde
+https://6836041ea1117.streamlock.net/cverde/cverde/playlist.m3u8
+#EXTINF:-1 tvg-id="sbt-nova-mutum" tvg-chno="22" tvg-logo="https://upload.wikimedia.org/wikipedia/pt/d/d0/Logotipo_do_SBT_Nova_Mutum.png" tvg-country="MT" group-title="TV aberta",SBT Nova Mutum
+https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8
+#EXTINF:-1 tvg-id="aratu-on-sbt" tvg-chno="23" tvg-logo="https://i.imgur.com/Ht4jCab.png" tvg-country="BA" group-title="TV aberta",Aratu On (SBT)
+https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-cultura" tvg-chno="24" tvg-logo="https://i.ibb.co/nm0jXMM/cultura-3x.png" tvg-country="SP" group-title="TV aberta",TV Cultura
+https://player-tvcultura.stream.uol.com.br/live/tvcultura.m3u8
+#EXTINF:-1 tvg-id="rede-minas" tvg-chno="25" tvg-logo="https://i.imgur.com/MtQWAHv.png" tvg-country="MG" group-title="TV aberta",Rede Minas
+https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8
+#EXTINF:-1 tvg-id="rede-meio-norte" tvg-chno="26" tvg-logo="https://i.imgur.com/KVdTi0M.png" tvg-country="PI" group-title="TV aberta",Rede Meio Norte
+https://maystreaming.cloudecast.com/redemeio/index.m3u8
+#EXTINF:-1 tvg-id="rede-ngt" tvg-chno="27" tvg-logo="https://i.imgur.com/ZFN1R4B.png" tvg-country="BR" group-title="TV aberta",Rede NGT
+https://isaocorp.cloudecast.com/ngt/index.m3u8
+#EXTINF:-1 tvg-id="sbt-news" tvg-chno="33" tvg-logo="" tvg-country="BR" group-title="Notícias",SBT News
+https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8
+#EXTINF:-1 tvg-id="record-news" tvg-chno="34" tvg-logo="https://i.imgur.com/HZDRG0K.png" tvg-country="BR" group-title="Notícias",Record News
+https://rnw-rn.otteravision.com/rnw/rn/rnw_rn.m3u8
+#EXTINF:-1 tvg-id="times-brasil-cnbc" tvg-chno="35" tvg-logo="https://i.ibb.co/yTZgcyQ/timesbr.jpg" tvg-country="BR" group-title="Notícias",Times Brasil CNBC
+https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8
+#EXTINF:-1 tvg-id="veja" tvg-chno="36" tvg-logo="https://i.imgur.com/n0pxHo4.png" tvg-country="BR" group-title="Notícias",VEJA+
+https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8
+#EXTINF:-1 tvg-id="canal-gov" tvg-chno="37" tvg-logo="https://i.imgur.com/rHPY0Yv.png" tvg-country="BR" group-title="Notícias",Canal Gov
+https://canalgov-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="tv-camara" tvg-chno="38" tvg-logo="https://i.imgur.com/Sdou1Ab.png" tvg-country="BR" group-title="Notícias",TV Câmara
+https://stream3.camara.gov.br/tv1/manifest.m3u8
+#EXTINF:-1 tvg-id="euronews-em-portugues" tvg-chno="39" tvg-logo="https://i.imgur.com/8t9mdg9.png" tvg-country="PT" group-title="Notícias",Euronews em português
+https://cdn-euronews.akamaized.net/live/eds/euronews-pt/25040/index.m3u8
+#EXTINF:-1 tvg-id="rtp-noticias" tvg-chno="40" tvg-logo="https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpnoticias_2026.png" tvg-country="PT" group-title="Notícias",RTP Notícias
+https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="plena-tv" tvg-chno="41" tvg-logo="https://i.imgur.com/lH4RT7b.png" tvg-country="RJ" group-title="Notícias",Plena TV
+https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8
+#EXTINF:-1 tvg-id="tvideonews" tvg-chno="42" tvg-logo="https://i.imgur.com/vstHOYx.png" tvg-country="BR" group-title="Notícias",TVídeoNews
+https://video01.logicahost.com.br/tvideonews/tvideonews/playlist.m3u8
+#EXTINF:-1 tvg-id="toon-goggles" tvg-chno="43" tvg-logo="https://i.imgur.com/JMnxswq.png" tvg-country="EUA" group-title="Desenhos e infantil",Toon Goggles
+https://tg-tg-xumo.otteravision.com/tg/tg/tg.m3u8
+#EXTINF:-1 tvg-id="kartoon-channel" tvg-chno="44" tvg-logo="https://i.imgur.com/1luzP3T.png" tvg-country="EUA" group-title="Desenhos e infantil",Kartoon Channel
+https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8
+#EXTINF:-1 tvg-id="zoomoo" tvg-chno="45" tvg-logo="https://i.imgur.com/ciTJrnl.png" tvg-country="SG" group-title="Desenhos e infantil",ZooMoo
+https://zoomoo-samsungau.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="ducktv" tvg-chno="46" tvg-logo="https://i.imgur.com/gRFQ35W.png" tvg-country="EU" group-title="Desenhos e infantil",ducktv
+https://mmm-dk.otteravision.com/DexaYJdJXkLqFxTK_DuckTVHDSAMS/DuckTVHDSAMS.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="babyfirst" tvg-chno="47" tvg-logo="https://i.imgur.com/WxLHBwu.png" tvg-country="EUA" group-title="Desenhos e infantil",BabyFirst
+https://cdn.fast.jwp.services/v1/channel/1_jB6940Ei_TvhvIHDL/manifest.m3u8
+#EXTINF:-1 tvg-id="baby-shark-tv" tvg-chno="48" tvg-logo="https://i.imgur.com/SbBKr8L.png" tvg-country="EUA" group-title="Desenhos e infantil",Baby Shark TV
+https://newidco-babysharktv-1-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="trt-cocuk" tvg-chno="49" tvg-logo="" tvg-country="TR" group-title="Desenhos e infantil",TRT Çocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="big-buck-bunny" tvg-chno="50" tvg-logo="https://archive.org/services/img/BigBuckBunny_124" tvg-country="2008" group-title="Desenhos e infantil",Big Buck Bunny
+https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
+#EXTINF:-1 tvg-id="caminandes-1-llama-drama" tvg-chno="51" tvg-logo="https://archive.org/services/img/Caminandes1LlamaDrama" tvg-country="2013" group-title="Desenhos e infantil",Caminandes 1: Llama Drama
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
+#EXTINF:-1 tvg-id="caminandes-2-gran-dillama" tvg-chno="52" tvg-logo="https://archive.org/services/img/Caminandes2GranDillama" tvg-country="2013" group-title="Desenhos e infantil",Caminandes 2: Gran Dillama
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
+#EXTINF:-1 tvg-id="caminandes-3-llamigos" tvg-chno="53" tvg-logo="https://archive.org/services/img/CaminandesLlamigos" tvg-country="2016" group-title="Desenhos e infantil",Caminandes 3: Llamigos
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
+#EXTINF:-1 tvg-id="superman-monstros-mecanicos" tvg-chno="54" tvg-logo="https://archive.org/services/img/Superman_cartoons" tvg-country="1941" group-title="Desenhos e infantil",Superman: Monstros Mecânicos
+https://archive.org/download/Superman_cartoons/Superman_Mechanical-Monsters.mp4
+#EXTINF:-1 tvg-id="superman-o-gigante-do-artico" tvg-chno="55" tvg-logo="https://archive.org/services/img/Superman_cartoons" tvg-country="1942" group-title="Desenhos e infantil",Superman: O Gigante do Ártico
+https://archive.org/download/Superman_cartoons/The_Arctic_Giant_(1942).mp4
+#EXTINF:-1 tvg-id="popeye-encontra-simbad" tvg-chno="56" tvg-logo="https://archive.org/services/img/POPEYEMeetsSindbadTheSailor1936" tvg-country="1936" group-title="Desenhos e infantil",Popeye encontra Simbad
+https://archive.org/download/POPEYEMeetsSindbadTheSailor1936/POPEYE%20meets%20Sindbad%20The%20Sailor%20(1936).mp4
+#EXTINF:-1 tvg-id="betty-boop-branca-de-neve" tvg-chno="57" tvg-logo="https://archive.org/services/img/bb_snow_white" tvg-country="1933" group-title="Desenhos e infantil",Betty Boop: Branca de Neve
+https://archive.org/download/bb_snow_white/bb_snow_white_512kb.mp4
+#EXTINF:-1 tvg-id="gato-felix-o-rei-cole" tvg-chno="58" tvg-logo="https://archive.org/services/img/Felix_BoldKingCole" tvg-country="1936" group-title="Desenhos e infantil",Gato Félix: O Rei Cole
+https://archive.org/download/Felix_BoldKingCole/Felix_BoldKingCole_512kb.mp4
+#EXTINF:-1 tvg-id="gertie-a-dinossauro" tvg-chno="59" tvg-logo="https://archive.org/services/img/Gertie" tvg-country="1914" group-title="Desenhos e infantil",Gertie, a Dinossauro
+https://archive.org/download/Gertie/GertietheDinosaur.mp4
+#EXTINF:-1 tvg-id="sintel" tvg-chno="60" tvg-logo="https://archive.org/services/img/Sintel" tvg-country="2010" group-title="Filmes",Sintel
+https://archive.org/download/Sintel/sintel-2048-stereo.mp4
+#EXTINF:-1 tvg-id="tears-of-steel" tvg-chno="61" tvg-logo="https://archive.org/services/img/Tears-of-Steel" tvg-country="2012" group-title="Filmes",Tears of Steel
+https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4
+#EXTINF:-1 tvg-id="limite" tvg-chno="62" tvg-logo="https://archive.org/services/img/LimiteMrioPeixoto1931RioDeJaneiroDrama" tvg-country="1931" group-title="Filmes",Limite
+https://archive.org/download/LimiteMrioPeixoto1931RioDeJaneiroDrama/Limite%20(M%C3%A1rio%20Peixoto%2C%201931%2C%20Rio%20de%20Janeiro%2C%20Drama).mp4
+#EXTINF:-1 tvg-id="metropolis" tvg-chno="63" tvg-logo="https://archive.org/services/img/metropolis-1927-english-titles" tvg-country="1927" group-title="Filmes",Metrópolis
+https://archive.org/download/metropolis-1927-english-titles/Metropolis-1927-EnglishTitles.mp4
+#EXTINF:-1 tvg-id="nosferatu" tvg-chno="64" tvg-logo="https://archive.org/services/img/Nosferatu1922" tvg-country="1922" group-title="Filmes",Nosferatu
+https://archive.org/download/Nosferatu1922/Nosferatu.mp4
+#EXTINF:-1 tvg-id="o-gabinete-do-dr-caligari" tvg-chno="65" tvg-logo="https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari" tvg-country="1920" group-title="Filmes",O Gabinete do Dr. Caligari
+https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4
+#EXTINF:-1 tvg-id="a-general" tvg-chno="66" tvg-logo="https://archive.org/services/img/TheGeneral_201312" tvg-country="1926" group-title="Filmes",A General
+https://archive.org/download/TheGeneral_201312/The-General-v2.mp4
+#EXTINF:-1 tvg-id="sherlock-jr" tvg-chno="67" tvg-logo="https://archive.org/services/img/sherlockjr1924_201909" tvg-country="1924" group-title="Filmes",Sherlock Jr.
+https://archive.org/download/sherlockjr1924_201909/Sherlock%20Jr.%20-%20Buster%20Keaton%20(1924)%20HD%20%5B720p%5D.mp4
+#EXTINF:-1 tvg-id="em-busca-do-ouro" tvg-chno="68" tvg-logo="https://archive.org/services/img/the-gold-rush-film-1925" tvg-country="1925" group-title="Filmes",Em Busca do Ouro
+https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4
+#EXTINF:-1 tvg-id="o-homem-mosca" tvg-chno="69" tvg-logo="https://archive.org/services/img/silent-safety-last" tvg-country="1923" group-title="Filmes",O Homem-Mosca
+https://archive.org/download/silent-safety-last/Safety%20Last!.mp4
+#EXTINF:-1 tvg-id="o-fantasma-da-opera" tvg-chno="70" tvg-logo="https://archive.org/services/img/ThePhantomOfTheOpera_201612" tvg-country="1925" group-title="Filmes",O Fantasma da Ópera
+https://archive.org/download/ThePhantomOfTheOpera_201612/The%20Phantom%20of%20the%20Opera.mp4
+#EXTINF:-1 tvg-id="viagem-a-lua" tvg-chno="71" tvg-logo="https://archive.org/services/img/ATripToTheMoonGeorgeMelies" tvg-country="1902" group-title="Filmes",Viagem à Lua
+https://archive.org/download/ATripToTheMoonGeorgeMelies/A%20Trip%20to%20the%20Moon-George%20M%C3%A9li%C3%A8s.mp4
+#EXTINF:-1 tvg-id="o-grande-roubo-do-trem" tvg-chno="72" tvg-logo="https://archive.org/services/img/TheGreatTrainRobbery1903_201307" tvg-country="1903" group-title="Filmes",O Grande Roubo do Trem
+https://archive.org/download/TheGreatTrainRobbery1903_201307/The%20Great%20Train%20Robbery%20(1903).mp4
+#EXTINF:-1 tvg-id="jejum-de-amor" tvg-chno="73" tvg-logo="https://archive.org/services/img/his_girl_friday" tvg-country="1940" group-title="Filmes",Jejum de Amor
+https://archive.org/download/his_girl_friday/his_girl_friday.mp4
+#EXTINF:-1 tvg-id="a-curva-do-destino" tvg-chno="74" tvg-logo="https://archive.org/services/img/Detour1945_201808" tvg-country="1945" group-title="Filmes",A Curva do Destino
+https://archive.org/download/Detour1945_201808/Detour%20(1945).mp4
+#EXTINF:-1 tvg-id="cindie-tv" tvg-chno="75" tvg-logo="https://a.jsrdn.com/hls/23208/cindie-tv/logo_20250225_222520_68.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",Cindie TV
+https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8
+#EXTINF:-1 tvg-id="mytime-movie-network" tvg-chno="76" tvg-logo="https://i.imgur.com/aiGQtzI.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",MyTime Movie Network
+https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="red-bull-tv" tvg-chno="77" tvg-logo="https://i.postimg.cc/8c78JM28/image.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",Red Bull TV
+https://d1hlbgn3fph0cz.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="terra-viva" tvg-chno="78" tvg-logo="https://i.imgur.com/wnYsE3O.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",Terra Viva
+https://9ada494d.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctYnJfVXBseW5rLU5ld2NvX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="play-tv" tvg-chno="79" tvg-logo="https://i.imgur.com/Ikrj3lk.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",Play TV
+https://isaocorp.cloudecast.com/playtv/index.m3u8
+#EXTINF:-1 tvg-id="l-ke" tvg-chno="80" tvg-logo="https://i.imgur.com/chHsCzB.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",L!KE
+https://cnl-cl.otteravision.com/cnl/cl_h265/cl_h265.m3u8
+#EXTINF:-1 tvg-id="petlovers-tv" tvg-chno="81" tvg-logo="https://petloverstv.com.br/storage/357/config/yqP4nOugWRxRFCmgLqXF4gRKyM9ybsAOfHgUaqPt.png" tvg-country="BR" group-title="Filmes e variedades ao vivo",Petlovers TV
+https://video04.logicahost.com.br/petloverstv/petloverstv/playlist.m3u8
+#EXTINF:-1 tvg-id="failarmy" tvg-chno="82" tvg-logo="https://i.imgur.com/VIpQJxL.png" tvg-country="EUA" group-title="Filmes e variedades ao vivo",FailArmy
+https://failarmy-international-mx.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="lamore-rock-show" tvg-chno="83" tvg-logo="https://www.lamorerockshowwebtv.com.br/wp-content/uploads/2024/11/logo_rockshow.avif" tvg-country="BR" group-title="Filmes e variedades ao vivo",Lamore Rock Show
+https://a.cdni.live/rodrigo2364/rodrigo2364/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-arapuan" tvg-chno="84" tvg-logo="https://i.imgur.com/3395A2h.png" tvg-country="PB" group-title="TVs do Brasil",TV Arapuan
+https://5b7f3c45ab7c2.streamlock.net/arapuan/ngrp:arapuan_all/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-guara" tvg-chno="85" tvg-logo="https://i.imgur.com/8PErNBT.png" tvg-country="MA" group-title="TVs do Brasil",TV Guará
+https://video02.logicahost.com.br/tvguara23/tvguara23/playlist.m3u8
+#EXTINF:-1 tvg-id="tcm-10-hd" tvg-chno="86" tvg-logo="https://i.imgur.com/aMuMVvB.png" tvg-country="RN" group-title="TVs do Brasil",TCM 10 HD
+https://live.tcm10.com.br/tcm10hd/stream.m3u8
+#EXTINF:-1 tvg-id="tvcom-maceio" tvg-chno="87" tvg-logo="https://i.imgur.com/IE7IZzi.png" tvg-country="AL" group-title="TVs do Brasil",TVCOM Maceió
+https://srv5.zcast.com.br/tvcommaceio/tvcommaceio/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-show-fortaleza" tvg-chno="88" tvg-logo="https://static.wixstatic.com/media/9af6b8_e963e864c8fb40d3954f5c1c8cab1b40~mv2.png" tvg-country="CE" group-title="TVs do Brasil",TV Show Fortaleza
+https://stmv8.samcast.com.br/raimundoanselmolimamororo1908/raimundoanselmolimamororo1908/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-sul-bahia" tvg-chno="89" tvg-logo="https://i.imgur.com/qM6nMWm.png" tvg-country="BA" group-title="TVs do Brasil",TV Sul Bahia
+https://live.cdn.upx.com/00046/myStream.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="tvcom-df" tvg-chno="90" tvg-logo="https://i.imgur.com/uxefHY3.png" tvg-country="DF" group-title="TVs do Brasil",TVCOM DF
+https://5b7f3c45ab7c2.streamlock.net/8008/smil:8008.smil/playlist.m3u8?DVR=
+#EXTINF:-1 tvg-id="o-dia-tv" tvg-chno="91" tvg-logo="https://i.imgur.com/1LUbAVP.png" tvg-country="RJ" group-title="TVs do Brasil",O Dia TV
+https://6836041ea1117.streamlock.net/tvodia/tvodia/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-petropolis" tvg-chno="92" tvg-logo="https://web2.petropolis.rj.gov.br/imc/film-commission/uploads/profissional/perfil/785b645d9c574b4d88504a85dbd6ef37.png" tvg-country="RJ" group-title="TVs do Brasil",TV Petrópolis
+https://video02.logicahost.com.br/tvpetropolis/tvpetropolis/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-mais-marica" tvg-chno="93" tvg-logo="https://i.imgur.com/lgCRX7q.png" tvg-country="RJ" group-title="TVs do Brasil",TV Mais Maricá
+https://5cf4a2c2512a2.streamlock.net/tvmaismarica/tvmaismarica/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-passo-fundo" tvg-chno="94" tvg-logo="https://i.imgur.com/QFE6TiV.png" tvg-country="RS" group-title="TVs do Brasil",TV Passo Fundo
+https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-brusque" tvg-chno="95" tvg-logo="https://i.imgur.com/J2EAZPS.png" tvg-country="SC" group-title="TVs do Brasil",TV Brusque
+https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/5d880199c902eb4a1e8df00d/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-alianca-catarinense" tvg-chno="96" tvg-logo="https://i.imgur.com/eqmOhtP.png" tvg-country="SC" group-title="TVs do Brasil",TV Aliança Catarinense
+https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8
+#EXTINF:-1 tvg-id="canal-educacao" tvg-chno="97" tvg-logo="https://i.imgur.com/OOB7nrS.png" tvg-country="BR" group-title="Educação e cultura",Canal Educação
+https://canaleducacao-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="unisul-tv" tvg-chno="98" tvg-logo="https://i.imgur.com/N0TvAFz.png" tvg-country="SC" group-title="Educação e cultura",UNISUL TV
+https://sitetv.brasilstream.com.br/hls/sitetv/index.m3u8?token=
+#EXTINF:-1 tvg-id="tv-ufop" tvg-chno="99" tvg-logo="https://raw.githubusercontent.com/daniloroxette/tvufop/refs/heads/main/images/tvufop_logo.png" tvg-country="MG" group-title="Educação e cultura",TV UFOP
+https://app.tvufop.com.br/hls/tvufop.m3u8
+#EXTINF:-1 tvg-id="nhk-world-japan" tvg-chno="100" tvg-logo="https://i.imgur.com/P30Ty2d.png" tvg-country="JP" group-title="Educação e cultura",NHK World Japan
+https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+#EXTINF:-1 tvg-id="tv-aparecida" tvg-chno="101" tvg-logo="https://i.imgur.com/kxrja0X.png" tvg-country="SP" group-title="Fé",TV Aparecida
+https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-pai-eterno" tvg-chno="102" tvg-logo="https://i.imgur.com/iuoXchN.png" tvg-country="GO" group-title="Fé",TV Pai Eterno
+https://video09.logicahost.com.br/paieterno/paieterno/playlist.m3u8
+#EXTINF:-1 tvg-id="rede-gospel" tvg-chno="103" tvg-logo="https://i.imgur.com/mttSwgO.png" tvg-country="SP" group-title="Fé",Rede Gospel
+https://cdn.live.br1.jmvstream.com/w/LVW-8719/LVW8719_AcLVAxWy5J/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-universal" tvg-chno="104" tvg-logo="https://i.imgur.com/TIsk5zN.png" tvg-country="BR" group-title="Fé",TV Universal
+https://644398c.ha.azioncdn.net/primary/tvuniversal_480p.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="tv-terceiro-anjo" tvg-chno="105" tvg-logo="https://i.imgur.com/PExKWNv.png" tvg-country="BR" group-title="Fé",TV Terceiro Anjo
+https://streamer1.streamhost.org/salive/GMI3anjoh/playlist.m3u8
+#EXTINF:-1 tvg-id="rtp-mundo" tvg-chno="106" tvg-logo="" tvg-country="PT" group-title="Mundo",RTP Mundo
+https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="dw-espanol" tvg-chno="107" tvg-logo="https://i.imgur.com/MNKkgfa.png" tvg-country="DE" group-title="Mundo",DW Español
+https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/master.m3u8
+#EXTINF:-1 tvg-id="france-24-espanol" tvg-chno="108" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" tvg-country="FR" group-title="Mundo",France 24 Español
+https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_2300.m3u8
+#EXTINF:-1 tvg-id="al-jazeera-english" tvg-chno="109" tvg-logo="https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540" tvg-country="QA" group-title="Mundo",Al Jazeera English
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-id="telesur" tvg-chno="110" tvg-logo="https://i.imgur.com/P50VjRX.png" tvg-country="VE" group-title="Mundo",teleSUR
+https://mblesmain01.telesur.ultrabase.net/mbliveMain/hd/playlist.m3u8
+#EXTINF:-1 tvg-id="arirang" tvg-chno="111" tvg-logo="https://i.imgur.com/Asu5pE9.png" tvg-country="KR" group-title="Mundo",Arirang
+https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="nacional-da-amazonia" tvg-chno="112" tvg-logo="" tvg-country="BR" group-title="Rádios da Amazônia",Nacional da Amazônia
+https://radionacionalamazonia-stream.ebc.com.br/ebc/radionacionalamazonia/playlist.m3u8
+#EXTINF:-1 tvg-id="nacional-do-alto-solimoes" tvg-chno="113" tvg-logo="" tvg-country="AM" group-title="Rádios da Amazônia",Nacional do Alto Solimões
+https://radionacionalaltosolimoes-stream.ebc.com.br/ebc/radionacionalaltosolimoes/playlist.m3u8
+#EXTINF:-1 tvg-id="boas-novas-fm" tvg-chno="114" tvg-logo="" tvg-country="AM" group-title="Rádios da Amazônia",Boas Novas FM
+https://boasnovasaac.jmvstream.com/stream
+#EXTINF:-1 tvg-id="web-radio-reis-fm" tvg-chno="115" tvg-logo="" tvg-country="AC" group-title="Rádios da Amazônia",Web Rádio Reis FM
+https://stream.zeno.fm/fmxf0p1qwchvv
+#EXTINF:-1 tvg-id="difusora-acreana" tvg-chno="116" tvg-logo="" tvg-country="AC" group-title="Rádios da Amazônia",Difusora Acreana
+http://midia.ac.gov.br/difusora
+#EXTINF:-1 tvg-id="cbn-sao-paulo" tvg-chno="117" tvg-logo="" tvg-country="SP" group-title="Rádios de notícia",CBN São Paulo
+https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac
+#EXTINF:-1 tvg-id="cbn-rio" tvg-chno="118" tvg-logo="" tvg-country="RJ" group-title="Rádios de notícia",CBN Rio
+https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_RJ_ADP.m3u8
+#EXTINF:-1 tvg-id="bandnews-fm" tvg-chno="119" tvg-logo="" tvg-country="SP" group-title="Rádios de notícia",BandNews FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/BANDNEWSFM_SPAAC.m3u8
+#EXTINF:-1 tvg-id="radio-bandeirantes" tvg-chno="120" tvg-logo="" tvg-country="SP" group-title="Rádios de notícia",Rádio Bandeirantes
+https://playerservices.streamtheworld.com/api/livestream-redirect/RadioBandeirantesAAC.m3u8
+#EXTINF:-1 tvg-id="radio-gaucha" tvg-chno="121" tvg-logo="" tvg-country="RS" group-title="Rádios de notícia",Rádio Gaúcha
+https://liverdgaupoa.rbsdirect.com.br/primary/gaucha_rbs.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="radio-nacional" tvg-chno="122" tvg-logo="" tvg-country="DF" group-title="Rádios de notícia",Rádio Nacional
+https://radionacionalbrasilia-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="radio-camara" tvg-chno="123" tvg-logo="" tvg-country="DF" group-title="Rádios de notícia",Rádio Câmara
+https://stream3.camara.gov.br/radiocamara1t64/manifest.m3u8
+#EXTINF:-1 tvg-id="radio-senado" tvg-chno="124" tvg-logo="" tvg-country="DF" group-title="Rádios de notícia",Rádio Senado
+https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8
+#EXTINF:-1 tvg-id="forro" tvg-chno="125" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Forró
+https://stream.vagalume.fm/hls/147015501223418/aac.m3u8
+#EXTINF:-1 tvg-id="sertanejo-hits" tvg-chno="126" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Sertanejo Hits
+https://stream.vagalume.fm/hls/14619606471054026608/aac.m3u8
+#EXTINF:-1 tvg-id="sertanejo-raiz" tvg-chno="127" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Sertanejo Raiz
+https://stream.vagalume.fm/hls/1486574587925026/aac.m3u8
+#EXTINF:-1 tvg-id="samba-e-pagode" tvg-chno="128" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Samba e Pagode
+https://stream.vagalume.fm/hls/147015499779090/aac.m3u8
+#EXTINF:-1 tvg-id="mpb" tvg-chno="129" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",MPB
+https://stream.vagalume.fm/hls/1470154983100588/aac.m3u8
+#EXTINF:-1 tvg-id="gospel" tvg-chno="130" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Gospel
+https://stream.vagalume.fm/hls/14658544132100453351/aac.m3u8
+#EXTINF:-1 tvg-id="pop-rock-brasil" tvg-chno="131" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Pop Rock Brasil
+https://stream.vagalume.fm/hls/14671417541091220806/aac.m3u8
+#EXTINF:-1 tvg-id="acustico" tvg-chno="132" tvg-logo="" tvg-country="Vagalume" group-title="Rádios de música",Acústico
+https://stream.vagalume.fm/hls/14634980201914128847/aac.m3u8
+#EXTINF:-1 tvg-id="hunter-pop" tvg-chno="133" tvg-logo="" tvg-country="Hunter.FM" group-title="Rádios de música",Hunter Pop
+https://live.hunter.fm/pop_normal
+#EXTINF:-1 tvg-id="hunter-rock" tvg-chno="134" tvg-logo="" tvg-country="Hunter.FM" group-title="Rádios de música",Hunter Rock
+https://live.hunter.fm/rock_normal
+#EXTINF:-1 tvg-id="hunter-lo-fi" tvg-chno="135" tvg-logo="" tvg-country="Hunter.FM" group-title="Rádios de música",Hunter Lo-Fi
+https://live.hunter.fm/lofi_normal
+#EXTINF:-1 tvg-id="hunter-sertanejo" tvg-chno="136" tvg-logo="" tvg-country="Hunter.FM" group-title="Rádios de música",Hunter Sertanejo
+https://live.hunter.fm/sertanejo_normal
+#EXTINF:-1 tvg-id="mix-fm" tvg-chno="137" tvg-logo="" tvg-country="SP" group-title="Rádios de música",Mix FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac
+#EXTINF:-1 tvg-id="kiss-fm" tvg-chno="138" tvg-logo="" tvg-country="SP" group-title="Rádios de música",Kiss FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_KISSFMAAC.aac
+#EXTINF:-1 tvg-id="nova-brasil-fm" tvg-chno="139" tvg-logo="" tvg-country="SP" group-title="Rádios de música",Nova Brasil FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_SPAAC.aac
+#EXTINF:-1 tvg-id="saudade-fm" tvg-chno="140" tvg-logo="" tvg-country="SP" group-title="Rádios de música",Saudade FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SAUDADE_FMAAC.aac
+#EXTINF:-1 tvg-id="alvorada-fm" tvg-chno="141" tvg-logo="" tvg-country="MG" group-title="Rádios de música",Alvorada FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_ALVORADA.mp3
+#EXTINF:-1 tvg-id="mec-fm" tvg-chno="142" tvg-logo="" tvg-country="RJ" group-title="Rádios de música",MEC FM
+https://radiomecfm-stream.ebc.com.br/ebc/radiomecfm/MEC_FM-mp4a_277200_eng=20000.m3u8
+#EXTINF:-1 tvg-id="nacional-fm" tvg-chno="143" tvg-logo="" tvg-country="DF" group-title="Rádios de música",Nacional FM
+https://radionacionalfm-stream.ebc.com.br/ebc/radionacionalfm/playlist.m3u8
