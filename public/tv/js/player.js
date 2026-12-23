@@ -139,7 +139,7 @@
   /* põe o vídeo na janela de prévia; #fundo é a "parede" com um buraco nesse lugar */
   function encaixar(){
     var f=$('fundo'),p=$('previa');document.body.classList.toggle('guia-aberto',!naTela);
-    if(naTela){f.style.display='none';palco.style.visibility='visible';Motor.area(null);return;}
+    if(naTela){$('foto').hidden=true;f.style.display='none';palco.style.visibility='visible';Motor.area(null);return;}
     f.style.display='block';
     if(p&&atual){var r=p.getBoundingClientRect();f.style.left=r.left+'px';f.style.top=r.top+'px';f.style.width=r.width+'px';f.style.height=r.height+'px';palco.style.visibility='visible';Motor.area({x:r.left,y:r.top,w:r.width,h:r.height});}
     else{f.style.left=f.style.top='-10px';f.style.width=f.style.height='0';palco.style.visibility='hidden';Motor.area({x:-4,y:-4,w:2,h:2});}
