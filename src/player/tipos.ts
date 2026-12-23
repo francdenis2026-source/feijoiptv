@@ -15,6 +15,10 @@ export interface Canal {
   geo?: boolean;
   oculto?: boolean;
   altura?: number;
+  /** Línguas das legendas que o canal transmite, como "en". */
+  legendas?: string[];
+  /** Línguas do áudio, quando há mais de uma. */
+  audios?: string[];
 }
 export interface Categoria {
   id: string;

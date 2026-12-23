@@ -73,6 +73,24 @@ const nomeLingua = (l: string, senao: string) => {
     return senao;
   }
 };
+/** O que dizer sobre legenda e áudio antes de abrir o canal. */
+export function sobreIdiomas(c: Canal): { selo: string; texto: string } | null {
+  const l = c.legendas ?? [];
+  const a = c.audios ?? [];
+  const nomes = (x: string[]) =>
+    new Intl.ListFormat("pt-BR").format(x.map((i) => nomeLingua(i, i).toLowerCase()));
+  const traduz = l.length > 0 && !l.includes("pt") && !!fabrica();
+  const texto = [
+    l.length > 0 &&
+      `Legenda em ${nomes(l)}${traduz ? ", com tradução automática para português" : ""}.`,
+    a.length > 1 && `Áudio em ${nomes(a)}.`,
+  ].filter(Boolean);
+  if (!texto.length) return null;
+  return {
+    selo: l.includes("pt") || traduz ? "PT" : (l[0] ?? "").toUpperCase(),
+    texto: texto.join(" "),
+  };
+}
 /** Tira marcações e junta as linhas que o canal manda quebradas. */
 export const limpar = (t: string) =>
   t

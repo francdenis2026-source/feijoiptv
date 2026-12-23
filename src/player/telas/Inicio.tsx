@@ -1,6 +1,7 @@
 import { ExternalLink, Heart, Play, RotateCcw, Tv as IconeTv } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ehClipe, gruposDe, subtitulo, tempo, useTv, type Grupo, type Tela } from "../contexto";
+import { sobreIdiomas } from "../idiomas";
 import { Cartao, Fila, Filtros, Foto, Linha, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 
@@ -15,6 +16,7 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
   const cat = tv.db.categorias.find((x) => x.id === c.cat)?.nome;
   const fav = tv.favoritos.includes(c.id);
   const ponto = tv.pontos[c.id];
+  const idiomas = sobreIdiomas(c);
   return (
     <div className="ficha">
       <div className="entra" key={c.id}>
@@ -24,6 +26,7 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
         </p>
         <h1>{c.nome}</h1>
         <p className="desc">{descricao(c)}</p>
+        {idiomas && <p className="lic">{idiomas.texto}</p>}
         {(c.lic || c.geo) && (
           <p className="lic">
             {[c.lic, c.geo && "Este sinal só abre no Brasil."].filter(Boolean).join(" ")}

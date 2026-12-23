@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { semAcento, subtitulo, useTv } from "../contexto";
 import { focar } from "../foco";
 import { useMotor } from "../motor";
-import { Tocando } from "../pecas";
+import { SeloIdioma, Tocando } from "../pecas";
 import type { Canal } from "../tipos";
 
 type Sinal = "vendo" | "sim" | "nao";
@@ -186,7 +186,10 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
                   <Logo c={c} />
                   <span className="lc-nome">
                     <b>{c.nome}</b>
-                    <small>{subtitulo(c)}</small>
+                    <small>
+                      <SeloIdioma c={c} />
+                      {subtitulo(c)}
+                    </small>
                   </span>
                   {agora ? (
                     <span className="lc-estado">

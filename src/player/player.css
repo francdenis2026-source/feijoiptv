@@ -4545,3 +4545,28 @@ button.marca:focus-visible {
     display: none;
   }
 }
+
+/* ---------- selo de legenda e áudio ---------- */
+.selo-idioma {
+  position: relative;
+  margin-right: 0.5rem;
+  font-size: 0.88em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+#tv .selo-idioma svg {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.22em;
+  vertical-align: -0.2em;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

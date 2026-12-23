@@ -8,6 +8,8 @@ import {
   Play,
   type LucideIcon,
   ShieldCheck,
+  Captions,
+  Languages,
 } from "lucide-react";
 import {
   useEffect,
@@ -18,6 +20,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
+import { sobreIdiomas } from "./idiomas";
 import { ehClipe, subtitulo, useTv, type Grupo } from "./contexto";
 import { focar } from "./foco";
 import { useMotor } from "./motor";
@@ -265,6 +268,23 @@ function useCanal(c: Canal) {
     },
   };
 }
+/** Marca discreta de canal com legenda ou com mais de um áudio. */
+export function SeloIdioma({ c }: { c: Canal }) {
+  const s = sobreIdiomas(c);
+  if (!s) return null;
+  return (
+    <span className="selo-idioma" title={s.texto}>
+      {s.selo && (
+        <>
+          <Captions aria-hidden="true" />
+          {s.selo}
+        </>
+      )}
+      {(c.audios?.length ?? 0) > 1 && <Languages aria-hidden="true" />}
+      <span className="so-leitor">{s.texto}</span>
+    </span>
+  );
+}
 export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => void }) {
   const { tv, tocando, favorito, eventos } = useCanal(c);
   const estado = useMotor().estado;
@@ -289,7 +309,10 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
         </span>
       </span>
       <span className="nome">{c.nome}</span>
-      <span className="sub">{subtitulo(c)}</span>
+      <span className="sub">
+        <SeloIdioma c={c} />
+        {subtitulo(c)}
+      </span>
     </button>
   );
 }
@@ -316,7 +339,10 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
       </span>
       <span className="nome">{c.nome}</span>
       {favorito && <Heart className="coracao" aria-label="Favorito" />}
-      <span className="sub">{subtitulo(c)}</span>
+      <span className="sub">
+        <SeloIdioma c={c} />
+        {subtitulo(c)}
+      </span>
     </button>
   );
 }
