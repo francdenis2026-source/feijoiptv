@@ -79,7 +79,7 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
         {/* o símbolo nasce no centro e abre espaço; o nome sai de trás dele */}
         <div className="intro-par">
           <div className="intro-marca">
-            <Simbolo fundo={false} />
+            <Simbolo fundo={false} traca />
           </div>
           <p className="intro-nome">
             <span>

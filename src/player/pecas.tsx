@@ -30,42 +30,56 @@ import { noAplicativo, useTelaCheia } from "./tela-cheia";
 import type { Canal } from "./tipos";
 import { animar, type Estilo } from "./visual";
 
-/** A marca: dois F inclinados, Feijo e Flix, que também são o "avançar" do controle remoto. */
-export function Simbolo({ fundo = true }: { fundo?: boolean }) {
+const HASTE =
+  "M17 84V38Q17 11 44 11H83.5Q88 11 85.6 15L78.6 27Q77 30 73.5 30H45Q36 30 36 39V84Q36 89 31 89H22Q17 89 17 84z";
+/** A marca: um F contínuo em que o braço do meio é o botão de tocar.
+    `fundo` põe a marca no quadrado vermelho do ícone; `traca` deixa a abertura desenhar o F. */
+export function Simbolo({ fundo = true, traca }: { fundo?: boolean; traca?: boolean }) {
   const id = useId().replace(/\W/g, "");
   return (
-    <svg viewBox={fundo ? "-5.7 -8.5 82 82" : "4 12 63.2 41"} aria-hidden="true">
-      {fundo && <rect x="-5.7" y="-8.5" width="82" height="82" rx="20" fill="#1c0f2a" />}
-      {/* o vão entre as letras é recortado, para funcionar sobre qualquer fundo */}
-      <mask id={id} maskUnits="userSpaceOnUse" x="-10" y="-10" width="100" height="90">
-        <path d="M-10-10H90V80H-10z" fill="#fff" />
-        <path d={EFE} transform="translate(6) skewX(-8)" stroke="#000" strokeWidth="8" />
-      </mask>
-      <g mask={`url(#${id})`}>
+    <svg viewBox={fundo ? "0 0 100 100" : "14 8 76 84"} aria-hidden="true">
+      <defs>
+        <linearGradient id={id + "v"} x2="1" y2="1">
+          <stop stopColor="#ff6a3d" />
+          <stop offset="1" stopColor="#e0182d" />
+        </linearGradient>
+        <linearGradient id={id + "a"} x2="1" y2="1">
+          <stop stopColor="#ffd257" />
+          <stop offset="1" stopColor="#ff9a1f" />
+        </linearGradient>
+        {traca && (
+          <mask id={id + "m"} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+            <path
+              className="traco"
+              pathLength="1"
+              d="M26.5 92V39Q26.5 20.5 45 20.5H92"
+              fill="none"
+              stroke="#fff"
+              strokeWidth="26"
+            />
+          </mask>
+        )}
+      </defs>
+      {fundo && <rect width="100" height="100" rx="23" fill={`url(#${id}v)`} />}
+      <g transform={fundo ? "translate(50 50) scale(.72) translate(-51 -50)" : undefined}>
         <path
-          className="p2"
-          d={EFE}
-          transform="translate(29) skewX(-8)"
-          fill="#ff5a36"
-          stroke="#ff5a36"
-          strokeWidth="3"
+          d={HASTE}
+          fill={fundo ? "#fff" : `url(#${id}v)`}
+          mask={traca ? `url(#${id}m)` : undefined}
+        />
+        <path
+          className="tocar-marca"
+          d="M52 46.5L79 62L52 77.5z"
+          fill={fundo ? "#ffd257" : `url(#${id}a)`}
+          stroke={fundo ? "#ffd257" : `url(#${id}a)`}
+          strokeWidth="10"
           strokeLinejoin="round"
         />
       </g>
-      <path
-        className="p1"
-        d={EFE}
-        transform="translate(6) skewX(-8)"
-        fill="#ffc03d"
-        stroke="#ffc03d"
-        strokeWidth="3"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }
-const EFE = "M7 14H36.5L29 25H18V30.5H26.5L19.5 41H18V51H7z";
-/** "FeijoFlix" vira Feijo + Flix, em duas cores. */
+/** "FeijoFlix" vira Feijo + Flix. */
 export function partesDoNome(n: string): [string, string] {
   const m = /^(.+[a-zà-ú])([A-Z].*)$/.exec(n) ?? /^(.+ )(\S+)$/.exec(n);
   return m ? [m[1]!, m[2]!] : [n, ""];

@@ -1,5 +1,5 @@
 /* Abre o player mesmo sem internet. Os canais vêm sempre da rede. */
-const CAIXA = "feijoflix-5";
+const CAIXA = "feijoflix-6";
 const FIXOS = [
   "/",
   "/manifest.webmanifest",
