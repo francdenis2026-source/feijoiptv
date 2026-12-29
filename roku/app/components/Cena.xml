@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="Cena" extends="Scene">
+  <interface>
+    <field id="sair" type="boolean" alwaysNotify="true" />
+    <field id="abrir" type="string" alwaysNotify="true" onChange="aoAbrir" />
+  </interface>
+  <script type="text/brightscript" uri="Cena.brs" />
+  <script type="text/brightscript" uri="Base.brs" />
+  <script type="text/brightscript" uri="Banco.brs" />
+  <script type="text/brightscript" uri="Ativacao.brs" />
+  <script type="text/brightscript" uri="Guia.brs" />
+  <script type="text/brightscript" uri="Tocador.brs" />
+  <children>
+    <Rectangle width="1920" height="1080" color="0x08090EFF" />
+
+    <!-- guia: categorias, destaque e grade -->
+    <Group id="guia" visible="false">
+      <Poster uri="pkg:/img/logo.png" width="58" height="58" translation="[96,46]" />
+      <Label text="FeijoFlix" translation="[168,46]" height="58" vertAlign="center" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/titulo.ttf" size="44" />
+      </Label>
+      <Label id="relogio" width="300" height="58" translation="[1524,46]" horizAlign="right" vertAlign="center" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/forte.ttf" size="32" />
+      </Label>
+      <MarkupList id="lateral" itemComponentName="ItemCategoria" translation="[96,130]" itemSize="[390,58]" itemSpacing="[0,6]" numRows="13" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" />
+      <Label id="soma" translation="[114,982]" color="0xA9ADBAFF">
+        <Font role="font" uri="pkg:/fontes/texto.ttf" size="24" />
+      </Label>
+
+      <Group id="destaque" translation="[536,130]">
+        <Poster id="dFundo" uri="pkg:/img/r18.9.png" width="1288" height="300" />
+        <Poster id="dLogoFundo" uri="pkg:/img/r18.9.png" width="380" height="214" translation="[865,43]" />
+        <Poster id="dLogo" width="266" height="128" translation="[922,86]" loadDisplayMode="scaleToFit" loadWidth="266" loadHeight="128" />
+        <Label id="dSigla" width="380" height="214" translation="[865,43]" horizAlign="center" vertAlign="center" visible="false" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/titulo.ttf" size="64" />
+        </Label>
+        <Poster id="dVivo" uri="pkg:/img/r10.9.png" width="112" height="38" translation="[40,36]" blendColor="0xD42A2AFF" />
+        <Label id="dVivoTexto" text="Ao vivo" width="112" height="38" translation="[40,36]" horizAlign="center" vertAlign="center" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/forte.ttf" size="22" />
+        </Label>
+        <Label id="dCat" height="38" width="560" translation="[168,36]" vertAlign="center" color="0xE4E4E8FF">
+          <Font role="font" uri="pkg:/fontes/texto.ttf" size="24" />
+        </Label>
+        <Label id="dNome" width="700" translation="[40,82]" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/titulo.ttf" size="54" />
+        </Label>
+        <Label id="dDesc" width="680" translation="[40,156]" wrap="true" maxLines="2" color="0xE4E4E8FF">
+          <Font role="font" uri="pkg:/fontes/texto.ttf" size="26" />
+        </Label>
+        <Rectangle id="dTrilho" width="560" height="5" translation="[40,196]" color="0xFFFFFF33" visible="false" />
+        <Rectangle id="dBarra" width="0" height="5" translation="[40,196]" color="0x16A34AFF" visible="false" />
+        <Label id="dDepois" width="680" translation="[40,208]" color="0xE4E4E8FF" visible="false">
+          <Font role="font" uri="pkg:/fontes/texto.ttf" size="22" />
+        </Label>
+        <Label id="dDica" width="780" translation="[40,250]" color="0xC9CBD3FF">
+          <Font role="font" uri="pkg:/fontes/forte.ttf" size="22" />
+        </Label>
+      </Group>
+
+      <Label id="titulo" translation="[536,456]" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/titulo.ttf" size="38" />
+      </Label>
+      <Label id="tituloConta" translation="[536,468]" color="0xA9ADBAFF">
+        <Font role="font" uri="pkg:/fontes/texto.ttf" size="24" />
+      </Label>
+      <MarkupGrid id="grade" itemComponentName="Cartao" translation="[528,516]" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" />
+      <Label id="vazio" width="1288" translation="[536,600]" horizAlign="center" wrap="true" color="0xA9ADBAFF" visible="false">
+        <Font role="font" uri="pkg:/fontes/texto.ttf" size="30" />
+      </Label>
+    </Group>
+
+    <!-- busca -->
+    <Group id="busca" visible="false">
+      <Label text="Buscar" translation="[96,46]" height="58" vertAlign="center" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/titulo.ttf" size="44" />
+      </Label>
+      <Poster uri="pkg:/img/r10.9.png" width="448" height="76" translation="[96,130]" blendColor="0x141722FF" />
+      <Label id="bTexto" width="408" height="76" translation="[116,130]" vertAlign="center" ellipsizeOnBoundary="false" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/forte.ttf" size="30" />
+      </Label>
+      <Teclado id="bTeclado" translation="[96,232]" />
+      <Label id="bTitulo" width="1200" translation="[620,140]" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/titulo.ttf" size="38" />
+      </Label>
+      <MarkupGrid id="bGrade" itemComponentName="Cartao" translation="[612,204]" drawFocusFeedback="false" vertFocusAnimationStyle="floatingFocus" itemSize="[300,252]" itemSpacing="[6,6]" numColumns="4" numRows="4" />
+    </Group>
+
+    <!-- vídeo e som -->
+    <Group id="cinema" visible="false" focusable="true">
+      <Rectangle id="cFundo" width="1920" height="1080" color="0x000000FF" />
+      <Video id="video" width="1920" height="1080" enableUI="false" enableTrickPlay="false" />
+      <Group id="miniFaixa" visible="false">
+        <Rectangle width="462" height="44" translation="[0,216]" color="0x08090ED0" />
+        <Label id="miniNome" width="434" height="44" translation="[14,216]" vertAlign="center" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/forte.ttf" size="22" />
+        </Label>
+      </Group>
+      <Group id="somTela" visible="false">
+        <Poster id="sFundo" uri="pkg:/img/fundo.jpg" width="1920" height="1080" />
+        <Poster id="sCartao" uri="pkg:/img/r31.9.png" width="560" height="315" translation="[680,270]" />
+        <Poster id="sLogo" width="392" height="190" translation="[764,332]" loadDisplayMode="scaleToFit" loadWidth="392" loadHeight="190" />
+        <Label id="sSigla" width="560" height="315" translation="[680,270]" horizAlign="center" vertAlign="center" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/titulo.ttf" size="110" />
+        </Label>
+        <Group id="barras" translation="[680,640]" />
+      </Group>
+      <BusySpinner id="espera" translation="[910,490]" visible="false" />
+      <Group id="osd" visible="false">
+        <Poster uri="pkg:/img/base.png" width="1920" height="460" translation="[0,620]" />
+        <Poster id="oCartao" uri="pkg:/img/r18.9.png" width="228" height="128" translation="[96,850]" />
+        <Poster id="oLogo" width="160" height="76" translation="[130,876]" loadDisplayMode="scaleToFit" loadWidth="160" loadHeight="76" />
+        <Label id="oSigla" width="228" height="128" translation="[96,850]" horizAlign="center" vertAlign="center" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/titulo.ttf" size="44" />
+        </Label>
+        <Label id="oNome" width="1100" translation="[356,844]" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/titulo.ttf" size="50" />
+        </Label>
+        <Label id="oSub" width="1100" translation="[356,908]" color="0xC9CBD3FF">
+          <Font role="font" uri="pkg:/fontes/texto.ttf" size="26" />
+        </Label>
+        <Label id="oAgora" width="1100" translation="[356,946]" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/forte.ttf" size="26" />
+        </Label>
+        <Rectangle id="oTrilho" width="1728" height="8" translation="[96,1006]" color="0xFFFFFF40" visible="false" />
+        <Rectangle id="oBarra" width="0" height="8" translation="[96,1006]" color="0xF6B94AFF" visible="false" />
+        <Label id="oTempo" width="360" translation="[1464,956]" horizAlign="right" visible="false" color="0xF5F4F1FF">
+          <Font role="font" uri="pkg:/fontes/forte.ttf" size="26" />
+        </Label>
+        <Label id="oDica" width="700" translation="[1124,858]" horizAlign="right" color="0xC9CBD3FF">
+          <Font role="font" uri="pkg:/fontes/texto.ttf" size="24" />
+        </Label>
+      </Group>
+    </Group>
+    <Audio id="audio" />
+
+    <!-- ativação -->
+    <Group id="ativar" visible="false">
+      <Poster uri="pkg:/img/fundo.jpg" width="1920" height="1080" />
+      <Poster uri="pkg:/img/logo.png" width="76" height="76" translation="[180,250]" />
+      <Label text="FeijoFlix" translation="[276,250]" height="76" vertAlign="center" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/titulo.ttf" size="56" />
+      </Label>
+      <Label id="aTitulo" width="760" translation="[180,370]" wrap="true" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/titulo.ttf" size="76" />
+      </Label>
+      <Label id="aTexto" width="700" translation="[180,484]" wrap="true" lineSpacing="6" color="0xD5D6DCFF">
+        <Font role="font" uri="pkg:/fontes/texto.ttf" size="30" />
+      </Label>
+      <Label id="aErro" width="700" translation="[180,650]" wrap="true" lineSpacing="6" color="0xFFB4A2FF">
+        <Font role="font" uri="pkg:/fontes/forte.ttf" size="30" />
+      </Label>
+      <Poster id="aPainel" uri="pkg:/img/r31.9.png" blendColor="0x0D0F17F0" />
+      <Group id="aCasas" />
+      <Label id="aNome" width="448" height="76" vertAlign="center" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/forte.ttf" size="34" />
+      </Label>
+      <Teclado id="aTeclado" />
+    </Group>
+
+    <!-- aviso curto -->
+    <Group id="aviso" visible="false">
+      <Poster id="avisoFundo" uri="pkg:/img/r31.9.png" height="72" blendColor="0x252A3AF5" />
+      <Label id="avisoTexto" height="72" translation="[36,0]" vertAlign="center" color="0xF5F4F1FF">
+        <Font role="font" uri="pkg:/fontes/forte.ttf" size="28" />
+      </Label>
+    </Group>
+
+    <!-- abertura -->
+    <Group id="intro">
+      <Poster uri="pkg:/img/fundo.jpg" width="1920" height="1080" />
+      <Poster id="iLogo" uri="pkg:/img/logo.png" width="240" height="240" translation="[840,343]" scaleRotateCenter="[120,120]" />
+      <Poster id="iNome" uri="pkg:/img/nome.png" width="520" height="130" translation="[700,607]" />
+      <Label id="iFrase" text="TV, rádio e filmes em um só lugar." width="1920" translation="[0,760]" horizAlign="center" opacity="0" color="0xD5D6DCFF">
+        <Font role="font" uri="pkg:/fontes/texto.ttf" size="32" />
+      </Label>
+      <Label id="iDev" text="Desenvolvido por Franc D'nis" width="1920" translation="[0,980]" horizAlign="center" opacity="0" color="0xA9ADBAFF">
+        <Font role="font" uri="pkg:/fontes/texto.ttf" size="24" />
+      </Label>
+      <ParallelAnimation id="entra">
+        <Animation duration="0.9" easeFunction="outCubic">
+          <Vector2DFieldInterpolator key="[0,0.45,1]" keyValue="[[1,1],[1.14,1.14],[1,1]]" fieldToInterp="iLogo.scale" />
+        </Animation>
+        <Animation duration="0.8" delay="0.4">
+          <FloatFieldInterpolator key="[0,1]" keyValue="[0,1]" fieldToInterp="iFrase.opacity" />
+        </Animation>
+        <Animation duration="0.8" delay="0.8">
+          <FloatFieldInterpolator key="[0,1]" keyValue="[0,1]" fieldToInterp="iDev.opacity" />
+        </Animation>
+      </ParallelAnimation>
+      <Animation id="sai" duration="0.45">
+        <FloatFieldInterpolator key="[0,1]" keyValue="[1,0]" fieldToInterp="intro.opacity" />
+      </Animation>
+    </Group>
+
+    <Timer id="tIntro" duration="2.6" />
+    <Timer id="tLimite" duration="9" />
+    <Timer id="tRelogio" duration="1" repeat="true" />
+    <Timer id="tPulso" duration="15" repeat="true" />
+    <Timer id="tEpg" duration="600" repeat="true" />
+    <Timer id="tFoco" duration="0.25" />
+    <Timer id="tOsd" duration="5" />
+    <Timer id="tAviso" duration="3.5" />
+    <Timer id="tVigia" duration="25" />
+    <Timer id="tDenovo" duration="1.2" />
+    <Timer id="tPasso" duration="0.6" />
+  </children>
+</component>

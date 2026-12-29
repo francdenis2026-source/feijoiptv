@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um pedido de internet. Com `corpo`, envia; sem ele, só busca. -->
+<component name="Pedido" extends="Task">
+  <interface>
+    <field id="url" type="string" />
+    <field id="corpo" type="string" />
+    <field id="chave" type="string" />
+    <field id="espera" type="integer" value="10000" />
+    <field id="codigo" type="integer" />
+    <field id="resposta" type="string" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="Pedido.brs" />
+</component>

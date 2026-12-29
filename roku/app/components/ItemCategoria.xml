@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component name="ItemCategoria" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="mostrar" />
+    <field id="focusPercent" type="float" onChange="pintar" />
+    <field id="listHasFocus" type="boolean" onChange="pintar" />
+    <field id="itemHasFocus" type="boolean" onChange="pintar" />
+  </interface>
+  <script type="text/brightscript" uri="ItemCategoria.brs" />
+  <children>
+    <Poster id="fundo" uri="pkg:/img/r10.9.png" width="390" height="58" visible="false" />
+    <Poster id="icone" width="30" height="30" translation="[18,14]" />
+    <Label id="nome" width="270" height="58" translation="[62,0]" vertAlign="center" color="0xF5F4F1FF">
+      <Font role="font" uri="pkg:/fontes/forte.ttf" size="25" />
+    </Label>
+    <Label id="conta" width="44" height="58" translation="[332,0]" horizAlign="right" vertAlign="center" color="0xA9ADBAFF">
+      <Font role="font" uri="pkg:/fontes/texto.ttf" size="22" />
+    </Label>
+  </children>
+</component>

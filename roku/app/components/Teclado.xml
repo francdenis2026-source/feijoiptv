@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teclado na tela. modo: "codigo" (números), "nome" ou "busca" (letras). -->
+<component name="Teclado" extends="Group">
+  <interface>
+    <field id="modo" type="string" onChange="montar" />
+    <field id="maximo" type="integer" value="32" />
+    <field id="texto" type="string" alwaysNotify="true" />
+    <field id="seguir" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="Teclado.brs" />
+  <children>
+    <Group id="teclas" />
+  </children>
+</component>

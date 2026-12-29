@@ -1,0 +1,13 @@
+title=FeijoFlix
+major_version=1
+minor_version=0
+build_version=1
+ui_resolutions=fhd
+rsg_version=1.2
+mm_icon_focus_fhd=pkg:/img/icone_fhd.png
+mm_icon_focus_hd=pkg:/img/icone_hd.png
+splash_screen_fhd=pkg:/img/abertura.jpg
+splash_screen_hd=pkg:/img/abertura.jpg
+splash_color=#08090E
+splash_min_time=0
+supports_input_launch=1

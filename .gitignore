@@ -33,3 +33,7 @@ dist-ssr
 
 # Aplicativo da TV Samsung: o pacote é gerado
 *.wgt
+
+# pacote da Roku
+roku/*.zip
+roku/app/dados/

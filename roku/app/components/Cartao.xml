@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um canal, rádio ou filme na grade. -->
+<component name="Cartao" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="mostrar" />
+    <field id="width" type="float" onChange="medir" />
+    <field id="height" type="float" onChange="medir" />
+    <field id="focusPercent" type="float" onChange="focar" />
+    <field id="gridHasFocus" type="boolean" onChange="focar" />
+    <field id="itemHasFocus" type="boolean" onChange="focar" />
+  </interface>
+  <script type="text/brightscript" uri="Cartao.brs" />
+  <children>
+    <Poster id="fundo" uri="pkg:/img/r18.9.png" />
+    <Label id="sigla" horizAlign="center" vertAlign="center" color="0xFFFFFFFF" wrap="true" maxLines="4" visible="false">
+      <Font id="fonteSigla" role="font" uri="pkg:/fontes/titulo.ttf" size="54" />
+    </Label>
+    <Poster id="logo" loadDisplayMode="scaleToFit" />
+    <Poster id="anel" uri="pkg:/img/anel.9.png" blendColor="0xF6B94AFF" visible="false" />
+    <Label id="nome" color="0xF5F4F1FF">
+      <Font role="font" uri="pkg:/fontes/forte.ttf" size="26" />
+    </Label>
+    <Label id="apoio" color="0xA9ADBAFF">
+      <Font role="font" uri="pkg:/fontes/texto.ttf" size="22" />
+    </Label>
+    <Poster id="amado" uri="pkg:/img/coracao.png" width="26" height="26" blendColor="0xFF4D6DFF" visible="false" />
+  </children>
+</component>
