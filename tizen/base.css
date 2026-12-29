@@ -1,0 +1,76 @@
+/* O mínimo de estilo de fábrica que o site recebe do Tailwind, escrito para o navegador das TVs de 2019. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+html {
+  line-height: 1.5;
+}
+/* O vídeo da TV fica atrás da página: aqui a página precisa ser transparente. */
+html.tizen,
+html.tizen body,
+html.tizen #tv,
+html.tizen #palco {
+  background: transparent;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+ol,
+ul {
+  list-style: none;
+}
+img,
+svg,
+video,
+canvas,
+iframe,
+object {
+  display: block;
+  vertical-align: middle;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border-radius: 0;
+  background-color: transparent;
+}
+/* antes do Chrome 83 o conteúdo dos botões encolhia para a esquerda */
+button {
+  align-items: stretch;
+}
+b,
+strong {
+  font-weight: bolder;
+}
+small {
+  font-size: 80%;
+}
+.sem-proporcao .capa {
+  height: var(--capa, 7rem);
+}
+/* o navegador antigo não separa as colunas com gap fora das grades */
+.sem-proporcao .idiomas > div {
+  margin-right: 1.6rem;
+}

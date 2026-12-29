@@ -22,6 +22,7 @@ import {
   type Formato,
   type Opcao,
 } from "../skins";
+import { noAplicativo } from "../tela-cheia";
 import type { Estilo } from "../visual";
 
 const SECOES = [
@@ -277,10 +278,14 @@ export function Aparencia() {
                   ? "Conectado à plataforma. Canais novos chegam sozinhos."
                   : "Sem conexão com a plataforma: o player usa os canais que vieram com ele."}
               </p>
-              <h3>Administração</h3>
-              <a className="bt f" href="/painel">
-                <ShieldCheck /> Painel do administrador
-              </a>
+              {!noAplicativo() && (
+                <>
+                  <h3>Administração</h3>
+                  <a className="bt f" href="/painel">
+                    <ShieldCheck /> Painel do administrador
+                  </a>
+                </>
+              )}
             </>
           )}
         </div>

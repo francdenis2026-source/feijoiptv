@@ -839,3 +839,24 @@ button.assinatura:focus-visible {
   color: var(--txt);
   border-color: var(--ac);
 }
+
+/* ---------- guia de programação ---------- */
+.programa {
+  margin: 0.45rem 0 1rem;
+}
+/* no destaque curto o programa no ar entra no lugar da descrição, para nada ficar cortado */
+.heroi .programa {
+  margin: 0.35rem 0 0;
+}
+.heroi .programa + .desc {
+  display: none;
+}
+.programa ~ .botoes {
+  margin-top: 0.65rem;
+}
+@media (max-width: 900px) and (orientation: portrait),
+  (max-height: 520px) and (orientation: landscape) {
+  .heroi .programa {
+    display: none;
+  }
+}

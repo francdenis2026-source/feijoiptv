@@ -19,6 +19,7 @@ import { Nucleo } from "../nucleo";
 import { Cartao, Figura, Fila, Filtros, Linha, pintar, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 import { Programacao } from "../Programacao";
+import { imagem } from "../sitio";
 
 function descricao(c: Canal) {
   return (
@@ -41,8 +42,8 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
           {cat} · {subtitulo(c)}
         </p>
         <h1>{c.nome}</h1>
-        <p className="desc">{descricao(c)}</p>
         <Programacao canal={c} />
+        <p className="desc">{descricao(c)}</p>
         {idiomas && <p className="lic">{idiomas.texto}</p>}
         {(c.lic || c.geo) && (
           <p className="lic">
@@ -227,7 +228,7 @@ function Quadro({ c }: { c: Canal }) {
   const tv = useTv();
   if (tv.atual) return <Previa vazio="" />;
   /* nem todo clipe tem a capa grande */
-  const cena = ehClipe(c) && c.altura ? c.logo?.replace("mqdefault", "hq720") : c.logo;
+  const cena = ehClipe(c) && c.altura ? c.logo?.replace("mqdefault", "hq720") : imagem(c.logo);
   if (c.tipo !== "filme" && !ehClipe(c))
     return (
       <div className="marca-canal vitrine-tv" aria-hidden="true">
@@ -240,7 +241,7 @@ function Quadro({ c }: { c: Canal }) {
   return (
     <div className="marca-canal" key={c.id} aria-hidden="true">
       {c.tipo === "filme" && c.logo && (
-        <img className="borrao" src={c.logo} alt="" referrerPolicy="no-referrer" />
+        <img className="borrao" src={imagem(c.logo)} alt="" referrerPolicy="no-referrer" />
       )}
       <Figura c={cena ? { ...c, logo: cena } : c} nome />
     </div>

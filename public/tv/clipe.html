@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>FeijoFlix</title>
+    <style>
+      html,
+      body,
+      iframe {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #000;
+        overflow: hidden;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      /* O aplicativo da TV abre os clipes por aqui: o YouTube não toca em páginas sem endereço de site.
+         As mensagens passam de um lado para o outro sem mudança. */
+      (function () {
+        var p = new URLSearchParams(location.search);
+        var v = p.get("v") || "";
+        var l = p.get("list") || "";
+        if (!/^[\w-]{11}$/.test(v)) return;
+        var YT = "https://www.youtube.com";
+        var q = document.createElement("iframe");
+        q.allow = "autoplay *; encrypted-media *; fullscreen *";
+        q.src =
+          YT +
+          "/embed/" +
+          v +
+          "?autoplay=1&rel=0&enablejsapi=1&hl=pt-BR" +
+          (/^[\w-]+$/.test(l) ? "&list=" + l : "");
+        window.addEventListener("message", function (e) {
+          if (typeof e.data !== "string") return;
+          if (e.source === q.contentWindow) parent.postMessage(e.data, "*");
+          else if (e.source === parent && parent !== window)
+            q.contentWindow.postMessage(e.data, YT);
+        });
+        document.body.appendChild(q);
+      })();
+    </script>
+  </body>
+</html>

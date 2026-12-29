@@ -27,6 +27,7 @@ import { ehClipe, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
 import { focar } from "./foco";
 import { useMotor } from "./motor";
 import { foto } from "./skins";
+import { imagem } from "./sitio";
 import { noAplicativo, useTelaCheia } from "./tela-cheia";
 import type { Canal } from "./tipos";
 import { animar, type Estilo } from "./visual";
@@ -132,16 +133,17 @@ export function BotaoTelaCheia({ grande = false }: { grande?: boolean }) {
   );
 }
 /** Entrada discreta do administrador. */
-export const IrAoPainel = ({ grande = false }: { grande?: boolean }) => (
-  <a
-    className={"icone f discreto" + (grande ? " grande" : "")}
-    href="/painel"
-    aria-label="Painel do administrador"
-    title="Painel do administrador"
-  >
-    <ShieldCheck />
-  </a>
-);
+export const IrAoPainel = ({ grande = false }: { grande?: boolean }) =>
+  noAplicativo() ? null : (
+    <a
+      className={"icone f discreto" + (grande ? " grande" : "")}
+      href="/painel"
+      aria-label="Painel do administrador"
+      title="Painel do administrador"
+    >
+      <ShieldCheck />
+    </a>
+  );
 export function BotaoIcone({
   Icone,
   texto,
@@ -292,7 +294,7 @@ export const pintar = (c: Canal) => {
 const COMUNS = /^(tv|rádio|radio|web|fm|am|canal|rede|hd|d[aeo]s?|e)$/i;
 /** "Boas Novas FM" vira "BN"; "P8 Rio Branco" vira "P8". */
 const sigla = (nome: string) => {
-  const p = nome.replace(/[^\p{L}\d\s]/gu, "").split(/\s+/);
+  const p = nome.replace(/[^a-z\u00c0-\u024f\d\s]/gi, "").split(/\s+/);
   const w = p.filter((x) => x && !COMUNS.test(x));
   if (!w.length) return p[0] ?? "";
   if (w[0]!.length <= 3 || (w.length === 1 && w[0]!.length <= 7)) return w[0]!;
@@ -318,7 +320,7 @@ export function Figura({
     return <span className="letreiro">{nome || c.tipo === "filme" ? c.nome : sigla(c.nome)}</span>;
   return (
     <img
-      src={c.logo}
+      src={imagem(c.logo)}
       alt=""
       loading={ja ? "eager" : "lazy"}
       referrerPolicy="no-referrer"

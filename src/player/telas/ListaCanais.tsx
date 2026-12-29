@@ -6,6 +6,7 @@ import { focar } from "../foco";
 import { useMotor } from "../motor";
 import { pintar, SeloIdioma, Tocando } from "../pecas";
 import type { Canal } from "../tipos";
+import { imagem } from "../sitio";
 
 type Sinal = "vendo" | "sim" | "nao";
 const VALE = 5 * 60 * 1000;
@@ -64,7 +65,7 @@ function Logo({ c }: { c: Canal }) {
     <span className={"lc-logo" + (c.logo && !ruim ? "" : " letra")} style={pintar(c)}>
       {c.logo && !ruim ? (
         <img
-          src={c.logo}
+          src={imagem(c.logo)}
           alt=""
           loading="lazy"
           referrerPolicy="no-referrer"

@@ -2,6 +2,8 @@
 import type HlsTipo from "hls.js";
 import { useSyncExternalStore } from "react";
 import { ligarIdiomas, SEM_IDIOMAS, type Idiomas } from "./idiomas";
+import { SITIO } from "./sitio";
+import { ligarFaixasTizen } from "./tizen-faixas";
 import type { Canal } from "./tipos";
 
 export type Estado =
@@ -42,7 +44,7 @@ let medido: HTMLVideoElement | null = null;
 let lido = 0;
 let volume = 1;
 let idiomas: Idiomas = SEM_IDIOMAS;
-let linguas: ReturnType<typeof ligarIdiomas> | null = null;
+let linguas: Pick<ReturnType<typeof ligarIdiomas>, "desligar" | "audio" | "legenda"> | null = null;
 let mudo = false;
 
 const ouvintes = new Set<() => void>();
@@ -84,6 +86,18 @@ function falhou(motivo: string) {
     return;
   }
   dizer("erro", { motivo });
+}
+function contarIdiomas(i: Idiomas) {
+  idiomas = i;
+  publicar(foto.denovo);
+}
+/** A TV liga o protetor de tela quando ninguém mexe no controle, mesmo com o canal tocando. */
+function protetorDeTela(ligado: boolean) {
+  try {
+    window.webapis?.appcommon?.setScreenSaver(ligado ? 1 : 0);
+  } catch {
+    /* TV sem esse ajuste */
+  }
 }
 function desmontar() {
   limparVigia();
@@ -187,11 +201,9 @@ async function abrirWeb(c: Canal, comCors: boolean) {
       });
       hls = h;
       if (palco) {
-        linguas = ligarIdiomas(h, v, palco, c, (i) => {
-          idiomas = i;
-          publicar(foto.denovo);
-        });
-        linguas.ouvir(Hls.Events);
+        const l = ligarIdiomas(h, v, palco, c, contarIdiomas);
+        linguas = l;
+        l.ouvir(Hls.Events);
       }
       let recuperou = false;
       h.on(Hls.Events.FRAG_LOADED, (_, d) => {
@@ -260,9 +272,13 @@ function abrirYoutube(c: Canal) {
       : m
         ? "https://www.youtube.com/embed/" + m[1]
         : "";
-  const web = location.protocol.startsWith("http");
-  if (!u || !(nativo || web)) return dizer("externo", { url: c.url });
-  u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";
+  if (!u) return dizer("externo", { url: c.url });
+  /* o YouTube só toca dentro de um site: no aplicativo da TV, uma página nossa fica no meio */
+  if (SITIO && !nativo) {
+    const v = /embed\/([\w-]{11})/.exec(u)?.[1];
+    if (!v) return dizer("externo", { url: c.url });
+    u = `${SITIO}/tv/clipe.html?v=${v}&list=${/[?&]list=([\w-]+)/.exec(u)?.[1] ?? ""}`;
+  } else u += (u.includes("?") ? "&" : "?") + "autoplay=1&rel=0&enablejsapi=1&hl=pt-BR";
   const q = document.createElement("iframe");
   quadro = q;
   /* "*": um endereço que passe por outro site antes de chegar ao YouTube perde a permissão; sem ela o navegador
@@ -329,7 +345,11 @@ function abrirTizen(c: Canal) {
   const erro = () => vale() && falhou("O sinal não abriu.");
   try {
     a.open(c.url);
+    qualidadeTizen();
+    const faixas = palco ? ligarFaixasTizen(a, palco, contarIdiomas) : null;
+    linguas = faixas;
     a.setListener({
+      onsubtitlechange: (ms: string, texto: string) => vale() && faixas?.falar(+ms, texto),
       onbufferingstart: () => {
         if (!vale()) return;
         dizer("carregando");
@@ -363,8 +383,11 @@ function abrirTizen(c: Canal) {
         /* a TV não informou os detalhes */
       }
       const toca = () => {
+        if (!vale()) return;
         a.play();
+        faixas?.ler();
         limparVigia();
+        tentativas = 0;
         dizer("tocando");
       };
       if (desde > 5) a.seekTo(desde * 1000, toca, toca);
@@ -389,11 +412,25 @@ function retanguloTizen() {
       ajuste === "fill"
         ? "PLAYER_DISPLAY_MODE_FULL_SCREEN"
         : ajuste === "cover"
-          ? "PLAYER_DISPLAY_MODE_ZOOM_THREE_QUARTERS"
+          ? "PLAYER_DISPLAY_MODE_AUTO_ASPECT_RATIO"
           : "PLAYER_DISPLAY_MODE_LETTER_BOX",
     );
   } catch {
     /* sem vídeo aberto */
+  }
+}
+/** Só vale entre abrir o endereço e preparar o vídeo; por isso cada canal novo passa por aqui. */
+function qualidadeTizen() {
+  if (qualidade === "auto") return;
+  try {
+    window.webapis.avplay.setStreamingProperty(
+      "ADAPTIVE_INFO",
+      qualidade === "economia"
+        ? "STARTBITRATE=LOWEST|SKIPBITRATE=LOWEST"
+        : "STARTBITRATE=HIGHEST|SKIPBITRATE=HIGHEST",
+    );
+  } catch {
+    /* a TV escolhe sozinha */
   }
 }
 function aplicarQualidade() {
@@ -465,6 +502,7 @@ export const Motor = {
     Motor.pos = Motor.dur = Motor.altura = 0;
     desde = de;
     tentativas = 0;
+    protetorDeTela(false);
     dizer("carregando");
     abrir(c);
   },
@@ -472,6 +510,7 @@ export const Motor = {
     vez++;
     Motor.atual = null;
     desmontar();
+    protetorDeTela(true);
     dizer("parado");
   },
   alternar() {
@@ -556,20 +595,7 @@ export const Motor = {
     if (q === qualidade) return;
     qualidade = q;
     aplicarQualidade();
-    nativo?.qualidade(q);
-    if (tizenAV)
-      try {
-        window.webapis.avplay.setStreamingProperty(
-          "ADAPTIVE_INFO",
-          q === "economia"
-            ? "STARTBITRATE=LOWEST|SKIPBITRATE=LOWEST"
-            : q === "maxima"
-              ? "STARTBITRATE=HIGHEST"
-              : "STARTBITRATE=AVERAGE",
-        );
-      } catch {
-        /* vale no próximo canal */
-      }
+    nativo?.qualidade(q); // na TV Samsung vale a partir do próximo canal
   },
   /** Espectro real do áudio quando o navegador deixa; senão a animação usa um ritmo próprio. */
   espectro() {
@@ -600,10 +626,20 @@ export const Motor = {
     dizer(e);
   },
   suspender() {
-    if (tizenAV) window.webapis.avplay.suspend();
+    if (!tizenAV) return;
+    try {
+      window.webapis.avplay.suspend();
+    } catch {
+      /* nada tocando */
+    }
   },
   restaurar() {
-    if (tizenAV && Motor.atual && !quadro) window.webapis.avplay.restore();
+    if (!tizenAV || !Motor.atual || quadro) return;
+    try {
+      window.webapis.avplay.restore();
+    } catch {
+      Motor.tocar(Motor.atual, Motor.dur ? Motor.pos : 0); // a TV descartou o vídeo: abre de novo
+    }
   },
 };
 

@@ -8,7 +8,8 @@ describe("guia XMLTV", () => {
     expect(dataXmltv("inválido")).toBeNaN();
   });
   it("seleciona dados reais apenas de canais mapeados e não inventa programa atual", () => {
-    const xml = '<tv><programme start="20261223120000 -0300" stop="20261223130000 -0300" channel="History.br"><title>História &amp; Ciência</title></programme><programme start="20261223130000 -0300" stop="20261223140000 -0300" channel="History.br"><title>Próximo</title></programme><programme start="20261223120000 -0300" stop="20261223130000 -0300" channel="Desconhecido.br"><title>Ignorar</title></programme></tv>';
+    const xml =
+      '<tv><programme start="20261223120000 -0300" stop="20261223130000 -0300" channel="History.br"><title>História &amp; Ciência</title></programme><programme start="20261223130000 -0300" stop="20261223140000 -0300" channel="History.br"><title>Próximo</title></programme><programme start="20261223120000 -0300" stop="20261223130000 -0300" channel="Desconhecido.br"><title>Ignorar</title></programme></tv>';
     const guia = lerGuia(xml, agora);
     expect(Object.keys(guia.canais)).toEqual(["history-brasil-oficial"]);
     const lista = guia.canais["history-brasil-oficial"]!;

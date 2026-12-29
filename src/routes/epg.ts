@@ -19,9 +19,12 @@ async function carregar(): Promise<Guia> {
       if (!r.ok) throw new Error("EPG indisponível");
       const bytes = new Uint8Array(await r.arrayBuffer());
       if (bytes.length > 8 * 1024 * 1024) throw new Error("EPG muito grande");
-      const xml = bytes[0] === 31 && bytes[1] === 139
-        ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
-        : new TextDecoder().decode(bytes);
+      const xml =
+        bytes[0] === 31 && bytes[1] === 139
+          ? await new Response(
+              new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
+            ).text()
+          : new TextDecoder().decode(bytes);
       if (!xml.includes("<tv") || xml.length > 40 * 1024 * 1024) throw new Error("EPG inválido");
       const guia = lerGuia(xml, Date.now());
       if (!Object.keys(guia.canais).length) throw new Error("EPG sem programação atual");
@@ -33,7 +36,9 @@ async function carregar(): Promise<Guia> {
     } finally {
       clearTimeout(timeout);
     }
-  })().finally(() => { pendente = undefined; });
+  })().finally(() => {
+    pendente = undefined;
+  });
   return pendente;
 }
 
@@ -44,10 +49,17 @@ export const Route = createFileRoute("/epg")({
         try {
           const guia = await carregar();
           return Response.json(guia, {
-            headers: { "cache-control": "public, max-age=120, s-maxage=300" },
+            headers: {
+              "cache-control": "public, max-age=120, s-maxage=300",
+              // dado público: o aplicativo da TV lê de fora do site
+              "access-control-allow-origin": "*",
+            },
           });
         } catch {
-          return Response.json({ erro: "Programação indisponível" }, { status: 503, headers: { "cache-control": "no-store" } });
+          return Response.json(
+            { erro: "Programação indisponível" },
+            { status: 503, headers: { "cache-control": "no-store" } },
+          );
         }
       },
     },

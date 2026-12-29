@@ -60,11 +60,11 @@ const DA_DESCRICAO: [RegExp, string][] = [
   [/em alemão/i, "de"],
   [/em japonês/i, "ja"],
 ];
-const curta = (l = "") => {
+export const curta = (l = "") => {
   const b = l.toLowerCase().split("-")[0]!;
   return LINGUAS[b] ?? (b.length === 2 ? b : "");
 };
-const nomeLingua = (l: string, senao: string) => {
+export const nomeLingua = (l: string, senao: string) => {
   if (!l) return senao;
   try {
     const n = new Intl.DisplayNames(["pt-BR"], { type: "language" }).of(l) ?? senao;

@@ -104,7 +104,6 @@ function Relogio() {
   );
 }
 
-
 export default function App() {
   const [fase, setFase] = useState<"abertura" | "ativar" | "guia">("abertura");
   const [db, setDb] = useState(() => ler("db", null) ?? ler("cache", null) ?? Nucleo.db);
@@ -319,13 +318,16 @@ export default function App() {
   useEffect(() => {
     if (palco.current) Motor.iniciar(palco.current);
     pronto.current ??= iniciar().then(() => setDb(Nucleo.db));
-    try {
+    {
       const teclas =
-        "0 1 2 3 4 5 6 7 8 9 ChannelUp ChannelDown MediaPlayPause MediaPlay MediaPause MediaStop MediaFastForward MediaRewind ColorF2Yellow";
+        "0 1 2 3 4 5 6 7 8 9 ChannelUp ChannelDown MediaPlayPause MediaPlay MediaPause MediaStop MediaFastForward MediaRewind ColorF2Yellow Guide";
       if (window.tizen?.tvinputdevice)
-        teclas.split(" ").forEach((k) => window.tizen.tvinputdevice.registerKey(k));
-    } catch {
-      /* TV sem alguma dessas teclas */
+        for (const k of teclas.split(" "))
+          try {
+            window.tizen.tvinputdevice.registerKey(k);
+          } catch {
+            /* controle sem esta tecla */
+          }
     }
     const semToque = telaCheiaNoPrimeiroToque();
     const semMovimento = ligarMovimento();

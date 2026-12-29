@@ -1,6 +1,8 @@
+import { SITIO } from "./sitio";
+
 /** Liga o serviço que abre o player sem internet. Só no site publicado. */
 export function ligarOffline() {
-  if (import.meta.env.DEV || !("serviceWorker" in navigator)) return;
+  if (import.meta.env.DEV || SITIO || !("serviceWorker" in navigator)) return;
   void navigator.serviceWorker
     .register("/sw.js")
     .then(() => navigator.serviceWorker.ready)
