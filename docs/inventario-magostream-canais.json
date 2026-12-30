@@ -1,0 +1,7110 @@
+{
+  "fonte": "diegohenrique12/magostream-IPTV",
+  "observacao": "Inventário de nomes para revisão. Sem credenciais ou URLs de transmissão. Correspondência por nome normalizado, sujeita a revisão.",
+  "canais": [
+    {
+      "nome": "A&E",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Agro+",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "AgroBrasil TV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Amazon SAT",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Animal Planet",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Apple TV 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Apple TV 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Apple TV 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Apple TV 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Arte 1",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "AXN",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Band Alagoas",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Arapuan PB",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Bahia",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Barriga Verde SC",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Brasilia",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Campinas",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Ceará",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Goiânia",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band MG",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band News",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Nordeste",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Nordeste|CE",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band PA",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band PR",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Recife",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band RJ",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band RN",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band RS",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band SJC",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band SP",
+      "grupos": [
+        "4K",
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band Sports",
+      "grupos": [
+        "4K",
+        "Esportes"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Band TO",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Band TV Capixaba ES",
+      "grupos": [
+        "Band"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Barça ONE TV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Bicrossers (1985)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "BIS",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Black Kamen Rider Black RX",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Bloomberg",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Boa Vontade TV",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Boas Novas",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Box Kids TV",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirão Série D 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirão Série D 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirão Série D 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirão Série D 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirão Série D 05",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "BRTVMAX",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "C3 TV",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Alagoano 01",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Alagoano 02",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Baiano",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Capixaba",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Carioca 01",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Catarinense",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Cearense",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Gaucho 01",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Gaucho 02",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Goiano 01",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Goiano 02",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Maranhense",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Mineiro",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Paraibano 01",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Paraibano 02",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Paulista 01",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Pernambucano",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Campeonato Piauiense",
+      "grupos": [
+        "Campeonato Regional"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal BRA",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal do Boi",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Canal GOAT 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal GOAT 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal GOAT 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal GOAT 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal GOAT 05",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal GOAT 06",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Canal Rural",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Canal UOL",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Canção Nova",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cartoon Network",
+      "grupos": [
+        "4K",
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cartoonito",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CATVE",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cazé TV 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cazé TV 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cazé TV 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cazé TV 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Central|Top TV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cine SKY 01",
+      "grupos": [
+        "CineSky"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cine SKY 02",
+      "grupos": [
+        "CineSky"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cine SKY 03",
+      "grupos": [
+        "CineSky"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cine SKY 04",
+      "grupos": [
+        "CineSky"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cine SKY 05",
+      "grupos": [
+        "CineSky"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CNBC Brasil",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CNN Brasil",
+      "grupos": [
+        "4K",
+        "Notícias"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "CNN Espanhol",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CNN Internacional",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CNN Money",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CNN Portugal",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CNT",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "COM Brasil TV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Combate",
+      "grupos": [
+        "4K",
+        "UFC&COMBATE"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Copinha 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Copinha 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Copinha 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Copinha 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Copinha 05",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Curta!",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Cybercop Os Policiais do Futuro",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DAZN 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DAZN 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DAZN 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DAZN 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DAZN 05",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Defensores da Luz Markman (1987)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Desimpedidos",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Detetive Espacial Gavan",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Detetive Espacial Shaider (1984)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery Channel",
+      "grupos": [
+        "4K",
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery H&H",
+      "grupos": [
+        "4K",
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery ID",
+      "grupos": [
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery Kids",
+      "grupos": [
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery Science",
+      "grupos": [
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery Theater",
+      "grupos": [
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery Turbo",
+      "grupos": [
+        "4K",
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Discovery World",
+      "grupos": [
+        "Discovery"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 01",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 02",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 03",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 04",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 05",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 06",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 07",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 08",
+      "grupos": [
+        "Disney+",
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 09²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 10²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 12²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 13²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 14²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 15²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 16²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 17²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 18²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 19²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Disney+ 20²",
+      "grupos": [
+        "Disney+ ²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DJTV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dog TV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DPA Fast",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DSports",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "DumDum",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-Music Black",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-Music Classics",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-Music Hits",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-Music Latino",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-Music Party",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-music Pop",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E-music Rock",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "E!",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eleven Sports 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eleven Sports 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eleven Sports 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eleven Sports 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eleven Sports 05",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN 1",
+      "grupos": [
+        "ESPN",
+        "ESPN²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN 2",
+      "grupos": [
+        "ESPN",
+        "ESPN²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN 3",
+      "grupos": [
+        "ESPN",
+        "ESPN²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN 4",
+      "grupos": [
+        "4K",
+        "ESPN",
+        "ESPN²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN 5",
+      "grupos": [
+        "ESPN",
+        "ESPN²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "ESPN 6",
+      "grupos": [
+        "ESPN",
+        "ESPN²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eu a Patroa e as Crianças S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eu a Patroa e as Crianças S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eu a Patroa e as Crianças S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eu a Patroa e as Crianças S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Eu a Patroa e as Crianças S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Euronews em espanhol",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Euronews English",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Fashion TV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "FishTV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Flamengo TV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Flograppling Eventos",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Food Network",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "FUTSAL 1",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "FUTSAL 2",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "FUTSAL 3",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Futura",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "GE TV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo SP",
+      "grupos": [
+        "Globo Capitais",
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RJ",
+      "grupos": [
+        "Globo Capitais",
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo AC Rede Amazônica Cruzeiro do Sul",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo AL TV Gazeta de Alagoas Maceió",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo AM",
+      "grupos": [
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Amazônica Macapá",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Amazônica Rio Branco",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo BA",
+      "grupos": [
+        "4K",
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Bahia Santa Cruz",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Bahia VDC",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Boa Vista Roraima",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Centro America",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo DF",
+      "grupos": [
+        "4K",
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo EPTV Campinas",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo EPTV Ribeirão Preto",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo EPTV São Carlos",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo EPTV Sul de Minas",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo ES TV Gazeta Vitória",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Integração Uberlândia",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Inter Cabugi",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Inter PT",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Inter TV Alto Litoral",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Inter TV dos Vales",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Inter TV Grande Minas",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo MG",
+      "grupos": [
+        "4K",
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Nacional",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo News",
+      "grupos": [
+        "4K",
+        "Notícias"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Nordeste",
+      "grupos": [
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NOW",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NSC Centro Oeste",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NSC Florianopolis",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NSC TV Blumenau",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NSC TV Chapeco",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NSC TV Criciuma",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo NSC TV Joinville",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo PE",
+      "grupos": [
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS Passo Fundo",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS Porto Alegre",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS Santa Cruz",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS TV Caxias do Sul",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS TV Pelotas",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS TV POA",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RBS TV Santa Maria",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RJ Alto Litoral",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RJ Interior",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RJ Planí­cie",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RO",
+      "grupos": [
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Cascavel",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Curitiba",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Foz do Iguaçu",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Londrina",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Maringa",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Paranavaí",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RPC Ponta Grossa",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo RS",
+      "grupos": [
+        "Globo Capitais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo SJ do Rio Preto",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Tapajós PA",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Alvorada do Sul",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Anhanguera  Goiania",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Anhanguera Tocantins",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Asa Branca",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Cabo Branco",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Clube Piauí",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Diário",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Diário Mogi",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Fronteira Paulista",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Gazeta Alagoas",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Gazeta ES",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Integração Araxá",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Integração Ituitaba",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Integração Juiz de Fora MG",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Integração Uberaba",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Integração Uberlandia",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Mirante Cocais",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Mirante São Luis",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Morena",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Morena Ponta Porã",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Paraiba",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Porto Velho",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Rio Sul",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Sergipe",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Serra Mar",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Subaé BA",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Sudoeste",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Tem Itapetininga",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV TEM Sorocaba",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Tem Taubaté",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Vanguarda SJC",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo TV Verdes Mares CE",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Globo Uruguaiana",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "GloboPlay Novelas",
+      "grupos": [
+        "4K",
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "GloboPlay+|GE Futebol 1",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "GloboPlay+|GE Futebol 2",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Gloob",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Gloobinho",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "GNT",
+      "grupos": [
+        "4K",
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Grande Premio F1 TV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO 1",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO 2",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO Family",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 01",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 02",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 03",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 04",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 05",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 06",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 07",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO MAX 08",
+      "grupos": [
+        "HBO Max"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO Mundi",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO Plus+",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO Pop",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO Signature",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HBO Xtreme",
+      "grupos": [
+        "HBO"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "HGTV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Igreja Cristã Maranata",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Igreja Mundial IMPD",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Igreja Universal",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "IMPD TV",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "ISTV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Jovem Pan News",
+      "grupos": [
+        "4K",
+        "Notícias"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Kids Mais",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Kings League Brazil",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Lifetime",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Like",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Love Nature",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Malhação Fast",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Manchester MUTV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Megapix",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Modo Viagem",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Mr. Olympia 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Mr. Olympia 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Multishow",
+      "grupos": [
+        "4K",
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Music Box Brasil",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA Brasil",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 01",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 02",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 03",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 04",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 05",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 06",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 07",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 08",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 09",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 10",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 11",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA League Pass 12",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBA TV",
+      "grupos": [
+        "NBA"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NBB",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Netflix Eventos",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NFL TV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Nsports",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NSports YTB HD 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NSports YTB HD 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "NTV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "OFF",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "OneFootball 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "OneFootball 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "OneFootball 03",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "OneFootball 04",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Outros Eventos | Esportes",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 01",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 02",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 03",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 04",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 1²",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 2²",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 3²",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ 4²",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ PLTF 01",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ PLTF 02",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Paramount+ PLTF 03",
+      "grupos": [
+        "Paramount +"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Poderoso Lion Man (1973)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 1 Clubes 60FPS",
+      "grupos": [
+        "Premiere"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 1 Clubes",
+      "grupos": [
+        "Premiere"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 1 FHD²",
+      "grupos": [
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 2",
+      "grupos": [
+        "Premiere",
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 3",
+      "grupos": [
+        "Premiere",
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 4",
+      "grupos": [
+        "Premiere",
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 5",
+      "grupos": [
+        "Premiere",
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 6",
+      "grupos": [
+        "Premiere",
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 7",
+      "grupos": [
+        "Premiere",
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere 8 FHD²",
+      "grupos": [
+        "Premiere²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere Clubes",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Premiere Mosaico|Multi-Telas",
+      "grupos": [
+        "Premiere"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Box Brasil",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 01²",
+      "grupos": [
+        "Amazon Prime Video²",
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 02²",
+      "grupos": [
+        "Amazon Prime Video²",
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 03²",
+      "grupos": [
+        "Amazon Prime Video²",
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 04²",
+      "grupos": [
+        "Amazon Prime Video²",
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "RBATV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "RBTV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Receitas Fast",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Atalaia SE",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Bahia Itabuna",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Bauru",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Belém",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Brasília",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Cabrália BA",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Campinas",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Correio PB",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Goiás",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Goytacazes",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Itapoan BA",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Manaus",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record MG",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record MT",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record News",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Record PA",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Pajuçara AL",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Paulista Bauru",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Piauí",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record PR",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Recife Guararapes",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Remanso MA",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Ribeirão Preto",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Rio Preto",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record RJ",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record RS",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Santos",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record SC",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record SIC RO",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record SP",
+      "grupos": [
+        "4K",
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record TO",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record TV Cidade CE",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record TV Conquista MT",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Tv Juara",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record TV Juina",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record TV Tropical RN",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record TV Vitoria ES",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Record Vila Real MT",
+      "grupos": [
+        "Record"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Redbull TV",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Brasil TV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Familia RFTV",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Furacão",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Genesis",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Gospel",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Rede Mais Família",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Minas",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Rede Super",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede TV",
+      "grupos": [
+        "Abertos",
+        "4K"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Rede TV! | TV Pantanal MT",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Rede Vida",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Retrô Cartoon",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Retro Music",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "RIT TV",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Sabor & Arte 2",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sabor & Arte",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Allamanda RO",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Alterosa MG",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT BA",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Brasilia",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Cidade Verde PI",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Foz do Iguaçu",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT GO",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Guajará PA",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "SBT Int SP",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Jangadeiro CE",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Londrina",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT MA",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Maringá",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Minas",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Nacional",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "SBT News",
+      "grupos": [
+        "Notícias"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "SBT Noroeste MT",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT PA",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT PE",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT PI",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Piauí­",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Ponta Verde AL",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT PR",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Ribeirão Preto",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT RJ",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT RN",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT RS",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT SP",
+      "grupos": [
+        "4K",
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT TAMBAU PB",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT TO",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT Tribuna ES",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT TV Jornal PE",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT VTV Campinas",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT+ Kids",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT+ Novelas",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT+ Silvio Santos",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SBT+ TVZyn",
+      "grupos": [
+        "SBT"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SescTV",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Spectreman (1971)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SporTV",
+      "grupos": [
+        "4K",
+        "SporTV²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SporTV 1",
+      "grupos": [
+        "SporTV"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SporTV 2",
+      "grupos": [
+        "4K",
+        "SporTV",
+        "SporTV²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SporTV 3",
+      "grupos": [
+        "4K",
+        "SporTV",
+        "SporTV²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SporTV 4",
+      "grupos": [
+        "SporTV",
+        "SporTV²"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sportv 5 Extra",
+      "grupos": [
+        "SporTV"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sportv 6 Extra",
+      "grupos": [
+        "SporTV"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SporTV 60 FPS",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sportv 7 Extra",
+      "grupos": [
+        "SporTV"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SportyNet 01",
+      "grupos": [
+        "Sportynet"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SportyNet 02",
+      "grupos": [
+        "Sportynet"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SportyNet 03",
+      "grupos": [
+        "Sportynet"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SportyNet 04",
+      "grupos": [
+        "Sportynet"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SportyNet 05",
+      "grupos": [
+        "Sportynet"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "SportyNet 06",
+      "grupos": [
+        "Sportynet"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Super Equipe de Resgate Solbrain (1991)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Taormina TV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TBC Brasil Central GO",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Telecine Action",
+      "grupos": [
+        "4K",
+        "Telecine"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Telecine Cult",
+      "grupos": [
+        "Telecine"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Telecine Fun",
+      "grupos": [
+        "Telecine"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Telecine Pipoca",
+      "grupos": [
+        "4K",
+        "Telecine"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Telecine Premium",
+      "grupos": [
+        "4K",
+        "Telecine"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Telecine Touch",
+      "grupos": [
+        "Telecine"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Terra Viva",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TNT",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TNT Series",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Tooncast",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Trace Brazuca",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "Travel Box Brasil",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Tru TV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV a Crítica",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Aparecida",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Brasil",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Brasil 2",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Camara",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Candides MG",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Cultura",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Diário do Sertão",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Tv Diario",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Diário Fortaleza",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Escola",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Evangelizar",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Gazeta",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Gazeta Sul ES",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Gazeta Sul",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Gideoes",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Justiça",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Liberal Belém",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Meio Norte",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Metropole",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Mundo Maior",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Novo Tempo",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Padre Cícero",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Pai Eterno",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Pampa",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Paraná Turismo",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Ra Tim Bum",
+      "grupos": [
+        "Infantis"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Rio Preto",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Rio Sul",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV SÉCULO 21",
+      "grupos": [
+        "Religiosos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TV Senado",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": true
+    },
+    {
+      "nome": "TV Tem Bauru",
+      "grupos": [
+        "Globos Regionais"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "TVE Bahia",
+      "grupos": [
+        "Abertos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "UFC Fight Pass 01",
+      "grupos": [
+        "UFC&COMBATE"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "UFC Fight Pass 02",
+      "grupos": [
+        "UFC&COMBATE"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "UFC Fight Pass 03",
+      "grupos": [
+        "UFC&COMBATE"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Ultraman - O Invador da Galáxia (1996)",
+      "grupos": [
+        "24H Tokusatsu"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Unique Sports",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Unique TV",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Universal",
+      "grupos": [
+        "4K"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Universal Reality",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Usa Network",
+      "grupos": [
+        "Variedades"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "X Sports",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Zapping 01",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Zapping 02",
+      "grupos": [
+        "Esportes"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Pesadelo na Cozinha S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Pesadelo na Cozinha S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Pesadelo na Cozinha S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Pesadelo na Cozinha S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Pesadelo na Cozinha S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Porta dos Fundos No Mercado Play",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S13",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S14",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sobrenatural S15",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Um Maluco no Pedaço S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Um Maluco no Pedaço S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Um Maluco no Pedaço S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Um Maluco no Pedaço S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Um Maluco no Pedaço S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Um Maluco no Pedaço S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S14",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S13",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "A Grande Família S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Todo Mundo Odeia O Chris S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Todo Mundo Odeia O Chris S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Todo Mundo Odeia O Chris S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Todo Mundo Odeia O Chris S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo - Nova Geração S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo - Nova Geração S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo - Nova Geração S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo - Nova Geração S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo - Nova Geração S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Escolinha do Professor Raimundo - Nova Geração S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "As Visões da Raven S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "As Visões da Raven S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "As Visões da Raven S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "As Visões da Raven S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Mazzaropi",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Dois Homens e Meio S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chaves S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Smallville- As Aventuras do Superboy S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Friends S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Chapolin Colorado S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Aeroporto - Área Restrita S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S13",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S14",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S15",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Investigação Criminal S16",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Cyber S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Cyber S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "CSI - Miami S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Game of Thrones S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Vai Que Cola S13",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Kenan e Kel S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Kenan e Kel S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Kenan e Kel S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Kenan e Kel S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "iCarly S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "iCarly S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "iCarly S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "iCarly S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "iCarly S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "iCarly S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "KND A Turma do Bairro S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "KND A Turma do Bairro S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "KND A Turma do Bairro S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "KND A Turma do Bairro S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "KND A Turma do Bairro S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Coragem O Cão Covarde S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Coragem O Cão Covarde S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Coragem O Cão Covarde S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Coragem O Cão Covarde S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S13",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S14",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S15",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S16",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S17",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S18",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S19",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S20",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S21",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S22",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S23",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S24",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S25",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S26",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S27",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Câmeras Escondidas SBT S28",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 05",
+      "grupos": [
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 06",
+      "grupos": [
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 07",
+      "grupos": [
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 08",
+      "grupos": [
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 09",
+      "grupos": [
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Prime Video 10",
+      "grupos": [
+        "Amazon Prime Video"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S12",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S11",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S10",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S09",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S08",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S07",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S06",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S05",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S04",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S03",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S02",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Masterchef S01",
+      "grupos": [
+        "24H Seriados"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • CHANTAGEANDO",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • COMENDO",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • COMEU",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • ENSINANDO",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • EXXXTRASMALL",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • FODENDO",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • GOZANDO",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • HETERO CASADA",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • SUELEN LUCCA",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "24H • YASMIN PARIZ",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Playboy",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sex Prive",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sextreme",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Sexy Hot",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Venus",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX\tStella Smeets",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX\tXehli G",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • EROX TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • EXTASY TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV 2",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV 3",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV 4",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV ANAL",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV BBW",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV COMPILATION",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV LESBIAN",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV PARODY",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • FAP TV TEENS",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • KINOXXX TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • O LA LA",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • PENTHOUSE GOLD",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • PENTHOUSE QUICKIES",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • PRIVATE TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • RED LIPS",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • REDLIGHT",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • SEXTREME",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • SEXY HOT",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • VENUS",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • VIVID RED",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • XXL TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • XY MAX TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • XY MIX TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX • XY PLUS",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Anal",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | BABES TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | BARELY LEGAL",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Big Ass",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Big Dick",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Big Tits",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Blowjob",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Brazzers",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Brunette",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Cento",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Compilation",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Cuckold",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Dorcel TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | EROXXX",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | EXTASY",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Fetish",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Gangbang",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Hardcore",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Hustler TV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Interracial",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | KinoXXX",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Latina",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Lesbian",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Live Cams",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | MILF",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | OX AX",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | PLAYBOY",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Pornstar",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | POV",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Rough",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Russian",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Russkaya Noch",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Teen",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | XXL",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Медсестры Без Трусиков",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX | Черная хроника 1: Порочный профессор",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Agnes Nunes",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Aline Farias",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Aline Ferrari",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Aline Limas",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Amanda Souza",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Amirah Daher",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Ana Schult",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Andressa Urach",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Angel Couple",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Anni CPN",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Anny Alves",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Anny Ward",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Aparecida Silva",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bad Melli",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX BB Sants",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bela Sampaio",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bella Mantovani",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bia Martins",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bia Ruivinha",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Casal TK",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Elisa Sanches",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Ester Muniz",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Garota da Moto",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jully Queiroz",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Karen Khalifa",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Karen Oliver",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Karlyanne Menezes",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Ketlin Groisman",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Lais Carolina Dias",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Lara Ruiva",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Larissa Sumpani",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Lary Cubas",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Laura Lin",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Lessa Fermino",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Lorrana Joyce",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Luana Kazaki",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Luiza Marcato",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Maitê Sasdelli",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Malelly",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Mandy Sweet",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Márcia Imperator",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Mari Casada",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Mari Reis",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Maria Vila",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX MC Mirella",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX MC Raposinha",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Milahot",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Milly Moura Dançarina DJ Lucas",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Mimi Boliviana",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Minigabys",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Misscarlett",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Monique Bertolini",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Mulher Melao",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Natasha Naturista",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Natasha Steffens",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Pamella Makup",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Pistolinha",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Pocahontas Carioca",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Poliana Ferreira",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Polly Persch",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Reed",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Rita Cadillac",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Samyof",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Sarah Caus",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Selena Garcia BH",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Stephani e Silvera",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Suelen Lucca",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Thaissa Fitt",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Torinha",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Victoria Hotten",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Vitória Trindade",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX White Fairyy",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX X Gisa",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Yara Mendes",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Yasmin Mineira",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Yasmin Pariz",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX: Blonde",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Julinha Gouveia",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Juju Alves",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jennifer Fabri",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jefão",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jeangrey Bianca",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jaqueline Nunes",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Japonesa",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Japa Ale",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Janna Jenner",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jamilly Carvalho",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jaiane Limma",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Jacqueline Darley",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Isadora Rockenback",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Helida Silva",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Gracyanne Barbosa",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Gih Ribeiro",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Fernanda Campos",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Fernanda Welter",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX MaisPravo",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Fada Prazeres",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Emy Tatuada",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Emelly Baianinha",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Ellenzinhaexib",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Edna Samara",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Dris Souza",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Didy Reis",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Dhi Hotwife",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Demi Bueno",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Débora Peixoto",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Danny Mancini",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Cleo Cadillac",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Clary Costa",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Cintia Colombino",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Cinthia Farias",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Casal Top Bessa",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Carol Francci",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Cah Inácio S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bruninha Bessa S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bruna Sackmann S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bruna Lambertine S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bruna Iork S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Bruna Carlos S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Brida Nunes S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "XXX Brenditaseja S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brenda Barbosa S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasiloirinha S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Bibi Griffo S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Alice Lins e MC IG S01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 02",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 03",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 04",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 05",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 06",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 07",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 08",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 09",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 10",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Hentai 11",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 01",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 02",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 03",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 04",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 05",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 06",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 07",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 08",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 09",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 10",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 11",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 12",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 13",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 14",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 15",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 16",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 17",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 18",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 19",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    },
+    {
+      "nome": "Brasileirinhas 20",
+      "grupos": [
+        "XXX Adultos"
+      ],
+      "jaNoCatalogo": false
+    }
+  ]
+}
