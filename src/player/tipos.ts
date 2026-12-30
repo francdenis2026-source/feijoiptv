@@ -49,6 +49,8 @@ export interface Catalogo {
   config: Config;
   categorias: Categoria[];
   canais: Canal[];
+  /** Canais do pacote que o administrador removeu: não voltam sozinhos. */
+  removidos?: string[];
 }
 export interface CodigoLocal {
   h: string;

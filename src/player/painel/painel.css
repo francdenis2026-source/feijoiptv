@@ -1492,7 +1492,7 @@
 @media (max-width: 860px) {
   /* só número, nome e botões: o lápis fica sempre à vista */
   #painel
-    .tabela:has(.canal):has(th:nth-child(6))
+    .tabela:has(.canal):not(:has(.marca-todos)):has(th:nth-child(6))
     :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) {
     display: none;
   }
@@ -1546,4 +1546,22 @@
 #painel .series .tabela {
   min-height: 0;
   margin-bottom: 12px;
+}
+
+/* ---------- marcar canais para remover ---------- */
+.nomes {
+  max-height: 38vh;
+  margin: 10px 0 0;
+  padding: 10px 10px 10px 30px;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--sup2);
+}
+@media (max-width: 860px) {
+  /* só marca, nome e botões */
+  #painel
+    .tabela:has(.marca-todos)
+    :is(th, td):is(:nth-child(2), :nth-child(4), :nth-child(5), :nth-child(6)) {
+    display: none;
+  }
 }

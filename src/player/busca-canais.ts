@@ -37,9 +37,16 @@ export function semRetirados(db: Catalogo, modelo: Catalogo): Catalogo {
   return { ...db, canais: db.canais.filter((c) => !c.id.startsWith("mago-") || ficam.has(c.id)) };
 }
 
+/** O que do pacote falta na lista salva foi removido pelo administrador. */
+export const removidosDoPacote = (canais: Canal[], modelo: Catalogo) => {
+  const tem = new Set(canais.map((c) => c.id));
+  return modelo.canais.filter((c) => c.id.startsWith("mago-") && !tem.has(c.id)).map((c) => c.id);
+};
+
 /** Incorpora os canais do pacote mesmo quando o painel fornece um catálogo antigo. */
 export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Catalogo {
   const canais = semRetirados(db, modelo).canais;
+  const removidos = new Set(db.removidos);
   const ids = new Set(canais.map((c) => c.id));
   const nomes = new Set(canais.filter((c) => c.tipo === "tv").map((c) =>
     normalizar(c.nome).replace(/[^a-z0-9]/g, ""),
@@ -48,7 +55,7 @@ export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Cata
   const categorias = new Set(db.categorias.map((c) => c.id));
   let numero = Math.max(0, ...numeros);
   for (const canal of modelo.canais) {
-    if (!canal.id.startsWith("mago-") || canal.tipo !== "tv") continue;
+    if (!canal.id.startsWith("mago-") || canal.tipo !== "tv" || removidos.has(canal.id)) continue;
     const indice = canais.findIndex((c) => c.id === canal.id);
     if (indice >= 0) {
       const atual = canais[indice];
