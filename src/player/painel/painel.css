@@ -1472,3 +1472,41 @@
     opacity: 0;
   }
 }
+
+/* ---------- achar e editar canais ---------- */
+#painel .canal .nome {
+  padding: 0;
+  text-align: left;
+  font-weight: 600;
+  color: var(--txt);
+}
+#painel .canal .nome:hover {
+  color: var(--ac);
+  text-decoration: underline;
+}
+#painel td.ac {
+  position: sticky;
+  right: 0;
+  background: var(--sup);
+}
+@media (max-width: 860px) {
+  /* só número, nome e botões: o lápis fica sempre à vista */
+  #painel .tabela:has(.canal) :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+    display: none;
+  }
+  #painel .tabela:has(.canal) :is(th, td) {
+    padding-inline: 8px;
+  }
+  #painel .canal {
+    white-space: normal;
+  }
+  .canal small {
+    max-width: 120px;
+  }
+  .cab,
+  .cab > div,
+  .peneira {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
