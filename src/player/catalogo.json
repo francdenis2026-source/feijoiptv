@@ -93,6 +93,18 @@
     ],
     "canais": [
       {
+        "id": "elephants-dream",
+        "numero": 640,
+        "nome": "Elephants Dream",
+        "cat": "filmes",
+        "tipo": "filme",
+        "regiao": "2006",
+        "url": "https://archive.org/download/ElephantsDream/ed_hd.mp4",
+        "logo": "https://archive.org/services/img/ElephantsDream",
+        "desc": "Animação de ficção científica da Blender Foundation. Dois viajantes exploram um mundo mecânico de funcionamento misterioso.",
+        "lic": "Creative Commons Attribution 2.5 — Blender Foundation (https://orange.blender.org/background/)"
+      },
+      {
         "id": "amazon-sat",
         "numero": 4,
         "nome": "Amazon Sat",

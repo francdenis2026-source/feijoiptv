@@ -667,11 +667,11 @@ export default function Painel() {
               className="b"
               onClick={() =>
                 setJanela({
-                  titulo: "Sincronizar lista Brasil",
+                  titulo: "Sincronizar catálogo",
                   ok: "Sincronizar",
                   corpo: (
                     <p>
-                      Adiciona os canais verificados e remove até três sinais com erro 404 repetido.
+                      Adiciona os itens verificados e remove até três sinais com erro 404 repetido.
                       Canais personalizados e sinais alterados serão preservados.
                     </p>
                   ),
@@ -680,12 +680,12 @@ export default function Painel() {
                     const resumo = aplicarAtualizacaoCanais(previa, ORIGINAL);
                     return mudar((d) => {
                       aplicarAtualizacaoCanais(d, ORIGINAL);
-                    }, `${resumo.adicionados} canais adicionados e ${resumo.removidos} removidos.`);
+                    }, `${resumo.adicionados} itens adicionados e ${resumo.removidos} removidos.`);
                   },
                 })
               }
             >
-              Sincronizar lista Brasil
+              Sincronizar catálogo
             </button>
           )}
           <button className="b pri" onClick={() => editar()}>

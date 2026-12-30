@@ -58,6 +58,19 @@ export function apresentarCanaisBrasil(db: Catalogo, versao: number, modelo: Cat
       canais = [...canais, { ...canal, numero }];
     }
   }
+  if (versao === 1798670534055) {
+    const filme = modelo.canais.find((c) => c.id === "elephants-dream" && c.tipo === "filme");
+    const nome = (s: string) => normalizar(s).replace(/[^a-z0-9]/g, "");
+    if (filme && !canais.some((c) =>
+      c.id === filme.id || c.url === filme.url ||
+      (c.tipo === "filme" && nome(c.nome) === nome(filme.nome)),
+    ) && db.categorias.some((c) => c.id === filme.cat)) {
+      const numero = canais.some((c) => c.numero === filme.numero)
+        ? Math.max(0, ...canais.map((c) => c.numero)) + 1
+        : filme.numero;
+      canais = [...canais, { ...filme, numero }];
+    }
+  }
   return { ...db, canais };
 }
 

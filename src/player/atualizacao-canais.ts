@@ -2,6 +2,7 @@ import type { Canal, Catalogo } from "./tipos";
 
 // Atualização da lista Brasil, verificada por manifestos HLS.
 const ADICIONAR = [
+  "elephants-dream",
   "1001-noites",
   "agrocanal",
   "agromais",
@@ -104,6 +105,7 @@ export function aplicarAtualizacaoCanais(destino: Catalogo, modelo: Catalogo) {
   for (const id of ADICIONAR) {
     const c = modelo.canais.find((x) => x.id === id);
     if (!c || ids.has(c.id) || nomes.has(nomeNormalizado(c.nome)) || urls.has(c.url)) continue;
+    if (destino.canais.some((x) => x.tipo === c.tipo && nomeNormalizado(x.nome) === nomeNormalizado(c.nome))) continue;
     if (!destino.categorias.some((x) => x.id === c.cat)) continue;
     const novo: Canal = { ...c, numero: ++numero };
     destino.canais.push(novo);
