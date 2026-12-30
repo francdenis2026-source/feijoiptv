@@ -635,6 +635,9 @@ export default function Painel() {
                 ? `Testar de novo (${falhas} sem resposta)`
                 : "Testar todos"}
           </button>
+          <button className="b" onClick={() => setPag("listas")}>
+            <ListMusic /> Importar M3U
+          </button>
           <button className="b pri" onClick={() => editar()}>
             <Plus /> Adicionar canal
           </button>
