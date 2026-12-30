@@ -6920,6 +6920,17 @@
         "logo": "https://i.imgur.com/bxGvE8C.png",
         "altura": 1080,
         "desc": "Música e clipes da rádio italiana RDS."
+      },
+      {
+        "id": "record",
+        "numero": 572,
+        "nome": "Record",
+        "cat": "abertas",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn.jmvstream.com/w/LVW-10842/LVW10842_513N26MDBL/chunklist.m3u8",
+        "logo": "https://i.imgur.com/sz9gTTr.png",
+        "desc": "Jornalismo, novelas e programas de auditório."
       }
     ]
   },
