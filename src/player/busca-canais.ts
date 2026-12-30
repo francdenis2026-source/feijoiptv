@@ -73,6 +73,3 @@ export function apresentarCanaisBrasil(db: Catalogo, versao: number, modelo: Cat
   }
   return { ...db, canais };
 }
-
-export const ehGloboSp = globoSp;
-export const ehHistoryChannel = historyChannel;
