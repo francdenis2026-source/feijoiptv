@@ -1,8 +1,12 @@
-/* FeijoFlix para Windows: abre o site publicado em uma janela própria. */
-const { app, BrowserWindow, Menu, shell } = require("electron");
+/* FeijoFlix para Windows: as telas ficam no próprio programa e não dependem do site. */
+const { app, BrowserWindow, dialog, Menu, shell } = require("electron");
 const path = require("node:path");
 
-const SITIO = "https://feijoiptv.lovable.app";
+const { ligar } = require("./app/servidor.cjs");
+
+/* não mude a porta: a ativação de cada pessoa fica guardada neste endereço */
+const PORTA = 47831;
+const SITIO = `http://localhost:${PORTA}`;
 const doSitio = (u) => URL.canParse(u) && new URL(u).origin === SITIO;
 const abrirFora = (u) => {
   if (/^(https:|mailto:)/i.test(u)) void shell.openExternal(u);
@@ -39,15 +43,9 @@ function criar() {
   });
   w.session.setPermissionRequestHandler((_, nome, responder, d) =>
     responder(
-      nome === "fullscreen" ||
-        (nome === "clipboard-sanitized-write" && doSitio(d.requestingUrl)),
+      nome === "fullscreen" || (nome === "clipboard-sanitized-write" && doSitio(d.requestingUrl)),
     ),
   );
-  w.on("did-fail-load", (_, codigo, __, ___, principal) => {
-    /* -3: carregamento trocado por outro, não é falha */
-    if (principal && codigo !== -3)
-      void janela?.loadFile(path.join(__dirname, "sem-internet.html"));
-  });
   w.on("before-input-event", (e, t) => {
     if (t.type !== "keyDown") return;
     if (t.key === "F11") janela.setFullScreen(!janela.isFullScreen());
@@ -66,8 +64,17 @@ else {
     janela.focus();
   });
   app.on("window-all-closed", () => app.quit());
-  void app.whenReady().then(() => {
+  void app.whenReady().then(async () => {
     Menu.setApplicationMenu(null);
+    try {
+      await ligar(path.join(__dirname, "app", "web"), PORTA);
+    } catch {
+      dialog.showErrorBox(
+        "FeijoFlix",
+        "Outro programa está usando o endereço de que o FeijoFlix precisa. Reinicie o computador e tente de novo.",
+      );
+      return app.quit();
+    }
     criar();
   });
 }

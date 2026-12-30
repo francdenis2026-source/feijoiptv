@@ -2,7 +2,7 @@
 import type HlsTipo from "hls.js";
 import { useSyncExternalStore } from "react";
 import { ligarIdiomas, SEM_IDIOMAS, type Idiomas } from "./idiomas";
-import { SITIO } from "./sitio";
+import { DIRETOS, SITIO } from "./sitio";
 import { ligarFaixasTizen } from "./tizen-faixas";
 import type { Canal } from "./tipos";
 
@@ -231,7 +231,7 @@ async function abrirWeb(c: Canal, comCors: boolean) {
     }
   }
   if (!ehHls && comCors && c.tipo === "radio") v.crossOrigin = "anonymous";
-  v.src = c.url;
+  v.src = DIRETOS[c.url] ?? c.url;
   partir(v);
 }
 function partir(v: HTMLVideoElement) {

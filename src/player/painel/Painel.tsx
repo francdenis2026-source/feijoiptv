@@ -44,6 +44,7 @@ import { Contas } from "./Contas";
 import { Geral } from "./Geral";
 import { Seguranca } from "./Seguranca";
 import type { Janela, Mesa, Vivo } from "./vivo";
+import { PUBLICO } from "../sitio";
 import { foto, SKINS } from "../skins";
 import type { Canal, Catalogo, Config, Tipo } from "../tipos";
 import "./painel.css";
@@ -873,7 +874,7 @@ export default function Painel() {
             onClick={() =>
               baixar(
                 "feijoflix.m3u",
-                escreverM3U(db.canais, db.categorias, location.origin),
+                escreverM3U(db.canais, db.categorias, PUBLICO),
                 "audio/x-mpegurl",
               )
             }

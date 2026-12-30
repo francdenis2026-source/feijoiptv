@@ -1,0 +1,33 @@
+plugins { id "com.android.application" version "8.13.0" }
+
+/* A chave que assina o aplicativo fica fora do projeto. Sem ela, sai assinado para teste. */
+def chave = new Properties()
+def ondeChave = rootProject.file("chave.properties")
+if (ondeChave.exists()) ondeChave.withInputStream { chave.load(it) }
+
+android {
+    namespace "app.feijoflix"
+    compileSdk 36
+    defaultConfig {
+        applicationId "app.feijoflix"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.1.0"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    if (ondeChave.exists()) signingConfigs {
+        definitiva {
+            storeFile file(chave.arquivo)
+            storePassword chave.senha
+            keyAlias chave.apelido
+            keyPassword chave.senha
+        }
+    }
+    buildTypes {
+        release { signingConfig ondeChave.exists() ? signingConfigs.definitiva : signingConfigs.debug }
+    }
+}
