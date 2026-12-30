@@ -36,6 +36,7 @@ import { semAcento } from "../contexto";
 import { contar } from "../contexto";
 import { escreverM3U, lerM3U } from "../m3u";
 import { aplicarAtualizacaoCanais } from "../atualizacao-canais";
+import { semRetirados } from "../busca-canais";
 import { admin, entrar as entrarNoBanco, ErroBanco, sair as sairDoBanco, sessao } from "../banco";
 import { codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
 import { ligarOffline } from "../offline";
@@ -290,7 +291,11 @@ export default function Painel() {
   const abrir = useCallback(async () => {
     if (Nucleo.online) await atualizar();
     setDb(
-      structuredClone(Nucleo.online ? Nucleo.db : (ler<Catalogo | null>("db", null) ?? ORIGINAL)),
+      structuredClone(
+        Nucleo.online
+          ? Nucleo.db
+          : semRetirados(ler<Catalogo | null>("db", null) ?? ORIGINAL, ORIGINAL),
+      ),
     );
   }, [atualizar]);
   useEffect(ligarOffline, []);

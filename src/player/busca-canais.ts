@@ -30,9 +30,16 @@ export function correspondeCanal(c: Canal, termo: string, categoria = "") {
   return palavras.every((p) => texto.includes(p)) || String(c.numero).startsWith(termo.trim());
 }
 
+/** Os canais do pacote que saíram da lista de fábrica (os adultos) somem também
+ * das listas já publicadas no painel ou guardadas no aparelho. */
+export function semRetirados(db: Catalogo, modelo: Catalogo): Catalogo {
+  const ficam = new Set(modelo.canais.map((c) => c.id));
+  return { ...db, canais: db.canais.filter((c) => !c.id.startsWith("mago-") || ficam.has(c.id)) };
+}
+
 /** Incorpora os canais do pacote mesmo quando o painel fornece um catálogo antigo. */
 export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Catalogo {
-  const canais = [...db.canais];
+  const canais = semRetirados(db, modelo).canais;
   const ids = new Set(canais.map((c) => c.id));
   const nomes = new Set(canais.filter((c) => c.tipo === "tv").map((c) =>
     normalizar(c.nome).replace(/[^a-z0-9]/g, ""),

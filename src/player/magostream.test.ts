@@ -21,4 +21,9 @@ describe("catálogo Magostream", () => {
     expect(new Set(atualizado.canais.map((c) => c.numero)).size).toBe(3);
     expect(apresentarCanaisMagostream(atualizado, modelo).canais).toHaveLength(3);
   });
+  it("ignora no catálogo publicado o que saiu do pacote, e só isso", () => {
+    const publicado = base([canal("outro", 1), canal("mago-retirado", 2), canal("mago-band", 3)]);
+    const r = apresentarCanaisMagostream(publicado, base([canal("mago-band", 9)]));
+    expect(r.canais.map((c) => c.id)).toEqual(["outro", "mago-band"]);
+  });
 });
