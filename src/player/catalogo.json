@@ -3182,18 +3182,6 @@
         "tom": "#232634"
       },
       {
-        "id": "adesso-tv",
-        "numero": 234,
-        "nome": "Adesso TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "RS · HD",
-        "url": "https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8",
-        "logo": "https://i.imgur.com/KgetM8j.png",
-        "cor": "#e3e9ed",
-        "tom": "#17313f"
-      },
-      {
         "id": "araruna-tv",
         "numero": 235,
         "nome": "Araruna TV",
@@ -3215,18 +3203,6 @@
         "logo": "https://i.imgur.com/GrjGwKM.png",
         "cor": "#e7ede3",
         "tom": "#1e3012"
-      },
-      {
-        "id": "canal-25-jundiai",
-        "numero": 237,
-        "nome": "Canal 25 Jundiai",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://stream01.msolutionbrasil.com.br/hls/canal25/live.m3u8",
-        "logo": "https://i.imgur.com/7igGMwH.png",
-        "cor": "#e3e4ed",
-        "tom": "#171d3f"
       },
       {
         "id": "canal-38",
@@ -3660,18 +3636,6 @@
         "logo": "https://res.cloudinary.com/dpkehkbpv/image/upload/v1721839192/logo/mixtv/despertar_tv_ieb2l3.png",
         "cor": "#e3ede9",
         "tom": "#123025"
-      },
-      {
-        "id": "fonte-tv",
-        "numero": 275,
-        "nome": "Fonte TV",
-        "cat": "religiosos",
-        "tipo": "tv",
-        "regiao": "BR · HD",
-        "url": "https://59fb88a1b1108.streamlock.net/fonte/_definst_/fontetv/chunklist_w1224511652.m3u8",
-        "logo": "https://i.imgur.com/7q2BmNc.png",
-        "cor": "#e4e3ed",
-        "tom": "#1c173f"
       },
       {
         "id": "plenitude-tv",
@@ -6931,6 +6895,676 @@
         "url": "https://cdn.jmvstream.com/w/LVW-10842/LVW10842_513N26MDBL/chunklist.m3u8",
         "logo": "https://i.imgur.com/sz9gTTr.png",
         "desc": "Jornalismo, novelas e programas de auditório."
+      },
+      {
+        "id": "1001-noites",
+        "numero": 573,
+        "nome": "1001 Noites",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cpbr.appflux.com.br:2000/hls/1001noites/1001noites.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "maisum",
+        "numero": 574,
+        "nome": "+MaisUm",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stream.ichibansys.com:3230/hybrid/play.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "agrocanal",
+        "numero": 575,
+        "nome": "AgroCanal",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/agro_canal/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "agromais",
+        "numero": 576,
+        "nome": "AgroMais",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/AGRO_MAIS/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "arte-1",
+        "numero": 577,
+        "nome": "Arte 1",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/ARTE_1/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "axn",
+        "numero": 578,
+        "nome": "AXN",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/AXN/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "band-sports",
+        "numero": 579,
+        "nome": "Band Sports",
+        "cat": "esportes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/BAND_SPORTS/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "bandnews",
+        "numero": 580,
+        "nome": "BandNews",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/BAND_NEWS/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "canal-do-boi",
+        "numero": 581,
+        "nome": "Canal do Boi",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/CANAL_DO_BOI/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "canal-futura",
+        "numero": 582,
+        "nome": "Canal Futura",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/FUTURA/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "canal-sete",
+        "numero": 583,
+        "nome": "Canal Sete",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "classique-tv",
+        "numero": 584,
+        "nome": "Classique TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.srvif.com/classique/classique/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "cnn-brasil",
+        "numero": 585,
+        "nome": "CNN Brasil",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "comedy-central-brasil",
+        "numero": 586,
+        "nome": "Comedy Central Brasil",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv2.srvif.com/gafeab/gafeab/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "cultura-para",
+        "numero": 587,
+        "nome": "Cultura Pará",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://www.portalcultura.com.br/playerhtml/funtelpa/tv_funtelpa/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "elemental-channel",
+        "numero": 588,
+        "nome": "Elemental Channel",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.samcast.com.br/ricardo2194/ricardo2194/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "fish-tv",
+        "numero": 589,
+        "nome": "Fish TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/FISH_TV/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "gospel-cartoon",
+        "numero": 590,
+        "nome": "Gospel Cartoon",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.srvif.com/gospelcartoon/gospelcartoon/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "gospel-movie-tv",
+        "numero": 591,
+        "nome": "Gospel Movie TV",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.srvif.com/gospelf/gospelf/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "history",
+        "numero": 592,
+        "nome": "History",
+        "cat": "historia",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/HISTORY/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "jovem-pan-news",
+        "numero": 593,
+        "nome": "Jovem Pan News",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/jp_news/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "l-ke",
+        "numero": 594,
+        "nome": "L!ke",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cnl-cl.otteravision.com/cnl/cl_h265/cl_h265.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "loading",
+        "numero": 595,
+        "nome": "Loading",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.srvif.com/loadingtv/loadingtv/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "nickelodeon",
+        "numero": 596,
+        "nome": "Nickelodeon",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv2.srvif.com/nicktoons/nicktoons/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "nickonline-bob-esponja",
+        "numero": 597,
+        "nome": "NickOnline Bob Esponja",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://bob.x1co.com.br/hls/stream.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "nickonline-hd",
+        "numero": 598,
+        "nome": "NickOnline HD",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://x1co.com.br/hls/stream.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "nova-era-tv",
+        "numero": 599,
+        "nome": "Nova Era TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://wz3.dnip.com.br:1935/novaeratv/novaeratv.sdp/live.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "novo-tempo",
+        "numero": 600,
+        "nome": "Novo Tempo",
+        "cat": "religiosos",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/novo_tempo/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "primer-tv",
+        "numero": 601,
+        "nome": "Primer TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://200.194.238.229:8383/live/primer/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "recordtv-sao-paulo",
+        "numero": 602,
+        "nome": "RecordTV Sao Paulo",
+        "cat": "abertas",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn-6.nxplay.com.br/RECORD_SP/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "rede-cnt-rio-de-janeiro",
+        "numero": 603,
+        "nome": "Rede CNT Rio de Janeiro",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/cnt/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "rede-familia",
+        "numero": 604,
+        "nome": "Rede Familia",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/rede_familia/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "rede-tv",
+        "numero": 605,
+        "nome": "Rede TV!",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/REDE_TV/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "rede-vida",
+        "numero": 606,
+        "nome": "Rede Vida",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/rede_vida/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "rit-tv",
+        "numero": 607,
+        "nome": "RIT TV",
+        "cat": "religiosos",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://acesso.ecast.site:3648/live/ritlive.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "sbt-nacional",
+        "numero": 608,
+        "nome": "SBT Nacional",
+        "cat": "abertas",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "sbt-nova-mutum",
+        "numero": 609,
+        "nome": "SBT Nova Mutum",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "sesc-tv",
+        "numero": 610,
+        "nome": "SESC TV",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/sesc_tv/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "slime",
+        "numero": 611,
+        "nome": "Slime",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://slime.x1co.com.br/hls/stream.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "sony-channel",
+        "numero": 612,
+        "nome": "Sony Channel",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/SONY_CHANNEL/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "sony-movies",
+        "numero": 613,
+        "nome": "Sony Movies",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/SONY_MOVIES/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "telecine-cult",
+        "numero": 614,
+        "nome": "Telecine Cult",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://45.185.15.154:9080/stream/64/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "telecine-fun",
+        "numero": 615,
+        "nome": "Telecine Fun",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://45.185.15.154:9080/stream/63/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "telecine-premium",
+        "numero": 616,
+        "nome": "Telecine Premium",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://45.185.15.154:9080/stream/28/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "telecine-touch",
+        "numero": 617,
+        "nome": "Telecine Touch",
+        "cat": "filmes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://45.185.15.154:9080/stream/29/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "times-brasil",
+        "numero": 618,
+        "nome": "Times Brasil",
+        "cat": "noticias",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tooncast-brasil",
+        "numero": 619,
+        "nome": "Tooncast Brasil",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://srv2.zcast.com.br/guilherme3439/guilherme3439/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-alianca-catarinense",
+        "numero": 620,
+        "nome": "TV Aliança Catarinense",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://video01.logicahost.com.br/tvalianca/tvalianca/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-alternativa",
+        "numero": 621,
+        "nome": "TV Alternativa",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv5.samcast.com.br/wagner7919/wagner7919/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-bahia",
+        "numero": 622,
+        "nome": "TV Bahia",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-cajui-web",
+        "numero": 623,
+        "nome": "TV CAJUI WEB",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv2.srvif.com/tvcajui/tvcajui/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-clube",
+        "numero": 624,
+        "nome": "TV Clube",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://5c483b9d1019c.streamlock.net/8186/8186/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-gazeta",
+        "numero": 625,
+        "nome": "TV Gazeta",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/gazeta/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-globo-sao-paulo",
+        "numero": 626,
+        "nome": "TV Globo Sao Paulo",
+        "cat": "abertas",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-grande-natal",
+        "numero": 627,
+        "nome": "TV Grande Natal",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://tvgrandenatalhd.duckdns.org:8080/hls/live.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-justica",
+        "numero": 628,
+        "nome": "TV Justica",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/TV_JUSTICA/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-maanaim",
+        "numero": 629,
+        "nome": "TV Maanaim",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cpbr.appflux.com.br:2000/hls/maranatalive1/maranatalive1.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-marajoara",
+        "numero": 630,
+        "nome": "TV Marajoara",
+        "cat": "norte",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://tv02.zas.media:1936/tvmarajoara/tvmarajoara/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-mega-brejo",
+        "numero": 631,
+        "nome": "TV Mega Brejo",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://video11.logicahost.com.br/megabrejo/megabrejo/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-parana-turismo",
+        "numero": 632,
+        "nome": "TV Paraná Turismo",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://200.189.113.201/hls/tve.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-ra-tim-bum",
+        "numero": 633,
+        "nome": "TV Ra Tim Bum",
+        "cat": "infantil",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/ratimbum/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-senado",
+        "numero": 634,
+        "nome": "TV Senado",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/TV_SENADO/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-series-1-as-panteras",
+        "numero": 635,
+        "nome": "TV Series 1 As Panteras",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "tv-vicosa",
+        "numero": 636,
+        "nome": "TV Viçosa",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://wz4.dnip.com.br/fratevitv/fratevitv.sdp/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "woohoo",
+        "numero": 637,
+        "nome": "WooHoo",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://170.83.16.50/WOOHOO/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "xsports",
+        "numero": 638,
+        "nome": "Xsports",
+        "cat": "esportes",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "http://186.219.52.187/zoomoo/index.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
+      },
+      {
+        "id": "rede-sbc",
+        "numero": 639,
+        "nome": "REDE SBC",
+        "cat": "regionais",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://video01.brascast.com/rede1250/rede1250/playlist.m3u8",
+        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       }
     ]
   },
