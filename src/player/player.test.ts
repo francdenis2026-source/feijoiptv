@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import catalogo from "./catalogo.json";
-import { capasDe, gruposDe, idTemporada } from "./contexto";
+import { capasDe, gruposDe, idTemporada, paraKids } from "./contexto";
 import { escreverM3U, lerM3U } from "./m3u";
 import { sha256 } from "./sha256";
 import type { Canal, Catalogo } from "./tipos";
@@ -51,6 +51,17 @@ describe("player", () => {
     const temps = gruposDe("series", db, eps, idTemporada(eps[0]!));
     expect(temps.map((g) => g.itens.map((c) => c.nome))).toEqual([["Um", "Dois"], ["Episódio 1"]]);
     expect(gruposDe("filmes", db, eps)).toEqual([]);
+  });
+  it("Modo Kids só mostra infantis e respeita a escolha do painel", () => {
+    const kids = db.canais.filter(paraKids);
+    expect(kids.length).toBeGreaterThan(0);
+    expect(kids.every((c) => c.cat === "infantil")).toBe(true);
+    expect(kids.some((c) => c.id === "retrocrush")).toBe(false);
+    const c = kids[0]!;
+    expect([
+      paraKids({ ...c, kids: false }),
+      paraKids({ ...c, cat: "filmes", kids: true }),
+    ]).toEqual([false, false]);
   });
   it("só guarda códigos embaralhados", () => {
     expect(JSON.stringify(catalogo.codigos)).not.toMatch(/"\d{6}"/);

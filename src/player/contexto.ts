@@ -48,6 +48,8 @@ export interface Tv {
   foco: Canal | null;
   cheio: boolean;
   tela: Tela;
+  /** Modo Kids: só o que é infantil, com PIN para sair. */
+  kids: boolean;
   cats: Record<string, string>;
   setFoco(c: Canal): void;
   irTela(t: Tela): void;
@@ -96,6 +98,12 @@ export const semAcento = (s: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+
+/* ---------- Modo Kids ---------- */
+export const INFANTIL = "infantil";
+/** Estão em "Desenhos e infantil", mas não são para criança pequena. */
+const FORA_DO_KIDS = new Set(["retrocrush", "betty-boop-branca-de-neve"]);
+export const paraKids = (c: Canal) => c.cat === INFANTIL && (c.kids ?? !FORA_DO_KIDS.has(c.id));
 
 /* ---------- séries: cada episódio é um item do catálogo com o nome da série ---------- */
 const chave = (serie: string) => semAcento(serie).trim();

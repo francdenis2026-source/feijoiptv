@@ -20,6 +20,8 @@ export interface Canal {
   lic?: string;
   geo?: boolean;
   oculto?: boolean;
+  /** Nos infantis: aparece no Modo Kids? Sem escolha do administrador, vale paraKids(). */
+  kids?: boolean;
   /** Nome da série, quando o vídeo é um episódio. Sem ela, é filme. */
   serie?: string;
   temp?: number;

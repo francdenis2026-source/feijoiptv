@@ -46,6 +46,7 @@ import { Contas } from "./Contas";
 import { Geral } from "./Geral";
 import { Importado } from "./Importado";
 import { Seguranca } from "./Seguranca";
+import { MarcaKids, marcarKids } from "./Kids";
 import { Titulos } from "./Titulos";
 import { Campo, idLivre, slug, Tabela, type Janela, type Mesa, type Vivo } from "./vivo";
 import { PUBLICO } from "../sitio";
@@ -469,6 +470,7 @@ export default function Painel() {
           <label className="marcar">
             <input type="checkbox" name="geo" defaultChecked={!!n.geo} /> Só abre no Brasil
           </label>
+          <MarcaKids c={n} />
         </div>
       ),
       ao: (f) => {
@@ -499,6 +501,7 @@ export default function Painel() {
             };
             if (f.get("geo")) novo.geo = true;
             else delete novo.geo;
+            marcarKids(novo, f);
             const i = d.canais.findIndex((x) => x.id === c?.id);
             if (i >= 0) d.canais[i] = novo;
             else d.canais.push(novo);

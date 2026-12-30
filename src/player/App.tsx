@@ -1,6 +1,8 @@
 /* O player: escolhe a tela, manda no vídeo e escuta teclado e controle remoto. */
 import {
+  Baby,
   Clapperboard,
+  LockOpen,
   MonitorPlay,
   Expand,
   Info,
@@ -30,6 +32,7 @@ import {
   episodiosDe,
   gruposDe,
   idTemporada,
+  paraKids,
   serieAberta,
   telaDe,
   type Dialogo,
@@ -61,6 +64,7 @@ import { Ativacao } from "./telas/Ativacao";
 import { Busca } from "./telas/Busca";
 import { Filmes, Inicio, Series } from "./telas/Inicio";
 import { ListaCanais } from "./telas/ListaCanais";
+import { Pin, temPin } from "./telas/Pin";
 import { Radio } from "./telas/Radio";
 import { Controles, Reprodutor } from "./telas/Reprodutor";
 import { Sobre } from "./telas/Sobre";
@@ -95,6 +99,8 @@ const PARTES: Record<Tela, () => React.JSX.Element> = {
   aparencia: Aparencia,
   sobre: Sobre,
 };
+
+const TELAS_KIDS: Tela[] = ["inicio", "filmes", "series", "busca"];
 
 const MENOS = matchMedia("(prefers-reduced-motion: reduce)");
 const ordem = (t: Tela) => TELAS.findIndex((x) => x.id === t);
@@ -138,7 +144,12 @@ export default function App() {
   useEffect(ligarOffline, []);
 
   const cfg = db.config;
-  const visiveis = useMemo(() => db.canais.filter((c) => !c.oculto && c.tipo !== "site"), [db]);
+  const [kids, setKids] = useState(() => ler("kids", false));
+  /* tudo o que o player mostra, busca, sorteia ou abre pelo número sai daqui */
+  const visiveis = useMemo(
+    () => db.canais.filter((c) => !c.oculto && c.tipo !== "site" && (!kids || paraKids(c))),
+    [db, kids],
+  );
   const skin = skinDe(pref.skin ?? cfg.skin);
   const formato = pref.formato ?? skin.formato;
   const anima = pref.anima ?? skin.anima;
@@ -242,9 +253,10 @@ export default function App() {
     foco,
     cheio,
     tela,
+    kids,
     cats,
     setFoco,
-    irTela: setTela,
+    irTela: (t) => (!kids || TELAS_KIDS.includes(t)) && setTela(t),
     setCat: (t, id) => setCats((x) => ({ ...x, [t]: id })),
     abrir,
     abrirCheio: (c) => {
@@ -302,6 +314,47 @@ export default function App() {
         botoes: [["Entendi"]],
       });
     },
+  };
+
+  /* ---------- Modo Kids ---------- */
+  const trocarKids = (liga: boolean) => {
+    if (!gravar("kids", liga)) return aviso("Este aparelho não deixou guardar o Modo Kids.");
+    parar();
+    setKids(liga);
+    setTela("inicio");
+    setCats({});
+    setFoco(null);
+    setTimeout(focarPrimeiro, 60);
+    aviso(liga ? "Modo Kids ligado. Para sair, use o PIN." : "Modo Kids desligado.");
+  };
+  const criarPin = () =>
+    setDialogo({
+      titulo: "Crie o PIN dos pais",
+      texto: "Ele será pedido para sair do Modo Kids. Anote: não há como recuperar.",
+      extra: <Pin key="criar" criar ao={() => fechar(() => trocarKids(true))} />,
+      botoes: [["Cancelar"]],
+    });
+  const conferirPin = (titulo: string, ao: () => void) =>
+    setDialogo({
+      titulo,
+      texto: "Digite o PIN dos pais.",
+      extra: <Pin key="conferir" ao={() => fechar(ao)} />,
+      botoes: [["Cancelar"]],
+    });
+  const botaoKids = () => {
+    if (kids) return conferirPin("Sair do Modo Kids?", () => trocarKids(false));
+    if (!db.canais.some((c) => !c.oculto && paraKids(c)))
+      return aviso("Ainda não há desenhos nem canais infantis.");
+    if (!temPin()) return criarPin();
+    setDialogo({
+      titulo: "Entrar no Modo Kids?",
+      texto: "Só aparecem desenhos e canais infantis. Para sair, use o PIN que você já criou.",
+      botoes: [
+        ["Entrar", () => trocarKids(true)],
+        ["Trocar o PIN", () => conferirPin("Trocar o PIN", criarPin)],
+        ["Cancelar"],
+      ],
+    });
   };
 
   const sortear = () => {
@@ -639,7 +692,7 @@ export default function App() {
               <Filtros
                 rotulo="Telas"
                 classe="abas"
-                itens={TELAS}
+                itens={kids ? TELAS.filter((t) => TELAS_KIDS.includes(t.id)) : TELAS}
                 sel={tela}
                 ao={(t) => {
                   setRumo(ordem(t) > ordem(tela) ? "vai" : "volta");
@@ -687,7 +740,16 @@ export default function App() {
               >
                 <Shuffle />
               </button>
-              <IrAoPainel />
+              <button
+                type="button"
+                className={"icone f plano kids" + (kids ? " ligado" : "")}
+                aria-label={kids ? "Sair do Modo Kids" : "Modo Kids"}
+                title={kids ? "Sair do Modo Kids" : "Modo Kids"}
+                onClick={botaoKids}
+              >
+                {kids ? <LockOpen /> : <Baby />}
+              </button>
+              {!kids && <IrAoPainel />}
               <BotaoTelaCheia />
               <Relogio />
             </header>
