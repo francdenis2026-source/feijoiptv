@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { semAcento } from "../contexto";
+import { PUBLICO } from "../sitio";
 import { copiar, dia, plural, Selo, type Conta, type Mesa } from "./vivo";
 
 const SITUACAO: Record<Conta["situacao"], [string, string]> = {
@@ -44,7 +45,7 @@ const Validade = ({ padrao }: { padrao: number | null }) => (
   </label>
 );
 const convite = (c: string) =>
-  `Seu acesso ao FeijoFlix está pronto.\nEndereço: ${location.origin}\nCódigo: ${c}`;
+  `Seu acesso ao FeijoFlix está pronto.\nEndereço: ${PUBLICO}\nCódigo: ${c}`;
 
 export function Contas({ m }: { m: Mesa }) {
   const { v } = m;

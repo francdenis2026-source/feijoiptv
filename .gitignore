@@ -37,3 +37,16 @@ dist-ssr
 # pacote da Roku
 roku/*.zip
 roku/app/dados/
+
+# Programa do Windows: as telas são geradas
+windows/app/
+
+# Aplicativo Android: telas, pacotes e a chave que o assina
+android/.gradle/
+android/**/build/
+android/app/src/main/assets/
+android/local.properties
+android/chave.properties
+*.apk
+*.jks
+*.keystore
