@@ -42,6 +42,7 @@ import { Aparelhos } from "./Aparelhos";
 import { Banda } from "./Banda";
 import { Contas } from "./Contas";
 import { Geral } from "./Geral";
+import { Importado } from "./Importado";
 import { Seguranca } from "./Seguranca";
 import type { Janela, Mesa, Vivo } from "./vivo";
 import { PUBLICO } from "../sitio";
@@ -536,10 +537,24 @@ export default function Painel() {
     const novos = lidos.filter((x) => !tem.has(x.url) && tem.add(x.url));
     if (!lidos.length)
       return avisar("Não achei canais nesse texto. Confira se é uma lista M3U.", true);
+    const quantos = (n: number) => (n === 1 ? "1 canal" : `${n} canais`);
+    const mostrar = (titulo: string, canais: typeof lidos, total: number, recado: string) =>
+      setJanela({
+        titulo,
+        ok: "Pronto",
+        so: true,
+        corpo: <Importado canais={canais} total={total} recado={recado} />,
+        ao: () => setM3u(""),
+      });
     if (!novos.length)
-      return avisar(`Todos os ${lidos.length} canais dessa lista já estão no player.`);
+      return mostrar(
+        "Essa lista já está no player",
+        lidos,
+        db!.canais.length,
+        "Todos os canais dela já tinham sido importados. Nada mudou.",
+      );
     setJanela({
-      titulo: `Importar ${novos.length} canais?`,
+      titulo: `Importar ${quantos(novos.length)}?`,
       ok: "Importar canais",
       corpo: (
         <p>
@@ -547,24 +562,40 @@ export default function Painel() {
           apenas canais abertos.
         </p>
       ),
-      ao: () =>
-        mudar((d) => {
-          let n = maiorNumero(d.canais);
-          for (const x of novos) {
-            let c = d.categorias.find((k) => slug(k.nome) === slug(x.grupo));
-            if (!c) d.categorias.push((c = { id: idLivre(x.grupo, d.categorias), nome: x.grupo }));
-            d.canais.push({
-              id: idLivre(x.nome, d.canais),
-              numero: ++n,
-              nome: x.nome,
-              cat: c.id,
-              tipo: x.tipo,
-              regiao: x.regiao,
-              url: x.url,
-              logo: x.logo,
-            });
-          }
-        }, `${novos.length} canais importados.`),
+      ao: async () => {
+        const salvo = await mudar(
+          (d) => {
+            let n = maiorNumero(d.canais);
+            for (const x of novos) {
+              let c = d.categorias.find((k) => slug(k.nome) === slug(x.grupo));
+              if (!c)
+                d.categorias.push((c = { id: idLivre(x.grupo, d.categorias), nome: x.grupo }));
+              d.canais.push({
+                id: idLivre(x.nome, d.canais),
+                numero: ++n,
+                nome: x.nome,
+                cat: c.id,
+                tipo: x.tipo,
+                regiao: x.regiao,
+                url: x.url,
+                logo: x.logo,
+              });
+            }
+          },
+          `Importação salva: ${quantos(novos.length)}.`,
+        );
+        if (salvo)
+          mostrar(
+            `Importação concluída: ${quantos(novos.length)}`,
+            novos,
+            db!.canais.length + novos.length,
+            online
+              ? "Já está publicado. O site, o PC e o Android recebem em até 15 segundos, ou ao abrir."
+              : "Salvo só neste aparelho.",
+          );
+        // A janela continua aberta: ou mostra a confirmação, ou deixa tentar de novo.
+        return false;
+      },
     });
   }
   const nomear = (titulo: string, valor: string, ao: (v: string) => unknown) =>

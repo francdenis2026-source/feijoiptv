@@ -1373,3 +1373,102 @@
 #painel .soma div:first-child dd {
   color: var(--ac);
 }
+
+/* ---------- confirmação da importação ---------- */
+.importado,
+#painel .janela:has(.importado) h2 {
+  text-align: center;
+}
+.janela:has(.importado) footer {
+  justify-content: center;
+}
+#painel .importado svg {
+  display: block;
+  width: min(270px, 78%);
+  height: auto;
+  margin: 0 auto 12px;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+.importado .folha {
+  fill: var(--txt);
+  animation: p-entra 0.7s 0.15s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+.importado .dobra {
+  fill: var(--txt2);
+}
+.importado text {
+  fill: var(--sup);
+  font:
+    800 16px Figtree,
+    sans-serif;
+  text-anchor: middle;
+}
+.importado .tv {
+  fill: var(--sup2);
+  stroke: var(--txt2);
+}
+.importado .tela {
+  fill: var(--bg);
+}
+.importado .pe {
+  stroke: var(--txt2);
+}
+.importado .bola {
+  fill: var(--ac);
+  transform-origin: 120px 106px;
+  animation: p-brota 0.45s 0.8s cubic-bezier(0.3, 1.8, 0.4, 1) backwards;
+}
+.importado .visto {
+  stroke: var(--acTxt);
+  stroke-width: 6;
+  stroke-dasharray: 1;
+  animation: p-risca 0.35s 1.1s backwards;
+}
+.importado .onda {
+  stroke: var(--ac);
+  animation: p-surge 0.4s 1.3s backwards;
+}
+#painel .importado .soma {
+  justify-content: center;
+  margin: 16px 0;
+}
+.importado ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.importado li {
+  padding: 4px 11px;
+  border-radius: 14px;
+  background: var(--sup2);
+  font-size: 14px;
+}
+@keyframes p-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+@keyframes p-brota {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes p-risca {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes p-surge {
+  from {
+    opacity: 0;
+  }
+}
