@@ -24,6 +24,7 @@ export type Encaixe = "contain" | "cover" | "fill";
 let palco: HTMLElement | null = null;
 let video: HTMLVideoElement | null = null;
 let hls: HlsTipo | null = null;
+let tsPlayer: ReturnType<typeof import("mpegts.js").default.createPlayer> | null = null;
 let quadro: HTMLIFrameElement | null = null;
 let vigia: ReturnType<typeof setTimeout> | undefined;
 let tentativas = 0;
@@ -104,6 +105,8 @@ function desmontar() {
   analisador = null;
   linguas?.desligar();
   linguas = null;
+  tsPlayer?.destroy();
+  tsPlayer = null;
   hls?.destroy();
   hls = null;
   if (video) {
@@ -129,7 +132,7 @@ function desmontar() {
 function abrir(c: Canal) {
   if (c.tipo === "youtube") return abrirYoutube(c);
   vigiar(25000);
-  if (nativo) return nativo.tocar(c.url, c.tipo, Math.round(desde * 1000));
+  if (nativo) return nativo.tocar(new URL(c.url, location.origin).href, c.tipo, Math.round(desde * 1000));
   if (tizenAV) return abrirTizen(c);
   if (location.protocol === "https:" && c.url.startsWith("http:")) {
     limparVigia();
@@ -189,6 +192,31 @@ async function abrirWeb(c: Canal, comCors: boolean) {
     } else falhou("O sinal não abriu.");
   });
   palco?.appendChild(v);
+  if (c.url.startsWith("/api/sinal/")) {
+    try {
+      const { default: mpegts } = await import("mpegts.js");
+      if (!vale()) return;
+      if (!mpegts.isSupported()) {
+        falhou("Este navegador não oferece suporte à reprodução MPEG-TS.");
+        return;
+      }
+      const p = mpegts.createPlayer(
+        { type: "mpegts", isLive: true, url: new URL(c.url, location.origin).href },
+        { enableStashBuffer: true },
+      );
+      tsPlayer = p;
+      p.on(mpegts.Events.ERROR, () => {
+        if (vale()) falhou("O sinal não respondeu ou não pôde ser decodificado.");
+      });
+      p.attachMediaElement(v);
+      p.load();
+      const play = p.play();
+      if (play) void play.catch(() => { if (vale()) dizer("bloqueado"); });
+    } catch {
+      if (vale()) falhou("Não foi possível iniciar o reprodutor MPEG-TS.");
+    }
+    return;
+  }
   if (ehHls) {
     const { default: Hls } = await import("hls.js");
     if (!vale()) return;
