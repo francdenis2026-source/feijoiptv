@@ -270,7 +270,7 @@ export const Campo = ({
     <input name={nome} {...o} />
   </label>
 );
-export const Tabela = ({ colunas, children }: { colunas: string[]; children: ReactNode }) => (
+export const Tabela = ({ colunas, children }: { colunas: ReactNode[]; children: ReactNode }) => (
   <div className="tabela">
     <table>
       <thead>

@@ -17,6 +17,8 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Trash2,
+  Undo2,
+  X,
   Tv,
   Zap,
   Activity,
@@ -36,7 +38,7 @@ import { semAcento } from "../contexto";
 import { contar } from "../contexto";
 import { escreverM3U, lerM3U } from "../m3u";
 import { aplicarAtualizacaoCanais } from "../atualizacao-canais";
-import { semRetirados } from "../busca-canais";
+import { removidosDoPacote, semRetirados } from "../busca-canais";
 import { admin, entrar as entrarNoBanco, ErroBanco, sair as sairDoBanco, sessao } from "../banco";
 import { codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
 import { ligarOffline } from "../offline";
@@ -49,7 +51,7 @@ import { Importado } from "./Importado";
 import { Seguranca } from "./Seguranca";
 import { MarcaKids, marcarKids } from "./Kids";
 import { Titulos } from "./Titulos";
-import { Campo, idLivre, slug, Tabela, type Janela, type Mesa, type Vivo } from "./vivo";
+import { Campo, idLivre, plural, slug, Tabela, type Janela, type Mesa, type Vivo } from "./vivo";
 import { PUBLICO } from "../sitio";
 import { foto, SKINS } from "../skins";
 import type { Canal, Catalogo, Config, Tipo } from "../tipos";
@@ -95,6 +97,7 @@ const soCatalogo = (d: Catalogo): Catalogo => ({
   config: d.config,
   categorias: d.categorias,
   canais: d.canais,
+  removidos: removidosDoPacote(d.canais, ORIGINAL),
 });
 const maiorNumero = (l: Canal[]) => l.reduce((n, c) => Math.max(n, c.numero || 0), 0);
 function baixar(nome: string, texto: string, tipo: string) {
@@ -258,6 +261,8 @@ export default function Painel() {
   const [situacao, setSituacao] = useState("");
   const [ordem, setOrdem] = useState<"novos" | "numero">("novos");
   const [limite, setLimite] = useState(80);
+  const [marcados, setMarcados] = useState<ReadonlySet<string>>(new Set());
+  const [apagados, setApagados] = useState<Canal[]>([]);
   const [m3u, setM3u] = useState("");
   const [m3uUrl, setM3uUrl] = useState("");
   const [vivo, setVivo] = useState<Vivo | null>(null);
@@ -386,6 +391,47 @@ export default function Painel() {
       </div>
     );
 
+  /* a marca continua valendo quando a busca muda: dá para juntar canais de várias buscas */
+  const escolhidos = db.canais.filter((c) => marcados.has(c.id));
+  const todosMarcados = filtrados.length > 0 && filtrados.every((c) => marcados.has(c.id));
+  const marcar = (l: Canal[], liga: boolean) =>
+    setMarcados((m) => {
+      const s = new Set(m);
+      for (const c of l)
+        if (liga) s.add(c.id);
+        else s.delete(c.id);
+      return s;
+    });
+  const removerMarcados = () =>
+    setJanela({
+      titulo: `Remover ${plural(escolhidos.length, "canal", "canais")}?`,
+      ok: "Remover da plataforma",
+      perigo: true,
+      corpo: (
+        <>
+          <p>Eles saem do site, do PC e do Android para todos os usuários.</p>
+          <ul className="nomes">
+            {escolhidos.map((c) => (
+              <li key={c.id}>{c.nome}</li>
+            ))}
+          </ul>
+        </>
+      ),
+      ao: async () => {
+        const ids = new Set(escolhidos.map((c) => c.id));
+        const salvo = await mudar(
+          (d) => {
+            d.canais = d.canais.filter((c) => !ids.has(c.id));
+          },
+          plural(ids.size, "canal removido.", "canais removidos."),
+        );
+        if (!salvo) return false;
+        setApagados(escolhidos);
+        setMarcados(new Set());
+        return true;
+      },
+    });
+
   const conta = (t: Tipo) => db.canais.filter((c) => c.tipo === t).length;
   const testaveis = db.canais.filter(
     (c) => c.tipo === "tv" || c.tipo === "radio" || c.tipo === "filme",
@@ -394,30 +440,73 @@ export default function Painel() {
   const falhas = testados.filter((s) => !s.ok).length;
 
   async function testar(c: Canal): Promise<Saude> {
+    const fim = new AbortController();
+    const prazo = () => AbortSignal.any([fim.signal, AbortSignal.timeout(12000)]);
+    const pedir = (u: string | URL, mode: RequestMode = "cors") =>
+      fetch(u, { mode, signal: prazo() });
+    // Num site https o navegador nem tenta abrir endereço http.
+    if (location.protocol === "https:" && c.url.startsWith("http:"))
+      return { ok: true, motivo: "Só nos aplicativos" };
     try {
-      const r = await fetch(c.url, { signal: AbortSignal.timeout(12000) });
-      void r.body?.cancel();
-      return { ok: r.ok, motivo: "HTTP " + r.status };
+      let r = await pedir(c.url);
+      // Segue da lista até um pedaço do vídeo: há canal com lista no ar e vídeo bloqueado.
+      for (let i = 0; i < 3 && r.ok && /m3u8/i.test(r.url); i++) {
+        const linhas = (await r.text()).split(/\r?\n/).filter((x) => x.trim() && x[0] !== "#");
+        if (!linhas.length) return { ok: false, motivo: "lista vazia" };
+        r = await pedir(new URL(linhas.at(-1)!.trim(), r.url));
+      }
+      return { ok: r.ok, motivo: r.ok ? "" : "HTTP " + r.status };
     } catch {
-      return { ok: false, motivo: "o navegador não alcançou" };
+      // O servidor existe, mas não deixa sites lerem a resposta: não dá para dizer que falhou.
+      return await pedir(c.url, "no-cors").then(
+        () => ({ ok: true, motivo: "Não deu para conferir" }),
+        () => ({ ok: false, motivo: "o servidor não respondeu" }),
+      );
+    } finally {
+      // Rádio e vídeo ao vivo nunca acabam: sem isto continuariam baixando.
+      fim.abort();
     }
   }
   async function testarTodos() {
     const fila = [...testaveis];
     let feitos = 0;
+    let lote: Record<string, Saude> = {};
+    let semFonte: Saude | null = null;
+    const repetidos = new Set<string>();
     setTeste([0, fila.length]);
+    // Uma atualização por segundo: redesenhar a lista a cada canal travava o teste.
+    const mostrar = () => {
+      const novos = lote;
+      lote = {};
+      setSaude((s) => ({ ...s, ...novos }));
+      setTeste([feitos, testaveis.length]);
+    };
+    const relogio = setInterval(mostrar, 1000);
     await Promise.all(
       Array.from({ length: 8 }, async () => {
         for (let c = fila.shift(); c; c = fila.shift()) {
-          const r = await testar(c);
-          const id = c.id;
-          setSaude((s) => ({ ...s, [id]: r }));
-          setTeste([++feitos, testaveis.length]);
+          const repassado = c.url.startsWith("/api/sinal/");
+          const r: Saude = (repassado && semFonte) || (await testar(c));
+          // 503 no repasse é falta de configuração no site: vale para todos os canais dele.
+          if (repassado && r.motivo === "HTTP 503") semFonte = r;
+          // Uma falha pode ser passageira: só vale depois da segunda.
+          else if (!r.ok && !repetidos.has(c.id)) {
+            repetidos.add(c.id);
+            fila.push(c);
+            continue;
+          }
+          lote[c.id] = r;
+          feitos++;
         }
       }),
     );
+    clearInterval(relogio);
+    mostrar();
     setTeste(null);
-    avisar("Teste terminado.");
+    setQ("");
+    setCat("");
+    setSituacao("mal");
+    avisar("Teste terminado. Aqui estão os que falharam.");
   }
   function editar(c?: Canal) {
     const n: Partial<Canal> = c ?? {
@@ -611,7 +700,7 @@ export default function Painel() {
     if (!s) return <span className="fraco">Não testado</span>;
     return (
       <span className={"st " + (s.ok ? "ok" : "mal")}>
-        {s.ok ? "No ar" + (s.altura ? ` ${s.altura}p` : "") : "Falhou: " + s.motivo}
+        {s.ok ? (s.motivo || "No ar") + (s.altura ? ` ${s.altura}p` : "") : "Falhou: " + s.motivo}
       </span>
     );
   };
@@ -754,10 +843,81 @@ export default function Painel() {
             <option value="numero">Por número</option>
           </select>
         </div>
+        {escolhidos.length > 0 ? (
+          <div className="lote">
+            <b>{plural(escolhidos.length, "marcado", "marcados")}</b>
+            <button className="b per" onClick={removerMarcados}>
+              <Trash2 /> Remover
+            </button>
+            <button
+              className="ic"
+              aria-label="Desmarcar todos"
+              title="Desmarcar todos"
+              onClick={() => setMarcados(new Set())}
+            >
+              <X />
+            </button>
+          </div>
+        ) : (
+          apagados.length > 0 && (
+            <div className="lote">
+              <b>{plural(apagados.length, "canal removido", "canais removidos")}</b>
+              <button
+                className="b"
+                onClick={async () => {
+                  const voltou = await mudar((d) => {
+                    const tem = new Set(d.canais.map((c) => c.id));
+                    d.canais.push(...apagados.filter((c) => !tem.has(c.id)));
+                  }, "Os canais voltaram.");
+                  if (voltou) setApagados([]);
+                }}
+              >
+                <Undo2 /> Desfazer
+              </button>
+              <button
+                className="ic"
+                aria-label="Fechar aviso"
+                title="Fechar aviso"
+                onClick={() => setApagados([])}
+              >
+                <X />
+              </button>
+            </div>
+          )
+        )}
         {filtrados.length ? (
-          <Tabela colunas={["Nº", "Canal", "Categoria", "Tipo", "Sinal", ""]}>
+          <Tabela
+            colunas={[
+              <input
+                key="todos"
+                type="checkbox"
+                className="marca-todos"
+                aria-label={`Marcar os ${filtrados.length} desta lista`}
+                title={`Marcar os ${filtrados.length} desta lista`}
+                checked={todosMarcados}
+                onChange={(e) => marcar(filtrados, e.target.checked)}
+              />,
+              "Nº",
+              "Canal",
+              "Categoria",
+              "Tipo",
+              "Sinal",
+              "",
+            ]}
+          >
             {filtrados.slice(0, limite).map((c) => (
-              <tr key={c.id} className={c.oculto ? "off" : ""}>
+              <tr
+                key={c.id}
+                className={(c.oculto ? "off" : "") + (marcados.has(c.id) ? " sel" : "")}
+              >
+                <td>
+                  <input
+                    type="checkbox"
+                    aria-label={"Marcar " + c.nome}
+                    checked={marcados.has(c.id)}
+                    onChange={(e) => marcar([c], e.target.checked)}
+                  />
+                </td>
                 <td>{c.numero || "–"}</td>
                 <td className="canal">
                   <button className="nome" title="Editar" onClick={() => editar(c)}>
@@ -838,7 +998,7 @@ export default function Painel() {
             ))}
             {filtrados.length > limite && (
               <tr>
-                <td colSpan={6}>
+                <td colSpan={7}>
                   <button className="b" onClick={() => setLimite(limite + 200)}>
                     Mostrar mais {filtrados.length - limite}
                   </button>
