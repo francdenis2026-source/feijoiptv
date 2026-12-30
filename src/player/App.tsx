@@ -50,10 +50,12 @@ import {
   iniciar,
   ler,
   Nucleo,
+  ORIGINAL,
   buscarCatalogo,
   type Motivo,
   type Ordem,
 } from "./nucleo";
+import { semRetirados } from "./busca-canais";
 import { ligarPulso } from "./pulso";
 import { Animacao, BotaoTelaCheia, Filtros, IrAoPainel, Marca, Tocando } from "./pecas";
 import { skinDe } from "./skins";
@@ -120,7 +122,9 @@ function Relogio() {
 
 export default function App() {
   const [fase, setFase] = useState<"abertura" | "ativar" | "guia">("abertura");
-  const [db, setDb] = useState(() => ler("db", null) ?? ler("cache", null) ?? Nucleo.db);
+  const [db, setDb] = useState(() =>
+    semRetirados(ler("db", null) ?? ler("cache", null) ?? Nucleo.db, ORIGINAL),
+  );
   const [tela, setTela] = useState<Tela>("inicio");
   const [cats, setCats] = useState<Record<string, string>>({});
   const [atual, setAtual] = useState<Canal | null>(null);

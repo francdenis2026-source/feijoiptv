@@ -52,6 +52,10 @@ describe("player", () => {
     expect(temps.map((g) => g.itens.map((c) => c.nome))).toEqual([["Um", "Dois"], ["Episódio 1"]]);
     expect(gruposDe("filmes", db, eps)).toEqual([]);
   });
+  it("não traz canal adulto na lista de fábrica", () => {
+    const adulto = /xxx|playboy|sexy|sex ?prive|sextreme|hentai|brasileirinhas/i;
+    expect(db.canais.filter((c) => adulto.test(c.nome)).map((c) => c.nome)).toEqual([]);
+  });
   it("Modo Kids só mostra infantis e respeita a escolha do painel", () => {
     const kids = db.canais.filter(paraKids);
     expect(kids.length).toBeGreaterThan(0);
