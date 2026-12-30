@@ -1,3 +1,4 @@
+import { ehGloboSp } from "../busca-canais";
 import { Assinatura } from "../assinatura";
 import { MARCAS } from "../categorias";
 import { Expand, ExternalLink, Heart, Play, RotateCcw, Search, Tv as IconeTv } from "lucide-react";
@@ -139,6 +140,7 @@ function Lateral({
   resto?: ReactNode;
 }) {
   const tv = useTv();
+  const globo = tela === "inicio" ? tv.visiveis.find(ehGloboSp) : undefined;
   return (
     <aside className="lateral">
       <button
@@ -152,6 +154,12 @@ function Lateral({
         <Search aria-hidden="true" />
         <span>Buscar canais, filmes, séries</span>
       </button>
+      {globo && (
+        <button type="button" className="procura f" onClick={() => tv.abrir(globo)}>
+          <IconeTv aria-hidden="true" />
+          <span>TV Globo São Paulo</span>
+        </button>
+      )}
       <Filtros
         rotulo="Categorias"
         classe="categorias"

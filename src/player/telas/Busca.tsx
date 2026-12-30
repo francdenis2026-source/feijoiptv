@@ -1,6 +1,7 @@
 import { Heart, Search, SearchX, X } from "lucide-react";
 import { useDeferredValue, useRef, useState } from "react";
-import { semAcento, useTv } from "../contexto";
+import { useTv } from "../contexto";
+import { correspondeCanal } from "../busca-canais";
 import { Cartao, Filtros, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 
@@ -20,8 +21,7 @@ export function Busca() {
   const [q, setQ] = useState("");
   const [f, setF] = useState<Filtro>(tv.favoritos.length ? "favoritos" : "tudo");
   const campo = useRef<HTMLInputElement>(null);
-  const termo = semAcento(useDeferredValue(q).trim());
-  const palavras = termo.split(/\s+/);
+  const termo = useDeferredValue(q).trim();
   const cat = new Map(tv.db.categorias.map((c) => [c.id, c.nome]));
   const doTipo = (c: Canal) =>
     f === "tudo" ||
@@ -39,10 +39,7 @@ export function Busca() {
   const achados = tv.visiveis.filter(
     (c) =>
       doTipo(c) &&
-      (!termo ||
-        palavras.every((p) =>
-          semAcento(`${c.nome} ${cat.get(c.cat)} ${c.regiao} ${c.desc ?? ""}`).includes(p),
-        )),
+      (!termo || correspondeCanal(c, termo, cat.get(c.cat))),
   );
   const lista = achados.slice(0, 80);
   const titulo = termo

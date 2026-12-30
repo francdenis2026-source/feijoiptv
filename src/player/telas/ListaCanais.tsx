@@ -1,3 +1,4 @@
+import { correspondeCanal } from "../busca-canais";
 /* Lista viva: abre por cima do vídeo, mostra número e sinal de cada canal e troca sem fechar. */
 import { ExternalLink, Search, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -97,7 +98,7 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
     () =>
       t
         ? visiveis
-            .filter((c) => String(c.numero).startsWith(t) || semAcento(c.nome).includes(t))
+            .filter((c) => correspondeCanal(c, t, db.categorias.find((g) => g.id === c.cat)?.nome))
             .slice(0, 60)
         : (grupos.find((g) => g.id === cat)?.itens ?? []),
     [t, cat, grupos, visiveis],

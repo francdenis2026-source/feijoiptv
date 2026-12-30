@@ -1,3 +1,4 @@
+import { apresentarGloboSp } from "./busca-canais";
 /* Guarda preferências, conversa com o banco quando ele responde e cuida da ativação. */
 import { ErroBanco, rpc } from "./banco";
 import embutido from "./catalogo.json";
@@ -121,6 +122,7 @@ export async function buscarCatalogo(espera = 8000) {
     gravar("cache.versao", r.versao);
     Nucleo.db = r.dados;
   } else if (tenho) Nucleo.db = tenho;
+  if (r.versao) Nucleo.db = apresentarGloboSp(Nucleo.db, r.versao, ORIGINAL);
 }
 /** Conta ao banco o que está tocando e devolve as ordens do painel. */
 export async function pulsar(d: Record<string, unknown>, fica = false): Promise<Ordem | null> {
