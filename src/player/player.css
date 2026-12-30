@@ -3759,3 +3759,25 @@ button.marca:focus-visible {
 .marca:focus-visible .tocar-marca {
   transform: translateX(4px) scale(1.12);
 }
+
+/* ---------- PIN do Modo Kids ---------- */
+.pin {
+  width: min(280px, 100%);
+  margin: 8px auto 18px;
+  text-align: center;
+}
+.pin p {
+  min-height: 1.5em;
+}
+.pin .casas {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.pin .casa {
+  flex: 0 0 48px;
+}
+.icone.kids.ligado {
+  color: var(--ac);
+}

@@ -3,6 +3,7 @@ import { Eye, EyeOff, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { capasDe, episodiosDe, idSerie, semAcento } from "../contexto";
 import type { Canal, Catalogo } from "../tipos";
+import { MarcaKids, marcarKids } from "./Kids";
 import { Campo, idLivre, plural, slug, Tabela, type Janela, type Mesa } from "./vivo";
 
 /** Categorias que servem de gênero: as de vídeo, as que já têm títulos e as vazias. */
@@ -105,6 +106,7 @@ export function Titulos({
           <Campo nome="logo" rotulo="Link da capa (opcional)" defaultValue={n.logo} />
           <Campo nome="desc" rotulo="Descrição (opcional)" defaultValue={n.desc} />
           <Campo nome="lic" rotulo="Licença ou autorização (opcional)" defaultValue={n.lic} />
+          <MarcaKids c={n} />
         </div>
       ),
       ao: (f) => {
@@ -153,6 +155,7 @@ export function Titulos({
               lic: v("lic"),
               ...(nomeSerie ? { serie: irmaos[0]?.serie ?? nomeSerie, temp, ep } : {}),
             };
+            marcarKids(novo, f);
             const i = d.canais.findIndex((x) => x.id === novo.id);
             if (i >= 0) d.canais[i] = novo;
             else d.canais.push(novo);
