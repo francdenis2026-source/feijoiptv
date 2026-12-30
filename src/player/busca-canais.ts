@@ -30,10 +30,42 @@ export function correspondeCanal(c: Canal, termo: string, categoria = "") {
   return palavras.every((p) => texto.includes(p)) || String(c.numero).startsWith(termo.trim());
 }
 
+/** Incorpora os canais do pacote mesmo quando o painel fornece um catálogo antigo. */
+export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Catalogo {
+  const canais = [...db.canais];
+  const ids = new Set(canais.map((c) => c.id));
+  const nomes = new Set(canais.filter((c) => c.tipo === "tv").map((c) =>
+    normalizar(c.nome).replace(/[^a-z0-9]/g, ""),
+  ));
+  const numeros = new Set(canais.map((c) => c.numero));
+  const categorias = new Set(db.categorias.map((c) => c.id));
+  let numero = Math.max(0, ...numeros);
+  for (const canal of modelo.canais) {
+    if (!canal.id.startsWith("mago-") || canal.tipo !== "tv") continue;
+    const indice = canais.findIndex((c) => c.id === canal.id);
+    if (indice >= 0) {
+      const atual = canais[indice];
+      if (atual && atual.url.startsWith("http://kraewert.top"))
+        canais[indice] = { ...atual, url: canal.url };
+      continue;
+    }
+    const nome = normalizar(canal.nome).replace(/[^a-z0-9]/g, "");
+    if (ids.has(canal.id) || nomes.has(nome)) continue;
+    const n = numeros.has(canal.numero) ? ++numero : canal.numero;
+    numero = Math.max(numero, n);
+    canais.push({ ...canal, numero: n, cat: categorias.has(canal.cat) ? canal.cat : "mundo" });
+    ids.add(canal.id);
+    nomes.add(nome);
+    numeros.add(n);
+  }
+  return { ...db, canais };
+}
+
 /** Exibe os canais durante a transição do catálogo antigo já identificado.
  * Uma edição posterior no painel tem prioridade, inclusive a ocultação.
  */
 export function apresentarCanaisBrasil(db: Catalogo, versao: number, modelo: Catalogo): Catalogo {
+  db = apresentarCanaisMagostream(db, modelo);
   let canais = db.canais.map((c) => {
     if (globoSp(c) && c.nome === "TV Globo Sao Paulo") return { ...c, nome: "TV Globo São Paulo" };
     if (historyChannel(c) && c.nome === "History") return { ...c, nome: "History Channel" };
@@ -73,3 +105,4 @@ export function apresentarCanaisBrasil(db: Catalogo, versao: number, modelo: Cat
   }
   return { ...db, canais };
 }
+

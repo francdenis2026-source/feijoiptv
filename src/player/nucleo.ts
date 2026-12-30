@@ -1,4 +1,4 @@
-import { apresentarCanaisBrasil } from "./busca-canais";
+import { apresentarCanaisBrasil, apresentarCanaisMagostream } from "./busca-canais";
 /* Guarda preferências, conversa com o banco quando ele responde e cuida da ativação. */
 import { ErroBanco, rpc } from "./banco";
 import embutido from "./catalogo.json";
@@ -140,7 +140,10 @@ export async function pulsar(d: Record<string, unknown>, fica = false): Promise<
 }
 /** Sempre termina bem: sem o banco, usa a cópia local. */
 export async function iniciar() {
-  Nucleo.db = ler<Catalogo | null>("db", null) ?? ler<Catalogo | null>("cache", null) ?? ORIGINAL;
+  Nucleo.db = apresentarCanaisMagostream(
+    ler<Catalogo | null>("db", null) ?? ler<Catalogo | null>("cache", null) ?? ORIGINAL,
+    ORIGINAL,
+  );
   try {
     await buscarCatalogo(6000);
     Nucleo.online = true;
