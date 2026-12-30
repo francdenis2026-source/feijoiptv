@@ -101,7 +101,7 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
             .filter((c) => correspondeCanal(c, t, db.categorias.find((g) => g.id === c.cat)?.nome))
             .slice(0, 60)
         : (grupos.find((g) => g.id === cat)?.itens ?? []),
-    [t, cat, grupos, visiveis],
+    [t, cat, grupos, visiveis, db.categorias],
   );
   const sinal = useSinais(itens);
   const mostra = so ? itens.filter((c) => c.tipo !== "site" && sinal(c) === "sim") : itens;
