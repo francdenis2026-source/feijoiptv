@@ -1,12 +1,25 @@
 import { ehGloboSp, ehHistoryChannel } from "../busca-canais";
 import { Assinatura } from "../assinatura";
 import { MARCAS } from "../categorias";
-import { Expand, ExternalLink, Heart, Play, RotateCcw, Search, Tv as IconeTv } from "lucide-react";
+import {
+  ArrowLeft,
+  Expand,
+  ExternalLink,
+  Heart,
+  ListVideo,
+  Play,
+  RotateCcw,
+  Search,
+  Tv as IconeTv,
+} from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   contar,
+  ehCapa,
   ehClipe,
   gruposDe,
+  idSerie,
+  serieAberta,
   subtitulo,
   tempo,
   useTv,
@@ -59,14 +72,24 @@ function Ficha({ c, botoes = true }: { c: Canal; botoes?: boolean }) {
             className="bt pri f"
             onClick={() => (toca ? tv.abrirCheio(c) : tv.abrir(c))}
           >
-            {toca ? <Expand /> : c.tipo === "site" ? <ExternalLink /> : <Play />}
+            {toca ? (
+              <Expand />
+            ) : ehCapa(c) ? (
+              <ListVideo />
+            ) : c.tipo === "site" ? (
+              <ExternalLink />
+            ) : (
+              <Play />
+            )}
             {toca
               ? "Tela cheia"
-              : c.tipo === "site"
-                ? "Abrir site oficial"
-                : ponto
-                  ? "Continuar em " + tempo(ponto)
-                  : "Assistir"}
+              : ehCapa(c)
+                ? "Ver episódios"
+                : c.tipo === "site"
+                  ? "Abrir site oficial"
+                  : ponto
+                    ? "Continuar em " + tempo(ponto)
+                    : "Assistir"}
           </button>
           {!!ponto && !toca && (
             <button
@@ -155,6 +178,12 @@ function Lateral({
         <Search aria-hidden="true" />
         <span>Buscar canais, filmes, séries</span>
       </button>
+      {tela === "series" && serieAberta(sel) && (
+        <button type="button" className="procura f" onClick={() => tv.setCat("series", "")}>
+          <ArrowLeft aria-hidden="true" />
+          <span>Todas as séries</span>
+        </button>
+      )}
       {globo && (
         <button type="button" className="procura f" onClick={() => tv.abrir(globo)}>
           <IconeTv aria-hidden="true" />
@@ -171,7 +200,7 @@ function Lateral({
         rotulo="Categorias"
         classe="categorias"
         itens={gs.map((x) => {
-          const m = MARCAS[x.id];
+          const m = MARCAS[x.id.startsWith("temp:") ? "series" : x.id.replace(/-vivo$/, "")];
           return {
             id: x.id,
             nome: x.nome,
@@ -266,7 +295,7 @@ function Quadro({ c }: { c: Canal }) {
 /** Categorias ao lado, um destaque curto e todos os canais da categoria. Serve para TV e filmes. */
 function Destaque({ tela }: { tela: Tela }) {
   const tv = useTv();
-  const gs = comPessoais(tela, gruposDe(tela, tv.db, tv.visiveis), tv);
+  const gs = comPessoais(tela, gruposDe(tela, tv.db, tv.visiveis, tv.cats[tela]), tv);
   const g = gs.find((x) => x.id === tv.cats[tela]) ?? gs.find((x) => !PESSOAIS.includes(x.id));
   const vez = useVez(g);
   if (!g) return <SemCanais />;
@@ -310,8 +339,15 @@ const PESSOAIS = ["favoritos", "recentes"];
 /** Favoritos e vistos por último entram como categorias quando existem. */
 function comPessoais(tela: Tela, gs: Grupo[], tv: Tv): Grupo[] {
   const daqui = new Map(gs.flatMap((x) => x.itens).map((c) => [c.id, c]));
+  /* na lista de séries, o episódio visto vale pela capa da série */
+  const daSerie = (id: string) => {
+    const serie = tela === "series" && tv.visiveis.find((c) => c.id === id)?.serie;
+    return serie ? daqui.get(idSerie(serie)) : undefined;
+  };
   const pegar = (id: string, nome: string, ids: string[]): Grupo[] => {
-    const itens = ids.map((x) => daqui.get(x)).filter((c): c is Canal => !!c);
+    const itens = [...new Set(ids.map((x) => daqui.get(x) ?? daSerie(x)))].filter(
+      (c): c is Canal => !!c,
+    );
     return itens.length && tela !== "radio" ? [{ id, nome, itens }] : [];
   };
   return [
@@ -328,6 +364,9 @@ const SemCanais = () => (
 
 export function Filmes() {
   return <Destaque tela="filmes" />;
+}
+export function Series() {
+  return <Destaque tela="series" />;
 }
 export function Inicio() {
   const tv = useTv();

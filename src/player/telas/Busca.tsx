@@ -1,6 +1,6 @@
 import { Heart, Search, SearchX, X } from "lucide-react";
 import { useDeferredValue, useRef, useState } from "react";
-import { useTv } from "../contexto";
+import { capasDe, useTv } from "../contexto";
 import { correspondeCanal } from "../busca-canais";
 import { Cartao, Filtros, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
@@ -32,15 +32,16 @@ export function Busca() {
         : f === "idiomas"
           ? (c.audios?.length ?? 0) > 1 || !!c.legendas?.includes("es")
           : f === "filme"
-            ? c.tipo === "filme" || c.cat === "filmes" || c.cat === "infantil"
+            ? !c.serie && (c.tipo === "filme" || c.cat === "filmes" || c.cat === "infantil")
             : f === "series"
-              ? c.cat === "series"
+              ? !!c.serie || c.cat === "series"
               : c.tipo === f);
-  const achados = tv.visiveis.filter(
-    (c) =>
-      doTipo(c) &&
-      (!termo || correspondeCanal(c, termo, cat.get(c.cat))),
-  );
+  /* sem busca, cada série aparece uma vez só, pela capa */
+  const soltos = !!termo || f === "favoritos";
+  const achados = [
+    ...capasDe(tv.visiveis),
+    ...tv.visiveis.filter((c) => soltos || !c.serie),
+  ].filter((c) => doTipo(c) && (!termo || correspondeCanal(c, termo, cat.get(c.cat))));
   const lista = achados.slice(0, 80);
   const titulo = termo
     ? `${achados.length} ${achados.length === 1 ? "resultado" : "resultados"}`
