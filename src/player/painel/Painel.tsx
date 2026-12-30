@@ -286,6 +286,7 @@ export default function Painel() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [situacao, setSituacao] = useState("");
+  const [ordem, setOrdem] = useState<"novos" | "numero">("novos");
   const [limite, setLimite] = useState(80);
   const [m3u, setM3u] = useState("");
   const [m3uUrl, setM3uUrl] = useState("");
@@ -386,6 +387,8 @@ export default function Painel() {
 
   const filtrados = useMemo(() => {
     const t = semAcento(q.trim());
+    const noNome = (c: Canal) => !!t && semAcento(c.nome).includes(t);
+    const vez = new Map((db?.canais ?? []).map((c, i) => [c.id, i]));
     return (db?.canais ?? [])
       .filter(
         (c) =>
@@ -393,8 +396,13 @@ export default function Painel() {
           (!t || semAcento(`${c.nome} ${c.regiao} ${c.url}`).includes(t)) &&
           (!situacao || (situacao === "oculto" ? c.oculto : saude[c.id]?.ok === false)),
       )
-      .sort((a, b) => a.numero - b.numero);
-  }, [db, q, cat, situacao, saude]);
+      .sort(
+        (a, b) =>
+          // Quem tem o termo no nome vem antes de quem só tem no link.
+          +noNome(b) - +noNome(a) ||
+          (ordem === "novos" ? vez.get(b.id)! - vez.get(a.id)! : a.numero - b.numero),
+      );
+  }, [db, q, cat, situacao, saude, ordem]);
 
   if (!pronto) return <div id="painel" />;
   if (!db)
@@ -539,13 +547,27 @@ export default function Painel() {
     if (!lidos.length)
       return avisar("Não achei canais nesse texto. Confira se é uma lista M3U.", true);
     const quantos = (n: number) => (n === 1 ? "1 canal" : `${n} canais`);
-    const mostrar = (titulo: string, canais: typeof lidos, total: number, recado: string) =>
+    const mostrar = (
+      titulo: string,
+      canais: typeof lidos,
+      total: number,
+      recado: string,
+      ver = false,
+    ) =>
       setJanela({
         titulo,
-        ok: "Pronto",
+        ok: ver ? "Ver e editar os canais" : "Pronto",
         so: true,
         corpo: <Importado canais={canais} total={total} recado={recado} />,
-        ao: () => setM3u(""),
+        ao: () => {
+          setM3u("");
+          if (!ver) return;
+          setQ("");
+          setCat("");
+          setSituacao("");
+          setOrdem("novos");
+          setPag("canais");
+        },
       });
     if (!novos.length)
       return mostrar(
@@ -593,6 +615,7 @@ export default function Painel() {
             online
               ? "Já está publicado. O site, o PC e o Android recebem em até 15 segundos, ou ao abrir."
               : "Salvo só neste aparelho.",
+            true,
           );
         // A janela continua aberta: ou mostra a confirmação, ou deixa tentar de novo.
         return false;
@@ -679,17 +702,16 @@ export default function Painel() {
                   ok: "Sincronizar",
                   corpo: (
                     <p>
-                      Adiciona os canais verificados e remove até três sinais com erro 404
-                      repetido. Canais personalizados e sinais alterados serão preservados.
+                      Adiciona os canais verificados e remove até três sinais com erro 404 repetido.
+                      Canais personalizados e sinais alterados serão preservados.
                     </p>
                   ),
                   ao: async () => {
                     const previa = structuredClone(db);
                     const resumo = aplicarAtualizacaoCanais(previa, ORIGINAL);
-                    return mudar(
-                      (d) => { aplicarAtualizacaoCanais(d, ORIGINAL); },
-                      `${resumo.adicionados} canais adicionados e ${resumo.removidos} removidos.`,
-                    );
+                    return mudar((d) => {
+                      aplicarAtualizacaoCanais(d, ORIGINAL);
+                    }, `${resumo.adicionados} canais adicionados e ${resumo.removidos} removidos.`);
                   },
                 })
               }
@@ -746,6 +768,14 @@ export default function Painel() {
             <option value="oculto">Ocultos</option>
             <option value="mal">Com falha</option>
           </select>
+          <select
+            aria-label="Ordem"
+            value={ordem}
+            onChange={(e) => setOrdem(e.target.value as typeof ordem)}
+          >
+            <option value="novos">Mais novos primeiro</option>
+            <option value="numero">Por número</option>
+          </select>
         </div>
         {filtrados.length ? (
           <Tabela colunas={["Nº", "Canal", "Categoria", "Tipo", "Sinal", ""]}>
@@ -753,7 +783,9 @@ export default function Painel() {
               <tr key={c.id} className={c.oculto ? "off" : ""}>
                 <td>{c.numero}</td>
                 <td className="canal">
-                  <b>{c.nome}</b>
+                  <button className="nome" title="Editar" onClick={() => editar(c)}>
+                    {c.nome}
+                  </button>
                   <small title={c.url}>{c.url}</small>
                 </td>
                 <td>{db.categorias.find((x) => x.id === c.cat)?.nome}</td>
