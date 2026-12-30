@@ -1,0 +1,33 @@
+{
+  "name": "feijoflix-windows",
+  "productName": "FeijoFlix",
+  "version": "1.0.0",
+  "description": "FeijoFlix",
+  "author": "Franc D'nis",
+  "private": true,
+  "main": "principal.cjs",
+  "scripts": {
+    "abrir": "electron .",
+    "pacote": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.lovable.feijoiptv",
+    "publish": null,
+    "electronLanguages": ["pt-BR", "en-US", "es"],
+    "files": ["principal.cjs", "sem-internet.html", "icone.png"],
+    "win": { "icon": "icone.png" },
+    "nsis": {
+      "artifactName": "FeijoFlix-Instalador-${version}.exe",
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "FeijoFlix",
+      "installerLanguages": ["pt_BR"],
+      "language": "1046"
+    }
+  }
+}
