@@ -1,6 +1,7 @@
 /* Painel do administrador. Com o banco, tudo vale para todos os aparelhos; sem ele, só para este. */
 import {
   ArrowLeft,
+  Clapperboard,
   Eye,
   EyeOff,
   KeyRound,
@@ -45,7 +46,8 @@ import { Contas } from "./Contas";
 import { Geral } from "./Geral";
 import { Importado } from "./Importado";
 import { Seguranca } from "./Seguranca";
-import type { Janela, Mesa, Vivo } from "./vivo";
+import { Titulos } from "./Titulos";
+import { Campo, idLivre, slug, Tabela, type Janela, type Mesa, type Vivo } from "./vivo";
 import { PUBLICO } from "../sitio";
 import { foto, SKINS } from "../skins";
 import type { Canal, Catalogo, Config, Tipo } from "../tipos";
@@ -62,6 +64,7 @@ type Pag =
   | "contas"
   | "banda"
   | "canais"
+  | "titulos"
   | "categorias"
   | "listas"
   | "player"
@@ -72,6 +75,7 @@ const PAGS: [Pag, string, LucideIcon][] = [
   ["contas", "Contas e códigos", KeyRound],
   ["banda", "Banda", Activity],
   ["canais", "Canais", Tv],
+  ["titulos", "Filmes e séries", Clapperboard],
   ["categorias", "Categorias", Shapes],
   ["listas", "Listas M3U", ListMusic],
   ["player", "Player", SlidersHorizontal],
@@ -84,17 +88,6 @@ const TIPOS: Record<Tipo, string> = {
   youtube: "YouTube oficial",
   site: "Atalho para site",
 };
-const slug = (s: string) =>
-  semAcento(s)
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "") || "item";
-function idLivre(s: string, usados: { id: string }[]) {
-  const u = new Set(usados.map((x) => x.id));
-  const b = slug(s);
-  let i = b;
-  for (let n = 2; u.has(i); n++) i = `${b}-${n}`;
-  return i;
-}
 const soCatalogo = (d: Catalogo): Catalogo => ({
   versao: 1,
   config: d.config,
@@ -244,37 +237,12 @@ function Dialogo({ j, fechar }: { j: Janela; fechar: () => void }) {
     </dialog>
   );
 }
-const Campo = ({
-  nome,
-  rotulo,
-  ...o
-}: { nome: string; rotulo: string } & React.InputHTMLAttributes<HTMLInputElement>) => (
-  <label>
-    {rotulo}
-    <input name={nome} {...o} />
-  </label>
-);
 const Bloco = ({ titulo, children }: { titulo: string; children: ReactNode }) => (
   <section className="bloco">
     <h2>{titulo}</h2>
     {children}
   </section>
 );
-const Tabela = ({ colunas, children }: { colunas: string[]; children: ReactNode }) => (
-  <div className="tabela">
-    <table>
-      <thead>
-        <tr>
-          {colunas.map((c, i) => (
-            <th key={i}>{c}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>{children}</tbody>
-    </table>
-  </div>
-);
-
 export default function Painel() {
   const [pronto, setPronto] = useState(false);
   const [db, setDb] = useState<Catalogo | null>(null);
@@ -490,7 +458,7 @@ export default function Painel() {
               nome="numero"
               rotulo="Número no controle"
               type="number"
-              min={1}
+              min={0}
               max={999}
               defaultValue={n.numero}
             />
@@ -595,13 +563,14 @@ export default function Painel() {
                 d.categorias.push((c = { id: idLivre(x.grupo, d.categorias), nome: x.grupo }));
               d.canais.push({
                 id: idLivre(x.nome, d.canais),
-                numero: ++n,
+                numero: x.tipo === "filme" ? 0 : ++n,
                 nome: x.nome,
                 cat: c.id,
                 tipo: x.tipo,
                 regiao: x.regiao,
                 url: x.url,
                 logo: x.logo,
+                ...(x.serie ? { serie: x.serie, temp: x.temp ?? 1, ep: x.ep ?? 1 } : {}),
               });
             }
           },
@@ -781,7 +750,7 @@ export default function Painel() {
           <Tabela colunas={["Nº", "Canal", "Categoria", "Tipo", "Sinal", ""]}>
             {filtrados.slice(0, limite).map((c) => (
               <tr key={c.id} className={c.oculto ? "off" : ""}>
-                <td>{c.numero}</td>
+                <td>{c.numero || "–"}</td>
                 <td className="canal">
                   <button className="nome" title="Editar" onClick={() => editar(c)}>
                     {c.nome}
@@ -875,6 +844,9 @@ export default function Painel() {
           </p>
         )}
       </>
+    ),
+    titulos: () => (
+      <Titulos db={db} mudar={mudar} janela={setJanela} confirmar={confirmar} avisar={avisar} />
     ),
     categorias: () => (
       <>

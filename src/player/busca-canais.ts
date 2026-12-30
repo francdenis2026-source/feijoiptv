@@ -1,7 +1,10 @@
 import type { Canal, Catalogo } from "./tipos";
 
 const normalizar = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 
 const GLOBO_SP = "tv-globo-sao-paulo";
 const globoSp = (c: Canal) =>
@@ -15,8 +18,10 @@ const historyChannel = (c: Canal) =>
 export function textoBuscaCanal(c: Canal, categoria = "") {
   const nomes = globoSp(c)
     ? "TV Globo São Paulo Globo SP Rede Globo Globo Paulista"
-    : historyChannel(c) ? "History Channel Canal History" : "";
-  return normalizar([c.nome, c.regiao, c.desc ?? "", categoria, nomes].join(" "));
+    : historyChannel(c)
+      ? "History Channel Canal History"
+      : "";
+  return normalizar([c.nome, c.serie ?? "", c.regiao, c.desc ?? "", categoria, nomes].join(" "));
 }
 
 export function correspondeCanal(c: Canal, termo: string, categoria = "") {
@@ -37,9 +42,16 @@ export function apresentarCanaisBrasil(db: Catalogo, versao: number, modelo: Cat
   if (versao === 1798666548251) {
     for (const id of [GLOBO_SP, HISTORY]) {
       const canal = modelo.canais.find((c) => c.id === id && c.tipo === "tv");
-      if (!canal || canais.some((c) =>
-        c.id === id || c.url === canal.url || (id === GLOBO_SP ? globoSp(c) : historyChannel(c)),
-      )) continue;
+      if (
+        !canal ||
+        canais.some(
+          (c) =>
+            c.id === id ||
+            c.url === canal.url ||
+            (id === GLOBO_SP ? globoSp(c) : historyChannel(c)),
+        )
+      )
+        continue;
       const numero = canais.some((c) => c.numero === canal.numero)
         ? Math.max(0, ...canais.map((c) => c.numero)) + 1
         : canal.numero;

@@ -1,6 +1,7 @@
 /* O player: escolhe a tela, manda no vídeo e escuta teclado e controle remoto. */
 import {
   Clapperboard,
+  MonitorPlay,
   Expand,
   Info,
   ListVideo,
@@ -24,7 +25,12 @@ import {
 } from "react";
 import {
   Contexto,
+  capasDe,
+  ehCapa,
+  episodiosDe,
   gruposDe,
+  idTemporada,
+  serieAberta,
   telaDe,
   type Dialogo,
   type Pref,
@@ -53,7 +59,7 @@ import { Abertura } from "./telas/Abertura";
 import { Aparencia } from "./telas/Aparencia";
 import { Ativacao } from "./telas/Ativacao";
 import { Busca } from "./telas/Busca";
-import { Filmes, Inicio } from "./telas/Inicio";
+import { Filmes, Inicio, Series } from "./telas/Inicio";
 import { ListaCanais } from "./telas/ListaCanais";
 import { Radio } from "./telas/Radio";
 import { Controles, Reprodutor } from "./telas/Reprodutor";
@@ -75,6 +81,7 @@ const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "inicio", nome: "Início", Icone: IconeTv },
   { id: "radio", nome: "Rádio", Icone: IconeRadio },
   { id: "filmes", nome: "Filmes", Icone: Clapperboard },
+  { id: "series", nome: "Séries", Icone: MonitorPlay },
   { id: "busca", nome: "Buscar", Icone: Search },
   { id: "aparencia", nome: "Aparência", Icone: Palette },
   { id: "sobre", nome: "Sobre", Icone: Info },
@@ -83,6 +90,7 @@ const PARTES: Record<Tela, () => React.JSX.Element> = {
   inicio: Inicio,
   radio: Radio,
   filmes: Filmes,
+  series: Series,
   busca: Busca,
   aparencia: Aparencia,
   sobre: Sobre,
@@ -170,9 +178,9 @@ export default function App() {
     if (c) {
       setFoco(c);
       const t = tela === "busca" ? tela : telaDe(c);
-      if (t !== "busca" && !(tela === "filmes" && c.tipo === "tv")) {
+      if (t !== "busca" && !((tela === "filmes" || tela === "series") && c.tipo === "tv")) {
         setTela(t);
-        setCats((x) => ({ ...x, [t]: c.cat }));
+        setCats((x) => ({ ...x, [t]: c.serie ? idTemporada(c) : c.cat }));
       }
     }
     setTimeout(() => {
@@ -181,16 +189,33 @@ export default function App() {
       else focarPrimeiro();
     }, 30);
   };
+  /** Vai aos episódios, na temporada que a pessoa viu por último. */
+  const abrirSerie = (capa: Canal) => {
+    const eps = episodiosDe(visiveis, capa.nome);
+    const visto = recentes.map((id) => eps.find((c) => c.id === id)).find((c) => c);
+    const c = visto ?? eps[0];
+    if (!c) return;
+    setTela("series");
+    setCats((x) => ({ ...x, series: idTemporada(c) }));
+    setFoco(c);
+    setTimeout(
+      () => focar(document.querySelector<HTMLElement>(`[data-canal="${CSS.escape(c.id)}"]`)),
+      60,
+    );
+  };
   const abrir = (c: Canal) => {
+    if (ehCapa(c)) return abrirSerie(c);
     if (c.tipo === "site") return aviso("Este conteúdo não tem reprodução interna disponível.");
     if (atual?.id !== c.id || Motor.estado === "erro" || Motor.estado === "parado") tocar(c);
     setCheio(true);
   };
   const vizinho = (d: 1 | -1) => {
     if (!atual) return;
-    const l = gruposDe(telaDe(atual), db, visiveis)
-      .flatMap((g) => g.itens)
-      .filter((c) => c.tipo !== "site" && (atual.tipo !== "filme" || c.tipo === "filme"));
+    const l = atual.serie
+      ? episodiosDe(visiveis, atual.serie)
+      : gruposDe(telaDe(atual), db, visiveis)
+          .flatMap((g) => g.itens)
+          .filter((c) => c.tipo !== "site" && (atual.tipo !== "filme" || c.tipo === "filme"));
     const i = l.findIndex((c) => c.id === atual.id);
     const c = l[(i + d + l.length) % l.length];
     if (c) tocar(c);
@@ -223,6 +248,7 @@ export default function App() {
     setCat: (t, id) => setCats((x) => ({ ...x, [t]: id })),
     abrir,
     abrirCheio: (c) => {
+      if (ehCapa(c)) return abrirSerie(c);
       if (c.tipo !== "site" && !noAplicativo() && podeTelaCheia() && !emTelaCheia()) {
         cheiaPeloClique.current = true;
         entrarTelaCheia().catch(() => {});
@@ -230,7 +256,7 @@ export default function App() {
       abrir(c);
     },
     prever: (c) => {
-      if (c.tipo === "site") return abrir(c);
+      if (c.tipo === "site" || ehCapa(c)) return abrir(c);
       if (atual?.id === c.id && Motor.estado !== "erro" && Motor.estado !== "parado") return;
       tocar(c);
       if (!ler("dica-clique", false)) {
@@ -279,8 +305,10 @@ export default function App() {
   };
 
   const sortear = () => {
-    const l = visiveis.filter(
-      (c) => c.tipo === (tela === "radio" ? "radio" : tela === "filmes" ? "filme" : "tv"),
+    const l = visiveis.filter((c) =>
+      tela === "series"
+        ? !!c.serie || (c.tipo === "tv" && c.cat === "series")
+        : c.tipo === (tela === "radio" ? "radio" : tela === "filmes" ? "filme" : "tv") && !c.serie,
     );
     const c = l[Math.floor(Math.random() * l.length)];
     if (c) abrir(c);
@@ -477,6 +505,11 @@ export default function App() {
       else setCheio(false);
       return true;
     }
+    if (tela === "series" && serieAberta(cats["series"])) {
+      setCats((x) => ({ ...x, series: "" }));
+      setTimeout(focarPrimeiro, 30);
+      return true;
+    }
     if (tela !== "inicio") {
       setTela("inicio");
       setTimeout(focarPrimeiro, 30);
@@ -490,7 +523,7 @@ export default function App() {
     clearTimeout(relogios.current.dig);
     relogios.current.dig = setTimeout(() => {
       setDigitos("");
-      const c = visiveis.find((x) => x.numero === +d);
+      const c = +d ? visiveis.find((x) => x.numero === +d) : undefined;
       if (c) acoes.current.abrir(c);
       else aviso("Não existe canal " + +d);
     }, 1400);
@@ -546,7 +579,7 @@ export default function App() {
     if (k === 405) {
       /* amarela: o cartão em foco na lista, ou o canal que está tocando */
       const id = cheio ? "" : a?.dataset["canal"];
-      const c = visiveis.find((x) => x.id === id) ?? atual;
+      const c = [...visiveis, ...capasDe(visiveis)].find((x) => x.id === id) ?? atual;
       return c && tv.favoritar(c);
     }
     if (!atual) return;

@@ -1,5 +1,6 @@
 /* Dados ao vivo do painel: tipos, contas e peças que várias páginas usam. */
 import { useState, type ReactNode } from "react";
+import { semAcento } from "../contexto";
 
 export interface Aparelho {
   id: string;
@@ -247,3 +248,39 @@ export const nomeDia = (m: Medida, curto?: boolean) => {
   const [a = "", b = "", c = ""] = m.em.split("-");
   return curto ? `${c}/${b}` : `${c}/${b}/${a}`;
 };
+
+export const slug = (s: string) =>
+  semAcento(s)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "item";
+export function idLivre(s: string, usados: { id: string }[]) {
+  const u = new Set(usados.map((x) => x.id));
+  const b = slug(s);
+  let i = b;
+  for (let n = 2; u.has(i); n++) i = `${b}-${n}`;
+  return i;
+}
+export const Campo = ({
+  nome,
+  rotulo,
+  ...o
+}: { nome: string; rotulo: string } & React.InputHTMLAttributes<HTMLInputElement>) => (
+  <label>
+    {rotulo}
+    <input name={nome} {...o} />
+  </label>
+);
+export const Tabela = ({ colunas, children }: { colunas: string[]; children: ReactNode }) => (
+  <div className="tabela">
+    <table>
+      <thead>
+        <tr>
+          {colunas.map((c, i) => (
+            <th key={i}>{c}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>{children}</tbody>
+    </table>
+  </div>
+);

@@ -4,9 +4,10 @@ import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import catalogo from "./catalogo.json";
+import { capasDe, gruposDe, idTemporada } from "./contexto";
 import { escreverM3U, lerM3U } from "./m3u";
 import { sha256 } from "./sha256";
-import type { Catalogo } from "./tipos";
+import type { Canal, Catalogo } from "./tipos";
 
 const db = catalogo.db as Catalogo;
 
@@ -29,6 +30,27 @@ describe("player", () => {
     expect(new Set(db.canais.map((c) => c.id)).size).toBe(db.canais.length);
     expect(new Set(db.canais.map((c) => c.numero)).size).toBe(db.canais.length);
     expect(db.canais.filter((c) => !cats.has(c.cat))).toEqual([]);
+  });
+  it("importa episódios, junta por série e separa por temporada", () => {
+    const texto = ["S01E02 Dois", "S01E01 Um", "S02E01"]
+      .map((n, i) => `#EXTINF:-1 group-title="Séries",Zé S/A ${n}\nhttps://x.com/${i}.mp4`)
+      .join("\n");
+    const eps = lerM3U(texto).map((x, i): Canal => ({
+      ...x,
+      id: "e" + i,
+      numero: 0,
+      cat: "series",
+    }));
+    expect(eps.map((c) => [c.serie, c.temp, c.ep, c.nome])).toEqual([
+      ["Zé S/A", 1, 2, "Dois"],
+      ["Zé S/A", 1, 1, "Um"],
+      ["Zé S/A", 2, 1, "Episódio 1"],
+    ]);
+    expect(lerM3U(escreverM3U(eps, db.categorias, ""))[0]).toMatchObject({ temp: 1, ep: 2 });
+    expect(capasDe(eps).map((c) => c.regiao)).toEqual(["2 temporadas · 3 episódios"]);
+    const temps = gruposDe("series", db, eps, idTemporada(eps[0]!));
+    expect(temps.map((g) => g.itens.map((c) => c.nome))).toEqual([["Um", "Dois"], ["Episódio 1"]]);
+    expect(gruposDe("filmes", db, eps)).toEqual([]);
   });
   it("só guarda códigos embaralhados", () => {
     expect(JSON.stringify(catalogo.codigos)).not.toMatch(/"\d{6}"/);

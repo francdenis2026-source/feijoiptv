@@ -4,7 +4,7 @@ import type { Formato, Skin } from "./skins";
 import type { Canal, Catalogo, Categoria, Config } from "./tipos";
 import type { Estilo } from "./visual";
 
-export type Tela = "inicio" | "radio" | "filmes" | "busca" | "aparencia" | "sobre";
+export type Tela = "inicio" | "radio" | "filmes" | "series" | "busca" | "aparencia" | "sobre";
 export interface Pref {
   skin?: string | undefined;
   formato?: Formato | undefined;
@@ -78,63 +78,100 @@ export function useTv() {
 }
 
 export const telaDe = (c: Canal): Tela =>
-  c.tipo === "radio" ? "radio" : c.tipo === "filme" ? "filmes" : "inicio";
+  c.tipo === "radio" ? "radio" : c.tipo !== "filme" ? "inicio" : c.serie ? "series" : "filmes";
 /** Clipe do YouTube: a figura é a cena do vídeo, não um logotipo. */
 export const ehClipe = (c: Canal) => c.tipo === "youtube" && !!c.logo?.includes("ytimg.com");
 export const subtitulo = (c: Canal) =>
-  c.tipo === "site"
-    ? "Site oficial"
-    : c.tipo === "youtube"
-      ? ehClipe(c)
-        ? c.regiao
-        : "YouTube oficial"
-      : c.regiao + ((c.altura ?? 0) >= 720 ? " · HD" : "");
+  c.ep
+    ? `T${c.temp ?? 1} · E${c.ep}`
+    : c.tipo === "site"
+      ? "Site oficial"
+      : c.tipo === "youtube"
+        ? ehClipe(c)
+          ? c.regiao
+          : "YouTube oficial"
+        : c.regiao + ((c.altura ?? 0) >= 720 ? " · HD" : "");
 export const semAcento = (s: string) =>
   s
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 
+/* ---------- séries: cada episódio é um item do catálogo com o nome da série ---------- */
+const chave = (serie: string) => semAcento(serie).trim();
+export const idSerie = (serie: string) => "serie:" + chave(serie);
+/** A capa da série não toca: leva aos episódios. */
+export const ehCapa = (c: Canal) => c.id.startsWith("serie:");
+export const idTemporada = (c: Canal) => `temp:${chave(c.serie ?? "")}|${c.temp ?? 1}`;
+export const serieAberta = (cat = "") =>
+  cat.startsWith("temp:") ? cat.slice(5, cat.lastIndexOf("|")) : "";
+export const episodiosDe = (l: Canal[], serie: string) =>
+  l
+    .filter((c) => c.serie && chave(c.serie) === chave(serie))
+    .sort((a, b) => (a.temp ?? 1) - (b.temp ?? 1) || (a.ep ?? 0) - (b.ep ?? 0));
+const quantos = (n: number, um: string, muitos: string) => `${n} ${n === 1 ? um : muitos}`;
+/** Uma capa por série, no lugar dos episódios soltos. */
+export function capasDe(l: Canal[]): Canal[] {
+  const nomes = new Map(l.flatMap((c) => (c.serie ? [[chave(c.serie), c.serie] as const] : [])));
+  return [...nomes.values()].map((serie) => {
+    const eps = episodiosDe(l, serie);
+    const { temp: _t, ep: _e, ...um } = eps[0]!;
+    const temps = new Set(eps.map((c) => c.temp ?? 1)).size;
+    return {
+      ...um,
+      id: idSerie(serie),
+      numero: 0,
+      nome: serie,
+      logo: eps.find((c) => c.logo)?.logo ?? "",
+      regiao: `${quantos(temps, "temporada", "temporadas")} · ${quantos(eps.length, "episódio", "episódios")}`,
+      desc: "Abra para escolher a temporada e o episódio.",
+    };
+  });
+}
+
 const porCategoria = (cats: Categoria[], l: Canal[]): Grupo[] =>
   cats
     .map((c) => ({ id: c.id, nome: c.nome, itens: l.filter((x) => x.cat === c.id) }))
     .filter((g) => g.itens.length > 0);
-/** O que cada tela mostra, já separado por categoria. */
-export function gruposDe(tela: Tela, db: Catalogo, l: Canal[]): Grupo[] {
+/** Canais ao vivo destas categorias, com nome que não se confunde com o dos filmes. */
+const aoVivo = (db: Catalogo, l: Canal[], cats: Record<string, string>) =>
+  porCategoria(
+    db.categorias,
+    l.filter((c) => c.tipo === "tv" && c.cat in cats),
+  ).map((x) => ({ ...x, id: x.id + "-vivo", nome: cats[x.id] || x.nome }));
+/** O que cada tela mostra, já separado por categoria. Com uma série aberta, separa por temporada. */
+export function gruposDe(tela: Tela, db: Catalogo, l: Canal[], sel?: string): Grupo[] {
   if (tela === "radio")
     return porCategoria(
       db.categorias,
       l.filter((c) => c.tipo === "radio"),
     );
-  if (tela === "filmes") {
-    const g = porCategoria(
-      db.categorias,
-      l.filter((c) => c.tipo === "filme"),
-    )
-      .map((x) => (x.id === "infantil" ? { ...x, nome: "Desenhos" } : x))
-      .sort((a, b) => +(b.id === "filmes") - +(a.id === "filmes"));
-    const aoVivo = porCategoria(
-      db.categorias,
-      l.filter(
-        (c) =>
-          (c.tipo === "tv" &&
-            (c.cat === "infantil" || c.cat === "variedades" || c.cat === "series")) ||
-          (c.tipo === "site" && (c.cat === "filmes" || c.cat === "series" || c.cat === "infantil")),
-      ),
-    ).map((x) => ({
-      ...x,
-      id: x.id + "-vivo",
-      nome:
-        x.id === "infantil"
-          ? "Desenhos ao vivo"
-          : x.id === "filmes"
-            ? "Filmes ao vivo"
-            : x.id === "series"
-              ? "Séries ao vivo"
-              : x.nome,
-    }));
-    return [...g, ...aoVivo];
+  if (tela === "series") {
+    const eps = episodiosDe(l, serieAberta(sel));
+    if (eps.length)
+      return [...new Set(eps.map((c) => c.temp ?? 1))].map((t) => {
+        const itens = eps.filter((c) => (c.temp ?? 1) === t);
+        return { id: idTemporada(itens[0]!), nome: "Temporada " + t, itens };
+      });
+    return [
+      ...porCategoria(db.categorias, capasDe(l)),
+      ...aoVivo(db, l, { series: "Séries ao vivo" }),
+    ];
   }
+  if (tela === "filmes")
+    return [
+      ...porCategoria(
+        db.categorias,
+        l.filter((c) => c.tipo === "filme" && !c.serie),
+      )
+        .map((x) => (x.id === "infantil" ? { ...x, nome: "Desenhos" } : x))
+        .sort((a, b) => +(b.id === "filmes") - +(a.id === "filmes")),
+      ...aoVivo(db, l, {
+        filmes: "Filmes ao vivo",
+        infantil: "Desenhos ao vivo",
+        variedades: "",
+      }),
+    ];
   return porCategoria(
     db.categorias,
     l.filter((c) => c.tipo !== "radio" && c.tipo !== "filme"),
@@ -156,7 +193,12 @@ export function contar(l: Canal[]) {
       { id: "tv", nome: "Canais de TV", n: n("tv", "site") },
       { id: "radio", nome: "Rádios", n: n("radio") },
       { id: "clipes", nome: "Clipes", n: n("youtube") },
-      { id: "filmes", nome: "Filmes e desenhos", n: n("filme") },
+      {
+        id: "filmes",
+        nome: "Filmes e desenhos",
+        n: l.filter((c) => c.tipo === "filme" && !c.serie).length,
+      },
+      { id: "series", nome: "Episódios de séries", n: l.filter((c) => c.serie).length },
     ].filter((p) => p.n > 0),
   };
 }

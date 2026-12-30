@@ -1491,7 +1491,9 @@
 }
 @media (max-width: 860px) {
   /* só número, nome e botões: o lápis fica sempre à vista */
-  #painel .tabela:has(.canal) :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+  #painel
+    .tabela:has(.canal):has(th:nth-child(6))
+    :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) {
     display: none;
   }
   #painel .tabela:has(.canal) :is(th, td) {
@@ -1509,4 +1511,39 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+}
+
+/* ---------- filmes e séries ---------- */
+@media (max-width: 860px) {
+  #painel .tabela td select {
+    width: 78px;
+    padding-inline: 8px;
+  }
+}
+.series {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.series details {
+  margin-bottom: 10px;
+  padding: 4px 14px;
+  border: 1px solid var(--fio);
+  border-radius: 16px;
+  background: var(--sup);
+}
+.series summary {
+  padding: 12px 0;
+  cursor: pointer;
+}
+.series summary small {
+  margin-left: 8px;
+  color: var(--txt2);
+}
+.series .peneira {
+  flex-wrap: wrap;
+}
+#painel .series .tabela {
+  min-height: 0;
+  margin-bottom: 12px;
 }

@@ -20,6 +20,10 @@ export interface Canal {
   lic?: string;
   geo?: boolean;
   oculto?: boolean;
+  /** Nome da série, quando o vídeo é um episódio. Sem ela, é filme. */
+  serie?: string;
+  temp?: number;
+  ep?: number;
   altura?: number;
   /** Línguas das legendas que o canal transmite, como "en". */
   legendas?: string[];
