@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { EPG_IDS, selecionar, type Guia } from "./epg-core";
 import { GLOBO_GUIAS } from "./epg-globo";
 import { SITIO } from "./sitio";
+import { useTv } from "./contexto";
+import { Figura, pintar } from "./pecas";
 import type { Canal } from "./tipos";
 
 const TTL = 5 * 60 * 1000;
@@ -48,6 +50,58 @@ async function carregar(canal: string): Promise<Guia> {
 
 const hora = (t: number) =>
   new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+/** No telefone: o programa que está no ar em cada canal. Sem guia, a parte não aparece. */
+export function AgoraNaTv() {
+  const tv = useTv();
+  const [guia, setGuia] = useState<Guia | undefined>(() => cache.get("tv-brasil"));
+  const [agora, setAgora] = useState(Date.now);
+  useEffect(() => {
+    let ativo = true;
+    const atualizar = () => {
+      setAgora(Date.now());
+      /* a resposta traz a grade de todos os canais de uma vez */
+      carregar("tv-brasil")
+        .then((g) => ativo && setGuia(g))
+        .catch(() => {});
+    };
+    atualizar();
+    const timer = setInterval(atualizar, 60000);
+    return () => {
+      ativo = false;
+      clearInterval(timer);
+    };
+  }, []);
+  if (!guia || agora - guia.atualizado > 30 * 60 * 1000) return null;
+  const linhas = tv.visiveis
+    .flatMap((c) => {
+      const p = c.tipo === "tv" && selecionar(guia.canais[c.id] ?? [], agora).atual;
+      return p ? [{ c, p }] : [];
+    })
+    .slice(0, 5);
+  if (!linhas.length) return null;
+  return (
+    <section className="agora">
+      <h2 className="titulo">Agora na TV</h2>
+      {linhas.map(({ c, p }) => (
+        <button type="button" key={c.id} onClick={() => tv.abrir(c)}>
+          <span className="placa" style={pintar(c)} aria-hidden="true">
+            <Figura c={c} />
+          </span>
+          <span className="dados">
+            <b>{p.titulo}</b>
+            <small>
+              {c.nome} · até {hora(p.fim)}
+            </small>
+            <i aria-hidden="true">
+              <i style={{ width: ((agora - p.inicio) / (p.fim - p.inicio)) * 100 + "%" }} />
+            </i>
+          </span>
+        </button>
+      ))}
+    </section>
+  );
+}
 
 export function Programacao({ canal }: { canal: Canal }) {
   const [dados, setDados] = useState<Guia | undefined>(() => cache.get(canal.id));

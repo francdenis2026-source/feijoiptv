@@ -15,7 +15,7 @@ import {
   Search,
   Tv as IconeTv,
 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
 import {
   contar,
   ehCapa,
@@ -36,7 +36,7 @@ import { adiantar, trocar } from "../movimento";
 import { Nucleo } from "../nucleo";
 import { Cartao, Figura, Fila, Filtros, Linha, pintar, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
-import { Programacao } from "../Programacao";
+import { AgoraNaTv, Programacao } from "../Programacao";
 import { imagem } from "../sitio";
 
 function descricao(c: Canal) {
@@ -291,26 +291,28 @@ function Fileiras({ tela, gs }: { tela: Tela; gs: Grupo[] }) {
   return (
     <div className="corrida fileiras">
       {gs.map((g, k) => (
-        <section
-          key={g.id}
-          className={
-            (g.id === "mais" ? "top" : "") +
-            (g.itens.every((x) => x.tipo === "filme") ? " cartazes" : "")
-          }
-          /* guarda de que fileira o canal saiu: nos favoritos, o próximo também é um favorito */
-          onClickCapture={() => tv.setCat("fila", g.id)}
-        >
-          <h2 className="titulo">
-            {/* sem a classe "f": no controle remoto as categorias já estão na barra ao lado */}
-            <button type="button" onClick={() => trocar("lista", () => tv.setCat(tela, g.id))}>
-              {g.nome}
-              <small>
-                Ver tudo <ChevronRight />
-              </small>
-            </button>
-          </h2>
-          <Fila g={{ ...g, itens: g.itens.slice(0, POR_FILEIRA) }} desde={k * POR_FILEIRA} />
-        </section>
+        <Fragment key={g.id}>
+          <section
+            className={
+              (g.id === "mais" ? "top" : g.id === "favoritos" ? "redondos" : "") +
+              (g.itens.every((x) => x.tipo === "filme") ? " cartazes" : "")
+            }
+            /* guarda de que fileira o canal saiu: nos favoritos, o próximo também é um favorito */
+            onClickCapture={() => tv.setCat("fila", g.id)}
+          >
+            <h2 className="titulo">
+              {/* sem a classe "f": no controle remoto as categorias já estão na barra ao lado */}
+              <button type="button" onClick={() => trocar("lista", () => tv.setCat(tela, g.id))}>
+                {g.nome}
+                <small>
+                  Ver tudo <ChevronRight />
+                </small>
+              </button>
+            </h2>
+            <Fila g={{ ...g, itens: g.itens.slice(0, POR_FILEIRA) }} desde={k * POR_FILEIRA} />
+          </section>
+          {k === 0 && tela === "inicio" && <AgoraNaTv />}
+        </Fragment>
       ))}
     </div>
   );
@@ -330,6 +332,9 @@ function Baralho({ c, lista }: { c: Canal; lista: Canal[] }) {
   const saiu = i >= 0 && n > 4 ? lista[(i - 1 + n) % n] : undefined;
   return (
     <div className="baralho" aria-hidden="true">
+      {c.logo && (
+        <img className="aura" key={c.id} src={imagem(c.logo)} alt="" referrerPolicy="no-referrer" />
+      )}
       {[...cartas, ...(saiu ? [saiu] : [])].map((x) => {
         const cena = ehClipe(x) ? x.logo?.replace("mqdefault", "hq720") : undefined;
         return (
@@ -388,6 +393,7 @@ function Destaque({ tela }: { tela: Tela }) {
   const g = gs.find((x) => x.id === tv.cats[tela]) ?? tudo ?? comuns[0];
   const vitrine = !!tudo && g === tudo;
   const vez = useVez(g);
+  const dedo = useRef([0, 0]);
   if (!g) return <SemCanais />;
   /* com vídeo na miniatura, o texto ao lado é sempre o do que está tocando */
   const c =
@@ -397,6 +403,14 @@ function Destaque({ tela }: { tela: Tela }) {
     g.itens[0]!;
   const porta = vitrine || (comuns.length === 1 && g === comuns[0] && !serieAberta(tv.cats[tela]));
   const grande = porta && (!tv.atual || tv.flutuando);
+  /* no telefone, arrastar o destaque para o lado passa de um canal ao outro */
+  const passar = (e: TouchEvent) => {
+    const t = e.changedTouches[0]!;
+    const [x, y] = [t.clientX - dedo.current[0]!, t.clientY - dedo.current[1]!];
+    const n = vez.lista.length;
+    if (vez.anda && Math.abs(x) > 45 && Math.abs(x) > 2 * Math.abs(y))
+      vez.ir((vez.i + (x < 0 ? 1 : n - 1)) % n);
+  };
   return (
     <div className="quadro">
       <Lateral tela={tela} gs={tudo ? [tudo, ...gs] : gs} sel={g.id} />
@@ -405,6 +419,11 @@ function Destaque({ tela }: { tela: Tela }) {
           className={"heroi" + (grande ? " grande" : "")}
           ref={vez.heroi}
           onKeyUp={vez.parar}
+          onTouchStart={(e) => {
+            const t = e.touches[0]!;
+            dedo.current = [t.clientX, t.clientY];
+          }}
+          onTouchEnd={passar}
           style={pintar(c)}
         >
           <div className="texto">

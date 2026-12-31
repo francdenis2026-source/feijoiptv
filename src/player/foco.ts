@@ -14,7 +14,9 @@ function rolar(e: HTMLElement) {
     const a = e.getBoundingClientRect();
     const b = p.getBoundingClientRect();
     if (h) p.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
-    if (v) p.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+    /* o destaque é o começo da tela: com o foco nele, ela fica no topo e nada aparece cortado */
+    if (v && e.closest(".heroi.grande")) p.scrollTop = 0;
+    else if (v) p.scrollTop += a.top - b.top - (b.height - a.height) / 2;
   }
 }
 export function focar(e: HTMLElement | null | undefined) {

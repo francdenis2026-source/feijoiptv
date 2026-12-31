@@ -90,6 +90,9 @@ import {
   alternarTelaCheia,
   emTelaCheia,
   entrarTelaCheia,
+  deitar,
+  ehCelular,
+  emPe,
   noAplicativo,
   podeTelaCheia,
   telaCheiaNoPrimeiroToque,
@@ -218,6 +221,7 @@ export default function App() {
   const setCheio = (v: boolean) => {
     setCheioCru(v);
     if (v) return;
+    void deitar(false);
     /* a tela cheia que o clique duplo abriu fecha junto com o vídeo */
     if (cheiaPeloClique.current && emTelaCheia()) void alternarTelaCheia();
     cheiaPeloClique.current = false;
@@ -256,11 +260,14 @@ export default function App() {
       60,
     );
   };
-  const abrir = (c: Canal) => {
+  const abrir = (c: Canal, inteira = false) => {
     if (ehCapa(c)) return abrirSerie(c);
     if (c.tipo === "site") return aviso("Este conteúdo não tem reprodução interna disponível.");
     if (atual?.id !== c.id || Motor.estado === "erro" || Motor.estado === "parado") tocar(c);
-    setCheio(true);
+    /* com o telefone em pé, o vídeo fica em cima e o guia embaixo; a tela cheia é um botão, ou deitar o aparelho */
+    if (inteira || cheio || c.tipo === "radio" || !emPe()) return setCheio(true);
+    if (!["inicio", "filmes", "series", "busca"].includes(tela)) setTela(telaDe(c));
+    if (pref.flutua) tv.mudar({ flutua: false });
   };
   const vizinho = (d: 1 | -1) => {
     if (!atual) return;
@@ -311,15 +318,21 @@ export default function App() {
       if (ehCapa(c)) return abrirSerie(c);
       if (c.tipo !== "site" && !noAplicativo() && podeTelaCheia() && !emTelaCheia()) {
         cheiaPeloClique.current = true;
-        entrarTelaCheia().catch(() => {});
+        entrarTelaCheia().then(
+          () => deitar(true),
+          () => {},
+        );
+      } else if (emPe()) {
+        if (emTelaCheia()) void deitar(true);
+        else if (c.tipo !== "site") aviso("Vire o celular para o vídeo ocupar a tela toda");
       }
-      abrir(c);
+      abrir(c, true);
     },
     prever: (c) => {
       if (c.tipo === "site" || ehCapa(c)) return abrir(c);
       if (atual?.id === c.id && Motor.estado !== "erro" && Motor.estado !== "parado") return;
       tocar(c);
-      if (!ler("dica-clique", false)) {
+      if (!emPe() && !ler("dica-clique", false)) {
         /* quem já deu os dois cliques não precisa da dica */
         setTimeout(() => {
           if (document.getElementById("osd")) return;
@@ -627,6 +640,18 @@ export default function App() {
       texto: "",
       menu: true,
       botoes: [
+        /* no telefone, a barra de cima fica só com a marca, a lista e a conta */
+        ...(emPe()
+          ? ([
+              ["Modo Kids", botaoKids],
+              ...(noAplicativo()
+                ? []
+                : [
+                    ["Tela cheia", () => tv.telaCheia()],
+                    ["Painel do administrador", () => location.assign("/painel")],
+                  ]),
+            ] as Dialogo["botoes"])
+          : []),
         ["Aparência", ir("aparencia")],
         ["Sobre", ir("sobre")],
         ["Sair da conta", deslogar],
@@ -772,9 +797,19 @@ export default function App() {
       document.documentElement.classList.toggle("na-janela", ligada);
       if (!ligada) acoes.current.setCheio(false);
     };
+    /* deitar o telefone abre o vídeo na tela inteira; levantar volta ao guia */
+    const pe = ehCelular() ? matchMedia("(orientation: portrait)") : null;
+    const virou = () => {
+      const c = Motor.atual;
+      /* o teclado aberto também deixa a janela mais larga do que alta */
+      if (!c || c.tipo === "radio" || document.activeElement?.tagName === "INPUT") return;
+      acoes.current.setCheio(!pe!.matches);
+    };
+    pe?.addEventListener("change", virou);
     document.addEventListener("keydown", t);
     document.addEventListener("visibilitychange", v);
     return () => {
+      pe?.removeEventListener("change", virou);
       document.removeEventListener("keydown", t);
       document.removeEventListener("visibilitychange", v);
     };
