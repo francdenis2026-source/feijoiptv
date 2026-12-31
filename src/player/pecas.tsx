@@ -6,7 +6,9 @@ import {
   Heart,
   Maximize,
   Minimize,
+  Pause,
   Play,
+  Square,
   type LucideIcon,
   ShieldCheck,
   Captions,
@@ -25,7 +27,7 @@ import {
 import { sobreIdiomas } from "./idiomas";
 import { ehClipe, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
 import { focar } from "./foco";
-import { useMotor } from "./motor";
+import { Motor, useMotor } from "./motor";
 import { foto } from "./skins";
 import { imagem } from "./sitio";
 import { noAplicativo, useTelaCheia } from "./tela-cheia";
@@ -543,6 +545,8 @@ export function Fila({ g, ao }: { g: Grupo; ao?: (c: Canal) => void }) {
 /** O lugar do vídeo dentro do guia. Fica transparente: o vídeo de verdade está atrás. */
 export function Previa({ vazio }: { vazio: string }) {
   const tv = useTv();
+  const { estado } = useMotor();
+  const toca = estado === "tocando" || estado === "carregando";
   if (!tv.atual || tv.flutuando)
     return (
       <div className="previa sem">
@@ -557,9 +561,29 @@ export function Previa({ vazio }: { vazio: string }) {
       title="Abrir em tela cheia"
       onClick={() => tv.atual && tv.abrirCheio(tv.atual)}
     >
-      <span className="legenda">
-        <Tocando /> {tv.atual.nome}
-      </span>
+      {/* os botões não abrem a tela cheia, que é o clique no resto do quadro */}
+      <div className="legenda" data-trava="1" onClick={(e) => e.stopPropagation()}>
+        <Tocando parado={estado !== "tocando"} />
+        <b>{tv.atual.nome}</b>
+        <button
+          type="button"
+          className="icone f"
+          aria-label={toca ? "Pausar" : "Continuar"}
+          title={toca ? "Pausar" : "Continuar"}
+          onClick={Motor.alternar}
+        >
+          {toca ? <Pause /> : <Play />}
+        </button>
+        <button
+          type="button"
+          className="icone f"
+          aria-label="Parar"
+          title="Parar"
+          onClick={tv.parar}
+        >
+          <Square />
+        </button>
+      </div>
     </div>
   );
 }

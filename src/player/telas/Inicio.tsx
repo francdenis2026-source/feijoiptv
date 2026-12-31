@@ -389,6 +389,7 @@ export function Inicio() {
         <aside>
           <Previa vazio={tv.skin.id} />
           <Ficha c={c} />
+          <Assinatura />
         </aside>
       </div>
     );
@@ -408,6 +409,7 @@ export function Inicio() {
       </div>
       {filtros()}
       <Fila g={g} />
+      <Assinatura />
     </div>
   );
 }
