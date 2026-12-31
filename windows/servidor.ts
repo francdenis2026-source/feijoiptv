@@ -6,6 +6,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { carregar } from "../src/player/epg-fonte";
+import { carregarGlobo } from "../src/player/epg-globo";
 
 /* endereços fixos de propósito: não serve para outros sinais */
 const RADIOS: Record<string, string> = {
@@ -39,11 +40,11 @@ async function tocar(origem: string, res: ServerResponse) {
   await pipeline(Readable.fromWeb(r.body as never), res);
 }
 
-async function responder(caminho: string, web: string, res: ServerResponse) {
+async function responder(caminho: string, canal: string | null, web: string, res: ServerResponse) {
   const radio = RADIOS[caminho];
   if (radio) return tocar(radio, res);
   if (caminho === "/epg") {
-    const guia = JSON.stringify(await carregar());
+    const guia = JSON.stringify(await (canal ? carregarGlobo(canal) : carregar()));
     return void res.writeHead(200, { "content-type": "application/json" }).end(guia);
   }
   const arquivo = path.join(
@@ -61,8 +62,8 @@ async function responder(caminho: string, web: string, res: ServerResponse) {
 export const ligar = (web: string, porta: number) =>
   new Promise<void>((pronto, falhou) => {
     createServer((req, res) => {
-      const { pathname } = new URL(req.url ?? "/", "http://localhost");
-      responder(pathname, web, res).catch((e: NodeJS.ErrnoException) => {
+      const { pathname, searchParams } = new URL(req.url ?? "/", "http://localhost");
+      responder(pathname, searchParams.get("canal"), web, res).catch((e: NodeJS.ErrnoException) => {
         if (res.headersSent) return res.destroy();
         const falta = e.code === "ENOENT" || e instanceof URIError;
         res.writeHead(falta ? 404 : pathname === "/epg" ? 503 : 502).end();

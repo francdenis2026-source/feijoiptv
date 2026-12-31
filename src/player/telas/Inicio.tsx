@@ -225,12 +225,12 @@ function Lateral({
     </aside>
   );
 }
-/** A categoria escolhida. Se ela for curta, as seguintes completam a tela. */
+/** A categoria escolhida. Se ela for curta, as seguintes completam a tela, menos nas pessoais. */
 function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
   const blocos = [g];
   let n = g.itens.length;
   for (const x of gs.slice(gs.indexOf(g) + 1)) {
-    if (n >= 12) break;
+    if (n >= 12 || PESSOAIS.includes(g.id)) break;
     blocos.push(x);
     n += x.itens.length;
   }
