@@ -1,22 +1,13 @@
-import {
-  Baby,
-  Check,
-  Clapperboard,
-  Delete,
-  LoaderCircle,
-  MonitorPlay,
-  Radio,
-  Tv,
-} from "lucide-react";
+import { Check, Delete, LoaderCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { contar, useTv } from "../contexto";
 import { focar } from "../foco";
 import { useHoje } from "../hoje";
 import { Instalar } from "../instalar";
-import { Mural } from "../mural";
 import { ativar, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
-import { Sala } from "../sala";
 import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
+import { imagem } from "../sitio";
 import type { Config } from "../tipos";
 
 const PORQUE: Record<Motivo, string> = {
@@ -26,14 +17,6 @@ const PORQUE: Record<Motivo, string> = {
   bloqueado: "Este aparelho está bloqueado. Fale com quem passou o PIN.",
   vencido: "Seu acesso venceu. Peça a renovação a quem passou o PIN.",
 };
-
-const TRAZ = [
-  { nome: "TV ao vivo", Icone: Tv },
-  { nome: "Rádio", Icone: Radio },
-  { nome: "Filmes", Icone: Clapperboard },
-  { nome: "Séries", Icone: MonitorPlay },
-  { nome: "Modo Kids", Icone: Baby },
-];
 
 export function Ativacao({
   cfg,
@@ -47,12 +30,24 @@ export function Ativacao({
   const [codigo, setCodigo] = useState("");
   const [estado, setEstado] = useState<"digitando" | "conferindo" | "certo">("digitando");
   const [erro, setErro] = useState(impedido ? PORQUE[impedido] : "");
-  const hoje = useHoje();
+  /* o PIN só aparece quando a pessoa pede, ou quando há um recado sobre ele */
+  const [aberto, setAberto] = useState(!!impedido);
   const cinco = useRef<HTMLButtonElement>(null);
-  useEffect(() => focar(cinco.current), []);
+  const entrada = useRef<HTMLButtonElement>(null);
+  useEffect(() => focar(aberto ? cinco.current : entrada.current), [aberto]);
+  const fechar = () => {
+    if (estado !== "digitando") return;
+    setCodigo("");
+    setErro("");
+    setAberto(false);
+  };
+  const hoje = useHoje();
+  const { partes } = contar(useTv().visiveis);
+  const n = (id: string) => partes.find((p) => p.id === id)?.n ?? 0;
 
   const por = (n: string) => {
     if (estado !== "digitando") return;
+    setAberto(true);
     setErro("");
     setCodigo((c) => (c.length < 6 ? c + n : c));
   };
@@ -86,93 +81,103 @@ export function Ativacao({
   }, []);
   return (
     <div id="ativar">
-      <Sala />
-      <Mural />
-      <div className="canto">
-        <Instalar />
-        <IrAoPainel grande />
-        <BotaoTelaCheia grande />
-      </div>
-      <div className="texto">
+      <div
+        className="projetor"
+        style={{ backgroundImage: `url(${imagem("/img/fotos/entrada.webp")})` }}
+        aria-hidden="true"
+      />
+      <header>
         <Marca nome={cfg.nome} />
-        <h1>Digite seu PIN</h1>
+        <Instalar />
+        <BotaoTelaCheia />
+      </header>
+      <section className="convite">
+        <h1>{cfg.frase}</h1>
         <p>
-          São os 6 números que você recebeu.{" "}
-          <span className="regra">
-            O PIN funciona em um aparelho por vez: ao entrar aqui, o anterior sai.
-          </span>
+          {n("tv")} canais, {n("radio")} rádios e {n("filmes")} filmes e desenhos para assistir no
+          celular, no computador e na TV.
         </p>
-        <ul className="traz">
-          {TRAZ.map(({ nome, Icone }) => (
-            <li key={nome}>
-              <Icone /> {nome}
-            </li>
-          ))}
-        </ul>
-        <div className="assinatura">
-          <Selo dev={cfg.dev} texto="Desenvolvimento de aplicativos" />
-        </div>
-      </div>
-      <div className={"teclado " + estado}>
-        <div
-          className={"casas" + (erro ? " treme" : "")}
-          aria-label={`${codigo.length} de 6 dígitos`}
-          role="status"
+        <button
+          type="button"
+          ref={entrada}
+          className="bt pri f"
+          aria-haspopup="dialog"
+          onClick={() => setAberto(true)}
         >
-          {Array.from({ length: 6 }, (_, i) => (
-            <span
-              key={i}
-              className={"casa" + (i === codigo.length ? " vez" : "") + (codigo[i] ? " cheia" : "")}
+          Entrar
+        </button>
+      </section>
+      <footer>
+        <div className="assinatura">
+          <Selo dev={cfg.dev} texto={"Feijó-AC" + (hoje && `, ${hoje}`)} />
+        </div>
+        <IrAoPainel />
+      </footer>
+      {aberto && (
+        <div className="veu" onClick={(e) => e.target === e.currentTarget && fechar()}>
+          <div
+            className={"folha " + estado}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-pin"
+          >
+            <button type="button" className="icone f fechar" aria-label="Fechar" onClick={fechar}>
+              <X />
+            </button>
+            <h2 id="titulo-pin">Digite seu PIN</h2>
+            <p className="recado" role="alert">
+              {estado === "conferindo" ? (
+                <>
+                  <LoaderCircle className="gira" /> Conferindo…
+                </>
+              ) : estado === "certo" ? (
+                <span className="ok">
+                  <Check /> {quemUsa() ? `Olá, ${quemUsa()}` : "PIN aceito"}
+                </span>
+              ) : erro ? (
+                <span className="falha">{erro}</span>
+              ) : (
+                "São os 6 números que você recebeu. Ele vale para um aparelho por vez."
+              )}
+            </p>
+            <div
+              className={"pontos" + (erro ? " treme" : "")}
+              aria-label={`${codigo.length} de 6 dígitos`}
+              role="status"
             >
               {/* o número não aparece: quem está perto da tela não lê o PIN */}
-              {codigo[i] && "•"}
-            </span>
-          ))}
+              {Array.from({ length: 6 }, (_, i) => (
+                <i key={i} className={i < codigo.length ? "cheio" : ""} />
+              ))}
+            </div>
+            <div className="numeros">
+              {[..."123456789"].map((x) => (
+                <button
+                  type="button"
+                  key={x}
+                  ref={x === "5" ? cinco : undefined}
+                  className="f"
+                  onClick={() => por(x)}
+                >
+                  {x}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="f"
+                style={{ gridColumn: 2 }}
+                onClick={() => por("0")}
+              >
+                0
+              </button>
+              <button type="button" className="f" aria-label="Apagar" onClick={apagar}>
+                <Delete />
+              </button>
+            </div>
+            <p className="ajuda">Sem PIN? Fale com o administrador.</p>
+          </div>
         </div>
-        <div className="teclas">
-          {[..."123456789"].map((n) => (
-            <button
-              type="button"
-              key={n}
-              ref={n === "5" ? cinco : undefined}
-              className="tecla f"
-              onClick={() => por(n)}
-            >
-              {n}
-            </button>
-          ))}
-          <button
-            type="button"
-            className="tecla peq f"
-            onClick={() => estado === "digitando" && setCodigo("")}
-          >
-            Limpar
-          </button>
-          <button type="button" className="tecla f" onClick={() => por("0")}>
-            0
-          </button>
-          <button type="button" className="tecla f" aria-label="Apagar" onClick={apagar}>
-            <Delete />
-          </button>
-        </div>
-        <p className="resposta" role="alert">
-          {estado === "conferindo" && (
-            <>
-              <LoaderCircle className="gira" /> Conferindo…
-            </>
-          )}
-          {estado === "certo" && (
-            <span className="ok">
-              <Check /> {quemUsa() ? `Olá, ${quemUsa()}` : "PIN aceito"}
-            </span>
-          )}
-          {erro}
-        </p>
-        {estado === "digitando" && !erro && (
-          <p className="resposta dica">Sem PIN? Fale com o administrador.</p>
-        )}
-      </div>
-      <p className="lugar">Feijó-AC{hoje && `, ${hoje}`}</p>
+      )}
     </div>
   );
 }
