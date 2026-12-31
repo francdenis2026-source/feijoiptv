@@ -19,6 +19,7 @@ import {
   Shuffle,
   Square,
   Tv as IconeTv,
+  Heart,
   LogOut,
   type LucideIcon,
 } from "lucide-react";
@@ -86,7 +87,7 @@ import { ligarOffline } from "./offline";
 import { Abertura } from "./telas/Abertura";
 import { Aparencia } from "./telas/Aparencia";
 import { Ativacao } from "./telas/Ativacao";
-import { Busca } from "./telas/Busca";
+import { Busca, Favoritos } from "./telas/Busca";
 import { Filmes, Inicio, Series } from "./telas/Inicio";
 import { ListaCanais } from "./telas/ListaCanais";
 import { Flutuante } from "./telas/Flutuante";
@@ -114,6 +115,7 @@ import { resumoDaConta } from "./licenca";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "inicio", nome: "Início", Icone: IconeTv },
+  { id: "favoritos", nome: "Favoritos", Icone: Heart },
   { id: "radio", nome: "Rádio", Icone: IconeRadio },
   { id: "filmes", nome: "Filmes", Icone: Clapperboard },
   { id: "series", nome: "Séries", Icone: MonitorPlay },
@@ -121,6 +123,7 @@ const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
 ];
 const PARTES: Record<Tela, () => React.JSX.Element> = {
   inicio: Inicio,
+  favoritos: Favoritos,
   radio: Radio,
   filmes: Filmes,
   series: Series,
@@ -131,7 +134,7 @@ const PARTES: Record<Tela, () => React.JSX.Element> = {
 
 /** Um cantinho fora da tela: o som continua sem a imagem. */
 const ESCONDIDO: Area = { x: -9, y: -9, w: 2, h: 2 };
-const TELAS_KIDS: Tela[] = ["inicio", "filmes", "series", "busca"];
+const TELAS_KIDS: Tela[] = ["inicio", "favoritos", "filmes", "series", "busca"];
 
 const MENOS = matchMedia("(prefers-reduced-motion: reduce)");
 const ordem = (t: Tela) => TELAS.findIndex((x) => x.id === t);
@@ -223,6 +226,10 @@ export default function App() {
   };
   /** Os favoritos à vista. Vazio quando a pessoa está em outra categoria. */
   const meus = () => {
+    if (tela === "favoritos")
+      return favoritos.flatMap(
+        (id) => visiveis.find((c) => c.id === id && c.tipo !== "site") ?? [],
+      );
     if (formato !== "fileiras" || (cats[tela] || cats["fila"]) !== "favoritos") return [];
     const daqui = gruposDe(tela, db, visiveis).flatMap((g) => g.itens);
     return favoritos.flatMap((id) => daqui.find((c) => c.id === id) ?? []);
@@ -241,10 +248,11 @@ export default function App() {
     const c = Motor.atual ?? atual;
     if (c) {
       setFoco(c);
-      const t = tela === "busca" ? tela : telaDe(c);
+      const t = tela === "busca" || tela === "favoritos" ? tela : telaDe(c);
       /* quem saiu da vitrine volta para ela, não para a categoria do canal */
       const vitrine = formato === "fileiras" && t === tela && !cats[t];
-      const fica = t === "busca" || vitrine || meus().some((x) => x.id === c.id);
+      const fica =
+        t === "busca" || t === "favoritos" || vitrine || meus().some((x) => x.id === c.id);
       if (!fica && !((tela === "filmes" || tela === "series") && c.tipo === "tv")) {
         setTela(t);
         setCats((x) => ({ ...x, [t]: c.serie ? idTemporada(c) : c.cat }));
@@ -276,7 +284,7 @@ export default function App() {
     if (atual?.id !== c.id || Motor.estado === "erro" || Motor.estado === "parado") tocar(c);
     /* com o telefone em pé, o vídeo fica em cima e o guia embaixo; a tela cheia é um botão, ou deitar o aparelho */
     if (inteira || cheio || c.tipo === "radio" || !emPe()) return setCheio(true);
-    if (!["inicio", "filmes", "series", "busca"].includes(tela)) setTela(telaDe(c));
+    if (!["inicio", "favoritos", "filmes", "series", "busca"].includes(tela)) setTela(telaDe(c));
     if (pref.flutua) tv.mudar({ flutua: false });
   };
   const vizinho = (d: 1 | -1) => {

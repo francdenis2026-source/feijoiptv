@@ -1496,7 +1496,7 @@
 @media (max-width: 860px) {
   /* só número, nome e botões: o lápis fica sempre à vista */
   #painel
-    .tabela:has(.canal):not(:has(.marca-todos)):has(th:nth-child(6))
+    .tabela:has(.canal):not(.contas, :has(.marca-todos)):has(th:nth-child(6))
     :is(th, td):is(:nth-child(3), :nth-child(4), :nth-child(5)) {
     display: none;
   }
@@ -1602,4 +1602,74 @@
 }
 #painel .maiuscula::placeholder {
   text-transform: none;
+}
+
+/* ---------- contas no celular: uma ficha por pessoa, com o nome primeiro ---------- */
+@media (max-width: 860px) {
+  #painel .contas thead {
+    display: none;
+  }
+  #painel .contas :is(table, tbody) {
+    display: block;
+    width: 100%;
+  }
+  #painel .contas tr {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas: "marca nome situacao" ". codigo codigo" ". aparelhos aparelhos" ". validade validade" ". botoes botoes";
+    align-items: center;
+    padding: 14px;
+    border-bottom: 1px solid var(--fio);
+  }
+  #painel .contas tr:last-child {
+    border-bottom: 0;
+  }
+  #painel .contas td {
+    display: block;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  #painel .contas td:nth-child(1) {
+    grid-area: marca;
+  }
+  #painel .contas .cod {
+    grid-area: codigo;
+    margin-top: 2px;
+    color: var(--txt2);
+  }
+  #painel .contas .canal {
+    grid-area: nome;
+    font-size: 17px;
+  }
+  #painel .contas .canal small {
+    max-width: none;
+    white-space: normal;
+  }
+  #painel .contas td:nth-child(4) {
+    grid-area: aparelhos;
+    margin-top: 6px;
+  }
+  #painel .contas td:nth-child(5) {
+    grid-area: validade;
+  }
+  #painel .contas td:nth-child(6) {
+    grid-area: situacao;
+    padding-left: 10px;
+  }
+  #painel .contas [data-rotulo]::before {
+    content: attr(data-rotulo) ": ";
+    color: var(--txt2);
+  }
+  #painel .contas td.ac {
+    position: static;
+    grid-area: botoes;
+    margin: 6px 0 -6px -10px;
+    text-align: left;
+    background: none;
+  }
+  #painel .contas .ic {
+    width: 44px;
+    height: 44px;
+  }
 }

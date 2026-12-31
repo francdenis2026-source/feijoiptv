@@ -5,7 +5,8 @@ import type { Formato, Skin } from "./skins";
 import type { Canal, Catalogo, Categoria, Config } from "./tipos";
 import type { Estilo } from "./visual";
 
-export type Tela = "inicio" | "radio" | "filmes" | "series" | "busca" | "aparencia" | "sobre";
+export type Tela =
+  "inicio" | "favoritos" | "radio" | "filmes" | "series" | "busca" | "aparencia" | "sobre";
 export interface Pref {
   skin?: string | undefined;
   formato?: Formato | undefined;
