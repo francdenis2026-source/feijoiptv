@@ -21,15 +21,5 @@ export const CANAIS_BR_NOVOS: Canal[] = [
     "regiao": "BR",
     "url": "https://live.kpoptv.top/cdn/index.m3u8",
     "em": 1798675200000
-  },
-  {
-    "id": "iptvorg-sbt-nova-mutum",
-    "numero": 1377,
-    "nome": "SBT Nova Mutum",
-    "cat": "regionais",
-    "tipo": "tv",
-    "regiao": "BR",
-    "url": "https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8",
-    "em": 1798675200000
   }
 ];

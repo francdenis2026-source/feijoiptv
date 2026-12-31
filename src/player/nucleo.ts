@@ -10,7 +10,11 @@ import type { Catalogo, CodigoLocal } from "./tipos";
 const P = "envira."; // prefixo antigo mantido: quem já ativou continua ativado
 const memoria = new Map<string, unknown>();
 const base = embutido.db as Catalogo;
-export const ORIGINAL: Catalogo = { ...base, canais: [...base.canais, ...CANAIS_BR_NOVOS] };
+export const ORIGINAL: Catalogo = {
+  ...base,
+  canais: [...base.canais, ...CANAIS_BR_NOVOS],
+  removidos: [...(base.removidos ?? []), "iptvorg-sbt-nova-mutum"],
+};
 const CODIGOS = embutido.codigos as CodigoLocal[];
 
 export function ler<T>(k: string, padrao: T): T {

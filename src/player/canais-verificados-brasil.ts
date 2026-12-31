@@ -2,7 +2,6 @@
 export const CANAIS_BR_VERIFICADOS = new Set<string>([
   "iptvorg-fonte-tv",
   "iptvorg-kpoptv-play",
-  "iptvorg-sbt-nova-mutum",
   "1001-noites",
   "amazon-sat",
   "araruna-tv",
