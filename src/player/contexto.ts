@@ -28,6 +28,8 @@ export interface Dialogo {
   extra?: ReactNode;
   /** Abre no canto, sem escurecer o vídeo. */
   lado?: boolean;
+  /** O canal que não abriu: a janela mostra a marca dele. */
+  fora?: Canal;
 }
 export interface Grupo {
   id: string;
@@ -67,6 +69,8 @@ export interface Tv {
   /** Toca sem sair da tela atual. */
   tocarAqui(c: Canal): void;
   setCheio(v: boolean): void;
+  /** Desliga o que está tocando. */
+  parar(): void;
   /** Abre ou fecha a lista de canais por cima da tela. */
   setLista(v: boolean): void;
   vizinho(d: 1 | -1): void;

@@ -14,6 +14,7 @@ import {
   Radio as IconeRadio,
   Search,
   Shuffle,
+  Square,
   Tv as IconeTv,
   type LucideIcon,
 } from "lucide-react";
@@ -59,7 +60,16 @@ import {
 } from "./nucleo";
 import { semRetirados } from "./busca-canais";
 import { ligarPulso } from "./pulso";
-import { Animacao, BotaoTelaCheia, Filtros, IrAoPainel, Marca, Tocando } from "./pecas";
+import {
+  Animacao,
+  BotaoTelaCheia,
+  Figura,
+  Filtros,
+  IrAoPainel,
+  Marca,
+  pintar,
+  Tocando,
+} from "./pecas";
 import { skinDe } from "./skins";
 import { ligarOffline } from "./offline";
 import { Abertura } from "./telas/Abertura";
@@ -310,6 +320,7 @@ export default function App() {
       else tocar(c);
     },
     setCheio,
+    parar,
     setLista,
     vizinho,
     favoritar: (c) => {
@@ -490,14 +501,13 @@ export default function App() {
     if (e === "erro") {
       if (!cheio) return aviso(c.nome + " não respondeu.");
       setDialogo({
-        titulo: c.nome + " está fora do ar",
-        texto:
-          i.motivo +
-          (c.geo ? " Este sinal só abre no Brasil." : " Pode ser uma pausa da emissora."),
+        titulo: c.nome,
+        texto: i.motivo + (c.geo ? " Este sinal só abre no Brasil." : ""),
+        fora: c,
         botoes: [
           ["Próximo canal", () => vizinho(1)],
           ["Tentar de novo", () => tocar(c)],
-          ["Voltar ao guia", () => setCheio(false)],
+          ["Ir ao guia", () => setCheio(false)],
         ],
       });
     }
@@ -767,6 +777,15 @@ export default function App() {
                   >
                     <Expand />
                   </button>
+                  <button
+                    type="button"
+                    className="icone f"
+                    aria-label="Parar"
+                    title="Parar"
+                    onClick={parar}
+                  >
+                    <Square />
+                  </button>
                 </div>
               )}
               <button
@@ -813,11 +832,17 @@ export default function App() {
         {dialogo && (
           <div
             id="dialogo"
-            className={dialogo.lado ? "de-lado" : ""}
+            className={dialogo.lado ? "de-lado" : dialogo.fora ? "fora" : ""}
             onClick={(e) => e.target === e.currentTarget && acoes.current.voltar()}
           >
             <div className="caixa" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+              {dialogo.fora && (
+                <span className="placa" style={pintar(dialogo.fora)} aria-hidden="true">
+                  <Figura c={dialogo.fora} />
+                </span>
+              )}
               <h2 id="dlg-t">{dialogo.titulo}</h2>
+              {dialogo.fora && <strong>Fora do ar</strong>}
               {dialogo.texto && <p>{dialogo.texto}</p>}
               {dialogo.extra}
               <div className="botoes" data-trava="1">
