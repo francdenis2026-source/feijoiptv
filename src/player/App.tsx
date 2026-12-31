@@ -13,7 +13,6 @@ import {
   Palette,
   PictureInPicture2,
   ShieldCheck,
-  X,
   Play,
   Radio as IconeRadio,
   Search,
@@ -734,7 +733,6 @@ export default function App() {
               ["Painel do administrador", () => location.assign("/painel"), ShieldCheck],
             ] as Dialogo["botoes"])),
         ["Sair da conta", deslogar, LogOut],
-        ["Fechar", undefined, X],
       ],
     });
   };
