@@ -362,7 +362,7 @@ export function Contas({ m }: { m: Mesa }) {
           </>
         )}
       </div>
-      <div className="tabela">
+      <div className="tabela contas">
         <table>
           <thead>
             <tr>
@@ -399,8 +399,10 @@ export function Contas({ m }: { m: Mesa }) {
                   <b>{c.nome || "Sem nome"}</b>
                   {c.nota && <small title={c.nota}>{c.nota}</small>}
                 </td>
-                <td>{c.limite ? `${c.aparelhos} de ${c.limite}` : `${c.aparelhos}, sem limite`}</td>
-                <td>
+                <td data-rotulo="Aparelhos">
+                  {c.limite ? `${c.aparelhos} de ${c.limite}` : `${c.aparelhos}, sem limite`}
+                </td>
+                <td data-rotulo="Validade">
                   {c.vence
                     ? dia(c.vence)
                     : c.dias

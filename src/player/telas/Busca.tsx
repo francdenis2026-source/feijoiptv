@@ -106,3 +106,31 @@ export function Busca() {
     </div>
   );
 }
+
+/** Aba própria: aparece mesmo vazia, para a pessoa saber que existe e como encher. */
+export function Favoritos() {
+  const tv = useTv();
+  const todos = [...capasDe(tv.visiveis), ...tv.visiveis];
+  const lista = tv.favoritos.flatMap((id) => todos.find((c) => c.id === id) ?? []);
+  return (
+    <div className={"v-busca v-favoritos" + (tv.atual ? " com-previa" : "")}>
+      {tv.atual && (
+        <aside className="ao-lado">
+          <Previa vazio="" />
+        </aside>
+      )}
+      <h2 aria-live="polite">{lista.length ? "Seus favoritos" : ""}</h2>
+      {lista.length ? (
+        <div className="grade rola">
+          {lista.map((c, i) => (
+            <Cartao key={c.id} c={c} i={i} />
+          ))}
+        </div>
+      ) : (
+        <Vazio Icone={Heart} titulo="Você ainda não tem favoritos">
+          Toque no coração de um canal, rádio ou filme. Ele passa a aparecer aqui.
+        </Vazio>
+      )}
+    </div>
+  );
+}
