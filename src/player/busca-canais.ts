@@ -1,4 +1,5 @@
 import type { Canal, Catalogo } from "./tipos";
+import { CANAIS_BR_VERIFICADOS } from "./canais-verificados-brasil";
 
 const normalizar = (s: string) =>
   s
@@ -34,7 +35,17 @@ export function correspondeCanal(c: Canal, termo: string, categoria = "") {
  * das listas já publicadas no painel ou guardadas no aparelho. */
 export function semRetirados(db: Catalogo, modelo: Catalogo): Catalogo {
   const ficam = new Set(modelo.canais.map((c) => c.id));
-  return { ...db, canais: db.canais.filter((c) => !c.id.startsWith("mago-") || ficam.has(c.id)) };
+  const retirados = new Set(modelo.removidos ?? []);
+  const fontes = new Map(modelo.canais.filter((c) => CANAIS_BR_VERIFICADOS.has(c.id)).map((c) => [c.id, c.url]));
+  return {
+    ...db,
+    canais: db.canais
+      .filter((c) => !retirados.has(c.id) && (!c.id.startsWith("mago-") || ficam.has(c.id)))
+      .map((c) => {
+        const url = fontes.get(c.id);
+        return url && url !== c.url ? { ...c, url } : c;
+      }),
+  };
 }
 
 /** O que do pacote falta na lista salva foi removido pelo administrador. */

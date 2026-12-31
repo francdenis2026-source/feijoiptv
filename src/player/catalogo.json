@@ -2947,18 +2947,6 @@
         "cor": "#232634"
       },
       {
-        "id": "sol-musica",
-        "numero": 213,
-        "nome": "Sol Musica",
-        "cat": "musica",
-        "tipo": "tv",
-        "regiao": "ES · HD",
-        "url": "https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8",
-        "logo": "https://i.imgur.com/rbJrmPw.png",
-        "desc": "Canal ao vivo. Em espanhol.",
-        "cor": "#301512"
-      },
-      {
         "id": "trace-latina",
         "numero": 214,
         "nome": "Trace Latina",
@@ -3226,17 +3214,6 @@
         "url": "https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8",
         "logo": "https://i.imgur.com/co7TCWC.png",
         "cor": "#301512"
-      },
-      {
-        "id": "canal-fdr",
-        "numero": 239,
-        "nome": "Canal FDR",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR · HD",
-        "url": "https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8",
-        "logo": "https://i.imgur.com/7SE4CkE.png",
-        "cor": "#17273f"
       },
       {
         "id": "chroma-tv",
@@ -6268,18 +6245,6 @@
         "cheia": true
       },
       {
-        "id": "istv",
-        "numero": 519,
-        "nome": "ISTV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://stmv1.srvstm.com/sistema7933/sistema7933/playlist.m3u8",
-        "desc": "Música, entrevistas e variedades. Pode sair do ar em alguns horários.",
-        "logo": "https://i.imgur.com/RUKVrOH.png",
-        "cor": "#1d2436"
-      },
-      {
         "id": "ntv-nossa-tv",
         "numero": 520,
         "nome": "NTV, Nossa TV",
@@ -6291,19 +6256,6 @@
         "logo": "https://i.imgur.com/n79nkVC.png",
         "altura": 720,
         "cor": "#1d2436"
-      },
-      {
-        "id": "kpoptv-play",
-        "numero": 521,
-        "nome": "KpopTV Play",
-        "cat": "musica",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://live.kpoptv.top/cdn/index.m3u8",
-        "desc": "Clipes de K-pop, canal brasileiro.",
-        "logo": "https://i.imgur.com/Tf0vweF.png",
-        "altura": 720,
-        "cor": "#301216"
       },
       {
         "id": "newsmax-em-espanhol",
@@ -6368,20 +6320,6 @@
         "desc": "Agronegócio, clima e mercado do campo.",
         "cor": "#eef0f4",
         "tom": "#1d4a2a"
-      },
-      {
-        "id": "woohoo-surf",
-        "numero": 527,
-        "nome": "WooHoo Surf",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://live01.woohoo.cportal.com.br/WhFAST/HLS/stream.m3u8",
-        "logo": "https://i.imgur.com/me622pa.png",
-        "altura": 720,
-        "desc": "Surfe e esportes de ação.",
-        "cor": "#eef0f4",
-        "tom": "#0f5a50"
       },
       {
         "id": "tv-cancao-nova",
@@ -6458,17 +6396,6 @@
         "regiao": "BR",
         "url": "https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8",
         "altura": 720,
-        "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
-      },
-      {
-        "id": "canal-uol",
-        "numero": 534,
-        "nome": "Canal UOL",
-        "cat": "noticias",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://video24.mais.uol.com.br/live/6146.m3u8",
-        "altura": 1080,
         "desc": "Transmissão pública catalogada pelo IPTV-org. Disponibilidade pode variar."
       },
       {
@@ -6929,96 +6856,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "agrocanal",
-        "numero": 575,
-        "nome": "AgroCanal",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/agro_canal/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "agromais",
-        "numero": 576,
-        "nome": "AgroMais",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/AGRO_MAIS/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "arte-1",
-        "numero": 577,
-        "nome": "Arte 1",
-        "cat": "educacao",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/ARTE_1/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "axn",
-        "numero": 578,
-        "nome": "AXN",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/AXN/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "band-sports",
-        "numero": 579,
-        "nome": "Band Sports",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/BAND_SPORTS/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "bandnews",
-        "numero": 580,
-        "nome": "BandNews",
-        "cat": "noticias",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/BAND_NEWS/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "canal-do-boi",
-        "numero": 581,
-        "nome": "Canal do Boi",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/CANAL_DO_BOI/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "canal-futura",
-        "numero": 582,
-        "nome": "Canal Futura",
-        "cat": "educacao",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/FUTURA/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "canal-sete",
-        "numero": 583,
-        "nome": "Canal Sete",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://play.canalsete.com.br:1935/canalsete/xpl-c7_source/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "classique-tv",
         "numero": 584,
         "nome": "Classique TV",
@@ -7049,16 +6886,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "cultura-para",
-        "numero": 587,
-        "nome": "Cultura Pará",
-        "cat": "educacao",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://www.portalcultura.com.br/playerhtml/funtelpa/tv_funtelpa/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "elemental-channel",
         "numero": 588,
         "nome": "Elemental Channel",
@@ -7066,16 +6893,6 @@
         "tipo": "tv",
         "regiao": "BR",
         "url": "https://stmv1.samcast.com.br/ricardo2194/ricardo2194/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "fish-tv",
-        "numero": 589,
-        "nome": "Fish TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/FISH_TV/index.m3u8",
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
@@ -7099,36 +6916,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "history",
-        "numero": 592,
-        "nome": "History Channel",
-        "cat": "historia",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/HISTORY/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "jovem-pan-news",
-        "numero": 593,
-        "nome": "Jovem Pan News",
-        "cat": "noticias",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/jp_news/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "l-ke",
-        "numero": 594,
-        "nome": "L!ke",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://cnl-cl.otteravision.com/cnl/cl_h265/cl_h265.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "loading",
         "numero": 595,
         "nome": "Loading",
@@ -7149,56 +6936,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "nickonline-bob-esponja",
-        "numero": 597,
-        "nome": "NickOnline Bob Esponja",
-        "cat": "infantil",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://bob.x1co.com.br/hls/stream.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "nickonline-hd",
-        "numero": 598,
-        "nome": "NickOnline HD",
-        "cat": "infantil",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://x1co.com.br/hls/stream.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "nova-era-tv",
-        "numero": 599,
-        "nome": "Nova Era TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://wz3.dnip.com.br:1935/novaeratv/novaeratv.sdp/live.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "novo-tempo",
-        "numero": 600,
-        "nome": "Novo Tempo",
-        "cat": "religiosos",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/novo_tempo/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "primer-tv",
-        "numero": 601,
-        "nome": "Primer TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://200.194.238.229:8383/live/primer/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "recordtv-sao-paulo",
         "numero": 602,
         "nome": "RecordTV Sao Paulo",
@@ -7209,56 +6946,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "rede-cnt-rio-de-janeiro",
-        "numero": 603,
-        "nome": "Rede CNT Rio de Janeiro",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/cnt/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "rede-familia",
-        "numero": 604,
-        "nome": "Rede Familia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/rede_familia/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "rede-tv",
-        "numero": 605,
-        "nome": "Rede TV!",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/REDE_TV/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "rede-vida",
-        "numero": 606,
-        "nome": "Rede Vida",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/rede_vida/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "rit-tv",
-        "numero": 607,
-        "nome": "RIT TV",
-        "cat": "religiosos",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://acesso.ecast.site:3648/live/ritlive.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "sbt-nacional",
         "numero": 608,
         "nome": "SBT Nacional",
@@ -7266,106 +6953,6 @@
         "tipo": "tv",
         "regiao": "BR",
         "url": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "sbt-nova-mutum",
-        "numero": 609,
-        "nome": "SBT Nova Mutum",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://video09.logicahost.com.br/sbtmutum/sbtmutum/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "sesc-tv",
-        "numero": 610,
-        "nome": "SESC TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/sesc_tv/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "slime",
-        "numero": 611,
-        "nome": "Slime",
-        "cat": "infantil",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://slime.x1co.com.br/hls/stream.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "sony-channel",
-        "numero": 612,
-        "nome": "Sony Channel",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/SONY_CHANNEL/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "sony-movies",
-        "numero": 613,
-        "nome": "Sony Movies",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/SONY_MOVIES/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "telecine-cult",
-        "numero": 614,
-        "nome": "Telecine Cult",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://45.185.15.154:9080/stream/64/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "telecine-fun",
-        "numero": 615,
-        "nome": "Telecine Fun",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://45.185.15.154:9080/stream/63/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "telecine-premium",
-        "numero": 616,
-        "nome": "Telecine Premium",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://45.185.15.154:9080/stream/28/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "telecine-touch",
-        "numero": 617,
-        "nome": "Telecine Touch",
-        "cat": "filmes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://45.185.15.154:9080/stream/29/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "times-brasil",
-        "numero": 618,
-        "nome": "Times Brasil",
-        "cat": "noticias",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8",
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
@@ -7399,16 +6986,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "tv-bahia",
-        "numero": 622,
-        "nome": "TV Bahia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://hls1.sua.tv/live/globotvbahiafhdbr2/s.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "tv-cajui-web",
         "numero": 623,
         "nome": "TV CAJUI WEB",
@@ -7429,16 +7006,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "tv-gazeta",
-        "numero": 625,
-        "nome": "TV Gazeta",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/gazeta/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "tv-globo-sao-paulo",
         "numero": 626,
         "nome": "TV Globo São Paulo",
@@ -7446,26 +7013,6 @@
         "tipo": "tv",
         "regiao": "BR",
         "url": "https://cdn-6.nxplay.com.br/GLOBO_SP_TK/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "tv-grande-natal",
-        "numero": 627,
-        "nome": "TV Grande Natal",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://tvgrandenatalhd.duckdns.org:8080/hls/live.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "tv-justica",
-        "numero": 628,
-        "nome": "TV Justica",
-        "cat": "educacao",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/TV_JUSTICA/index.m3u8",
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
@@ -7499,36 +7046,6 @@
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
-        "id": "tv-parana-turismo",
-        "numero": 632,
-        "nome": "TV Paraná Turismo",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://200.189.113.201/hls/tve.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "tv-ra-tim-bum",
-        "numero": 633,
-        "nome": "TV Ra Tim Bum",
-        "cat": "infantil",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/ratimbum/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "tv-senado",
-        "numero": 634,
-        "nome": "TV Senado",
-        "cat": "educacao",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/TV_SENADO/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
         "id": "tv-series-1-as-panteras",
         "numero": 635,
         "nome": "TV Series 1 As Panteras",
@@ -7536,36 +7053,6 @@
         "tipo": "tv",
         "regiao": "BR",
         "url": "https://stmv1.srvif.com/tvserie/tvserie/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "tv-vicosa",
-        "numero": 636,
-        "nome": "TV Viçosa",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://wz4.dnip.com.br/fratevitv/fratevitv.sdp/playlist.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "woohoo",
-        "numero": 637,
-        "nome": "WooHoo",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://170.83.16.50/WOOHOO/index.m3u8",
-        "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
-      },
-      {
-        "id": "xsports",
-        "numero": 638,
-        "nome": "Xsports",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "http://186.219.52.187/zoomoo/index.m3u8",
         "desc": "Fonte da lista: iptv-org/iptv (streams/br.m3u)."
       },
       {
@@ -7586,24 +7073,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/150813"
-      },
-      {
-        "id": "mago-agro",
-        "numero": 642,
-        "nome": "Agro+",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127134"
-      },
-      {
-        "id": "mago-agrobrasil-tv",
-        "numero": 643,
-        "nome": "AgroBrasil TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127135"
       },
       {
         "id": "mago-animal-planet",
@@ -7649,213 +7118,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/152871"
-      },
-      {
-        "id": "mago-band-alagoas",
-        "numero": 649,
-        "nome": "Band Alagoas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127431"
-      },
-      {
-        "id": "mago-band-arapuan-pb",
-        "numero": 650,
-        "nome": "Band Arapuan PB",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127432"
-      },
-      {
-        "id": "mago-band-bahia",
-        "numero": 651,
-        "nome": "Band Bahia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127433"
-      },
-      {
-        "id": "mago-band-barriga-verde-sc",
-        "numero": 652,
-        "nome": "Band Barriga Verde SC",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127434"
-      },
-      {
-        "id": "mago-band-brasilia",
-        "numero": 653,
-        "nome": "Band Brasilia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127435"
-      },
-      {
-        "id": "mago-band-campinas",
-        "numero": 654,
-        "nome": "Band Campinas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127436"
-      },
-      {
-        "id": "mago-band-ceara",
-        "numero": 655,
-        "nome": "Band Ceará",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127437"
-      },
-      {
-        "id": "mago-band",
-        "numero": 656,
-        "nome": "Band",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127438"
-      },
-      {
-        "id": "mago-band-goiania",
-        "numero": 657,
-        "nome": "Band Goiânia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127439"
-      },
-      {
-        "id": "mago-band-mg",
-        "numero": 658,
-        "nome": "Band MG",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127441"
-      },
-      {
-        "id": "mago-band-news",
-        "numero": 659,
-        "nome": "Band News",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/151813"
-      },
-      {
-        "id": "mago-band-nordeste",
-        "numero": 660,
-        "nome": "Band Nordeste",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127442"
-      },
-      {
-        "id": "mago-band-nordeste-ce",
-        "numero": 661,
-        "nome": "Band Nordeste|CE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127443"
-      },
-      {
-        "id": "mago-band-pa",
-        "numero": 662,
-        "nome": "Band PA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127444"
-      },
-      {
-        "id": "mago-band-pr",
-        "numero": 663,
-        "nome": "Band PR",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127445"
-      },
-      {
-        "id": "mago-band-recife",
-        "numero": 664,
-        "nome": "Band Recife",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127446"
-      },
-      {
-        "id": "mago-band-rj",
-        "numero": 665,
-        "nome": "Band RJ",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127447"
-      },
-      {
-        "id": "mago-band-rn",
-        "numero": 666,
-        "nome": "Band RN",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127449"
-      },
-      {
-        "id": "mago-band-rs",
-        "numero": 667,
-        "nome": "Band RS",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127450"
-      },
-      {
-        "id": "mago-band-sjc",
-        "numero": 668,
-        "nome": "Band SJC",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127453"
-      },
-      {
-        "id": "mago-band-sp",
-        "numero": 669,
-        "nome": "Band SP",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150818"
-      },
-      {
-        "id": "mago-band-to",
-        "numero": 670,
-        "nome": "Band TO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127456"
-      },
-      {
-        "id": "mago-band-tv-capixaba-es",
-        "numero": 671,
-        "nome": "Band TV Capixaba ES",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127457"
       },
       {
         "id": "mago-barca-one-tv",
@@ -7919,51 +7181,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/2546497"
-      },
-      {
-        "id": "mago-brasileirao-serie-d-01",
-        "numero": 679,
-        "nome": "Brasileirão Série D 01",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2547873"
-      },
-      {
-        "id": "mago-brasileirao-serie-d-02",
-        "numero": 680,
-        "nome": "Brasileirão Série D 02",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2547874"
-      },
-      {
-        "id": "mago-brasileirao-serie-d-03",
-        "numero": 681,
-        "nome": "Brasileirão Série D 03",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2547875"
-      },
-      {
-        "id": "mago-brasileirao-serie-d-04",
-        "numero": 682,
-        "nome": "Brasileirão Série D 04",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2547876"
-      },
-      {
-        "id": "mago-brasileirao-serie-d-05",
-        "numero": 683,
-        "nome": "Brasileirão Série D 05",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2547877"
       },
       {
         "id": "mago-brtvmax",
@@ -8281,15 +7498,6 @@
         "url": "/api/sinal/252415"
       },
       {
-        "id": "mago-central-top-tv",
-        "numero": 719,
-        "nome": "Central|Top TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127140"
-      },
-      {
         "id": "mago-cine-sky-01",
         "numero": 720,
         "nome": "Cine SKY 01",
@@ -8335,15 +7543,6 @@
         "url": "/api/sinal/2295685"
       },
       {
-        "id": "mago-cnbc-brasil",
-        "numero": 725,
-        "nome": "CNBC Brasil",
-        "cat": "noticias",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/151823"
-      },
-      {
         "id": "mago-cnn-espanhol",
         "numero": 726,
         "nome": "CNN Espanhol",
@@ -8387,15 +7586,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/151643"
-      },
-      {
-        "id": "mago-com-brasil-tv",
-        "numero": 731,
-        "nome": "COM Brasil TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/4035494"
       },
       {
         "id": "mago-combate",
@@ -8812,15 +8002,6 @@
         "url": "/api/sinal/151400"
       },
       {
-        "id": "mago-dpa-fast",
-        "numero": 778,
-        "nome": "DPA Fast",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/250243"
-      },
-      {
         "id": "mago-dsports",
         "numero": 779,
         "nome": "DSports",
@@ -8956,69 +8137,6 @@
         "url": "/api/sinal/152852"
       },
       {
-        "id": "mago-espn-1",
-        "numero": 794,
-        "nome": "ESPN 1",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/108858"
-      },
-      {
-        "id": "mago-espn-2",
-        "numero": 795,
-        "nome": "ESPN 2",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/108838"
-      },
-      {
-        "id": "mago-espn-3",
-        "numero": 796,
-        "nome": "ESPN 3",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/108841"
-      },
-      {
-        "id": "mago-espn-4",
-        "numero": 797,
-        "nome": "ESPN 4",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150831"
-      },
-      {
-        "id": "mago-espn",
-        "numero": 798,
-        "nome": "ESPN",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150832"
-      },
-      {
-        "id": "mago-espn-5",
-        "numero": 799,
-        "nome": "ESPN 5",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/108851"
-      },
-      {
-        "id": "mago-espn-6",
-        "numero": 800,
-        "nome": "ESPN 6",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/108854"
-      },
-      {
         "id": "mago-eu-a-patroa-e-as-criancas-s01",
         "numero": 801,
         "nome": "Eu a Patroa e as Crianças S01",
@@ -9145,15 +8263,6 @@
         "url": "/api/sinal/256808"
       },
       {
-        "id": "mago-futura",
-        "numero": 815,
-        "nome": "Futura",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127143"
-      },
-      {
         "id": "mago-ge-tv",
         "numero": 816,
         "nome": "GE TV",
@@ -9161,843 +8270,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/3653622"
-      },
-      {
-        "id": "mago-globo-sp",
-        "numero": 817,
-        "nome": "Globo SP",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153459"
-      },
-      {
-        "id": "mago-globo-rj",
-        "numero": 818,
-        "nome": "Globo RJ",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153465"
-      },
-      {
-        "id": "mago-globo-ac-rede-amazonica-cruzeiro-do-sul",
-        "numero": 819,
-        "nome": "Globo AC Rede Amazônica Cruzeiro do Sul",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/235805"
-      },
-      {
-        "id": "mago-globo-al-tv-gazeta-de-alagoas-maceio",
-        "numero": 820,
-        "nome": "Globo AL TV Gazeta de Alagoas Maceió",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/235806"
-      },
-      {
-        "id": "mago-globo-am",
-        "numero": 821,
-        "nome": "Globo AM",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/233593"
-      },
-      {
-        "id": "mago-globo-amazonica-macapa",
-        "numero": 822,
-        "nome": "Globo Amazônica Macapá",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153479"
-      },
-      {
-        "id": "mago-globo-amazonica-rio-branco",
-        "numero": 823,
-        "nome": "Globo Amazônica Rio Branco",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153480"
-      },
-      {
-        "id": "mago-globo-ba",
-        "numero": 824,
-        "nome": "Globo BA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150833"
-      },
-      {
-        "id": "mago-globo-bahia-santa-cruz",
-        "numero": 825,
-        "nome": "Globo Bahia Santa Cruz",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153481"
-      },
-      {
-        "id": "mago-globo-bahia-vdc",
-        "numero": 826,
-        "nome": "Globo Bahia VDC",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153482"
-      },
-      {
-        "id": "mago-globo-boa-vista-roraima",
-        "numero": 827,
-        "nome": "Globo Boa Vista Roraima",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153483"
-      },
-      {
-        "id": "mago-globo-centro-america",
-        "numero": 828,
-        "nome": "Globo Centro America",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153484"
-      },
-      {
-        "id": "mago-globo-df",
-        "numero": 829,
-        "nome": "Globo DF",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150834"
-      },
-      {
-        "id": "mago-globo-eptv-campinas",
-        "numero": 830,
-        "nome": "Globo EPTV Campinas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153487"
-      },
-      {
-        "id": "mago-globo-eptv-ribeirao-preto",
-        "numero": 831,
-        "nome": "Globo EPTV Ribeirão Preto",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153490"
-      },
-      {
-        "id": "mago-globo-eptv-sao-carlos",
-        "numero": 832,
-        "nome": "Globo EPTV São Carlos",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153493"
-      },
-      {
-        "id": "mago-globo-eptv-sul-de-minas",
-        "numero": 833,
-        "nome": "Globo EPTV Sul de Minas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153492"
-      },
-      {
-        "id": "mago-globo-es-tv-gazeta-vitoria",
-        "numero": 834,
-        "nome": "Globo ES TV Gazeta Vitória",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2527771"
-      },
-      {
-        "id": "mago-globo-integracao-uberlandia",
-        "numero": 835,
-        "nome": "Globo Integração Uberlândia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153494"
-      },
-      {
-        "id": "mago-globo-inter-cabugi",
-        "numero": 836,
-        "nome": "Globo Inter Cabugi",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153495"
-      },
-      {
-        "id": "mago-globo-inter-pt",
-        "numero": 837,
-        "nome": "Globo Inter PT",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153497"
-      },
-      {
-        "id": "mago-globo-inter-tv-alto-litoral",
-        "numero": 838,
-        "nome": "Globo Inter TV Alto Litoral",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153499"
-      },
-      {
-        "id": "mago-globo-inter-tv-dos-vales",
-        "numero": 839,
-        "nome": "Globo Inter TV dos Vales",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153500"
-      },
-      {
-        "id": "mago-globo-inter-tv-grande-minas",
-        "numero": 840,
-        "nome": "Globo Inter TV Grande Minas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153502"
-      },
-      {
-        "id": "mago-globo-mg",
-        "numero": 841,
-        "nome": "Globo MG",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150835"
-      },
-      {
-        "id": "mago-globo-nacional",
-        "numero": 842,
-        "nome": "Globo Nacional",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153509"
-      },
-      {
-        "id": "mago-globo-news",
-        "numero": 843,
-        "nome": "Globo News",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150837"
-      },
-      {
-        "id": "mago-globo-nordeste",
-        "numero": 844,
-        "nome": "Globo Nordeste",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153510"
-      },
-      {
-        "id": "mago-globo-now",
-        "numero": 845,
-        "nome": "Globo NOW",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153513"
-      },
-      {
-        "id": "mago-globo-nsc-centro-oeste",
-        "numero": 846,
-        "nome": "Globo NSC Centro Oeste",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153514"
-      },
-      {
-        "id": "mago-globo-nsc-florianopolis",
-        "numero": 847,
-        "nome": "Globo NSC Florianopolis",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153515"
-      },
-      {
-        "id": "mago-globo-nsc-tv-blumenau",
-        "numero": 848,
-        "nome": "Globo NSC TV Blumenau",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153518"
-      },
-      {
-        "id": "mago-globo-nsc-tv-chapeco",
-        "numero": 849,
-        "nome": "Globo NSC TV Chapeco",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153520"
-      },
-      {
-        "id": "mago-globo-nsc-tv-criciuma",
-        "numero": 850,
-        "nome": "Globo NSC TV Criciuma",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153521"
-      },
-      {
-        "id": "mago-globo-nsc-tv-joinville",
-        "numero": 851,
-        "nome": "Globo NSC TV Joinville",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153522"
-      },
-      {
-        "id": "mago-globo-pe",
-        "numero": 852,
-        "nome": "Globo PE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/235810"
-      },
-      {
-        "id": "mago-globo-rbs-passo-fundo",
-        "numero": 853,
-        "nome": "Globo RBS Passo Fundo",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153523"
-      },
-      {
-        "id": "mago-globo-rbs-porto-alegre",
-        "numero": 854,
-        "nome": "Globo RBS Porto Alegre",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2547870"
-      },
-      {
-        "id": "mago-globo-rbs-santa-cruz",
-        "numero": 855,
-        "nome": "Globo RBS Santa Cruz",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153524"
-      },
-      {
-        "id": "mago-globo-rbs-tv-caxias-do-sul",
-        "numero": 856,
-        "nome": "Globo RBS TV Caxias do Sul",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153526"
-      },
-      {
-        "id": "mago-globo-rbs-tv-pelotas",
-        "numero": 857,
-        "nome": "Globo RBS TV Pelotas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153527"
-      },
-      {
-        "id": "mago-globo-rbs-tv-poa",
-        "numero": 858,
-        "nome": "Globo RBS TV POA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153528"
-      },
-      {
-        "id": "mago-globo-rbs-tv-santa-maria",
-        "numero": 859,
-        "nome": "Globo RBS TV Santa Maria",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153531"
-      },
-      {
-        "id": "mago-globo-rj-alto-litoral",
-        "numero": 860,
-        "nome": "Globo RJ Alto Litoral",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153464"
-      },
-      {
-        "id": "mago-globo-rj-interior",
-        "numero": 861,
-        "nome": "Globo RJ Interior",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153471"
-      },
-      {
-        "id": "mago-globo-rj-plani-cie",
-        "numero": 862,
-        "nome": "Globo RJ Planí­cie",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153472"
-      },
-      {
-        "id": "mago-globo-ro",
-        "numero": 863,
-        "nome": "Globo RO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153476"
-      },
-      {
-        "id": "mago-globo-rpc-cascavel",
-        "numero": 864,
-        "nome": "Globo RPC Cascavel",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153532"
-      },
-      {
-        "id": "mago-globo-rpc-curitiba",
-        "numero": 865,
-        "nome": "Globo RPC Curitiba",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153533"
-      },
-      {
-        "id": "mago-globo-rpc-foz-do-iguacu",
-        "numero": 866,
-        "nome": "Globo RPC Foz do Iguaçu",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153537"
-      },
-      {
-        "id": "mago-globo-rpc-londrina",
-        "numero": 867,
-        "nome": "Globo RPC Londrina",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153538"
-      },
-      {
-        "id": "mago-globo-rpc-maringa",
-        "numero": 868,
-        "nome": "Globo RPC Maringa",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153539"
-      },
-      {
-        "id": "mago-globo-rpc-paranavai",
-        "numero": 869,
-        "nome": "Globo RPC Paranavaí",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153541"
-      },
-      {
-        "id": "mago-globo-rpc-ponta-grossa",
-        "numero": 870,
-        "nome": "Globo RPC Ponta Grossa",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153542"
-      },
-      {
-        "id": "mago-globo-rs",
-        "numero": 871,
-        "nome": "Globo RS",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5139408"
-      },
-      {
-        "id": "mago-globo-sj-do-rio-preto",
-        "numero": 872,
-        "nome": "Globo SJ do Rio Preto",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153545"
-      },
-      {
-        "id": "mago-globo-tapajos-pa",
-        "numero": 873,
-        "nome": "Globo Tapajós PA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153547"
-      },
-      {
-        "id": "mago-globo-tv-alvorada-do-sul",
-        "numero": 874,
-        "nome": "Globo TV Alvorada do Sul",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/272680"
-      },
-      {
-        "id": "mago-globo-tv-anhanguera-goiania",
-        "numero": 875,
-        "nome": "Globo TV Anhanguera  Goiania",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153548"
-      },
-      {
-        "id": "mago-globo-tv-anhanguera-tocantins",
-        "numero": 876,
-        "nome": "Globo TV Anhanguera Tocantins",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153551"
-      },
-      {
-        "id": "mago-globo-tv-asa-branca",
-        "numero": 877,
-        "nome": "Globo TV Asa Branca",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153552"
-      },
-      {
-        "id": "mago-globo-tv-cabo-branco",
-        "numero": 878,
-        "nome": "Globo TV Cabo Branco",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153561"
-      },
-      {
-        "id": "mago-globo-tv-clube-piaui",
-        "numero": 879,
-        "nome": "Globo TV Clube Piauí",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153563"
-      },
-      {
-        "id": "mago-globo-tv-diario",
-        "numero": 880,
-        "nome": "Globo TV Diário",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153565"
-      },
-      {
-        "id": "mago-globo-tv-diario-mogi",
-        "numero": 881,
-        "nome": "Globo TV Diário Mogi",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153566"
-      },
-      {
-        "id": "mago-globo-tv-fronteira-paulista",
-        "numero": 882,
-        "nome": "Globo TV Fronteira Paulista",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153568"
-      },
-      {
-        "id": "mago-globo-tv-gazeta-alagoas",
-        "numero": 883,
-        "nome": "Globo TV Gazeta Alagoas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153569"
-      },
-      {
-        "id": "mago-globo-tv-gazeta-es",
-        "numero": 884,
-        "nome": "Globo TV Gazeta ES",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153571"
-      },
-      {
-        "id": "mago-globo-tv-integracao-araxa",
-        "numero": 885,
-        "nome": "Globo TV Integração Araxá",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153572"
-      },
-      {
-        "id": "mago-globo-tv-integracao-ituitaba",
-        "numero": 886,
-        "nome": "Globo TV Integração Ituitaba",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/272684"
-      },
-      {
-        "id": "mago-globo-tv-integracao-juiz-de-fora-mg",
-        "numero": 887,
-        "nome": "Globo TV Integração Juiz de Fora MG",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153573"
-      },
-      {
-        "id": "mago-globo-tv-integracao-uberaba",
-        "numero": 888,
-        "nome": "Globo TV Integração Uberaba",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/272685"
-      },
-      {
-        "id": "mago-globo-tv-integracao-uberlandia",
-        "numero": 889,
-        "nome": "Globo TV Integração Uberlandia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153575"
-      },
-      {
-        "id": "mago-globo-tv-mirante-cocais",
-        "numero": 890,
-        "nome": "Globo TV Mirante Cocais",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153577"
-      },
-      {
-        "id": "mago-globo-tv-mirante-sao-luis",
-        "numero": 891,
-        "nome": "Globo TV Mirante São Luis",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153578"
-      },
-      {
-        "id": "mago-globo-tv-morena",
-        "numero": 892,
-        "nome": "Globo TV Morena",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153580"
-      },
-      {
-        "id": "mago-globo-tv-morena-ponta-pora",
-        "numero": 893,
-        "nome": "Globo TV Morena Ponta Porã",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2548522"
-      },
-      {
-        "id": "mago-globo-tv-paraiba",
-        "numero": 894,
-        "nome": "Globo TV Paraiba",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/272682"
-      },
-      {
-        "id": "mago-globo-tv-porto-velho",
-        "numero": 895,
-        "nome": "Globo TV Porto Velho",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153583"
-      },
-      {
-        "id": "mago-globo-tv-rio-sul",
-        "numero": 896,
-        "nome": "Globo TV Rio Sul",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153586"
-      },
-      {
-        "id": "mago-globo-tv-sergipe",
-        "numero": 897,
-        "nome": "Globo TV Sergipe",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153587"
-      },
-      {
-        "id": "mago-globo-tv-serra-mar",
-        "numero": 898,
-        "nome": "Globo TV Serra Mar",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153589"
-      },
-      {
-        "id": "mago-globo-tv-subae-ba",
-        "numero": 899,
-        "nome": "Globo TV Subaé BA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153590"
-      },
-      {
-        "id": "mago-globo-tv-sudoeste",
-        "numero": 900,
-        "nome": "Globo TV Sudoeste",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/272683"
-      },
-      {
-        "id": "mago-globo-tv-tem-itapetininga",
-        "numero": 901,
-        "nome": "Globo TV Tem Itapetininga",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153591"
-      },
-      {
-        "id": "mago-globo-tv-tem-sorocaba",
-        "numero": 902,
-        "nome": "Globo TV TEM Sorocaba",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153592"
-      },
-      {
-        "id": "mago-globo-tv-tem-taubate",
-        "numero": 903,
-        "nome": "Globo TV Tem Taubaté",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153594"
-      },
-      {
-        "id": "mago-globo-tv-vanguarda-sjc",
-        "numero": 904,
-        "nome": "Globo TV Vanguarda SJC",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153597"
-      },
-      {
-        "id": "mago-globo-tv-verdes-mares-ce",
-        "numero": 905,
-        "nome": "Globo TV Verdes Mares CE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153599"
-      },
-      {
-        "id": "mago-globo-uruguaiana",
-        "numero": 906,
-        "nome": "Globo Uruguaiana",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/223738"
-      },
-      {
-        "id": "mago-globoplay-novelas",
-        "numero": 907,
-        "nome": "GloboPlay Novelas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150873"
-      },
-      {
-        "id": "mago-globoplay-ge-futebol-1",
-        "numero": 908,
-        "nome": "GloboPlay+|GE Futebol 1",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/152876"
-      },
-      {
-        "id": "mago-globoplay-ge-futebol-2",
-        "numero": 909,
-        "nome": "GloboPlay+|GE Futebol 2",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/152875"
       },
       {
         "id": "mago-gloob",
@@ -10234,15 +8506,6 @@
         "url": "/api/sinal/152338"
       },
       {
-        "id": "mago-kings-league-brazil",
-        "numero": 936,
-        "nome": "Kings League Brazil",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/256805"
-      },
-      {
         "id": "mago-lifetime",
         "numero": 937,
         "nome": "Lifetime",
@@ -10268,15 +8531,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/150851"
-      },
-      {
-        "id": "mago-malhacao-fast",
-        "numero": 940,
-        "nome": "Malhação Fast",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/250241"
       },
       {
         "id": "mago-manchester-mutv",
@@ -10331,24 +8585,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/150853"
-      },
-      {
-        "id": "mago-music-box-brasil",
-        "numero": 947,
-        "nome": "Music Box Brasil",
-        "cat": "musica",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/151443"
-      },
-      {
-        "id": "mago-nba-brasil",
-        "numero": 948,
-        "nome": "NBA Brasil",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/4045601"
       },
       {
         "id": "mago-nba-league-pass-01",
@@ -10520,15 +8756,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/4035535"
-      },
-      {
-        "id": "mago-ntv",
-        "numero": 968,
-        "nome": "NTV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/4035490"
       },
       {
         "id": "mago-off",
@@ -10801,15 +9028,6 @@
         "url": "/api/sinal/124951"
       },
       {
-        "id": "mago-prime-box-brasil",
-        "numero": 999,
-        "nome": "Prime Box Brasil",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/151449"
-      },
-      {
         "id": "mago-prime-video-01",
         "numero": 1000,
         "nome": "Prime Video 01²",
@@ -10846,24 +9064,6 @@
         "url": "/api/sinal/829587"
       },
       {
-        "id": "mago-rbatv",
-        "numero": 1004,
-        "nome": "RBATV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/4035533"
-      },
-      {
-        "id": "mago-rbtv",
-        "numero": 1005,
-        "nome": "RBTV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127150"
-      },
-      {
         "id": "mago-receitas-fast",
         "numero": 1006,
         "nome": "Receitas Fast",
@@ -10873,339 +9073,6 @@
         "url": "/api/sinal/151453"
       },
       {
-        "id": "mago-record-atalaia-se",
-        "numero": 1007,
-        "nome": "Record Atalaia SE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127556"
-      },
-      {
-        "id": "mago-record-bahia-itabuna",
-        "numero": 1008,
-        "nome": "Record Bahia Itabuna",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/4035536"
-      },
-      {
-        "id": "mago-record-bauru",
-        "numero": 1009,
-        "nome": "Record Bauru",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127557"
-      },
-      {
-        "id": "mago-record-belem",
-        "numero": 1010,
-        "nome": "Record Belém",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127558"
-      },
-      {
-        "id": "mago-record-brasilia",
-        "numero": 1011,
-        "nome": "Record Brasília",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127559"
-      },
-      {
-        "id": "mago-record-cabralia-ba",
-        "numero": 1012,
-        "nome": "Record Cabrália BA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127560"
-      },
-      {
-        "id": "mago-record-campinas",
-        "numero": 1013,
-        "nome": "Record Campinas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127561"
-      },
-      {
-        "id": "mago-record-correio-pb",
-        "numero": 1014,
-        "nome": "Record Correio PB",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127562"
-      },
-      {
-        "id": "mago-record-goias",
-        "numero": 1015,
-        "nome": "Record Goiás",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2591479"
-      },
-      {
-        "id": "mago-record-goytacazes",
-        "numero": 1016,
-        "nome": "Record Goytacazes",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127564"
-      },
-      {
-        "id": "mago-record-itapoan-ba",
-        "numero": 1017,
-        "nome": "Record Itapoan BA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127565"
-      },
-      {
-        "id": "mago-record-manaus",
-        "numero": 1018,
-        "nome": "Record Manaus",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127566"
-      },
-      {
-        "id": "mago-record-mg",
-        "numero": 1019,
-        "nome": "Record MG",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/3392213"
-      },
-      {
-        "id": "mago-record-mt",
-        "numero": 1020,
-        "nome": "Record MT",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127568"
-      },
-      {
-        "id": "mago-record-pa",
-        "numero": 1021,
-        "nome": "Record PA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127569"
-      },
-      {
-        "id": "mago-record-pajucara-al",
-        "numero": 1022,
-        "nome": "Record Pajuçara AL",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127570"
-      },
-      {
-        "id": "mago-record-paulista-bauru",
-        "numero": 1023,
-        "nome": "Record Paulista Bauru",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127571"
-      },
-      {
-        "id": "mago-record-piaui",
-        "numero": 1024,
-        "nome": "Record Piauí",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127572"
-      },
-      {
-        "id": "mago-record-pr",
-        "numero": 1025,
-        "nome": "Record PR",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127573"
-      },
-      {
-        "id": "mago-record-recife-guararapes",
-        "numero": 1026,
-        "nome": "Record Recife Guararapes",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127574"
-      },
-      {
-        "id": "mago-record-remanso-ma",
-        "numero": 1027,
-        "nome": "Record Remanso MA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127575"
-      },
-      {
-        "id": "mago-record-ribeirao-preto",
-        "numero": 1028,
-        "nome": "Record Ribeirão Preto",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127576"
-      },
-      {
-        "id": "mago-record-rio-preto",
-        "numero": 1029,
-        "nome": "Record Rio Preto",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127577"
-      },
-      {
-        "id": "mago-record-rj",
-        "numero": 1030,
-        "nome": "Record RJ",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127578"
-      },
-      {
-        "id": "mago-record-rs",
-        "numero": 1031,
-        "nome": "Record RS",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127581"
-      },
-      {
-        "id": "mago-record-santos",
-        "numero": 1032,
-        "nome": "Record Santos",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127583"
-      },
-      {
-        "id": "mago-record-sc",
-        "numero": 1033,
-        "nome": "Record SC",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127584"
-      },
-      {
-        "id": "mago-record-sic-ro",
-        "numero": 1034,
-        "nome": "Record SIC RO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127588"
-      },
-      {
-        "id": "mago-record-sp",
-        "numero": 1035,
-        "nome": "Record SP",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150858"
-      },
-      {
-        "id": "mago-record-to",
-        "numero": 1036,
-        "nome": "Record TO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127593"
-      },
-      {
-        "id": "mago-record-tv-cidade-ce",
-        "numero": 1037,
-        "nome": "Record TV Cidade CE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127594"
-      },
-      {
-        "id": "mago-record-tv-conquista-mt",
-        "numero": 1038,
-        "nome": "Record TV Conquista MT",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127596"
-      },
-      {
-        "id": "mago-record-tv-juara",
-        "numero": 1039,
-        "nome": "Record Tv Juara",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127597"
-      },
-      {
-        "id": "mago-record-tv-juina",
-        "numero": 1040,
-        "nome": "Record TV Juina",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127598"
-      },
-      {
-        "id": "mago-record-tv-tropical-rn",
-        "numero": 1041,
-        "nome": "Record TV Tropical RN",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127599"
-      },
-      {
-        "id": "mago-record-tv-vitoria-es",
-        "numero": 1042,
-        "nome": "Record TV Vitoria ES",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127600"
-      },
-      {
-        "id": "mago-record-vila-real-mt",
-        "numero": 1043,
-        "nome": "Record Vila Real MT",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127601"
-      },
-      {
         "id": "mago-redbull-tv",
         "numero": 1044,
         "nome": "Redbull TV",
@@ -11213,15 +9080,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/4045604"
-      },
-      {
-        "id": "mago-rede-brasil-tv",
-        "numero": 1045,
-        "nome": "Rede Brasil TV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127152"
       },
       {
         "id": "mago-rede-familia-rftv",
@@ -11269,24 +9127,6 @@
         "url": "/api/sinal/151651"
       },
       {
-        "id": "mago-rede-tv-tv-pantanal-mt",
-        "numero": 1051,
-        "nome": "Rede TV! | TV Pantanal MT",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127159"
-      },
-      {
-        "id": "mago-retro-cartoon",
-        "numero": 1052,
-        "nome": "Retrô Cartoon",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/2549706"
-      },
-      {
         "id": "mago-retro-music",
         "numero": 1053,
         "nome": "Retro Music",
@@ -11314,330 +9154,6 @@
         "url": "/api/sinal/151461"
       },
       {
-        "id": "mago-sbt-allamanda-ro",
-        "numero": 1056,
-        "nome": "SBT Allamanda RO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127287"
-      },
-      {
-        "id": "mago-sbt-alterosa-mg",
-        "numero": 1057,
-        "nome": "SBT Alterosa MG",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127289"
-      },
-      {
-        "id": "mago-sbt-ba",
-        "numero": 1058,
-        "nome": "SBT BA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127290"
-      },
-      {
-        "id": "mago-sbt-brasilia",
-        "numero": 1059,
-        "nome": "SBT Brasilia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127291"
-      },
-      {
-        "id": "mago-sbt-cidade-verde-pi",
-        "numero": 1060,
-        "nome": "SBT Cidade Verde PI",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127293"
-      },
-      {
-        "id": "mago-sbt-foz-do-iguacu",
-        "numero": 1061,
-        "nome": "SBT Foz do Iguaçu",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/250268"
-      },
-      {
-        "id": "mago-sbt-go",
-        "numero": 1062,
-        "nome": "SBT GO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127294"
-      },
-      {
-        "id": "mago-sbt-guajara-pa",
-        "numero": 1063,
-        "nome": "SBT Guajará PA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127295"
-      },
-      {
-        "id": "mago-sbt-int-sp",
-        "numero": 1064,
-        "nome": "SBT Int SP",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127297"
-      },
-      {
-        "id": "mago-sbt-jangadeiro-ce",
-        "numero": 1065,
-        "nome": "SBT Jangadeiro CE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127299"
-      },
-      {
-        "id": "mago-sbt-londrina",
-        "numero": 1066,
-        "nome": "SBT Londrina",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/250267"
-      },
-      {
-        "id": "mago-sbt-ma",
-        "numero": 1067,
-        "nome": "SBT MA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127300"
-      },
-      {
-        "id": "mago-sbt-maringa",
-        "numero": 1068,
-        "nome": "SBT Maringá",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/250266"
-      },
-      {
-        "id": "mago-sbt-minas",
-        "numero": 1069,
-        "nome": "SBT Minas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/250265"
-      },
-      {
-        "id": "mago-sbt-noroeste-mt",
-        "numero": 1070,
-        "nome": "SBT Noroeste MT",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127302"
-      },
-      {
-        "id": "mago-sbt-pa",
-        "numero": 1071,
-        "nome": "SBT PA",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127303"
-      },
-      {
-        "id": "mago-sbt-pe",
-        "numero": 1072,
-        "nome": "SBT PE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127304"
-      },
-      {
-        "id": "mago-sbt-pi",
-        "numero": 1073,
-        "nome": "SBT PI",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/234068"
-      },
-      {
-        "id": "mago-sbt-piaui",
-        "numero": 1074,
-        "nome": "SBT Piauí­",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/250264"
-      },
-      {
-        "id": "mago-sbt-ponta-verde-al",
-        "numero": 1075,
-        "nome": "SBT Ponta Verde AL",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127305"
-      },
-      {
-        "id": "mago-sbt-pr",
-        "numero": 1076,
-        "nome": "SBT PR",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127306"
-      },
-      {
-        "id": "mago-sbt-ribeirao-preto",
-        "numero": 1077,
-        "nome": "SBT Ribeirão Preto",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/250263"
-      },
-      {
-        "id": "mago-sbt-rj",
-        "numero": 1078,
-        "nome": "SBT RJ",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127307"
-      },
-      {
-        "id": "mago-sbt-rn",
-        "numero": 1079,
-        "nome": "SBT RN",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127309"
-      },
-      {
-        "id": "mago-sbt-rs",
-        "numero": 1080,
-        "nome": "SBT RS",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127310"
-      },
-      {
-        "id": "mago-sbt-sp",
-        "numero": 1081,
-        "nome": "SBT SP",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/150860"
-      },
-      {
-        "id": "mago-sbt-tambau-pb",
-        "numero": 1082,
-        "nome": "SBT TAMBAU PB",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127316"
-      },
-      {
-        "id": "mago-sbt-to",
-        "numero": 1083,
-        "nome": "SBT TO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127317"
-      },
-      {
-        "id": "mago-sbt-tribuna-es",
-        "numero": 1084,
-        "nome": "SBT Tribuna ES",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127318"
-      },
-      {
-        "id": "mago-sbt-tv-jornal-pe",
-        "numero": 1085,
-        "nome": "SBT TV Jornal PE",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127319"
-      },
-      {
-        "id": "mago-sbt-vtv-campinas",
-        "numero": 1086,
-        "nome": "SBT VTV Campinas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/272679"
-      },
-      {
-        "id": "mago-sbt-kids",
-        "numero": 1087,
-        "nome": "SBT+ Kids",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127321"
-      },
-      {
-        "id": "mago-sbt-novelas",
-        "numero": 1088,
-        "nome": "SBT+ Novelas",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127320"
-      },
-      {
-        "id": "mago-sbt-silvio-santos",
-        "numero": 1089,
-        "nome": "SBT+ Silvio Santos",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127323"
-      },
-      {
-        "id": "mago-sbt-tvzyn",
-        "numero": 1090,
-        "nome": "SBT+ TVZyn",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127324"
-      },
-      {
-        "id": "mago-sesctv",
-        "numero": 1091,
-        "nome": "SescTV",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127162"
-      },
-      {
         "id": "mago-spectreman-1971",
         "numero": 1092,
         "nome": "Spectreman (1971)",
@@ -11645,87 +9161,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/5167203"
-      },
-      {
-        "id": "mago-sportv",
-        "numero": 1093,
-        "nome": "SporTV",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150864"
-      },
-      {
-        "id": "mago-sportv-1",
-        "numero": 1094,
-        "nome": "SporTV 1",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/2587978"
-      },
-      {
-        "id": "mago-sportv-2",
-        "numero": 1095,
-        "nome": "SporTV 2",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150861"
-      },
-      {
-        "id": "mago-sportv-3",
-        "numero": 1096,
-        "nome": "SporTV 3",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150862"
-      },
-      {
-        "id": "mago-sportv-4",
-        "numero": 1097,
-        "nome": "SporTV 4",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/2587987"
-      },
-      {
-        "id": "mago-sportv-5-extra",
-        "numero": 1098,
-        "nome": "Sportv 5 Extra",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/2587990"
-      },
-      {
-        "id": "mago-sportv-6-extra",
-        "numero": 1099,
-        "nome": "Sportv 6 Extra",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/2587991"
-      },
-      {
-        "id": "mago-sportv-60-fps",
-        "numero": 1100,
-        "nome": "SporTV 60 FPS",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/829590"
-      },
-      {
-        "id": "mago-sportv-7-extra",
-        "numero": 1101,
-        "nome": "Sportv 7 Extra",
-        "cat": "esportes",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/2587992"
       },
       {
         "id": "mago-sportynet-01",
@@ -11800,33 +9235,6 @@
         "url": "/api/sinal/151470"
       },
       {
-        "id": "mago-tbc-brasil-central-go",
-        "numero": 1110,
-        "nome": "TBC Brasil Central GO",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/4035537"
-      },
-      {
-        "id": "mago-telecine-action",
-        "numero": 1111,
-        "nome": "Telecine Action",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150867"
-      },
-      {
-        "id": "mago-telecine-pipoca",
-        "numero": 1112,
-        "nome": "Telecine Pipoca",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/150868"
-      },
-      {
         "id": "mago-tnt",
         "numero": 1113,
         "nome": "TNT",
@@ -11854,15 +9262,6 @@
         "url": "/api/sinal/152339"
       },
       {
-        "id": "mago-travel-box-brasil",
-        "numero": 1116,
-        "nome": "Travel Box Brasil",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/151475"
-      },
-      {
         "id": "mago-tru-tv",
         "numero": 1117,
         "nome": "Tru TV",
@@ -11870,51 +9269,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/151478"
-      },
-      {
-        "id": "mago-tv-brasil-2",
-        "numero": 1118,
-        "nome": "TV Brasil 2",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/127170"
-      },
-      {
-        "id": "mago-tv-candides-mg",
-        "numero": 1119,
-        "nome": "TV Candides MG",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/272681"
-      },
-      {
-        "id": "mago-tv-diario-do-sertao",
-        "numero": 1120,
-        "nome": "TV Diário do Sertão",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127178"
-      },
-      {
-        "id": "mago-tv-diario",
-        "numero": 1121,
-        "nome": "Tv Diario",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127174"
-      },
-      {
-        "id": "mago-tv-diario-fortaleza",
-        "numero": 1122,
-        "nome": "TV Diário Fortaleza",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153602"
       },
       {
         "id": "mago-tv-escola",
@@ -11926,24 +9280,6 @@
         "url": "/api/sinal/151483"
       },
       {
-        "id": "mago-tv-gazeta-sul-es",
-        "numero": 1124,
-        "nome": "TV Gazeta Sul ES",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153603"
-      },
-      {
-        "id": "mago-tv-gazeta-sul",
-        "numero": 1125,
-        "nome": "TV Gazeta Sul",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/2527768"
-      },
-      {
         "id": "mago-tv-gideoes",
         "numero": 1126,
         "nome": "TV Gideoes",
@@ -11951,24 +9287,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/151679"
-      },
-      {
-        "id": "mago-tv-liberal-belem",
-        "numero": 1127,
-        "nome": "TV Liberal Belém",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/223739"
-      },
-      {
-        "id": "mago-tv-meio-norte",
-        "numero": 1128,
-        "nome": "TV Meio Norte",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/234069"
       },
       {
         "id": "mago-tv-mundo-maior",
@@ -11980,33 +9298,6 @@
         "url": "/api/sinal/151692"
       },
       {
-        "id": "mago-tv-pampa",
-        "numero": 1130,
-        "nome": "TV Pampa",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/4035493"
-      },
-      {
-        "id": "mago-tv-rio-preto",
-        "numero": 1131,
-        "nome": "TV Rio Preto",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/4035492"
-      },
-      {
-        "id": "mago-tv-rio-sul",
-        "numero": 1132,
-        "nome": "TV Rio Sul",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153606"
-      },
-      {
         "id": "mago-tv-seculo-21",
         "numero": 1133,
         "nome": "TV SÉCULO 21",
@@ -12014,51 +9305,6 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/232524"
-      },
-      {
-        "id": "mago-tv-tem-bauru",
-        "numero": 1134,
-        "nome": "TV Tem Bauru",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/153607"
-      },
-      {
-        "id": "mago-tve-bahia",
-        "numero": 1135,
-        "nome": "TVE Bahia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/127186"
-      },
-      {
-        "id": "mago-ufc-fight-pass-01",
-        "numero": 1136,
-        "nome": "UFC Fight Pass 01",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/122909"
-      },
-      {
-        "id": "mago-ufc-fight-pass-02",
-        "numero": 1137,
-        "nome": "UFC Fight Pass 02",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/122910"
-      },
-      {
-        "id": "mago-ufc-fight-pass-03",
-        "numero": 1138,
-        "nome": "UFC Fight Pass 03",
-        "cat": "mundo",
-        "tipo": "tv",
-        "regiao": "",
-        "url": "/api/sinal/122911"
       },
       {
         "id": "mago-ultraman-o-invador-da-galaxia-1996",
@@ -13726,258 +10972,6 @@
         "url": "/api/sinal/5528410"
       },
       {
-        "id": "mago-cameras-escondidas-sbt-s01",
-        "numero": 1324,
-        "nome": "Câmeras Escondidas SBT S01",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528411"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s02",
-        "numero": 1325,
-        "nome": "Câmeras Escondidas SBT S02",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528412"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s03",
-        "numero": 1326,
-        "nome": "Câmeras Escondidas SBT S03",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528413"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s04",
-        "numero": 1327,
-        "nome": "Câmeras Escondidas SBT S04",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528414"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s05",
-        "numero": 1328,
-        "nome": "Câmeras Escondidas SBT S05",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528415"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s06",
-        "numero": 1329,
-        "nome": "Câmeras Escondidas SBT S06",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528416"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s07",
-        "numero": 1330,
-        "nome": "Câmeras Escondidas SBT S07",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528417"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s08",
-        "numero": 1331,
-        "nome": "Câmeras Escondidas SBT S08",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528418"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s09",
-        "numero": 1332,
-        "nome": "Câmeras Escondidas SBT S09",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528419"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s10",
-        "numero": 1333,
-        "nome": "Câmeras Escondidas SBT S10",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528420"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s11",
-        "numero": 1334,
-        "nome": "Câmeras Escondidas SBT S11",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528421"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s12",
-        "numero": 1335,
-        "nome": "Câmeras Escondidas SBT S12",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528422"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s13",
-        "numero": 1336,
-        "nome": "Câmeras Escondidas SBT S13",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528423"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s14",
-        "numero": 1337,
-        "nome": "Câmeras Escondidas SBT S14",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528424"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s15",
-        "numero": 1338,
-        "nome": "Câmeras Escondidas SBT S15",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528425"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s16",
-        "numero": 1339,
-        "nome": "Câmeras Escondidas SBT S16",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528426"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s17",
-        "numero": 1340,
-        "nome": "Câmeras Escondidas SBT S17",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528427"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s18",
-        "numero": 1341,
-        "nome": "Câmeras Escondidas SBT S18",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528428"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s19",
-        "numero": 1342,
-        "nome": "Câmeras Escondidas SBT S19",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528429"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s20",
-        "numero": 1343,
-        "nome": "Câmeras Escondidas SBT S20",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528430"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s21",
-        "numero": 1344,
-        "nome": "Câmeras Escondidas SBT S21",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528431"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s22",
-        "numero": 1345,
-        "nome": "Câmeras Escondidas SBT S22",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528432"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s23",
-        "numero": 1346,
-        "nome": "Câmeras Escondidas SBT S23",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528433"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s24",
-        "numero": 1347,
-        "nome": "Câmeras Escondidas SBT S24",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528434"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s25",
-        "numero": 1348,
-        "nome": "Câmeras Escondidas SBT S25",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528435"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s26",
-        "numero": 1349,
-        "nome": "Câmeras Escondidas SBT S26",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528436"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s27",
-        "numero": 1350,
-        "nome": "Câmeras Escondidas SBT S27",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528437"
-      },
-      {
-        "id": "mago-cameras-escondidas-sbt-s28",
-        "numero": 1351,
-        "nome": "Câmeras Escondidas SBT S28",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BR",
-        "url": "/api/sinal/5528438"
-      },
-      {
         "id": "mago-prime-video-05",
         "numero": 1352,
         "nome": "Prime Video 05",
@@ -14139,6 +11133,335 @@
         "regiao": "",
         "url": "/api/sinal/5958797"
       }
+    ],
+    "removidos": [
+      "agrocanal",
+      "agromais",
+      "arte-1",
+      "axn",
+      "band-sports",
+      "bandnews",
+      "canal-do-boi",
+      "canal-fdr",
+      "canal-futura",
+      "canal-sete",
+      "canal-uol",
+      "cultura-para",
+      "fish-tv",
+      "history",
+      "istv",
+      "jovem-pan-news",
+      "kpoptv-play",
+      "l-ke",
+      "mago-agro",
+      "mago-agrobrasil-tv",
+      "mago-band",
+      "mago-band-alagoas",
+      "mago-band-arapuan-pb",
+      "mago-band-bahia",
+      "mago-band-barriga-verde-sc",
+      "mago-band-brasilia",
+      "mago-band-campinas",
+      "mago-band-ceara",
+      "mago-band-goiania",
+      "mago-band-mg",
+      "mago-band-news",
+      "mago-band-nordeste",
+      "mago-band-nordeste-ce",
+      "mago-band-pa",
+      "mago-band-pr",
+      "mago-band-recife",
+      "mago-band-rj",
+      "mago-band-rn",
+      "mago-band-rs",
+      "mago-band-sjc",
+      "mago-band-sp",
+      "mago-band-to",
+      "mago-band-tv-capixaba-es",
+      "mago-brasileirao-serie-d-01",
+      "mago-brasileirao-serie-d-02",
+      "mago-brasileirao-serie-d-03",
+      "mago-brasileirao-serie-d-04",
+      "mago-brasileirao-serie-d-05",
+      "mago-cameras-escondidas-sbt-s01",
+      "mago-cameras-escondidas-sbt-s02",
+      "mago-cameras-escondidas-sbt-s03",
+      "mago-cameras-escondidas-sbt-s04",
+      "mago-cameras-escondidas-sbt-s05",
+      "mago-cameras-escondidas-sbt-s06",
+      "mago-cameras-escondidas-sbt-s07",
+      "mago-cameras-escondidas-sbt-s08",
+      "mago-cameras-escondidas-sbt-s09",
+      "mago-cameras-escondidas-sbt-s10",
+      "mago-cameras-escondidas-sbt-s11",
+      "mago-cameras-escondidas-sbt-s12",
+      "mago-cameras-escondidas-sbt-s13",
+      "mago-cameras-escondidas-sbt-s14",
+      "mago-cameras-escondidas-sbt-s15",
+      "mago-cameras-escondidas-sbt-s16",
+      "mago-cameras-escondidas-sbt-s17",
+      "mago-cameras-escondidas-sbt-s18",
+      "mago-cameras-escondidas-sbt-s19",
+      "mago-cameras-escondidas-sbt-s20",
+      "mago-cameras-escondidas-sbt-s21",
+      "mago-cameras-escondidas-sbt-s22",
+      "mago-cameras-escondidas-sbt-s23",
+      "mago-cameras-escondidas-sbt-s24",
+      "mago-cameras-escondidas-sbt-s25",
+      "mago-cameras-escondidas-sbt-s26",
+      "mago-cameras-escondidas-sbt-s27",
+      "mago-cameras-escondidas-sbt-s28",
+      "mago-central-top-tv",
+      "mago-cnbc-brasil",
+      "mago-com-brasil-tv",
+      "mago-dpa-fast",
+      "mago-espn",
+      "mago-espn-1",
+      "mago-espn-2",
+      "mago-espn-3",
+      "mago-espn-4",
+      "mago-espn-5",
+      "mago-espn-6",
+      "mago-futura",
+      "mago-globo-ac-rede-amazonica-cruzeiro-do-sul",
+      "mago-globo-al-tv-gazeta-de-alagoas-maceio",
+      "mago-globo-am",
+      "mago-globo-amazonica-macapa",
+      "mago-globo-amazonica-rio-branco",
+      "mago-globo-ba",
+      "mago-globo-bahia-santa-cruz",
+      "mago-globo-bahia-vdc",
+      "mago-globo-boa-vista-roraima",
+      "mago-globo-centro-america",
+      "mago-globo-df",
+      "mago-globo-eptv-campinas",
+      "mago-globo-eptv-ribeirao-preto",
+      "mago-globo-eptv-sao-carlos",
+      "mago-globo-eptv-sul-de-minas",
+      "mago-globo-es-tv-gazeta-vitoria",
+      "mago-globo-integracao-uberlandia",
+      "mago-globo-inter-cabugi",
+      "mago-globo-inter-pt",
+      "mago-globo-inter-tv-alto-litoral",
+      "mago-globo-inter-tv-dos-vales",
+      "mago-globo-inter-tv-grande-minas",
+      "mago-globo-mg",
+      "mago-globo-nacional",
+      "mago-globo-news",
+      "mago-globo-nordeste",
+      "mago-globo-now",
+      "mago-globo-nsc-centro-oeste",
+      "mago-globo-nsc-florianopolis",
+      "mago-globo-nsc-tv-blumenau",
+      "mago-globo-nsc-tv-chapeco",
+      "mago-globo-nsc-tv-criciuma",
+      "mago-globo-nsc-tv-joinville",
+      "mago-globo-pe",
+      "mago-globo-rbs-passo-fundo",
+      "mago-globo-rbs-porto-alegre",
+      "mago-globo-rbs-santa-cruz",
+      "mago-globo-rbs-tv-caxias-do-sul",
+      "mago-globo-rbs-tv-pelotas",
+      "mago-globo-rbs-tv-poa",
+      "mago-globo-rbs-tv-santa-maria",
+      "mago-globo-rj",
+      "mago-globo-rj-alto-litoral",
+      "mago-globo-rj-interior",
+      "mago-globo-rj-plani-cie",
+      "mago-globo-ro",
+      "mago-globo-rpc-cascavel",
+      "mago-globo-rpc-curitiba",
+      "mago-globo-rpc-foz-do-iguacu",
+      "mago-globo-rpc-londrina",
+      "mago-globo-rpc-maringa",
+      "mago-globo-rpc-paranavai",
+      "mago-globo-rpc-ponta-grossa",
+      "mago-globo-rs",
+      "mago-globo-sj-do-rio-preto",
+      "mago-globo-sp",
+      "mago-globo-tapajos-pa",
+      "mago-globo-tv-alvorada-do-sul",
+      "mago-globo-tv-anhanguera-goiania",
+      "mago-globo-tv-anhanguera-tocantins",
+      "mago-globo-tv-asa-branca",
+      "mago-globo-tv-cabo-branco",
+      "mago-globo-tv-clube-piaui",
+      "mago-globo-tv-diario",
+      "mago-globo-tv-diario-mogi",
+      "mago-globo-tv-fronteira-paulista",
+      "mago-globo-tv-gazeta-alagoas",
+      "mago-globo-tv-gazeta-es",
+      "mago-globo-tv-integracao-araxa",
+      "mago-globo-tv-integracao-ituitaba",
+      "mago-globo-tv-integracao-juiz-de-fora-mg",
+      "mago-globo-tv-integracao-uberaba",
+      "mago-globo-tv-integracao-uberlandia",
+      "mago-globo-tv-mirante-cocais",
+      "mago-globo-tv-mirante-sao-luis",
+      "mago-globo-tv-morena",
+      "mago-globo-tv-morena-ponta-pora",
+      "mago-globo-tv-paraiba",
+      "mago-globo-tv-porto-velho",
+      "mago-globo-tv-rio-sul",
+      "mago-globo-tv-sergipe",
+      "mago-globo-tv-serra-mar",
+      "mago-globo-tv-subae-ba",
+      "mago-globo-tv-sudoeste",
+      "mago-globo-tv-tem-itapetininga",
+      "mago-globo-tv-tem-sorocaba",
+      "mago-globo-tv-tem-taubate",
+      "mago-globo-tv-vanguarda-sjc",
+      "mago-globo-tv-verdes-mares-ce",
+      "mago-globo-uruguaiana",
+      "mago-globoplay-ge-futebol-1",
+      "mago-globoplay-ge-futebol-2",
+      "mago-globoplay-novelas",
+      "mago-kings-league-brazil",
+      "mago-malhacao-fast",
+      "mago-music-box-brasil",
+      "mago-nba-brasil",
+      "mago-ntv",
+      "mago-prime-box-brasil",
+      "mago-rbatv",
+      "mago-rbtv",
+      "mago-record-atalaia-se",
+      "mago-record-bahia-itabuna",
+      "mago-record-bauru",
+      "mago-record-belem",
+      "mago-record-brasilia",
+      "mago-record-cabralia-ba",
+      "mago-record-campinas",
+      "mago-record-correio-pb",
+      "mago-record-goias",
+      "mago-record-goytacazes",
+      "mago-record-itapoan-ba",
+      "mago-record-manaus",
+      "mago-record-mg",
+      "mago-record-mt",
+      "mago-record-pa",
+      "mago-record-pajucara-al",
+      "mago-record-paulista-bauru",
+      "mago-record-piaui",
+      "mago-record-pr",
+      "mago-record-recife-guararapes",
+      "mago-record-remanso-ma",
+      "mago-record-ribeirao-preto",
+      "mago-record-rio-preto",
+      "mago-record-rj",
+      "mago-record-rs",
+      "mago-record-santos",
+      "mago-record-sc",
+      "mago-record-sic-ro",
+      "mago-record-sp",
+      "mago-record-to",
+      "mago-record-tv-cidade-ce",
+      "mago-record-tv-conquista-mt",
+      "mago-record-tv-juara",
+      "mago-record-tv-juina",
+      "mago-record-tv-tropical-rn",
+      "mago-record-tv-vitoria-es",
+      "mago-record-vila-real-mt",
+      "mago-rede-brasil-tv",
+      "mago-rede-tv-tv-pantanal-mt",
+      "mago-retro-cartoon",
+      "mago-sbt-allamanda-ro",
+      "mago-sbt-alterosa-mg",
+      "mago-sbt-ba",
+      "mago-sbt-brasilia",
+      "mago-sbt-cidade-verde-pi",
+      "mago-sbt-foz-do-iguacu",
+      "mago-sbt-go",
+      "mago-sbt-guajara-pa",
+      "mago-sbt-int-sp",
+      "mago-sbt-jangadeiro-ce",
+      "mago-sbt-kids",
+      "mago-sbt-londrina",
+      "mago-sbt-ma",
+      "mago-sbt-maringa",
+      "mago-sbt-minas",
+      "mago-sbt-noroeste-mt",
+      "mago-sbt-novelas",
+      "mago-sbt-pa",
+      "mago-sbt-pe",
+      "mago-sbt-pi",
+      "mago-sbt-piaui",
+      "mago-sbt-ponta-verde-al",
+      "mago-sbt-pr",
+      "mago-sbt-ribeirao-preto",
+      "mago-sbt-rj",
+      "mago-sbt-rn",
+      "mago-sbt-rs",
+      "mago-sbt-silvio-santos",
+      "mago-sbt-sp",
+      "mago-sbt-tambau-pb",
+      "mago-sbt-to",
+      "mago-sbt-tribuna-es",
+      "mago-sbt-tv-jornal-pe",
+      "mago-sbt-tvzyn",
+      "mago-sbt-vtv-campinas",
+      "mago-sesctv",
+      "mago-sportv",
+      "mago-sportv-1",
+      "mago-sportv-2",
+      "mago-sportv-3",
+      "mago-sportv-4",
+      "mago-sportv-5-extra",
+      "mago-sportv-6-extra",
+      "mago-sportv-60-fps",
+      "mago-sportv-7-extra",
+      "mago-tbc-brasil-central-go",
+      "mago-telecine-action",
+      "mago-telecine-pipoca",
+      "mago-travel-box-brasil",
+      "mago-tv-brasil-2",
+      "mago-tv-candides-mg",
+      "mago-tv-diario",
+      "mago-tv-diario-do-sertao",
+      "mago-tv-diario-fortaleza",
+      "mago-tv-gazeta-sul",
+      "mago-tv-gazeta-sul-es",
+      "mago-tv-liberal-belem",
+      "mago-tv-meio-norte",
+      "mago-tv-pampa",
+      "mago-tv-rio-preto",
+      "mago-tv-rio-sul",
+      "mago-tv-tem-bauru",
+      "mago-tve-bahia",
+      "mago-ufc-fight-pass-01",
+      "mago-ufc-fight-pass-02",
+      "mago-ufc-fight-pass-03",
+      "nickonline-bob-esponja",
+      "nickonline-hd",
+      "nova-era-tv",
+      "novo-tempo",
+      "primer-tv",
+      "rede-cnt-rio-de-janeiro",
+      "rede-familia",
+      "rede-tv",
+      "rede-vida",
+      "rit-tv",
+      "sbt-nova-mutum",
+      "sesc-tv",
+      "slime",
+      "sol-musica",
+      "sony-channel",
+      "sony-movies",
+      "telecine-cult",
+      "telecine-fun",
+      "telecine-premium",
+      "telecine-touch",
+      "times-brasil",
+      "tv-bahia",
+      "tv-gazeta",
+      "tv-grande-natal",
+      "tv-justica",
+      "tv-parana-turismo",
+      "tv-ra-tim-bum",
+      "tv-senado",
+      "tv-vicosa",
+      "woohoo",
+      "woohoo-surf",
+      "xsports"
     ]
   },
   "codigos": [
