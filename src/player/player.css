@@ -2474,7 +2474,8 @@ h2.entra {
 
   #ativar {
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center; /* tela baixa ou teclado aberto: rola em vez de cortar o topo */
+    overflow-y: auto;
     padding: 1rem;
   }
   #ativar::before {
@@ -3149,45 +3150,6 @@ main.volta {
   }
 }
 
-/* nome de quem usa o aparelho */
-.quem label {
-  display: block;
-  margin-bottom: 0.7rem;
-  font-weight: 600;
-}
-.quem input {
-  width: 100%;
-  height: 4.4rem;
-  padding: 0 1.3rem;
-  border-radius: 1rem;
-  font: 600 1.6rem/1 inherit;
-  font-family: inherit;
-  color: #f5f4f1;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(255, 255, 255, 0.18);
-}
-.quem input:focus {
-  outline: 0;
-  border-color: var(--ac);
-}
-.quem input::placeholder {
-  color: rgba(245, 244, 241, 0.45);
-}
-.quem .seguir {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 1rem;
-  font-size: 1.35rem;
-  color: #17120a;
-  background: var(--ac);
-}
-.quem .seguir svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-left: 0.6rem;
-}
 #ativar .texto .so-adm {
   margin-right: 0.8rem;
 }

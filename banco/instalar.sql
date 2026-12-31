@@ -195,6 +195,13 @@ begin
   return jsonb_build_object('chave', chave);
 end $$;
 
+-- o nome do cadastro, só para o aparelho que já entrou e prova a chave dele
+create or replace function public.tv_quem(p_aparelho text, p_chave text) returns text
+language sql stable security definer set search_path = '' as $$
+  select coalesce((select c.nome from tv.aparelhos a join tv.codigos c on c.codigo = a.codigo
+    where a.id = p_aparelho and a.ficha = tv.resumo(coalesce(p_chave, ''))), '')
+$$;
+
 -- sinal de vida: o aparelho conta o que toca e recebe as ordens do painel
 create or replace function public.tv_pulso(p_aparelho text, p_chave text, p_d jsonb default '{}')
 returns jsonb language plpgsql security definer set search_path = '' as $$
@@ -407,7 +414,7 @@ begin
     where n.nspname = 'public' and p.proname like 'tv\_%' loop
     execute format('revoke execute on function %s from public, anon, authenticated', f);
     execute format('grant execute on function %s to authenticated', f);
-    if f::text ~ '^(public\.)?tv_(ativar|pulso|catalogo)\(' then
+    if f::text ~ '^(public\.)?tv_(ativar|pulso|catalogo|quem)\(' then
       execute format('grant execute on function %s to anon', f);
     end if;
   end loop;

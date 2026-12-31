@@ -1591,3 +1591,11 @@
     font-size: 10px;
   }
 }
+
+/* nomes de pessoas são gravados em maiúsculas */
+#painel .maiuscula {
+  text-transform: uppercase;
+}
+#painel .maiuscula::placeholder {
+  text-transform: none;
+}

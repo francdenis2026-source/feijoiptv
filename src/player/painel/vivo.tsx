@@ -7,6 +7,8 @@ export interface Aparelho {
   codigo: string;
   nome: string;
   apelido: string;
+  /** Nome da conta do PIN usado, juntado no painel. */
+  conta?: string;
   info: Partial<
     Record<"tipo" | "sistema" | "navegador" | "tela" | "idioma" | "fuso" | "rede", string>
   >;
@@ -137,8 +139,8 @@ const partes = (a: Aparelho) => {
   return i < 0 ? ["", a.nome] : [a.nome.slice(0, i), a.nome.slice(i + 3)];
 };
 export const modeloDe = (a: Aparelho) => partes(a)[1] || "Aparelho";
-/** Quem usa: o nome dado pelo administrador vale mais que o digitado no aparelho. */
-export const nomeDe = (a: Aparelho) => a.apelido || partes(a)[0] || modeloDe(a);
+/** Quem usa: o apelido dado ao aparelho, o nome da conta ou o digitado nas versões antigas. */
+export const nomeDe = (a: Aparelho) => a.apelido || a.conta || partes(a)[0] || modeloDe(a);
 export const contaDe = (v: Vivo, a: Aparelho) => v.codigos.find((c) => c.codigo === a.codigo);
 export const vendo = (a: Aparelho) => a.online && a.estado === "tocando";
 export const situacaoAparelho = (a: Aparelho): [string, string] =>

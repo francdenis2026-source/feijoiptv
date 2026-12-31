@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { semAcento } from "../contexto";
+import { nomePessoa } from "../nucleo";
 import { PUBLICO } from "../sitio";
 import { copiar, dia, plural, Selo, type Conta, type Mesa } from "./vivo";
 
@@ -45,7 +46,7 @@ const Validade = ({ padrao }: { padrao: number | null }) => (
   </label>
 );
 const convite = (c: string) =>
-  `Seu acesso ao FeijoFlix está pronto.\nEndereço: ${PUBLICO}\nCódigo: ${c}`;
+  `Seu acesso ao FeijoFlix está pronto.\nEndereço: ${PUBLICO}\nPIN: ${c}`;
 
 export function Contas({ m }: { m: Mesa }) {
   const { v } = m;
@@ -125,7 +126,15 @@ export function Contas({ m }: { m: Mesa }) {
         <div className="campos">
           <label>
             Para quem é
-            <input name="nome" placeholder="Sala da Maria" required autoFocus maxLength={70} />
+            <input
+              name="nome"
+              className="maiuscula"
+              autoCapitalize="characters"
+              placeholder="Maria da Silva"
+              required
+              autoFocus
+              maxLength={70}
+            />
           </label>
           <div className="duas">
             <label>
@@ -159,7 +168,7 @@ export function Contas({ m }: { m: Mesa }) {
           "tv_codigos_criar",
           {
             p_quantos: f.get("codigo") ? 1 : Number(f.get("quantos")),
-            p_nome: String(f.get("nome")),
+            p_nome: nomePessoa(String(f.get("nome"))),
             p_limite: Number(f.get("limite")),
             p_dias: Number(f.get("dias")) || null,
             p_nota: String(f.get("nota")),
@@ -180,7 +189,15 @@ export function Contas({ m }: { m: Mesa }) {
         <div className="campos">
           <label>
             Para quem é
-            <input name="nome" defaultValue={c.nome} required autoFocus maxLength={80} />
+            <input
+              name="nome"
+              className="maiuscula"
+              autoCapitalize="characters"
+              defaultValue={c.nome}
+              required
+              autoFocus
+              maxLength={80}
+            />
           </label>
           {!c.dono && (
             <div className="duas">
@@ -205,7 +222,10 @@ export function Contas({ m }: { m: Mesa }) {
         </div>
       ),
       ao: async (f) => {
-        const d: Record<string, unknown> = { nome: f.get("nome"), nota: f.get("nota") };
+        const d: Record<string, unknown> = {
+          nome: nomePessoa(String(f.get("nome"))),
+          nota: f.get("nota"),
+        };
         if (!c.dono) {
           d["limite"] = Number(f.get("limite"));
           if (Number(f.get("dias")) !== (c.dias ?? 0)) d["dias"] = Number(f.get("dias"));

@@ -147,7 +147,7 @@ export async function iniciar() {
   try {
     await buscarCatalogo(6000);
     Nucleo.online = true;
-    await pulsar({ estado: "parado", info: ficha() });
+    await Promise.all([pulsar({ estado: "parado", info: ficha() }), reconhecer()]);
   } catch {
     /* segue com a cópia local */
   }
@@ -161,8 +161,22 @@ export const codigoLocal = (codigo: string) => {
   return CODIGOS.find((c) => c.h === h) ?? null;
 };
 export const codigosDeFabrica = CODIGOS.filter((c) => !c.dono).length;
-/** Nome de quem usa, dito na primeira vez e lembrado neste aparelho. */
-export const quemUsa = () => ler<string>("quem", "");
+/** Nomes de pessoas ficam sempre em maiúsculas. */
+export const nomePessoa = (n: string) =>
+  n.replace(/[·<>]/g, "").replace(/\s+/g, " ").trim().toLocaleUpperCase("pt-BR");
+/** Nome de quem usa: vem do cadastro do PIN e fica lembrado neste aparelho. */
+export const quemUsa = () => nomePessoa(ler<string>("quem", ""));
+/** Pergunta ao banco de quem é o PIN usado aqui. Sem resposta, fica o último nome conhecido. */
+async function reconhecer() {
+  const chave = ler<Ativacao | null>("ativacao", null)?.chave;
+  if (!chave) return;
+  const nome = await rpc<string>(
+    "tv_quem",
+    { p_aparelho: aparelho, p_chave: chave },
+    { espera: 4000 },
+  ).catch(() => null);
+  if (nome !== null) gravar("quem", nomePessoa(nome));
+}
 
 export async function ativar(codigo: string) {
   let chave: string | undefined;
@@ -171,7 +185,7 @@ export async function ativar(codigo: string) {
     const r = await rpc<{ chave?: string; erro?: string }>("tv_ativar", {
       p_codigo: codigo,
       p_aparelho: aparelho,
-      p_nome: [quemUsa(), nomeAparelho(f)].filter(Boolean).join(" · "),
+      p_nome: nomeAparelho(f),
       p_info: f,
     });
     if (!r.chave) throw new ErroBanco(r.erro || "O código não foi aceito.");
@@ -183,4 +197,6 @@ export async function ativar(codigo: string) {
   }
   Nucleo.impedido = null;
   gravar("ativacao", chave ? { em: Date.now(), chave } : { em: Date.now() });
+  gravar("quem", ""); // o PIN pode ser de outra pessoa
+  await reconhecer();
 }

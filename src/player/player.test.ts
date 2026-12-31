@@ -1,3 +1,4 @@
+import { nomePessoa } from "./nucleo";
 import { createHash } from "node:crypto";
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter } from "@tanstack/react-router";
@@ -23,6 +24,9 @@ describe("player", () => {
   it("calcula o mesmo sha256 do Node", () => {
     for (const t of ["", "abc", "x".repeat(55), "x".repeat(56), "y".repeat(200)])
       expect(sha256(t)).toBe(createHash("sha256").update(t).digest("hex"));
+  });
+  it("nome de pessoa fica em maiúsculas e sem sobras", () => {
+    expect(nomePessoa("  joão   <da> silva · ")).toBe("JOÃO DA SILVA");
   });
   it("só o canal que entrou agora é novidade", () => {
     const c = (id: string, em?: number): Canal => ({ ...db.canais[0]!, id, em }) as Canal;

@@ -1062,3 +1062,49 @@ button.assinatura:focus-visible {
   top: 6.5rem;
   bottom: auto;
 }
+
+/* ---------- de quem é o PIN ---------- */
+/* logo abaixo da marca, no vão do topo: não tira espaço das abas */
+.topo {
+  position: relative;
+}
+.ola {
+  position: absolute;
+  left: 0.2rem;
+  top: calc(100% - 0.45rem);
+  display: flex;
+  align-items: center;
+  max-width: 16rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--txt2);
+}
+.ola svg {
+  flex: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-right: 0.4rem;
+  color: var(--ac);
+}
+.ola b {
+  margin-left: 0.3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--txt);
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  /* no telefone o nome ganha uma linha só dele */
+  .topo:has(.ola) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .ola {
+    position: static;
+    order: 9;
+    flex-basis: 100%;
+    max-width: 100%;
+    margin: 0.2rem 0 0 0.2rem;
+    font-size: 1.1rem;
+  }
+}

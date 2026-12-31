@@ -16,6 +16,7 @@ import {
   Shuffle,
   Square,
   Tv as IconeTv,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -54,6 +55,7 @@ import {
   iniciar,
   ler,
   Nucleo,
+  quemUsa,
   ORIGINAL,
   buscarCatalogo,
   type Motivo,
@@ -832,6 +834,7 @@ export default function App() {
               </button>
               {!kids && <IrAoPainel />}
               <BotaoTelaCheia />
+              <Ola />
               <Relogio />
             </header>
             <main className={atual ? "" : rumo} key={tela + (tela === "inicio" ? formato : "")}>
@@ -882,6 +885,16 @@ export default function App() {
       </div>
     </Contexto.Provider>
   );
+}
+
+/** De quem é o PIN usado neste aparelho. */
+function Ola() {
+  const [nome] = useState(quemUsa);
+  return nome ? (
+    <span className="ola" title={nome}>
+      <UserRound /> <span>Olá,</span> <b>{nome}</b>
+    </span>
+  ) : null;
 }
 
 /** As cores da animação vêm da skin em uso. */

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { semAcento } from "../contexto";
+import { nomePessoa } from "../nucleo";
 import {
   banda,
   contaDe,
@@ -319,6 +320,8 @@ export function Aparelhos({ m }: { m: Mesa }) {
                         Nome
                         <input
                           name="nome"
+                          className="maiuscula"
+                          autoCapitalize="characters"
                           defaultValue={a.apelido}
                           placeholder={nomeDe(a)}
                           maxLength={60}
@@ -326,7 +329,8 @@ export function Aparelhos({ m }: { m: Mesa }) {
                         />
                       </label>
                     ),
-                    ao: (f) => fazer([a.id], "renomear", "Nome salvo.", String(f.get("nome"))),
+                    ao: (f) =>
+                      fazer([a.id], "renomear", "Nome salvo.", nomePessoa(String(f.get("nome")))),
                   })
                 }
               >
