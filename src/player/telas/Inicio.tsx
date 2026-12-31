@@ -255,7 +255,7 @@ function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
 /** Quadro ao lado do texto: o vídeo que toca ou a marca do canal. */
 function Quadro({ c }: { c: Canal }) {
   const tv = useTv();
-  if (tv.atual) return <Previa vazio="" />;
+  if (tv.atual && !tv.flutuando) return <Previa vazio="" />;
   /* nem todo clipe tem a capa grande */
   const cena = ehClipe(c) && c.altura ? c.logo?.replace("mqdefault", "hq720") : imagem(c.logo);
   if (c.tipo !== "filme" && !ehClipe(c))
@@ -321,7 +321,7 @@ function Destaque({ tela }: { tela: Tela }) {
   );
 }
 const PESSOAIS = ["favoritos", "recentes"];
-/** Favoritos e vistos por último entram como categorias quando existem. */
+/** Mais assistidos, favoritos e vistos por último entram como categorias quando existem. */
 function comPessoais(tela: Tela, gs: Grupo[], tv: Tv): Grupo[] {
   const daqui = new Map(gs.flatMap((x) => x.itens).map((c) => [c.id, c]));
   /* na lista de séries, o episódio visto vale pela capa da série */
@@ -330,12 +330,15 @@ function comPessoais(tela: Tela, gs: Grupo[], tv: Tv): Grupo[] {
     return serie ? daqui.get(idSerie(serie)) : undefined;
   };
   const pegar = (id: string, nome: string, ids: string[]): Grupo[] => {
-    const itens = [...new Set(ids.map((x) => daqui.get(x) ?? daSerie(x)))].filter(
-      (c): c is Canal => !!c,
-    );
+    const itens = [...new Set(ids.map((x) => daqui.get(x) ?? daSerie(x)))]
+      .filter((c): c is Canal => !!c)
+      .slice(0, id === "mais" ? 12 : undefined);
     return itens.length && tela !== "radio" ? [{ id, nome, itens }] : [];
   };
+  const mais = pegar("mais", "Mais assistidos", tv.mais);
+  if (tv.formato !== "fileiras") return [...mais, ...gs];
   return [
+    ...mais,
     ...pegar("favoritos", "Favoritos", tv.favoritos),
     ...pegar("recentes", "Vistos por último", tv.recentes),
     ...gs,
@@ -356,7 +359,7 @@ export function Series() {
 export function Inicio() {
   const tv = useTv();
   if (tv.formato === "fileiras") return <Destaque tela="inicio" />;
-  const gs = gruposDe("inicio", tv.db, tv.visiveis);
+  const gs = comPessoais("inicio", gruposDe("inicio", tv.db, tv.visiveis), tv);
   const g = gs.find((x) => x.id === tv.cats["inicio"]) ?? gs[0];
   if (!g) return <SemCanais />;
   const c = tv.atual || (tv.foco && g.itens.find((x) => x.id === tv.foco?.id)) || g.itens[0]!;

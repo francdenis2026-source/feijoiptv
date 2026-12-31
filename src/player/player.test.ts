@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import catalogo from "./catalogo.json";
-import { capasDe, gruposDe, idTemporada, paraKids } from "./contexto";
+import { capasDe, gruposDe, idTemporada, maisAssistidos, paraKids } from "./contexto";
 import { escreverM3U, lerM3U } from "./m3u";
 import { sha256 } from "./sha256";
 import type { Canal, Catalogo } from "./tipos";
@@ -66,6 +66,9 @@ describe("player", () => {
       paraKids({ ...c, kids: false }),
       paraKids({ ...c, cat: "filmes", kids: true }),
     ]).toEqual([false, false]);
+  });
+  it("mais assistidos vêm do maior tempo para o menor, sem as espiadas", () => {
+    expect(maisAssistidos({ a: 90, espiada: 55, b: 4000, c: 60 })).toEqual(["b", "a", "c"]);
   });
   it("só guarda códigos embaralhados", () => {
     expect(JSON.stringify(catalogo.codigos)).not.toMatch(/"\d{6}"/);

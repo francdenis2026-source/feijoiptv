@@ -17,6 +17,8 @@ export interface Pref {
   letra?: number | undefined;
   /** Sem escolha, segue o ajuste de movimento do aparelho. */
   movimento?: string | undefined;
+  /** O vídeo fica numa janela solta por cima do guia. */
+  flutua?: boolean | undefined;
 }
 export type Botao = [texto: string, ao?: () => void];
 export interface Dialogo {
@@ -43,6 +45,8 @@ export interface Tv {
   calmo: boolean;
   favoritos: string[];
   recentes: string[];
+  /** Os canais com mais tempo assistido neste aparelho. */
+  mais: string[];
   pontos: Record<string, number>;
   atual: Canal | null;
   foco: Canal | null;
@@ -71,6 +75,10 @@ export interface Tv {
   dialogo(d: Dialogo | null): void;
   aviso(t: string): void;
   telaCheia(): void;
+  /** Há uma janela flutuante com o que está tocando. */
+  flutuando: boolean;
+  /** Põe o vídeo por cima dos outros programas do aparelho. */
+  sobrepor(): void;
 }
 export const Contexto = createContext<Tv | null>(null);
 export function useTv() {
@@ -98,6 +106,13 @@ export const semAcento = (s: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+
+/** Do mais para o menos assistido. Menos de um minuto foi só uma espiada e não conta. */
+export const maisAssistidos = (segundos: Record<string, number>) =>
+  Object.entries(segundos)
+    .filter(([, s]) => s >= 60)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id]) => id);
 
 /* ---------- Modo Kids ---------- */
 export const INFANTIL = "infantil";

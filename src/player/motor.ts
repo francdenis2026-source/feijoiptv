@@ -132,7 +132,8 @@ function desmontar() {
 function abrir(c: Canal) {
   if (c.tipo === "youtube") return abrirYoutube(c);
   vigiar(25000);
-  if (nativo) return nativo.tocar(new URL(c.url, location.origin).href, c.tipo, Math.round(desde * 1000));
+  if (nativo)
+    return nativo.tocar(new URL(c.url, location.origin).href, c.tipo, Math.round(desde * 1000));
   if (tizenAV) return abrirTizen(c);
   if (location.protocol === "https:" && c.url.startsWith("http:")) {
     limparVigia();
@@ -211,7 +212,10 @@ async function abrirWeb(c: Canal, comCors: boolean) {
       p.attachMediaElement(v);
       p.load();
       const play = p.play();
-      if (play) void play.catch(() => { if (vale()) dizer("bloqueado"); });
+      if (play)
+        void play.catch(() => {
+          if (vale()) dizer("bloqueado");
+        });
     } catch {
       if (vale()) falhou("Não foi possível iniciar o reprodutor MPEG-TS.");
     }
@@ -593,6 +597,13 @@ export const Motor = {
         ...(r ? ([r.x / W, r.y / H, r.w / W, r.h / H] as const) : ([0, 0, 1, 1] as const)),
       );
     if (tizenAV) retanguloTizen();
+  },
+  podeSobrepor: () =>
+    Motor.atual?.tipo !== "radio" &&
+    (!!window.FeijoJanela || (!!video && !!document.pictureInPictureEnabled)),
+  async sobrepor() {
+    if (document.pictureInPictureElement) await document.exitPictureInPicture();
+    else await video?.requestPictureInPicture();
   },
   volume(v: number, m = false) {
     volume = Math.max(0, Math.min(1, v));

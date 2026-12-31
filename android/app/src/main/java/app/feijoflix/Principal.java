@@ -1,18 +1,22 @@
 package app.feijoflix;
 
 import android.app.Activity;
+import android.app.PictureInPictureParams;
 import android.app.UiModeManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Rational;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -73,7 +77,33 @@ public class Principal extends Activity {
       s.setUserAgentString(s.getUserAgentString() + " AndroidTV (Android TV)");
     tela.setWebViewClient(new Paginas());
     tela.setWebChromeClient(new TelaCheia());
+    if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE))
+      tela.addJavascriptInterface(new Janela(), "FeijoJanela");
     tela.loadUrl(SITIO);
+  }
+
+  /* a janelinha por cima dos outros aplicativos; a página só pode pedir para abrir */
+  private class Janela {
+    @JavascriptInterface
+    public void sobrepor() {
+      runOnUiThread(
+          () -> {
+            try {
+              enterPictureInPictureMode(
+                  new PictureInPictureParams.Builder()
+                      .setAspectRatio(new Rational(16, 9))
+                      .build());
+            } catch (IllegalStateException e) {
+              /* a pessoa desligou essa permissão nos ajustes do aparelho */
+            }
+          });
+    }
+  }
+
+  @Override
+  public void onPictureInPictureModeChanged(boolean ligada, Configuration c) {
+    super.onPictureInPictureModeChanged(ligada, c);
+    tela.evaluateJavascript("window.naJanela&&window.naJanela(" + ligada + ")", null);
   }
 
   private class Paginas extends WebViewClient {
@@ -198,8 +228,21 @@ public class Principal extends Activity {
 
   @Override
   protected void onPause() {
-    tela.onPause();
+    if (!isInPictureInPictureMode()) tela.onPause();
     super.onPause();
+  }
+
+  /* a janelinha foi fechada, ou a tela do aparelho apagou */
+  @Override
+  protected void onStop() {
+    tela.onPause();
+    super.onStop();
+  }
+
+  @Override
+  protected void onStart() {
+    super.onStart();
+    tela.onResume();
   }
 
   @Override

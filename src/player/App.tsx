@@ -9,6 +9,7 @@ import {
   ListVideo,
   Palette,
   Pause,
+  PictureInPicture2,
   Play,
   Radio as IconeRadio,
   Search,
@@ -32,6 +33,7 @@ import {
   episodiosDe,
   gruposDe,
   idTemporada,
+  maisAssistidos,
   paraKids,
   serieAberta,
   telaDe,
@@ -66,6 +68,7 @@ import { Ativacao } from "./telas/Ativacao";
 import { Busca } from "./telas/Busca";
 import { Filmes, Inicio, Series } from "./telas/Inicio";
 import { ListaCanais } from "./telas/ListaCanais";
+import { Flutuante } from "./telas/Flutuante";
 import { Pin, temPin } from "./telas/Pin";
 import { Radio } from "./telas/Radio";
 import { Controles, Reprodutor } from "./telas/Reprodutor";
@@ -102,6 +105,8 @@ const PARTES: Record<Tela, () => React.JSX.Element> = {
   sobre: Sobre,
 };
 
+/** Um cantinho fora da tela: o som continua sem a imagem. */
+const ESCONDIDO: Area = { x: -9, y: -9, w: 2, h: 2 };
 const TELAS_KIDS: Tela[] = ["inicio", "filmes", "series", "busca"];
 
 const MENOS = matchMedia("(prefers-reduced-motion: reduce)");
@@ -134,6 +139,8 @@ export default function App() {
   const [pref, setPref] = useState<Pref>(() => ler("pref", {}));
   const [favoritos, setFavoritos] = useState<string[]>(() => ler("favoritos", []));
   const [recentes, setRecentes] = useState<string[]>(() => ler("recentes", []));
+  const assistido = useRef<Record<string, number>>(ler("assistido", {}));
+  const [mais, setMais] = useState(() => maisAssistidos(assistido.current));
   const [dialogo, setDialogo] = useState<Dialogo | null>(null);
   const [recado, setRecado] = useState("");
   const [digitos, setDigitos] = useState("");
@@ -146,6 +153,15 @@ export default function App() {
   }>({});
   const motor = useMotor();
   useEffect(ligarOffline, []);
+  useEffect(() => {
+    const t = setInterval(() => {
+      const c = Motor.atual;
+      if (!c || Motor.estado !== "tocando") return;
+      assistido.current[c.id] = (assistido.current[c.id] ?? 0) + 5;
+      gravar("assistido", assistido.current);
+    }, 5000);
+    return () => clearInterval(t);
+  }, []);
 
   const cfg = db.config;
   const [kids, setKids] = useState(() => ler("kids", false));
@@ -189,6 +205,8 @@ export default function App() {
     if (cheiaPeloClique.current && emTelaCheia()) void alternarTelaCheia();
     cheiaPeloClique.current = false;
     guardarPonto();
+    /* a ordem só muda na volta ao guia, para nada pular debaixo do dedo */
+    setMais(maisAssistidos(assistido.current));
     const c = Motor.atual ?? atual;
     if (c) {
       setFoco(c);
@@ -241,6 +259,7 @@ export default function App() {
     setAtual(null);
     if (cheio) setCheio(false);
   };
+  const flutuando = !!pref.flutua && !!atual;
   const tv: Tv = {
     db,
     cfg,
@@ -252,6 +271,7 @@ export default function App() {
     calmo,
     favoritos,
     recentes,
+    mais,
     pontos: pontos.current,
     atual,
     foco,
@@ -306,6 +326,14 @@ export default function App() {
       /* troca de skin com transição suave, se o navegador souber fazer */
       if (p.skin && d.startViewTransition && !atual) d.startViewTransition(() => setPref(n));
       else setPref(n);
+    },
+    flutuando,
+    sobrepor: () => {
+      if (!window.FeijoJanela)
+        return void Motor.sobrepor().catch(() => aviso("Espere o vídeo começar e tente de novo."));
+      /* o Android encolhe o aplicativo inteiro: antes, o vídeo ocupa a tela */
+      setCheio(true);
+      setTimeout(() => window.FeijoJanela?.sobrepor(), 150);
     },
     dialogo: setDialogo,
     aviso,
@@ -482,22 +510,22 @@ export default function App() {
     const f = fundo.current;
     const pa = palco.current;
     if (!f || !pa) return;
-    const p = cheio ? null : document.getElementById("previa");
+    const p = cheio ? null : document.getElementById(flutuando ? "flutua-video" : "previa");
     let r: Area | null = null;
     if (!cheio) {
       const b = p?.getBoundingClientRect();
-      r = b?.width
-        ? { x: b.left, y: b.top, w: b.width, h: b.height }
-        : { x: -9, y: -9, w: 2, h: 2 };
+      r = b?.width ? { x: b.left, y: b.top, w: b.width, h: b.height } : ESCONDIDO;
     }
-    const chave = JSON.stringify(r);
+    const chave = JSON.stringify([r, flutuando]);
     if (chave === ultima.current) return;
     ultima.current = chave;
     f.style.display = r ? "block" : "none";
-    if (r)
-      f.style.cssText = `display:block;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px`;
+    /* flutuando, o vídeo passa por cima do guia e a parede não precisa de buraco */
+    const b = r && flutuando ? ESCONDIDO : r;
+    if (b)
+      f.style.cssText = `display:block;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
     Motor.area(r);
-  }, [cheio]);
+  }, [cheio, flutuando]);
   useLayoutEffect(encaixar);
   useEffect(() => {
     window.addEventListener("resize", encaixar);
@@ -648,8 +676,8 @@ export default function App() {
     else return;
     e.preventDefault();
   };
-  const acoes = useRef({ tecla, voltar, abrir, guardarPonto });
-  acoes.current = { tecla, voltar, abrir, guardarPonto };
+  const acoes = useRef({ tecla, voltar, abrir, guardarPonto, setCheio });
+  acoes.current = { tecla, voltar, abrir, guardarPonto, setCheio };
   useEffect(() => {
     const t = (e: KeyboardEvent) => acoes.current.tecla(e);
     const v = () => {
@@ -659,6 +687,10 @@ export default function App() {
       } else Motor.restaurar();
     };
     window.voltar = () => acoes.current.voltar(); // botão Voltar do app Android
+    window.naJanela = (ligada) => {
+      document.documentElement.classList.toggle("na-janela", ligada);
+      if (!ligada) acoes.current.setCheio(false);
+    };
     document.addEventListener("keydown", t);
     document.addEventListener("visibilitychange", v);
     return () => {
@@ -675,7 +707,7 @@ export default function App() {
         id="tv"
         data-skin={skin.id}
         data-formato={formato}
-        className={(cheio ? "cheio" : "") + (calmo ? " calmo" : "")}
+        className={(cheio ? "cheio" : flutuando ? "solto" : "") + (calmo ? " calmo" : "")}
         style={{ "--letra": pref.letra ?? 1 } as CSSProperties}
       >
         <div id="palco" ref={palco}>
@@ -683,7 +715,7 @@ export default function App() {
         </div>
         <div id="fundo" ref={fundo} />
         {fase === "guia" && (
-          <div id="app" className={atual ? "com-mini" : ""}>
+          <div id="app" className={atual && !flutuando ? "com-mini" : ""}>
             <header className="topo">
               <Marca
                 nome={cfg.nome}
@@ -704,7 +736,7 @@ export default function App() {
                   setFoco(null);
                 }}
               />
-              {atual && (
+              {atual && !flutuando && (
                 <div className="mini" data-trava="1">
                   <Tocando parado={motor.estado !== "tocando"} />
                   <b>{atual.nome}</b>
@@ -716,6 +748,17 @@ export default function App() {
                   >
                     {toca ? <Pause /> : <Play />}
                   </button>
+                  {Motor.web() && (
+                    <button
+                      type="button"
+                      className="icone f"
+                      aria-label="Janela flutuante"
+                      title="Janela flutuante"
+                      onClick={() => tv.mudar({ flutua: true })}
+                    >
+                      <PictureInPicture2 />
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="icone f"
@@ -763,6 +806,7 @@ export default function App() {
           </div>
         )}
         {cheio && atual && <Reprodutor />}
+        {flutuando && !cheio && fase === "guia" && <Flutuante encaixar={encaixar} parar={parar} />}
         {lista && fase === "guia" && <ListaCanais fechar={() => acoes.current.voltar()} />}
         {fase === "ativar" && <Ativacao cfg={cfg} impedido={impedido} ao={entrar} />}
         {fase === "abertura" && <Abertura cfg={cfg} ao={depoisDaAbertura} />}

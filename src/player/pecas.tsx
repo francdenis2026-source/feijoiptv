@@ -543,7 +543,7 @@ export function Fila({ g, ao }: { g: Grupo; ao?: (c: Canal) => void }) {
 /** O lugar do vídeo dentro do guia. Fica transparente: o vídeo de verdade está atrás. */
 export function Previa({ vazio }: { vazio: string }) {
   const tv = useTv();
-  if (!tv.atual)
+  if (!tv.atual || tv.flutuando)
     return (
       <div className="previa sem">
         <Foto nome={vazio} />

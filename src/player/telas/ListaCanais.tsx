@@ -82,15 +82,20 @@ function Logo({ c }: { c: Canal }) {
 export function ListaCanais({ fechar }: { fechar: () => void }) {
   const tv = useTv();
   const m = useMotor();
-  const { atual, visiveis, db } = tv;
+  const { atual, visiveis, db, mais } = tv;
   const [q, setQ] = useState("");
   const [so, setSo] = useState(false);
   const grupos = useMemo(
     () =>
-      db.categorias
-        .map((g) => ({ ...g, itens: visiveis.filter((c) => c.cat === g.id) }))
-        .filter((g) => g.itens.length),
-    [db, visiveis],
+      [
+        {
+          id: "mais",
+          nome: "Mais assistidos",
+          itens: mais.flatMap((id) => visiveis.find((c) => c.id === id) ?? []).slice(0, 12),
+        },
+        ...db.categorias.map((g) => ({ ...g, itens: visiveis.filter((c) => c.cat === g.id) })),
+      ].filter((g) => g.itens.length),
+    [db, visiveis, mais],
   );
   const [cat, setCat] = useState(atual?.cat ?? grupos[0]?.id ?? "");
   const t = semAcento(q.trim());
