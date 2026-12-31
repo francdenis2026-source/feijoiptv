@@ -690,6 +690,11 @@ export default function App() {
       if (!cheio) setTimeout(focarPrimeiro, 30);
       return true;
     }
+    const pin = document.querySelector<HTMLElement>(".folha .fechar");
+    if (pin) {
+      pin.click();
+      return true;
+    }
     if (fase !== "guia") return sair();
     if (cheio) {
       if (Controles.visiveis && motor.estado === "tocando") Controles.esconder();
