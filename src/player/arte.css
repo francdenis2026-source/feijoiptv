@@ -2638,7 +2638,7 @@ body::before {
 }
 
 /* ---------- entrada ----------
-   Um projetor aceso, uma frase e um botão. O PIN fica numa folha que só abre quando a pessoa pede. */
+   Uma parede de canais e cenas, uma frase e um botão. O PIN fica numa folha que só abre quando a pessoa pede. */
 #ativar {
   z-index: 6;
   display: flex;
@@ -2652,14 +2652,9 @@ body::before {
   --acTxt: #1c1303;
   --txt2: #b4b6bf;
 }
-/* --lente é onde fica a lente na tela; a foto e os canais se guiam por ela */
-.projetor {
-  --alto: 132vh;
-  --lente: 47vw;
-  --meio: 47vh;
-  --alcance: 44vw;
-  --abre: 31vh;
-  --cartao: 18rem;
+.parede {
+  --q: 19rem;
+  --vao: 0.9rem;
   position: absolute;
   z-index: 0;
   left: 0;
@@ -2668,96 +2663,65 @@ body::before {
   height: 100%;
   overflow: hidden;
 }
-.cena-projetor {
-  position: absolute;
-  left: calc(var(--lente) - var(--alto) * 1.0133);
-  top: calc(var(--meio) - var(--alto) * 0.473);
-  width: calc(var(--alto) * 1.7778);
-  height: var(--alto);
-  background: center / 100% 100%;
-}
-.projetor::after {
+/* escurece atrás do texto; do outro lado as cores ficam vivas */
+.parede::after {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    #050506 20%,
-    rgba(5, 5, 6, 0.72) 36%,
-    rgba(5, 5, 6, 0) 50% 82%,
-    #050506
-  );
+  background:
+    linear-gradient(rgba(5, 5, 6, 0.7), rgba(5, 5, 6, 0) 22% 80%, rgba(5, 5, 6, 0.7)),
+    linear-gradient(90deg, #050506 38%, rgba(5, 5, 6, 0.55) 52%, rgba(5, 5, 6, 0) 68%);
 }
-.facho {
+.colunas {
   position: absolute;
-  z-index: 1;
-  left: var(--lente);
-  top: var(--meio);
-  /* quem está mais perto passa na frente */
-  transform-style: preserve-3d;
+  right: -7rem;
+  top: -12%;
+  display: flex;
+  transform: rotate(-12deg);
 }
-/* cada canal nasce na lente, cresce enquanto se afasta e some no fim do facho */
-.facho i {
-  position: absolute;
-  left: calc(var(--cartao) / -2);
-  top: calc(var(--cartao) * -0.28);
-  width: var(--cartao);
-  height: calc(var(--cartao) * 0.56);
+.colunas div {
+  flex: none;
+  width: var(--q);
+  margin-right: var(--vao);
+  animation: corre-parede 80s linear infinite;
+}
+.colunas div:nth-child(even) {
+  animation-direction: reverse;
+}
+.colunas i {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: calc(var(--q) * 0.59);
+  margin-bottom: var(--vao);
   overflow: hidden;
-  border-radius: 0.9rem;
-  background: var(--cor);
-  box-shadow: 0 1.2rem 2.4rem rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  animation:
-    projeta 24s calc(var(--n) * -24s) cubic-bezier(0.3, 0.3, 0.75, 0.75) infinite,
-    acende-canal 24s calc(var(--n) * -24s) linear infinite;
+  border-radius: 1rem;
+  background: var(--cor, #14151b) center / cover;
 }
-.facho .logo {
+.colunas .logo {
   max-width: 66%;
   max-height: 58%;
   object-fit: contain;
 }
-.facho .logo.cheia {
+.colunas .logo.cheia {
   max-width: 100%;
   max-height: 100%;
 }
-.facho .letreiro {
+.colunas .letreiro {
   padding: 0 1rem;
   font-size: 1.6rem;
   text-align: center;
 }
-@keyframes projeta {
-  from {
-    transform: translate3d(0, 0, 0) scale(0.06);
-  }
+@keyframes corre-parede {
   to {
-    transform: translate3d(var(--alcance), calc(var(--y) * var(--abre)), 9rem) scale(1);
-  }
-}
-@keyframes acende-canal {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  18%,
-  88% {
-    opacity: 1;
-  }
-}
-/* janela muito larga: a foto cresce para chegar até a borda */
-@media (min-aspect-ratio: 19/10) {
-  .projetor {
-    --alto: 74vw;
+    transform: translateY(-50%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .facho i {
+  .colunas div {
     animation-play-state: paused;
   }
 }
@@ -2807,8 +2771,8 @@ body::before {
   border: 0;
   border-radius: 0.8rem;
   font-size: 1.35rem;
-  color: #0b0c12;
-  background: #fff;
+  color: #fff;
+  background: #dc2236;
 }
 #tv .convite .bt:focus-visible {
   transform: none;
@@ -2921,16 +2885,23 @@ body::before {
     padding: calc(0.8rem + env(safe-area-inset-top, 0px)) 1.6rem
       calc(0.8rem + env(safe-area-inset-bottom, 0px));
   }
-  .projetor {
-    --alto: 64vh;
-    --lente: 22vw;
-    --meio: 29vh;
-    --alcance: 54vw;
-    --abre: 15vh;
-    --cartao: 38vw;
+  .parede {
+    --q: 46vw;
+    --vao: 3vw;
+    height: 66%;
   }
-  .projetor::after {
-    background: linear-gradient(rgba(5, 5, 6, 0.6), rgba(5, 5, 6, 0) 20% 40%, #050506 60%);
+  .parede::after {
+    background: linear-gradient(
+      rgba(5, 5, 6, 0.92) 11%,
+      rgba(5, 5, 6, 0) 30% 52%,
+      rgba(5, 5, 6, 0.8) 80%,
+      #050506 95%
+    );
+  }
+  .colunas {
+    left: -48vw;
+    right: auto;
+    top: -14%;
   }
   #ativar .marca {
     font-size: 1.6rem;
@@ -2949,7 +2920,7 @@ body::before {
     padding-bottom: 1.8rem;
   }
   .convite h1 {
-    font-size: 3.4rem;
+    font-size: 2.85rem;
   }
   .convite p {
     margin: 1rem 0 1.6rem;
