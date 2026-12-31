@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as EpgRouteImport } from './routes/epg'
+import { Route as HoraRouteImport } from './routes/hora'
 import { Route as PainelRouteImport } from './routes/painel'
 import { Route as SomDifusoraRouteImport } from './routes/som.difusora'
 import { Route as SomFeijoRouteImport } from './routes/som.feijo'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const EpgRoute = EpgRouteImport.update({
   id: '/epg',
   path: '/epg',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HoraRoute = HoraRouteImport.update({
+  id: '/hora',
+  path: '/hora',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PainelRoute = PainelRouteImport.update({
@@ -50,6 +56,7 @@ const TvSplatRoute = TvSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/epg': typeof EpgRoute
+  '/hora': typeof HoraRoute
   '/painel': typeof PainelRoute
   '/som/difusora': typeof SomDifusoraRoute
   '/som/feijo': typeof SomFeijoRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/epg': typeof EpgRoute
+  '/hora': typeof HoraRoute
   '/painel': typeof PainelRoute
   '/som/difusora': typeof SomDifusoraRoute
   '/som/feijo': typeof SomFeijoRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/epg': typeof EpgRoute
+  '/hora': typeof HoraRoute
   '/painel': typeof PainelRoute
   '/som/difusora': typeof SomDifusoraRoute
   '/som/feijo': typeof SomFeijoRoute
@@ -74,13 +83,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/epg' | '/painel' | '/som/difusora' | '/som/feijo' | '/tv/$'
+  fullPaths:
+    | '/'
+    | '/epg'
+    | '/hora'
+    | '/painel'
+    | '/som/difusora'
+    | '/som/feijo'
+    | '/tv/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/epg' | '/painel' | '/som/difusora' | '/som/feijo' | '/tv/$'
+  to:
+    | '/'
+    | '/epg'
+    | '/hora'
+    | '/painel'
+    | '/som/difusora'
+    | '/som/feijo'
+    | '/tv/$'
   id:
     | '__root__'
     | '/'
     | '/epg'
+    | '/hora'
     | '/painel'
     | '/som/difusora'
     | '/som/feijo'
@@ -90,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   EpgRoute: typeof EpgRoute
+  HoraRoute: typeof HoraRoute
   PainelRoute: typeof PainelRoute
   SomDifusoraRoute: typeof SomDifusoraRoute
   SomFeijoRoute: typeof SomFeijoRoute
@@ -110,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/epg'
       fullPath: '/epg'
       preLoaderRoute: typeof EpgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hora': {
+      id: '/hora'
+      path: '/hora'
+      fullPath: '/hora'
+      preLoaderRoute: typeof HoraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/painel': {
@@ -146,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   EpgRoute: EpgRoute,
+  HoraRoute: HoraRoute,
   PainelRoute: PainelRoute,
   SomDifusoraRoute: SomDifusoraRoute,
   SomFeijoRoute: SomFeijoRoute,
