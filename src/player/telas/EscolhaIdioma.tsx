@@ -2,7 +2,7 @@
 import { AudioLines, Captions, Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTv } from "../contexto";
-import type { Faixa } from "../idiomas";
+import type { Faixa, Idiomas } from "../idiomas";
 import { Motor, useMotor } from "../motor";
 
 const SIGLAS: [RegExp, string][] = [
@@ -110,3 +110,13 @@ export function EscolhaIdioma() {
     </div>
   );
 }
+
+export const temIdiomas = (i: Idiomas) => i.audios.length > 1 || i.legendas.length > 0;
+export const abrirIdiomas = (tv: ReturnType<typeof useTv>) =>
+  tv.dialogo({
+    titulo: "Áudio e legenda",
+    texto: "",
+    lado: true,
+    botoes: [["Pronto"]],
+    extra: <EscolhaIdioma />,
+  });

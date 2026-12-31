@@ -211,19 +211,18 @@ export function ligarIdiomas(
     }
     desenhar();
   };
+  /** De qual legenda sai a tradução: a do inglês traduz melhor. Sem tradução se já houver em português. */
+  const paraTraduzir = () =>
+    fabrica() && !origens.some((o) => o.lingua === "pt")
+      ? (origens.find((o) => o.lingua === "en") ?? origens.find((o) => o.lingua))
+      : undefined;
   const listar = () => {
-    const legendas: Faixa[] = [];
-    for (const o of origens) {
-      if (o.lingua && o.lingua !== "pt" && fabrica())
-        legendas.push({
-          id: "pt:" + o.id,
-          nome:
-            origens.length > 1
-              ? `Português, traduzida do ${nomeLingua(o.lingua, o.nome).toLowerCase()}`
-              : "Português (tradução automática)",
-        });
-      legendas.push({ id: o.id, nome: nomeLingua(o.lingua, o.nome) });
-    }
+    const t = paraTraduzir();
+    const legendas: Faixa[] = origens.map((o) => ({
+      id: o.id,
+      nome: nomeLingua(o.lingua, o.nome),
+    }));
+    if (t) legendas.unshift({ id: "pt:" + t.id, nome: "Português (tradução automática)" });
     mudar({ legendas });
   };
   const decidirLegenda = async () => {
@@ -238,11 +237,12 @@ export function ligarIdiomas(
     if (gosto === "original") return usarLegenda(o.id);
     /* só liga sozinha se o tradutor já estiver no aparelho; baixar depende de um clique */
     const f = fabrica();
-    if (!f || !o.lingua) return;
+    const t = paraTraduzir();
+    if (!f || !t) return;
     const a = await f
-      .availability({ sourceLanguage: o.lingua, targetLanguage: "pt" })
+      .availability({ sourceLanguage: t.lingua, targetLanguage: "pt" })
       .catch(() => "");
-    if (vivo && a === "available" && estado.legenda === "nao") usarLegenda("pt:" + o.id);
+    if (vivo && a === "available" && estado.legenda === "nao") usarLegenda("pt:" + t.id);
   };
   const acharLegendas = (l: Origem[]) => {
     origens = l;

@@ -33,6 +33,36 @@ export function gravar(k: string, v: unknown) {
   }
 }
 
+/* ---------- do ícone do iPhone para o Safari ----------
+   O iPhone não deixa abrir a miniatura no aplicativo da tela de início, só na aba do Safari, e os dois não
+   dividem a memória. O bilhete leva a mesma sessão no "#" do endereço, que não sai do aparelho, e some ao chegar. */
+interface Bilhete {
+  aparelho: string;
+  chave: string;
+  canal: string;
+}
+export const Chegada = { canal: "" };
+export function lerBilhete(hash: string): Bilhete | null {
+  try {
+    const b = JSON.parse(atob(/^#passa=([\w+/=]+)$/.exec(hash)?.[1] ?? "")) as Bilhete;
+    return /^[a-z0-9-]{8,60}$/.test(b.aparelho) && /^[a-f0-9]{16,128}$/.test(b.chave) ? b : null;
+  } catch {
+    return null;
+  }
+}
+const bilhete = lerBilhete(location.hash);
+if (bilhete) {
+  history.replaceState(null, "", location.pathname);
+  gravar("aparelho", bilhete.aparelho);
+  gravar("ativacao", { em: Date.now(), chave: bilhete.chave });
+  Chegada.canal = String(bilhete.canal ?? "");
+}
+export function levarAoSafari(canal: string) {
+  const chave = ler<{ chave?: string } | null>("ativacao", null)?.chave ?? "";
+  const b = btoa(JSON.stringify({ aparelho, chave, canal } satisfies Bilhete));
+  location.href = `x-safari-${location.origin}/#passa=${b}`;
+}
+
 let aparelho = ler("aparelho", "");
 if (!aparelho) {
   aparelho = "ap-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
@@ -161,6 +191,8 @@ export async function pulsar(d: Record<string, unknown>, fica = false): Promise<
 }
 /** Sempre termina bem: sem o banco, usa a cópia local. */
 export async function iniciar() {
+  /* pede ao navegador para não apagar o que guardamos: é o que mantém a pessoa conectada */
+  void navigator.storage?.persist?.().catch(() => {});
   Nucleo.db = apresentarCanaisMagostream(
     ler<Catalogo | null>("db", null) ?? ler<Catalogo | null>("cache", null) ?? ORIGINAL,
     ORIGINAL,
@@ -168,6 +200,9 @@ export async function iniciar() {
   try {
     await buscarCatalogo(6000);
     Nucleo.online = true;
+    /* quem entrou sem internet ainda não tem a chave do banco: pega agora, sem pedir o PIN de novo */
+    const a = ler<Ativacao | null>("ativacao", null);
+    if (a && !a.chave && pinLembrado()) await ativar(pinLembrado()).catch(() => {});
     await Promise.all([pulsar({ estado: "parado", info: ficha() }), reconhecer()]);
   } catch {
     /* segue com a cópia local */
@@ -182,6 +217,7 @@ export function sairDaConta() {
   gravar("ativacao", null);
   gravar("quem", "");
   gravar("licenca", null);
+  gravar("pin", null);
 }
 export const codigoLocal = (codigo: string) => {
   const h = embaralhar(codigo);
@@ -205,6 +241,8 @@ async function reconhecer() {
   if (nome !== null) gravar("quem", nomePessoa(nome));
 }
 
+/** O aparelho lembra o PIN até a pessoa sair da conta. */
+export const pinLembrado = () => ler<string>("pin", "");
 export async function ativar(codigo: string) {
   let chave: string | undefined;
   if (Nucleo.online) {
@@ -224,6 +262,7 @@ export async function ativar(codigo: string) {
   }
   Nucleo.impedido = null;
   gravar("ativacao", chave ? { em: Date.now(), chave } : { em: Date.now() });
+  gravar("pin", codigo);
   gravar("quem", ""); // o PIN pode ser de outra pessoa
   gravar("licenca", null);
   await reconhecer();

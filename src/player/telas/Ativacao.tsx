@@ -4,7 +4,7 @@ import { contar, useTv } from "../contexto";
 import { focar } from "../foco";
 import { useHoje } from "../hoje";
 import { Instalar } from "../instalar";
-import { ativar, quemUsa, type Motivo } from "../nucleo";
+import { ativar, pinLembrado, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
 import { Parede } from "../parede";
 import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
@@ -13,7 +13,7 @@ import type { Config } from "../tipos";
 const PORQUE: Record<Motivo, string> = {
   removido: "Sua sessão foi encerrada. Digite seu PIN para entrar de novo.",
   outro:
-    "Seu PIN foi usado em outro aparelho, e este saiu. Para voltar a assistir aqui, digite o PIN de novo.",
+    "Sua conta foi aberta em outro aparelho, e este saiu. Você pode continuar por aqui: o outro sai.",
   bloqueado: "Este aparelho está bloqueado. Fale com quem passou o PIN.",
   vencido: "Seu acesso venceu. Peça a renovação a quem passou o PIN.",
 };
@@ -32,6 +32,8 @@ export function Ativacao({
   const [erro, setErro] = useState(impedido ? PORQUE[impedido] : "");
   /* o PIN só aparece quando a pessoa pede, ou quando há um recado sobre ele */
   const [aberto, setAberto] = useState(!!impedido);
+  /* saiu porque a conta abriu em outro lugar: volta com um toque, sem digitar */
+  const [lembrado, setLembrado] = useState(() => (impedido === "outro" ? pinLembrado() : ""));
   const cinco = useRef<HTMLButtonElement>(null);
   const entrada = useRef<HTMLButtonElement>(null);
   useEffect(() => focar(aberto ? cinco.current : entrada.current), [aberto]);
@@ -133,9 +135,22 @@ export function Ativacao({
               ) : erro ? (
                 <span className="falha">{erro}</span>
               ) : (
-                "São os 6 números que você recebeu. Ele vale para um aparelho por vez."
+                "São os 6 números que você recebeu. Você só precisa digitar uma vez neste aparelho."
               )}
             </p>
+            {lembrado && estado === "digitando" && (
+              <button
+                type="button"
+                className="bt pri f continuar"
+                onClick={() => {
+                  setErro("");
+                  setLembrado("");
+                  setCodigo(lembrado);
+                }}
+              >
+                Continuar neste aparelho
+              </button>
+            )}
             <div
               className={"pontos" + (erro ? " treme" : "")}
               aria-label={`${codigo.length} de 6 dígitos`}
