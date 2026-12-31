@@ -2500,9 +2500,15 @@ button.assinatura:focus-visible {
   border-width: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0
     env(safe-area-inset-left, 0px);
 }
-/* o iPhone escreve a hora em branco: na skin clara, o lugar dela é escuro */
-[data-skin="seringal"] #app {
-  border-top-color: #1f2f1e;
+/* o iPhone escreve a hora em branco: uma faixa escura fica por cima de qualquer tela, imagem ou janela */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: #08090e;
+  pointer-events: none;
 }
 @media (max-width: 900px) and (orientation: portrait) {
   #osd .alto {
@@ -2531,9 +2537,13 @@ button.assinatura:focus-visible {
   #app {
     border-bottom-width: env(safe-area-inset-bottom, 0px);
   }
-  #osd :is(.alto, .barra) {
+  #osd :is(.alto, .barra),
+  #ativar {
     padding-right: max(1.6rem, env(safe-area-inset-right, 0px));
     padding-left: max(1.6rem, env(safe-area-inset-left, 0px));
+  }
+  .canto {
+    right: max(1.6rem, env(safe-area-inset-right, 0px));
   }
 }
 
@@ -2548,7 +2558,7 @@ button.assinatura:focus-visible {
     display: none;
   }
   #app.com-mini:has(#previa) {
-    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom, 0px));
   }
   #app:has(.heroi #previa) {
     padding-top: 0;
@@ -2670,9 +2680,113 @@ button.assinatura:focus-visible {
   .cheio #palco video {
     object-position: 50% 30%;
   }
+  .cheio .sintonia > i,
+  .cheio .sintonia .centro,
+  .cheio .espera {
+    top: 34%;
+  }
   #osd .volume,
   #osd .alto .assinatura,
   #osd .acao:is(:has(.lucide-picture-in-picture-2), :has(.lucide-proportions)) {
     display: none;
+  }
+}
+
+/* ---------- telefone: tamanho certo para o dedo ----------
+   Todo botão tem pelo menos 44px, a medida que a Apple e o Google pedem. */
+:root {
+  --barra: max(5.4rem, 74px);
+}
+@media (max-width: 900px) and (orientation: portrait),
+  (max-height: 520px) and (orientation: landscape) {
+  #tv :is(.topo, #previa, #osd) .icone,
+  #tv .conta {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #tv .conta {
+    justify-content: center;
+  }
+  #tv .topo .marca,
+  #tv .filtro,
+  #tv .bt {
+    min-height: 44px;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #tv .topo .icone svg {
+    font-size: 24px;
+  }
+  #tv .amar {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #tv .bola {
+    width: 4rem;
+    height: 4rem;
+  }
+  #tv .bola svg {
+    font-size: 24px;
+  }
+  #tv .acao small {
+    font-size: max(0.92rem, 13px);
+  }
+  #tv .abas .filtro {
+    font-size: max(0.95rem, 13px);
+    font-weight: 600;
+  }
+  #tv .abas .filtro svg {
+    margin-bottom: 0.35rem;
+    font-size: 28px;
+  }
+  #tv .conta .inicial {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+  #tv .categorias .filtro {
+    padding: 0 1.15rem;
+    font-size: max(1.12rem, 15px);
+  }
+  /* cresce para o dedo sem afastar as fileiras */
+  #tv .fileiras .titulo button {
+    min-height: 44px;
+    margin: -0.5rem 0;
+  }
+  #tv .grande .bt,
+  #tv .heroi:has(#previa) .bt,
+  #tv #dialogo .bt {
+    min-height: 50px;
+    font-size: max(1.12rem, 15px);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #tv .topo .icone {
+    min-width: 36px;
+    width: 36px;
+    margin-left: 0;
+  }
+  #tv .abas .filtro {
+    padding: 0 0.5rem;
+  }
+  #tv .topo .icone svg {
+    font-size: 20px;
+  }
+  #tv :is(.puxador, .procura) {
+    min-height: 40px;
+  }
+  #ativar .teclas button {
+    height: 42px;
+    line-height: 42px;
+  }
+}
+/* telefone baixo em pé: o vídeo sobe mais, para o nome do canal não cair em cima dele */
+@media (max-width: 900px) and (max-height: 700px) and (orientation: portrait) {
+  .cheio #palco video {
+    object-position: 50% 24%;
+  }
+  .cheio .sintonia > i,
+  .cheio .sintonia .centro {
+    top: 27%;
   }
 }

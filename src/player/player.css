@@ -2054,7 +2054,7 @@ h2.entra {
     left: 0;
     right: 0;
     bottom: 0;
-    height: 4.6rem;
+    height: var(--barra);
     padding: 0 0.3rem env(safe-area-inset-bottom);
     box-sizing: content-box !important;
     background: var(--sup);
@@ -2065,7 +2065,7 @@ h2.entra {
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    height: 4.6rem;
+    height: var(--barra);
     padding: 0;
     font-size: 0.85rem;
   }
