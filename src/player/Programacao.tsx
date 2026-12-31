@@ -1,35 +1,48 @@
 import { useEffect, useState } from "react";
 import { EPG_IDS, selecionar, type Guia } from "./epg-core";
+import { GLOBO_GUIAS } from "./epg-globo";
 import { SITIO } from "./sitio";
 import type { Canal } from "./tipos";
 
 const TTL = 5 * 60 * 1000;
-let cache: Guia | undefined;
-let pedido: Promise<Guia> | undefined;
-let ultimaFalha = 0;
-async function carregar(): Promise<Guia> {
-  if (cache && Date.now() - cache.atualizado < TTL) return cache;
-  if (pedido) return pedido;
-  if (Date.now() - ultimaFalha < 60000) throw new Error("EPG indisponível");
-  pedido = (async () => {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
-    try {
-      const r = await fetch(SITIO + "/epg", { signal: controller.signal });
+const cache = new Map<string, Guia>();
+const pedidos = new Map<string, Promise<Guia>>();
+const falhas = new Map<string, number>();
+async function carregar(canal: string): Promise<Guia> {
+  const recente = cache.get(canal);
+  if (recente && Date.now() - recente.atualizado < TTL) return recente;
+  const pendente = pedidos.get(canal);
+  if (pendente) return pendente;
+  if (Date.now() - (falhas.get(canal) ?? 0) < 60000) throw new Error("EPG indisponível");
+  const pedido = (async () => {
+    const buscar = async (url: string) => {
+      const r = await fetch(url, { signal: AbortSignal.timeout(25000) });
       if (!r.ok) throw new Error("EPG indisponível");
       const g = (await r.json()) as Guia;
       if (!g.canais || typeof g.atualizado !== "number") throw new Error("EPG inválido");
-      cache = g;
       return g;
+    };
+    let guia: Guia;
+    try {
+      if (GLOBO_GUIAS[canal]) {
+        try {
+          guia = await buscar(SITIO + "/epg?canal=" + encodeURIComponent(canal));
+          if (!guia.canais[canal]?.length) throw new Error("Guia vazio");
+        } catch {
+          guia = await buscar(SITIO + "/epg");
+        }
+      } else {
+        guia = await buscar(SITIO + "/epg");
+      }
+      cache.set(canal, guia);
+      falhas.delete(canal);
+      return guia;
     } catch (e) {
-      ultimaFalha = Date.now();
+      falhas.set(canal, Date.now());
       throw e;
-    } finally {
-      clearTimeout(timeout);
     }
-  })().finally(() => {
-    pedido = undefined;
-  });
+  })().finally(() => pedidos.delete(canal));
+  pedidos.set(canal, pedido);
   return pedido;
 }
 
@@ -37,15 +50,15 @@ const hora = (t: number) =>
   new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 
 export function Programacao({ canal }: { canal: Canal }) {
-  const [dados, setDados] = useState<Guia | undefined>(cache);
+  const [dados, setDados] = useState<Guia | undefined>(() => cache.get(canal.id));
   const [agora, setAgora] = useState(Date.now);
-  const mapeado = !!EPG_IDS[canal.id] && (canal.tipo === "tv" || canal.tipo === "site");
+  const mapeado = (!!EPG_IDS[canal.id] || !!GLOBO_GUIAS[canal.id]) && (canal.tipo === "tv" || canal.tipo === "site");
   useEffect(() => {
     if (!mapeado) return;
     let ativo = true;
     const atualizar = () => {
       setAgora(Date.now());
-      carregar()
+      carregar(canal.id)
         .then((g) => {
           if (ativo) setDados(g);
         })
@@ -57,7 +70,7 @@ export function Programacao({ canal }: { canal: Canal }) {
       ativo = false;
       clearInterval(timer);
     };
-  }, [mapeado]);
+  }, [mapeado, canal.id]);
   if (!mapeado || !dados || agora - dados.atualizado > 30 * 60 * 1000) return null;
   const { atual, proximo } = selecionar(dados.canais[canal.id] ?? [], agora);
   if (!atual && !proximo) return null;
