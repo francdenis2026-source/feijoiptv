@@ -1267,6 +1267,59 @@ button.assinatura:focus-visible {
   border-radius: var(--raio);
   background: var(--sup);
 }
+.sua-conta {
+  margin-bottom: 1.8rem;
+  padding: 1.2rem 1.4rem 1.3rem;
+  border-radius: 1rem;
+  background: var(--sup2);
+}
+#tv .saiba .sua-conta h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
+}
+.sua-conta dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1.2rem;
+  margin: 0;
+}
+.sua-conta dt {
+  font-size: 1.05rem;
+  color: var(--txt2);
+}
+.sua-conta dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.medidor {
+  height: 0.35rem;
+  margin-top: 1.1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--fio);
+}
+.medidor i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ac);
+}
+.sua-conta p {
+  margin: 0.9rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+.acabando .resta {
+  color: #ff8f7a;
+}
+.acabando .medidor i {
+  background: #ff6b55;
+}
+[data-skin="seringal"] .acabando .resta {
+  color: #b3261e;
+}
 #tv .saiba h2 {
   font-size: 2.7rem;
   text-wrap: balance;
@@ -2499,7 +2552,7 @@ body::before {
   }
   #osd .volume,
   #osd .alto .assinatura,
-  #osd .acao:is(:has(.lucide-picture-in-picture-2), :has(.lucide-proportions)) {
+  #osd .acao:has(.lucide-proportions) {
     display: none;
   }
 }
@@ -3092,5 +3145,100 @@ body::before {
     bottom: 0;
     left: calc(100% + 0.5rem);
     animation: some 0.2s;
+  }
+}
+
+/* ---------- sobre: com o cartão da conta, o resto da coluna fica mais compacto ---------- */
+.saiba {
+  overflow-y: auto;
+}
+.saiba > * {
+  flex: none;
+}
+@media (min-height: 521px) and (min-width: 901px),
+  (min-height: 521px) and (orientation: landscape) {
+  #tv .saiba:has(.sua-conta) > h2 {
+    font-size: 2rem;
+  }
+  .saiba:has(.sua-conta) .soma {
+    margin: 1rem 0 1.2rem;
+  }
+  .saiba:has(.sua-conta) .soma dd {
+    font-size: 1.7rem;
+  }
+  .saiba:has(.sua-conta) .temas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .saiba:has(.sua-conta) .temas .filtro {
+    padding: 0.85rem 0.7rem;
+    font-size: 1.05rem;
+  }
+  .saiba:has(.sua-conta) .tema {
+    margin-top: 1.1rem;
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  /* no telefone, a conta vem antes dos créditos */
+  .saiba:has(.sua-conta) {
+    order: -1;
+    margin-bottom: 0.8rem;
+  }
+  .saiba {
+    overflow: visible;
+  }
+}
+
+/* ---------- telefone e tablet em pé: as fileiras correm para o lado ----------
+   Vão de uma beirada à outra da tela e param com um cartão alinhado à margem. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .quadro:not(:has(#previa)) .miolo.rola {
+    margin: 0 -1rem;
+    padding: 0 1rem;
+  }
+  .fileiras section {
+    margin-right: -1rem;
+    margin-left: -1rem;
+    padding: 0 1rem;
+  }
+  .fileiras .fila-caixa {
+    margin: 0 -1rem;
+  }
+  #tv .fileiras .fila {
+    height: auto;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    overflow: auto hidden;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 1rem;
+  }
+  .fileiras .fila .cartao {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- miniatura no telefone ---------- */
+#tv .so-em-pe {
+  display: none;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #tv .so-em-pe {
+    display: inline-flex;
+  }
+  #tv .so-em-pe svg {
+    fill: none;
+  }
+  /* três botões na linha do nome */
+  .heroi:has(#previa) .ficha h1 {
+    padding-right: 10.6rem;
+  }
+  #flutua {
+    width: min(64vw, 22rem);
+  }
+  #flutua .eq {
+    display: none;
+  }
+  #flutua header {
+    padding-left: 0.2rem;
   }
 }

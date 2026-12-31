@@ -12,8 +12,10 @@ import {
   Smartphone,
   Tv as IconeTv,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { contar, useTv } from "../contexto";
+import { prazo, tipoDaConta } from "../licenca";
+import { buscarLicenca, licenca, quemUsa } from "../nucleo";
 import { Filtros } from "../pecas";
 import { Sala } from "../sala";
 
@@ -23,6 +25,57 @@ const FAZ = [
   { nome: "Aplicativos", Icone: Smartphone },
   { nome: "Sistemas", Icone: Code2 },
 ];
+
+/** Tipo da conta de quem entrou e quanto tempo falta para vencer. */
+function SuaConta() {
+  const [l, setL] = useState(licenca);
+  useEffect(() => {
+    let vivo = true;
+    const ver = () => void buscarLicenca().then((x) => vivo && setL(x));
+    ver();
+    const t = setInterval(ver, 60_000);
+    return () => {
+      vivo = false;
+      clearInterval(t);
+    };
+  }, []);
+  if (!l) return null;
+  const p = prazo(l);
+  const quem = quemUsa();
+  return (
+    <section className={"sua-conta" + (p?.acabando ? " acabando" : "")} aria-label="Sua conta">
+      <h2>Sua conta</h2>
+      <dl>
+        {quem && (
+          <div>
+            <dt>Usuário</dt>
+            <dd>{quem}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Tipo de conta</dt>
+          <dd>{tipoDaConta(l)}</dd>
+        </div>
+        <div>
+          <dt>Vencimento</dt>
+          <dd>{p ? p.data : "Não vence"}</dd>
+        </div>
+        {p && (
+          <div>
+            <dt>Tempo restante</dt>
+            <dd className="resta">{p.texto}</dd>
+          </div>
+        )}
+      </dl>
+      {p?.parte != null && (
+        <div className="medidor" aria-hidden="true">
+          <i style={{ width: p.parte * 100 + "%" }} />
+        </div>
+      )}
+      {p?.acabando && <p>Para continuar assistindo, peça a renovação a quem passou o seu PIN.</p>}
+    </section>
+  );
+}
 
 export function Sobre() {
   const tv = useTv();
@@ -117,7 +170,8 @@ export function Sobre() {
           )}
         </footer>
       </section>
-      <section className="saiba">
+      <section className="saiba rola">
+        <SuaConta />
         <h2>{c.frase}</h2>
         <dl className="soma" aria-label="Tamanho do catálogo">
           {soma.partes.map((p) => (

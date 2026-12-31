@@ -3,6 +3,7 @@ import { apresentarCanaisBrasil, apresentarCanaisMagostream } from "./busca-cana
 import { ErroBanco, rpc } from "./banco";
 import embutido from "./catalogo.json";
 import { embaralhar } from "./sha256";
+import type { Licenca } from "./licenca";
 import type { Catalogo, CodigoLocal } from "./tipos";
 
 const P = "envira."; // prefixo antigo mantido: quem já ativou continua ativado
@@ -93,6 +94,7 @@ export interface Ordem {
   economia?: boolean;
   recado?: string | null;
   catalogo?: number;
+  vence?: string | null;
 }
 interface Ativacao {
   em: number;
@@ -124,6 +126,20 @@ export async function buscarCatalogo(espera = 8000) {
   } else if (tenho) Nucleo.db = tenho;
   if (r.versao) Nucleo.db = apresentarCanaisBrasil(Nucleo.db, r.versao, ORIGINAL);
 }
+/** A última licença conhecida, para mostrar também sem internet. */
+export const licenca = () => ler<Licenca | null>("licenca", null);
+/** Pergunta ao banco o tipo da conta. Sem banco/conta.sql instalado, fica só o vencimento, que vem no pulso. */
+export async function buscarLicenca(): Promise<Licenca | null> {
+  const chave = ler<Ativacao | null>("ativacao", null)?.chave;
+  if (!chave) return licenca();
+  const l = await rpc<Licenca | null>(
+    "tv_conta",
+    { p_aparelho: aparelho, p_chave: chave },
+    { espera: 5000 },
+  ).catch(() => null);
+  if (l && ler<Ativacao | null>("ativacao", null)?.chave === chave) gravar("licenca", l);
+  return licenca();
+}
 /** Conta ao banco o que está tocando e devolve as ordens do painel. */
 export async function pulsar(d: Record<string, unknown>, fica = false): Promise<Ordem | null> {
   const chave = ler<Ativacao | null>("ativacao", null)?.chave;
@@ -138,6 +154,7 @@ export async function pulsar(d: Record<string, unknown>, fica = false): Promise<
   Nucleo.online = true;
   Nucleo.impedido = o.valido ? null : (o.motivo ?? "bloqueado");
   if (o.motivo === "removido" || o.motivo === "outro") gravar("ativacao", null);
+  if (o.vence !== undefined) gravar("licenca", { ...licenca(), vence: o.vence });
   return o;
 }
 /** Sempre termina bem: sem o banco, usa a cópia local. */
@@ -162,6 +179,7 @@ export function ativado() {
 export function sairDaConta() {
   gravar("ativacao", null);
   gravar("quem", "");
+  gravar("licenca", null);
 }
 export const codigoLocal = (codigo: string) => {
   const h = embaralhar(codigo);
@@ -205,5 +223,6 @@ export async function ativar(codigo: string) {
   Nucleo.impedido = null;
   gravar("ativacao", chave ? { em: Date.now(), chave } : { em: Date.now() });
   gravar("quem", ""); // o PIN pode ser de outra pessoa
+  gravar("licenca", null);
   await reconhecer();
 }

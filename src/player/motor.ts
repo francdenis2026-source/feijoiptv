@@ -34,6 +34,13 @@ let ajuste: Encaixe = "contain";
 let filtro = "none";
 let qualidade = "auto";
 let caixa: Area | null = null;
+type VideoApple = HTMLVideoElement & {
+  webkitPresentationMode?: string;
+  webkitSupportsPresentationMode?: (m: string) => boolean;
+  webkitSetPresentationMode?: (m: string) => void;
+};
+const modoApple = (v: VideoApple) =>
+  !!v.webkitSetPresentationMode && !!v.webkitSupportsPresentationMode?.("picture-in-picture");
 let ctx: AudioContext | null = null;
 let analisador: AnalyserNode | null = null;
 let espectro = new Uint8Array(0);
@@ -620,10 +627,20 @@ export const Motor = {
   },
   podeSobrepor: () =>
     Motor.atual?.tipo !== "radio" &&
-    (!!window.FeijoJanela || (!!video && !!document.pictureInPictureEnabled)),
+    (!!window.FeijoJanela ||
+      (!!video && (!!document.pictureInPictureEnabled || modoApple(video as VideoApple)))),
+  /** A janelinha do próprio aparelho: fica por cima dos outros aplicativos e segue tocando. */
   async sobrepor() {
-    if (document.pictureInPictureElement) await document.exitPictureInPicture();
-    else await video?.requestPictureInPicture();
+    const v = video as VideoApple | null;
+    if (!v) throw new Error("sem vídeo");
+    if (document.pictureInPictureElement) return void (await document.exitPictureInPicture());
+    /* no iPhone o caminho garantido é o da Apple */
+    if (modoApple(v)) {
+      if (v.readyState < 1) throw new Error("o vídeo ainda não abriu");
+      const dentro = v.webkitPresentationMode === "picture-in-picture";
+      return v.webkitSetPresentationMode!(dentro ? "inline" : "picture-in-picture");
+    }
+    await v.requestPictureInPicture();
   },
   volume(v: number, m = false) {
     volume = Math.max(0, Math.min(1, v));

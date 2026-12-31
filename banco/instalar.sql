@@ -202,6 +202,14 @@ language sql stable security definer set search_path = '' as $$
     where a.id = p_aparelho and a.ficha = tv.resumo(coalesce(p_chave, ''))), '')
 $$;
 
+-- o tipo da conta e o vencimento, para a tela Sobre
+create or replace function public.tv_conta(p_aparelho text, p_chave text) returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('dias', c.dias, 'vence', c.vence, 'dono', c.dono, 'limite', c.limite)
+  from tv.aparelhos a join tv.codigos c on c.codigo = a.codigo
+  where a.id = p_aparelho and a.ficha = tv.resumo(coalesce(p_chave, ''))
+$$;
+
 -- sinal de vida: o aparelho conta o que toca e recebe as ordens do painel
 create or replace function public.tv_pulso(p_aparelho text, p_chave text, p_d jsonb default '{}')
 returns jsonb language plpgsql security definer set search_path = '' as $$
@@ -414,7 +422,7 @@ begin
     where n.nspname = 'public' and p.proname like 'tv\_%' loop
     execute format('revoke execute on function %s from public, anon, authenticated', f);
     execute format('grant execute on function %s to authenticated', f);
-    if f::text ~ '^(public\.)?tv_(ativar|pulso|catalogo|quem)\(' then
+    if f::text ~ '^(public\.)?tv_(ativar|pulso|catalogo|quem|conta)\(' then
       execute format('grant execute on function %s to anon', f);
     end if;
   end loop;
