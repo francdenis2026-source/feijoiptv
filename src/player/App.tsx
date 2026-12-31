@@ -586,11 +586,13 @@ export default function App() {
     window.addEventListener("resize", encaixar);
     document.addEventListener("animationend", encaixar);
     document.addEventListener("transitionend", encaixar);
+    document.addEventListener("previa-mudou", encaixar);
     const t = setInterval(encaixar, 700);
     return () => {
       window.removeEventListener("resize", encaixar);
       document.removeEventListener("animationend", encaixar);
       document.removeEventListener("transitionend", encaixar);
+      document.removeEventListener("previa-mudou", encaixar);
       clearInterval(t);
     };
   }, [encaixar]);

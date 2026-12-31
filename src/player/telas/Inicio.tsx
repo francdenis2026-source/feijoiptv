@@ -2,7 +2,9 @@ import { Assinatura } from "../assinatura";
 import { MARCAS } from "../categorias";
 import {
   ArrowLeft,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   Expand,
   ExternalLink,
   Heart,
@@ -31,13 +33,15 @@ import {
   type Tela,
   type Tv,
 } from "../contexto";
+import { useEncolher } from "../encolher";
 import { sobreIdiomas } from "../idiomas";
 import { adiantar, trocar } from "../movimento";
-import { Nucleo } from "../nucleo";
+import { gravar, ler, Nucleo } from "../nucleo";
 import { Cartao, Figura, Fila, Filtros, Linha, pintar, Previa, Vazio } from "../pecas";
 import type { Canal } from "../tipos";
 import { AgoraNaTv, Programacao } from "../Programacao";
 import { imagem } from "../sitio";
+import { ehCelular, emPe } from "../tela-cheia";
 
 function descricao(c: Canal) {
   return (
@@ -394,6 +398,17 @@ function Destaque({ tela }: { tela: Tela }) {
   const vitrine = !!tudo && g === tudo;
   const vez = useVez(g);
   const dedo = useRef([0, 0]);
+  const comVideo = !!tv.atual && !tv.flutuando;
+  const { encolhida, mudar } = useEncolher(vez.heroi, comVideo);
+  const { aviso } = tv;
+  useEffect(() => {
+    if (!comVideo || encolhida || !emPe() || !ehCelular() || ler("dica-encolher", false)) return;
+    const t = setTimeout(() => {
+      gravar("dica-encolher", true);
+      aviso("Arraste o vídeo para cima para ver mais canais");
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [comVideo, encolhida, aviso]);
   if (!g) return <SemCanais />;
   /* com vídeo na miniatura, o texto ao lado é sempre o do que está tocando */
   const c =
@@ -416,7 +431,7 @@ function Destaque({ tela }: { tela: Tela }) {
       <Lateral tela={tela} gs={tudo ? [tudo, ...gs] : gs} sel={g.id} />
       <section className="miolo rola">
         <section
-          className={"heroi" + (grande ? " grande" : "")}
+          className={"heroi" + (grande ? " grande" : "") + (encolhida ? " encolhida" : "")}
           ref={vez.heroi}
           onKeyUp={vez.parar}
           onTouchStart={(e) => {
@@ -424,6 +439,13 @@ function Destaque({ tela }: { tela: Tela }) {
             dedo.current = [t.clientX, t.clientY];
           }}
           onTouchEnd={passar}
+          onClickCapture={(e) => {
+            /* pequeno, o toque no vídeo o traz de volta; grande, abre a tela cheia */
+            const alvo = e.target as Element;
+            if (!encolhida || !emPe() || !alvo.closest("#previa") || alvo.closest("button")) return;
+            e.stopPropagation();
+            mudar(false);
+          }}
           style={pintar(c)}
         >
           <div className="texto">
@@ -445,6 +467,17 @@ function Destaque({ tela }: { tela: Tela }) {
             )}
           </div>
           {grande ? <Baralho c={c} lista={vez.lista} /> : <Quadro c={c} />}
+          {comVideo && (
+            <button
+              type="button"
+              className="puxar"
+              tabIndex={-1}
+              aria-label={encolhida ? "Aumentar o vídeo" : "Encolher o vídeo"}
+              onClick={() => mudar(!encolhida)}
+            >
+              {encolhida ? <ChevronDown /> : <ChevronUp />}
+            </button>
+          )}
         </section>
         {vitrine ? <Fileiras tela={tela} gs={gs} /> : <Grade g={g} gs={gs} />}
       </section>
