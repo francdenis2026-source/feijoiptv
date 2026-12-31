@@ -140,7 +140,7 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
       <section className="capa-entrada" style={{ backgroundImage: `url(${foto("envira")})` }}>
         <Marca nome={cfg.nome} href="/" />
         <div>
-          <h1>Olá, {cfg.dono.split(" ")[0]}.</h1>
+          <h1>Bem-vindo, administrador.</h1>
           <p>Seu painel está a um passo.</p>
           {barras.map(([t, q], i) => (
             <div className="medida" key={t} style={{ animationDelay: `${0.15 + i * 0.1}s` }}>
