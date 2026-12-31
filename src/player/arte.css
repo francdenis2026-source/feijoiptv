@@ -2652,15 +2652,29 @@ body::before {
   --acTxt: #1c1303;
   --txt2: #b4b6bf;
 }
-/* virado: o facho sai da direita e vem até a frase */
+/* --lente é onde fica a lente na tela; a foto e os canais se guiam por ela */
 .projetor {
+  --alto: 132vh;
+  --lente: 47vw;
+  --meio: 47vh;
+  --alcance: 44vw;
+  --abre: 31vh;
+  --cartao: 18rem;
   position: absolute;
+  z-index: 0;
   left: 0;
   top: 0;
   width: 100%;
   height: 100%;
-  background: center / cover;
-  transform: scaleX(-1);
+  overflow: hidden;
+}
+.cena-projetor {
+  position: absolute;
+  left: calc(var(--lente) - var(--alto) * 1.0133);
+  top: calc(var(--meio) - var(--alto) * 0.473);
+  width: calc(var(--alto) * 1.7778);
+  height: var(--alto);
+  background: center / 100% 100%;
 }
 .projetor::after {
   content: "";
@@ -2669,7 +2683,83 @@ body::before {
   top: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(270deg, rgba(5, 5, 6, 0.94) 28%, rgba(5, 5, 6, 0.1) 66%);
+  background: linear-gradient(
+    90deg,
+    #050506 20%,
+    rgba(5, 5, 6, 0.72) 36%,
+    rgba(5, 5, 6, 0) 50% 82%,
+    #050506
+  );
+}
+.facho {
+  position: absolute;
+  z-index: 1;
+  left: var(--lente);
+  top: var(--meio);
+  /* quem está mais perto passa na frente */
+  transform-style: preserve-3d;
+}
+/* cada canal nasce na lente, cresce enquanto se afasta e some no fim do facho */
+.facho i {
+  position: absolute;
+  left: calc(var(--cartao) / -2);
+  top: calc(var(--cartao) * -0.28);
+  width: var(--cartao);
+  height: calc(var(--cartao) * 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--cor);
+  box-shadow: 0 1.2rem 2.4rem rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  animation:
+    projeta 24s calc(var(--n) * -24s) cubic-bezier(0.3, 0.3, 0.75, 0.75) infinite,
+    acende-canal 24s calc(var(--n) * -24s) linear infinite;
+}
+.facho .logo {
+  max-width: 66%;
+  max-height: 58%;
+  object-fit: contain;
+}
+.facho .logo.cheia {
+  max-width: 100%;
+  max-height: 100%;
+}
+.facho .letreiro {
+  padding: 0 1rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+@keyframes projeta {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.06);
+  }
+  to {
+    transform: translate3d(var(--alcance), calc(var(--y) * var(--abre)), 9rem) scale(1);
+  }
+}
+@keyframes acende-canal {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  88% {
+    opacity: 1;
+  }
+}
+/* janela muito larga: a foto cresce para chegar até a borda */
+@media (min-aspect-ratio: 19/10) {
+  .projetor {
+    --alto: 74vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .facho i {
+    animation-play-state: paused;
+  }
 }
 #ativar > :is(header, footer) {
   position: relative;
@@ -2703,6 +2793,7 @@ body::before {
 }
 .convite p {
   max-width: 31rem;
+  text-wrap: pretty;
   margin: 1.4rem 0 2.2rem;
   font-size: 1.4rem;
   line-height: 1.5;
@@ -2831,12 +2922,15 @@ body::before {
       calc(0.8rem + env(safe-area-inset-bottom, 0px));
   }
   .projetor {
-    height: 64%;
-    background-position: 24% 50%;
-    transform: none;
+    --alto: 64vh;
+    --lente: 22vw;
+    --meio: 29vh;
+    --alcance: 54vw;
+    --abre: 15vh;
+    --cartao: 38vw;
   }
   .projetor::after {
-    background: linear-gradient(rgba(5, 5, 6, 0.55), rgba(5, 5, 6, 0) 26% 48%, #050506 97%);
+    background: linear-gradient(rgba(5, 5, 6, 0.6), rgba(5, 5, 6, 0) 20% 40%, #050506 60%);
   }
   #ativar .marca {
     font-size: 1.6rem;

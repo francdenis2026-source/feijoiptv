@@ -1,13 +1,13 @@
 import { Check, Delete, LoaderCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { contar, useTv } from "../contexto";
+import { Facho } from "../facho";
 import { focar } from "../foco";
 import { useHoje } from "../hoje";
 import { Instalar } from "../instalar";
 import { ativar, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
 import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
-import { imagem } from "../sitio";
 import type { Config } from "../tipos";
 
 const PORQUE: Record<Motivo, string> = {
@@ -81,11 +81,7 @@ export function Ativacao({
   }, []);
   return (
     <div id="ativar">
-      <div
-        className="projetor"
-        style={{ backgroundImage: `url(${imagem("/img/fotos/entrada.webp")})` }}
-        aria-hidden="true"
-      />
+      <Facho />
       <header>
         <Marca nome={cfg.nome} />
         <Instalar />
