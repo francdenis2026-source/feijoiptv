@@ -2357,6 +2357,13 @@ body::before {
 #tv .rola {
   overscroll-behavior: contain;
 }
+/* a fileira só corre para os lados: o dedo que sobe por cima dos cartões rola a tela */
+#tv :is(.fila, .categorias) {
+  overscroll-behavior-y: auto;
+}
+.puxar {
+  display: none;
+}
 @media (max-width: 900px) and (orientation: portrait) {
   /* o canal já está à vista: a barrinha com o nome dele sobra */
   #app:has(#previa) .mini {
@@ -3008,5 +3015,82 @@ body::before {
   }
   .ajuda {
     display: none;
+  }
+}
+
+/* ---------- telefone e tablet em pé: encolher o vídeo (encolher.ts) ---------- */
+@media (max-width: 900px) and (orientation: portrait) {
+  /* a pinça é nossa, não é zoom da página */
+  .quadro:has(#previa) {
+    touch-action: pan-x pan-y;
+  }
+  .quadro .heroi:has(#previa) {
+    padding-bottom: 1.7rem;
+    touch-action: none;
+  }
+  .quadro:has(.heroi #previa) .lateral {
+    margin-top: 0;
+  }
+  #tv .puxar {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 7rem;
+    height: 1.7rem;
+    margin-left: -3.5rem;
+    color: var(--txt2);
+  }
+  /* a área do dedo é maior que o desenho */
+  .puxar::before {
+    content: "";
+    position: absolute;
+    inset: -4px 0 -14px;
+  }
+  #tv .puxar svg {
+    width: 26px;
+    height: 26px;
+  }
+  .heroi.puxando:has(#previa) {
+    /* a coluna é invertida: assim o vídeo fica preso no alto, e o que sobra some embaixo */
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .puxando :is(.texto, .legenda) {
+    opacity: var(--some, 1);
+  }
+  .heroi.encolhida:has(#previa) {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+  .encolhida #previa {
+    width: min(40vw, 16rem);
+  }
+  .heroi.encolhida:has(#previa) .texto {
+    flex: 1;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 0.4rem 1rem 0 0.9rem;
+    animation: some 0.2s;
+  }
+  .encolhida .ficha {
+    min-width: 0;
+  }
+  .heroi.encolhida:has(#previa) .ficha h1 {
+    padding-right: 0;
+    font-size: 1.4rem;
+    line-height: 2rem;
+  }
+  .heroi.encolhida:has(#previa) :is(.programa, .botoes) {
+    display: none;
+  }
+  .heroi.encolhida #previa .legenda {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: calc(100% + 0.5rem);
+    animation: some 0.2s;
   }
 }
