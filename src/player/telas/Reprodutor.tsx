@@ -21,6 +21,7 @@ import { Assinatura } from "../assinatura";
 import { subtitulo, tempo, useTv } from "../contexto";
 import { focar } from "../foco";
 import { Motor, useMotor, type Encaixe } from "../motor";
+import { emPe } from "../tela-cheia";
 import { BotaoIcone, BotaoTelaCheia, Figura, Marca, pintar } from "../pecas";
 import { ANIMACOES } from "../skins";
 import { ecoar, Resposta, Sintonia, type Sentido } from "./Sintonia";
@@ -281,8 +282,9 @@ export function Reprodutor() {
           {Motor.web() && (
             <BotaoIcone
               Icone={PictureInPicture2}
-              texto="Flutuar"
+              texto={emPe() ? "Miniatura" : "Flutuar"}
               ao={() => {
+                if (emPe()) return tv.miniatura();
                 tv.mudar({ flutua: true });
                 tv.setCheio(false);
               }}

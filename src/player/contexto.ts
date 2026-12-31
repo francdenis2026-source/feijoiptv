@@ -87,6 +87,8 @@ export interface Tv {
   flutuando: boolean;
   /** Põe o vídeo por cima dos outros programas do aparelho. */
   sobrepor(): void;
+  /** Miniatura por cima dos outros aplicativos; onde não dá, a janela flutuante daqui. */
+  miniatura(): void;
 }
 export const Contexto = createContext<Tv | null>(null);
 export function useTv() {

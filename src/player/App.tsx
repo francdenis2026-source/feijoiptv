@@ -373,6 +373,20 @@ export default function App() {
       setCheio(true);
       setTimeout(() => window.FeijoJanela?.sobrepor(), 150);
     },
+    miniatura: () => {
+      const flutuar = () => {
+        tv.mudar({ flutua: true });
+        setCheio(false);
+      };
+      if (window.FeijoJanela) return tv.sobrepor();
+      if (!Motor.podeSobrepor()) return flutuar();
+      Motor.sobrepor().then(() => {
+        if (!ler("dica-miniatura", false)) {
+          gravar("dica-miniatura", true);
+          aviso("Agora você pode sair do aplicativo: o canal continua na miniatura");
+        }
+      }, flutuar);
+    },
     dialogo: setDialogo,
     aviso,
     telaCheia: () => {
@@ -653,6 +667,9 @@ export default function App() {
                     ["Painel do administrador", () => location.assign("/painel")],
                   ]),
             ] as Dialogo["botoes"])
+          : []),
+        ...(atual && atual.tipo !== "radio" && Motor.web()
+          ? ([["Assistir em miniatura", () => tv.miniatura()]] as Dialogo["botoes"])
           : []),
         ["Aparência", ir("aparencia")],
         ["Sobre", ir("sobre")],

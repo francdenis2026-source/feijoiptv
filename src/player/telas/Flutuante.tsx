@@ -5,6 +5,7 @@ import { useTv } from "../contexto";
 import { Motor, useMotor } from "../motor";
 import { gravar, ler } from "../nucleo";
 import { NoAr, Tocando } from "../pecas";
+import { emPe } from "../tela-cheia";
 
 /** x e y vão de 0 a 1 no espaço livre: assim a janela nunca sai da tela, nem quando a tela muda. */
 interface Lugar {
@@ -29,12 +30,21 @@ export function Flutuante({ encaixar, parar }: { encaixar: () => void; parar: ()
   const toca = m.estado === "tocando" || m.estado === "carregando";
   const botoes = [
     [toca ? Pause : Play, toca ? "Pausar" : "Continuar", Motor.alternar],
-    [l.min ? Square : Minus, l.min ? "Restaurar" : "Minimizar", () => mudar({ ...l, min: !l.min })],
+    /* na tela estreita do telefone cabem só os botões que importam */
+    ...(emPe()
+      ? []
+      : [
+          [
+            l.min ? Square : Minus,
+            l.min ? "Restaurar" : "Minimizar",
+            () => mudar({ ...l, min: !l.min }),
+          ] as const,
+        ]),
     ...(Motor.podeSobrepor()
       ? [[AppWindow, "Deixar sobre outros programas", tv.sobrepor] as const]
       : []),
     [PanelTopOpen, "Voltar ao lugar", () => tv.mudar({ flutua: false })],
-    [Expand, "Ampliar", () => tv.setCheio(true)],
+    ...(emPe() ? [] : [[Expand, "Ampliar", () => tv.setCheio(true)] as const]),
     [X, "Fechar", parar],
   ] as const;
   return (

@@ -8,6 +8,7 @@ import {
   Maximize,
   Minimize,
   Pause,
+  PictureInPicture2,
   Play,
   Square,
   type LucideIcon,
@@ -675,6 +676,17 @@ export function Previa({ vazio }: { vazio: string }) {
         >
           <Square />
         </button>
+        {Motor.web() && tv.atual.tipo !== "radio" && (
+          <button
+            type="button"
+            className="icone f so-em-pe"
+            aria-label="Miniatura"
+            title="Assistir em miniatura"
+            onClick={tv.miniatura}
+          >
+            <PictureInPicture2 />
+          </button>
+        )}
       </div>
     </div>
   );
