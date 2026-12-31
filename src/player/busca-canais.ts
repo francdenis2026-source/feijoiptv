@@ -51,10 +51,12 @@ export function semRetirados(db: Catalogo, modelo: Catalogo): Catalogo {
 /** O que do pacote falta na lista salva foi removido pelo administrador. */
 export const removidosDoPacote = (canais: Canal[], modelo: Catalogo) => {
   const tem = new Set(canais.map((c) => c.id));
-  return modelo.canais.filter((c) => c.id.startsWith("mago-") && !tem.has(c.id)).map((c) => c.id);
+  return modelo.canais
+    .filter((c) => (c.id.startsWith("mago-") || CANAIS_BR_VERIFICADOS.has(c.id)) && !tem.has(c.id))
+    .map((c) => c.id);
 };
 
-/** Incorpora os canais do pacote mesmo quando o painel fornece um catálogo antigo. */
+/** Incorpora canais do pacote e sinais brasileiros verificados quando faltam no painel. */
 export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Catalogo {
   const canais = semRetirados(db, modelo).canais;
   const removidos = new Set(db.removidos);
@@ -62,11 +64,15 @@ export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Cata
   const nomes = new Set(canais.filter((c) => c.tipo === "tv").map((c) =>
     normalizar(c.nome).replace(/[^a-z0-9]/g, ""),
   ));
+  const urls = new Set(canais.map((c) => c.url));
   const numeros = new Set(canais.map((c) => c.numero));
   const categorias = new Set(db.categorias.map((c) => c.id));
   let numero = Math.max(0, ...numeros);
   for (const canal of modelo.canais) {
-    if (!canal.id.startsWith("mago-") || canal.tipo !== "tv" || removidos.has(canal.id)) continue;
+    if (
+      (!canal.id.startsWith("mago-") && !CANAIS_BR_VERIFICADOS.has(canal.id)) ||
+      canal.tipo !== "tv" || removidos.has(canal.id)
+    ) continue;
     const indice = canais.findIndex((c) => c.id === canal.id);
     if (indice >= 0) {
       const atual = canais[indice];
@@ -75,12 +81,13 @@ export function apresentarCanaisMagostream(db: Catalogo, modelo: Catalogo): Cata
       continue;
     }
     const nome = normalizar(canal.nome).replace(/[^a-z0-9]/g, "");
-    if (ids.has(canal.id) || nomes.has(nome)) continue;
+    if (ids.has(canal.id) || nomes.has(nome) || urls.has(canal.url)) continue;
     const n = numeros.has(canal.numero) ? ++numero : canal.numero;
     numero = Math.max(numero, n);
     canais.push({ ...canal, numero: n, cat: categorias.has(canal.cat) ? canal.cat : "mundo" });
     ids.add(canal.id);
     nomes.add(nome);
+    urls.add(canal.url);
     numeros.add(n);
   }
   return { ...db, canais };

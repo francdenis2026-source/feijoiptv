@@ -11132,6 +11132,56 @@
         "tipo": "tv",
         "regiao": "",
         "url": "/api/sinal/5958797"
+      },
+      {
+        "id": "iptvorg-adesso-tv-br",
+        "numero": 1370,
+        "nome": "Adesso TV",
+        "cat": "variedades",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn.jmvstream.com/w/LVW-9715/LVW9715_12B26T62tm/playlist.m3u8",
+        "desc": "Sinal testado no navegador a partir de iptv-org/iptv (br.m3u)."
+      },
+      {
+        "id": "iptvorg-awtv-br",
+        "numero": 1371,
+        "nome": "AWTV",
+        "cat": "variedades",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://awtv.nuvemplay.live/hls/stream.m3u8",
+        "desc": "Sinal testado no navegador a partir de iptv-org/iptv (br.m3u)."
+      },
+      {
+        "id": "iptvorg-canal-fdr-br",
+        "numero": 1372,
+        "nome": "Canal FDR",
+        "cat": "educacao",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8",
+        "desc": "Sinal testado no navegador a partir de iptv-org/iptv (br.m3u)."
+      },
+      {
+        "id": "iptvorg-history-br",
+        "numero": 1373,
+        "nome": "History Channel",
+        "cat": "historia",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn-6.nxplay.com.br/HISTORY/index.m3u8",
+        "desc": "Sinal testado no navegador a partir de iptv-org/iptv (br.m3u)."
+      },
+      {
+        "id": "iptvorg-sony-channel-br",
+        "numero": 1374,
+        "nome": "Sony Channel",
+        "cat": "series",
+        "tipo": "tv",
+        "regiao": "BR",
+        "url": "https://cdn-6.nxplay.com.br/SONY_CHANNEL/index.m3u8",
+        "desc": "Sinal testado no navegador a partir de iptv-org/iptv (br.m3u)."
       }
     ],
     "removidos": [

@@ -3,7 +3,7 @@ import { apresentarCanaisMagostream, removidosDoPacote } from "./busca-canais";
 import type { Catalogo, Canal } from "./tipos";
 
 const canal = (id: string, numero: number): Canal => ({
-  id, numero, nome: id, tipo: "tv", cat: "regionais", regiao: "BR", url: "/api/sinal/123",
+  id, numero, nome: id, tipo: "tv", cat: "regionais", regiao: "BR", url: "/sinal-teste/" + id,
 });
 const base = (canais: Canal[]): Catalogo => ({
   versao: 1,
@@ -20,6 +20,15 @@ describe("catálogo Magostream", () => {
     expect(atualizado.canais.map((c) => c.id)).toEqual(["outro", "mago-globo", "mago-band"]);
     expect(new Set(atualizado.canais.map((c) => c.numero)).size).toBe(3);
     expect(apresentarCanaisMagostream(atualizado, modelo).canais).toHaveLength(3);
+  });
+  it("inclui sinais verificados sem duplicar e respeita remoções do painel", () => {
+    const modelo = base([canal("plena-tv", 2)]);
+    const antigo = base([canal("outro", 1)]);
+    const atualizado = apresentarCanaisMagostream(antigo, modelo);
+    expect(atualizado.canais.map((c) => c.id)).toEqual(["outro", "plena-tv"]);
+    const removido = { ...antigo, removidos: ["plena-tv"] };
+    expect(apresentarCanaisMagostream(removido, modelo).canais).toHaveLength(1);
+    expect(removidosDoPacote(antigo.canais, modelo)).toEqual(["plena-tv"]);
   });
   it("canal do pacote removido no painel não volta", () => {
     const modelo = base([canal("mago-globo", 1), canal("mago-band", 2)]);
