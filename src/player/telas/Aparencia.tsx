@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useTv, type Pref } from "../contexto";
+import { Instalar } from "../instalar";
 import { Motor } from "../motor";
 import { Nucleo } from "../nucleo";
 import { Animacao, Filtros, Simbolo } from "../pecas";
@@ -278,6 +279,7 @@ export function Aparencia() {
                   ? "Conectado à plataforma. Canais novos chegam sozinhos."
                   : "Sem conexão com a plataforma: o player usa os canais que vieram com ele."}
               </p>
+              <Instalar sempre />
               {!noAplicativo() && (
                 <>
                   <h3>Administração</h3>

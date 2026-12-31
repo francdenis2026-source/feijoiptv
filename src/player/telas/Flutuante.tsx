@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useTv } from "../contexto";
 import { Motor, useMotor } from "../motor";
 import { gravar, ler } from "../nucleo";
-import { Tocando } from "../pecas";
+import { NoAr, Tocando } from "../pecas";
 
 /** x e y vão de 0 a 1 no espaço livre: assim a janela nunca sai da tela, nem quando a tela muda. */
 interface Lugar {
@@ -85,7 +85,11 @@ export function Flutuante({ encaixar, parar }: { encaixar: () => void; parar: ()
           </button>
         ))}
       </header>
-      {!l.min && <div id="flutua-video" />}
+      {!l.min && (
+        <div id="flutua-video">
+          <NoAr />
+        </div>
+      )}
     </section>
   );
 }

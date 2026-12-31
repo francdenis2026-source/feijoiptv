@@ -1,6 +1,7 @@
 import { Check, Delete, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { focar } from "../foco";
+import { Instalar } from "../instalar";
 import { ativar, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
 import { Sala } from "../sala";
@@ -67,6 +68,7 @@ export function Ativacao({
     <div id="ativar">
       <Sala />
       <div className="canto">
+        <Instalar />
         <IrAoPainel grande />
         <BotaoTelaCheia grande />
       </div>
@@ -136,6 +138,7 @@ export function Ativacao({
           {erro}
         </p>
       </div>
+      <p className="lugar">Feijó-AC, 2026</p>
     </div>
   );
 }
