@@ -141,4 +141,9 @@ export const CANAIS_BR_VERIFICADOS = new Set<string>([
   "uma-tv",
   "unisul-tv",
   "veja",
+  "iptvorg-adesso-tv-br",
+  "iptvorg-awtv-br",
+  "iptvorg-canal-fdr-br",
+  "iptvorg-history-br",
+  "iptvorg-sony-channel-br",
 ]);
