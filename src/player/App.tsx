@@ -16,6 +16,7 @@ import {
   Shuffle,
   Square,
   Tv as IconeTv,
+  LogOut,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -51,6 +52,7 @@ import { Motor, useMotor, type Area } from "./motor";
 import { ligarMovimento } from "./movimento";
 import {
   ativado,
+  sairDaConta,
   gravar,
   iniciar,
   ler,
@@ -596,6 +598,25 @@ export default function App() {
     ao?.();
   };
 
+  const deslogar = () =>
+    setDialogo({
+      titulo: "Sair da sua conta?",
+      texto:
+        "Este aparelho volta para a tela do PIN. Para entrar de novo, é só digitar o seu PIN. Os favoritos continuam aqui.",
+      botoes: [
+        [
+          "Sair",
+          () => {
+            parar();
+            sairDaConta();
+            setTela("inicio");
+            setFase("ativar");
+          },
+        ],
+        ["Ficar"],
+      ],
+    });
+
   /* ---------- controle remoto e teclado ---------- */
   const sair = () => {
     if (!window.EnviraNativo && !window.tizen) return false;
@@ -849,6 +870,17 @@ export default function App() {
               </button>
               {!kids && <IrAoPainel />}
               <BotaoTelaCheia />
+              {!kids && (
+                <button
+                  type="button"
+                  className="icone f sair"
+                  aria-label="Sair da conta"
+                  title="Sair da conta"
+                  onClick={deslogar}
+                >
+                  <LogOut /> <span>Sair</span>
+                </button>
+              )}
               <Ola />
               <Relogio />
             </header>

@@ -3,7 +3,7 @@
 import { flushSync } from "react-dom";
 import type { Canal } from "./tipos";
 
-const VIVOS = ".cartao, .heroi, .mural, .opcao, .aparelho, .teclado, #osd, #intro";
+const VIVOS = ".cartao, .heroi, .creditos, .opcao, .aparelho, .teclado, #osd, #intro";
 const IMAS = ".bt, .icone, .bola, .tocar, .tecla";
 const ONDAS = ".bt, .icone, .bola, .tecla, .filtro, .linha, .opcao";
 

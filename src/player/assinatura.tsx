@@ -53,7 +53,6 @@ export function Assinatura({ classe = "", ao }: { classe?: string; ao?: () => vo
       onClick={() => {
         ao?.();
         tv.irTela("sobre");
-        setTimeout(() => document.querySelector(".v-sobre .dev")?.scrollIntoView(), 80);
       }}
     >
       <Selo dev={tv.cfg.dev} texto={SERVICOS[i]!} />

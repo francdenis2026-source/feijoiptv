@@ -825,49 +825,12 @@ button.assinatura:focus-visible {
   }
 }
 
-#tv .dev header .monograma {
-  width: 3.6rem;
-  height: 3.6rem;
-  margin-right: 1.2rem;
-}
 @media (max-height: 520px) and (orientation: landscape) {
   #intro .intro-cena {
     height: 58%;
   }
 }
 
-/* ---------- tamanho do catálogo ---------- */
-.soma {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 0 1.1rem;
-}
-.soma div {
-  display: flex;
-  flex-direction: column-reverse;
-  padding-right: 1.4rem;
-  margin-right: 1.4rem;
-  border-right: 1px solid var(--fio);
-}
-.soma div:last-child {
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-.soma dt {
-  font-size: 1rem;
-  color: var(--txt2);
-}
-.soma dd {
-  margin: 0;
-  font-size: 1.9rem;
-  line-height: 1.15;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.soma div:first-child dd {
-  color: var(--ac);
-}
 .total {
   flex: none;
   padding: 0.5rem 0.8rem;
@@ -882,33 +845,6 @@ button.assinatura:focus-visible {
 }
 .total:hover {
   background: var(--sup);
-}
-@media (max-width: 700px) and (orientation: portrait) {
-  .mural {
-    min-height: 29rem;
-  }
-  .mural-texto h1 {
-    margin: 0 0 0.8rem;
-  }
-  .soma {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-  .soma div {
-    flex: 0 1 auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    justify-content: flex-end;
-  }
-  .soma dt {
-    font-size: 0.85rem;
-    line-height: 1.2;
-    max-width: 5rem;
-  }
-  .soma dd {
-    font-size: 1.5rem;
-  }
 }
 
 /* ---------- troca de categoria e de canal ----------
@@ -1093,6 +1029,18 @@ button.assinatura:focus-visible {
   text-overflow: ellipsis;
   color: var(--txt);
 }
+/* sair da conta: com a palavra ao lado enquanto houver lugar */
+.topo .sair {
+  width: auto;
+  padding: 0 0.7rem;
+  font-weight: 600;
+}
+.topo .sair span {
+  margin-left: 0.5rem;
+}
+#app.com-mini .sair span {
+  display: none;
+}
 /* ---------- tela do PIN: parede curva de telas acima das poltronas ---------- */
 .mural {
   --l: 21vw; /* largura de uma tela */
@@ -1249,6 +1197,9 @@ button.assinatura:focus-visible {
 }
 
 @media (max-width: 900px) and (orientation: portrait) {
+  .topo .sair span {
+    display: none;
+  }
   /* no telefone o nome ganha uma linha só dele */
   .topo:has(.ola) {
     flex-wrap: wrap;
@@ -1355,5 +1306,266 @@ button.assinatura:focus-visible {
   #osd .comandos .acao {
     flex: 0 1 auto;
     min-width: 44px;
+  }
+}
+
+/* ---------- sobre: os créditos finais, na sala de cinema ---------- */
+.creditos {
+  position: relative;
+  flex: 1.35;
+  min-width: 0;
+  margin-right: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: #020203;
+  color: #f5f4f1;
+  text-align: center;
+  --ac: #f6b94a;
+  --acTxt: #1a1204;
+}
+.creditos .sala i {
+  top: 24%;
+}
+/* escurece o fim da ficha e o rodapé; as poltronas aparecem no meio */
+.creditos .sala::after {
+  background: linear-gradient(#020203 42%, rgba(2, 2, 3, 0.35) 78%, rgba(2, 2, 3, 0.9) 90%);
+}
+/* a luz do projetor, que vem do alto */
+.telao {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem 2rem;
+  background: radial-gradient(ellipse at 50% 40%, rgba(246, 185, 74, 0.13), transparent 62%);
+}
+#tv .telao .monograma {
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-bottom: 1.2rem;
+}
+.telao > p {
+  font-size: 1.35rem;
+  color: #c9ccd5;
+}
+/* o nome chega desfocado e o projetor acerta o foco */
+.telao h1 {
+  margin: 0.2rem 0 2rem;
+  font-size: 7.4rem;
+  animation: foca 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes foca {
+  from {
+    opacity: 0;
+    filter: blur(1.1rem);
+    transform: scale(1.06);
+  }
+}
+.telao dl {
+  width: 100%;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.75;
+}
+.telao dl div {
+  display: flex;
+  justify-content: center;
+  animation: sobe 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.telao dl div:nth-child(1) {
+  animation-delay: 0.7s;
+}
+.telao dl div:nth-child(2) {
+  animation-delay: 0.85s;
+}
+.telao dl div:nth-child(3) {
+  animation-delay: 1s;
+}
+.telao dl div:nth-child(4) {
+  animation-delay: 1.15s;
+}
+.telao dt,
+.telao dd {
+  flex: 1 1 0;
+  margin: 0;
+}
+.telao dt {
+  padding-right: 1rem;
+  text-align: right;
+  color: #b3b7c2;
+}
+.telao dd {
+  padding-left: 1rem;
+  text-align: left;
+  font-weight: 700;
+}
+.creditos footer {
+  position: relative;
+  padding: 0 2rem 1.6rem;
+}
+.creditos footer p {
+  color: #d2d5dd;
+}
+.creditos .traz {
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+.creditos .bt {
+  margin: 1.1rem auto 0;
+}
+.saiba {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2.2rem;
+  border-radius: var(--raio);
+  background: var(--sup);
+}
+#tv .saiba h2 {
+  font-size: 2.7rem;
+  text-wrap: balance;
+}
+.soma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.4rem;
+  margin: 1.5rem 0 1.8rem;
+}
+.soma div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.soma dt {
+  color: var(--txt2);
+}
+.soma dd {
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.temas {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+.temas .filtro {
+  padding: 1rem 1.1rem;
+  font-size: 1.2rem;
+  box-shadow: inset 0 0 0 1px var(--fio);
+}
+.tema {
+  margin-top: 1.6rem;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  max-width: 62ch;
+  user-select: text;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .creditos {
+    flex: none;
+    margin: 0 0 0.8rem;
+  }
+  .telao {
+    padding: 2.4rem 1rem 2rem;
+  }
+  .telao h1 {
+    font-size: 3.9rem;
+    margin-bottom: 1.4rem;
+  }
+  .telao > p,
+  .telao dl {
+    font-size: 1.05rem;
+  }
+  .creditos footer {
+    padding: 0 1rem 1.6rem;
+  }
+  .saiba {
+    flex: none;
+    padding: 1.4rem 1.1rem;
+  }
+  #tv .saiba h2 {
+    font-size: 1.8rem;
+  }
+  .soma {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 0.6rem;
+  }
+  .soma dt {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .temas .filtro {
+    padding: 0.8rem;
+    font-size: 1.05rem;
+  }
+  .tema {
+    font-size: 1.1rem;
+    min-height: 14rem;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #tv .telao .monograma {
+    display: none;
+  }
+  .telao {
+    padding: 0.8rem;
+  }
+  .telao h1 {
+    font-size: 3.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .telao > p,
+  .telao dl {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .creditos footer {
+    padding-bottom: 0.8rem;
+  }
+  .creditos footer .traz {
+    display: none;
+  }
+  .creditos footer > p {
+    display: none;
+  }
+  .saiba {
+    padding: 1rem 1.2rem;
+    overflow-y: auto;
+  }
+  #tv .saiba h2 {
+    font-size: 1.5rem;
+  }
+  .soma {
+    gap: 0.6rem 1.2rem;
+    margin: 0.7rem 0 0.8rem;
+  }
+  .soma dd {
+    font-size: 1.4rem;
+  }
+  .temas .filtro {
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+  }
+  .tema {
+    margin-top: 0.8rem;
+    font-size: 1.05rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .telao h1,
+  .telao dl div {
+    animation: none;
   }
 }
