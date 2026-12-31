@@ -1,5 +1,8 @@
 /* IDs com quadros de vídeo decodificados no teste de 30/12/2026. */
 export const CANAIS_BR_VERIFICADOS = new Set<string>([
+  "iptvorg-fonte-tv",
+  "iptvorg-kpoptv-play",
+  "iptvorg-sbt-nova-mutum",
   "1001-noites",
   "amazon-sat",
   "araruna-tv",

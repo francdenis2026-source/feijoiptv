@@ -2,13 +2,15 @@ import { apresentarCanaisBrasil, apresentarCanaisMagostream } from "./busca-cana
 /* Guarda preferências, conversa com o banco quando ele responde e cuida da ativação. */
 import { ErroBanco, rpc } from "./banco";
 import embutido from "./catalogo.json";
+import { CANAIS_BR_NOVOS } from "./canais-br-novos";
 import { embaralhar } from "./sha256";
 import type { Licenca } from "./licenca";
 import type { Catalogo, CodigoLocal } from "./tipos";
 
 const P = "envira."; // prefixo antigo mantido: quem já ativou continua ativado
 const memoria = new Map<string, unknown>();
-export const ORIGINAL = embutido.db as Catalogo;
+const base = embutido.db as Catalogo;
+export const ORIGINAL: Catalogo = { ...base, canais: [...base.canais, ...CANAIS_BR_NOVOS] };
 const CODIGOS = embutido.codigos as CodigoLocal[];
 
 export function ler<T>(k: string, padrao: T): T {
