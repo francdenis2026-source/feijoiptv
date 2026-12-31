@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "TV, rádio e filmes em um só lugar.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://feijoflix.lovable.app/img/capa-feijoflix.jpg?v=2" },
+      { property: "og:image", content: "https://feijoflix.lovable.app/img/capa-feijoflix.jpg?v=3" },
       { name: "theme-color", content: "#08090e" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
