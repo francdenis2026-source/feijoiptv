@@ -210,6 +210,12 @@ export default function App() {
     gravar("recentes", r);
     Motor.tocar(c, c.tipo === "filme" ? pontos.current[c.id] : 0);
   };
+  /** Os favoritos à vista. Vazio quando a pessoa está em outra categoria. */
+  const meus = () => {
+    if (formato !== "fileiras" || cats[tela] !== "favoritos") return [];
+    const daqui = gruposDe(tela, db, visiveis).flatMap((g) => g.itens);
+    return favoritos.flatMap((id) => daqui.find((c) => c.id === id) ?? []);
+  };
   const cheiaPeloClique = useRef(false);
   const setCheio = (v: boolean) => {
     setCheioCru(v);
@@ -224,7 +230,8 @@ export default function App() {
     if (c) {
       setFoco(c);
       const t = tela === "busca" ? tela : telaDe(c);
-      if (t !== "busca" && !((tela === "filmes" || tela === "series") && c.tipo === "tv")) {
+      const fica = t === "busca" || meus().some((x) => x.id === c.id);
+      if (!fica && !((tela === "filmes" || tela === "series") && c.tipo === "tv")) {
         setTela(t);
         setCats((x) => ({ ...x, [t]: c.serie ? idTemporada(c) : c.cat }));
       }
@@ -257,13 +264,17 @@ export default function App() {
   };
   const vizinho = (d: 1 | -1) => {
     if (!atual) return;
+    const favs = meus();
     const l = atual.serie
       ? episodiosDe(visiveis, atual.serie)
-      : gruposDe(telaDe(atual), db, visiveis)
-          .flatMap((g) => g.itens)
-          .filter((c) => c.tipo !== "site" && (atual.tipo !== "filme" || c.tipo === "filme"));
+      : favs.some((c) => c.id === atual.id)
+        ? favs
+        : gruposDe(telaDe(atual), db, visiveis)
+            .flatMap((g) => g.itens)
+            .filter((c) => c.tipo !== "site" && (atual.tipo !== "filme" || c.tipo === "filme"));
     const i = l.findIndex((c) => c.id === atual.id);
     const c = l[(i + d + l.length) % l.length];
+    if (c?.id === atual.id) return aviso("Este é o único canal desta lista");
     if (c) tocar(c);
   };
   const parar = () => {
