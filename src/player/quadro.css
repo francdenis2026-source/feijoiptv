@@ -895,10 +895,10 @@
 /* ---------- celular em pé e tablet ---------- */
 @media (max-width: 900px) and (orientation: portrait) {
   #app {
-    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom));
   }
   #app.com-mini {
-    padding-bottom: calc(8.6rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--barra) + 4rem + env(safe-area-inset-bottom));
   }
   .abas .filtro {
     padding: 0;
@@ -913,7 +913,7 @@
     z-index: 3;
     left: 0.7rem;
     right: 0.7rem;
-    bottom: calc(5rem + env(safe-area-inset-bottom));
+    bottom: calc(var(--barra) + 0.4rem + env(safe-area-inset-bottom));
     width: auto;
     max-width: none;
     height: 3.4rem;
