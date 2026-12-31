@@ -96,7 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "FeijoFlix" },
-      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      /* "black-translucent" põe a página atrás do relógio do iPhone e deixa uma faixa preta do mesmo
+         tamanho embaixo. Com "black" a página começa abaixo do relógio e vai até o fim da tela. */
+      { name: "apple-mobile-web-app-status-bar-style", content: "black" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
