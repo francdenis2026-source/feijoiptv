@@ -25,7 +25,7 @@ import {
   type ReactNode,
 } from "react";
 import { sobreIdiomas } from "./idiomas";
-import { ehClipe, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
+import { ehClipe, ehNovo, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
 import { focar } from "./foco";
 import { Motor, useMotor } from "./motor";
 import { foto } from "./skins";
@@ -36,21 +36,62 @@ import { animar, type Estilo } from "./visual";
 
 const HASTE =
   "M17 84V38Q17 11 44 11H83.5Q88 11 85.6 15L78.6 27Q77 30 73.5 30H45Q36 30 36 39V84Q36 89 31 89H22Q17 89 17 84z";
-/** A marca: um F contínuo em que o braço do meio é o botão de tocar.
-    `fundo` põe a marca no quadrado vermelho do ícone; `traca` deixa a abertura desenhar o F. */
+const TOCAR = "M52 46.5L79 62L52 77.5z";
+/** A marca: o F é uma fita de cinema dobrada, e o braço do meio é o botão de tocar.
+    `fundo` põe a marca no quadrado escuro do ícone; `traca` deixa a abertura desenhar o F. */
 export function Simbolo({ fundo = true, traca }: { fundo?: boolean; traca?: boolean }) {
   const id = useId().replace(/\W/g, "");
+  const cor = (k: string) => `url(#${id}${k})`;
   return (
     <svg viewBox={fundo ? "0 0 100 100" : "14 8 76 84"} aria-hidden="true">
       <defs>
-        <linearGradient id={id + "v"} x2="1" y2="1">
-          <stop stopColor="#ff6a3d" />
-          <stop offset="1" stopColor="#e0182d" />
+        <radialGradient id={id + "k"} cx=".3" cy=".12" r="1.1">
+          <stop stopColor="#4a1220" />
+          <stop offset=".45" stopColor="#1c0a12" />
+          <stop offset="1" stopColor="#08060b" />
+        </radialGradient>
+        <linearGradient
+          id={id + "b"}
+          gradientUnits="userSpaceOnUse"
+          x1="17"
+          y1="38"
+          x2="88"
+          y2="14"
+        >
+          <stop stopColor="#f0263a" />
+          <stop offset=".45" stopColor="#ff7a45" />
+          <stop offset="1" stopColor="#ff8a4c" />
         </linearGradient>
-        <linearGradient id={id + "a"} x2="1" y2="1">
-          <stop stopColor="#ffd257" />
-          <stop offset="1" stopColor="#ff9a1f" />
+        <linearGradient id={id + "h"} gradientUnits="userSpaceOnUse" x1="0" y1="38" x2="0" y2="89">
+          <stop stopColor="#c9102c" />
+          <stop offset="1" stopColor="#f0263a" />
         </linearGradient>
+        <linearGradient
+          id={id + "s"}
+          gradientUnits="userSpaceOnUse"
+          x1="24"
+          y1="36"
+          x2="31"
+          y2="58"
+        >
+          <stop stopColor="#7d0a22" stopOpacity=".85" />
+          <stop offset="1" stopColor="#7d0a22" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient
+          id={id + "p"}
+          gradientUnits="userSpaceOnUse"
+          x1="50"
+          y1="42"
+          x2="74"
+          y2="80"
+        >
+          <stop stopColor="#ffe27a" />
+          <stop offset=".5" stopColor="#ffc23d" />
+          <stop offset="1" stopColor="#ff8f1c" />
+        </linearGradient>
+        <clipPath id={id + "c"}>
+          <path d={HASTE} />
+        </clipPath>
         {traca && (
           <mask id={id + "m"} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
             <path
@@ -64,18 +105,20 @@ export function Simbolo({ fundo = true, traca }: { fundo?: boolean; traca?: bool
           </mask>
         )}
       </defs>
-      {fundo && <rect width="100" height="100" rx="23" fill={`url(#${id}v)`} />}
-      <g transform={fundo ? "translate(50 50) scale(.72) translate(-51 -50)" : undefined}>
-        <path
-          d={HASTE}
-          fill={fundo ? "#fff" : `url(#${id}v)`}
-          mask={traca ? `url(#${id}m)` : undefined}
-        />
+      {fundo && <rect width="100" height="100" rx="23" fill={cor("k")} />}
+      <g transform={fundo ? "translate(50 50) scale(.7) translate(-52 -50)" : undefined}>
+        <g mask={traca ? cor("m") : undefined}>
+          <g clipPath={cor("c")}>
+            <rect x="17" y="30" width="19" height="60" fill={cor("h")} />
+            <rect x="17" y="30" width="19" height="34" fill={cor("s")} />
+            <path d="M10 0H100V31H45Q36 31 36 36L17 46.5H10z" fill={cor("b")} />
+          </g>
+        </g>
         <path
           className="tocar-marca"
-          d="M52 46.5L79 62L52 77.5z"
-          fill={fundo ? "#ffd257" : `url(#${id}a)`}
-          stroke={fundo ? "#ffd257" : `url(#${id}a)`}
+          d={TOCAR}
+          fill={cor("p")}
+          stroke={cor("p")}
           strokeWidth="10"
           strokeLinejoin="round"
         />
@@ -165,6 +208,7 @@ export function BotaoIcone({
       id={id}
       className={"acao f" + (ligado ? " ligado" : "")}
       aria-label={texto}
+      aria-pressed={ligado}
       onClick={ao}
     >
       <span className="bola">
@@ -437,6 +481,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
         <span className="vidro">
           <Play />
         </span>
+        {ehNovo(c) && <span className="novo">Novo</span>}
       </span>
       <span className="nome">{c.nome}</span>
       <span className="sub">
@@ -481,6 +526,7 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
         <Figura c={c} />
       </span>
       <span className="nome">{c.nome}</span>
+      {ehNovo(c) && <span className="novo">Novo</span>}
       <Amar c={c} tv={tv} favorito={favorito} />
       <span className="sub">
         <SeloIdioma c={c} />

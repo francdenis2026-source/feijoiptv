@@ -27,6 +27,8 @@ export interface Canal {
   temp?: number;
   ep?: number;
   altura?: number;
+  /** Quando entrou na plataforma, em ms: por alguns dias aparece como novo. */
+  em?: number;
   /** Línguas das legendas que o canal transmite, como "en". */
   legendas?: string[];
   /** Línguas do áudio, quando há mais de uma. */

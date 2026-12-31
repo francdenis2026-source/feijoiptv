@@ -35,6 +35,7 @@ import {
   gruposDe,
   idTemporada,
   maisAssistidos,
+  novidades,
   paraKids,
   serieAberta,
   telaDe,
@@ -477,6 +478,20 @@ export default function App() {
     else setTimeout(focarPrimeiro, 60);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao entrar
   }, [fase]);
+  /* conta uma vez, em cada aparelho, o que entrou na plataforma */
+  useEffect(() => {
+    if (fase !== "guia") return;
+    const visto = ler("novidades", 0);
+    const l = novidades(visiveis).filter((c) => c.em! > visto);
+    if (!l.length) return;
+    gravar("novidades", l[0]!.em);
+    const nomes = l.slice(0, 2).map((c) => c.nome);
+    aviso(
+      l.length === 1
+        ? `Novidade: ${nomes[0]}`
+        : `${l.length} novidades: ${nomes.join(l.length > 2 ? ", " : " e ")}${l.length > 2 ? ` e mais ${l.length - 2}` : ""}`,
+    );
+  }, [fase, visiveis, aviso]);
   useEffect(() => {
     Motor.ajuste(pref.ajuste ?? "contain");
     Motor.filtro(pref.filtro ?? "none");
@@ -613,7 +628,7 @@ export default function App() {
     return sair();
   };
   const digitar = (n: string) => {
-    const d = (digitos + n).slice(-3);
+    const d = (digitos + n).slice(-4);
     setDigitos(d);
     clearTimeout(relogios.current.dig);
     relogios.current.dig = setTimeout(() => {

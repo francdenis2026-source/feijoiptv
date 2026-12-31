@@ -1,5 +1,6 @@
+import { MapPin } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Selo } from "../assinatura";
+import { CIDADE, Monograma } from "../assinatura";
 import { Sala } from "../sala";
 import { partesDoNome, Simbolo } from "../pecas";
 import type { Config } from "../tipos";
@@ -56,7 +57,7 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
       setSaindo(true);
       setTimeout(() => fim.current(), 450);
     };
-    const t = setTimeout(sair, calmo ? 1800 : 4200);
+    const t = setTimeout(sair, calmo ? 2200 : 5000);
     const tecla = (e: KeyboardEvent) => {
       e.preventDefault();
       e.stopPropagation();
@@ -89,8 +90,17 @@ export function Abertura({ cfg, ao }: { cfg: Config; ao: () => void }) {
           </p>
         </div>
         <p className="intro-frase">{cfg.frase}</p>
-        <div className="intro-dev assinatura">
-          <Selo dev={cfg.dev} texto="Sites e aplicativos" />
+        {/* crédito de cinema: o monograma se desenha, a linha se abre e o nome sai dela */}
+        <div className="intro-dev">
+          <Monograma />
+          <i />
+          <p>
+            <small>Desenvolvido por</small>
+            <b>{cfg.dev}</b>
+            <span>
+              <MapPin aria-hidden="true" /> {CIDADE}
+            </span>
+          </p>
         </div>
       </div>
     </div>

@@ -1565,3 +1565,29 @@
     display: none;
   }
 }
+
+/* ---------- canal novo ---------- */
+#painel .novo {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #1a1204;
+  background: var(--ac);
+}
+#painel nav .novo {
+  margin-left: auto;
+}
+@media (max-width: 860px) {
+  #painel nav .novo {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    margin: 0;
+    padding: 0 5px;
+    font-size: 10px;
+  }
+}
