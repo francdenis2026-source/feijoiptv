@@ -1,12 +1,12 @@
 import { Check, Delete, LoaderCircle, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { contar, useTv } from "../contexto";
-import { Facho } from "../facho";
 import { focar } from "../foco";
 import { useHoje } from "../hoje";
 import { Instalar } from "../instalar";
 import { ativar, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
+import { Parede } from "../parede";
 import { BotaoTelaCheia, IrAoPainel, Marca } from "../pecas";
 import type { Config } from "../tipos";
 
@@ -81,7 +81,7 @@ export function Ativacao({
   }, []);
   return (
     <div id="ativar">
-      <Facho />
+      <Parede />
       <header>
         <Marca nome={cfg.nome} />
         <Instalar />
