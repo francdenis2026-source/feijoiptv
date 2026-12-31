@@ -6,6 +6,7 @@ import {
   Heart,
   ListVideo,
   Pause,
+  PictureInPicture2,
   Play,
   Proportions,
   RotateCcw,
@@ -275,6 +276,16 @@ export function Reprodutor() {
                   extra: <EscolhaIdioma />,
                 })
               }
+            />
+          )}
+          {Motor.web() && (
+            <BotaoIcone
+              Icone={PictureInPicture2}
+              texto="Flutuar"
+              ao={() => {
+                tv.mudar({ flutua: true });
+                tv.setCheio(false);
+              }}
             />
           )}
           <BotaoIcone

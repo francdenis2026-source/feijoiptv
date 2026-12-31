@@ -73,6 +73,10 @@ export interface PonteAndroid {
 declare global {
   interface Window {
     EnviraNativo?: PonteAndroid;
+    /** Só existe no aplicativo Android, em aparelhos que aceitam a janela por cima dos outros. */
+    FeijoJanela?: { sobrepor(): void };
+    /** O aplicativo Android avisa quando entra e sai dessa janela. */
+    naJanela?: (ligada: boolean) => void;
     /* APIs da Samsung não têm tipos publicados. */
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     webapis?: any;

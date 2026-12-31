@@ -1144,3 +1144,78 @@
 body:has(#lovable-badge) :is(.corrida, .v-busca .grade) {
   padding-bottom: 4rem;
 }
+
+/* ---------- janela flutuante ---------- */
+.solto #palco {
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 0 0 0.8rem 0.8rem;
+}
+#flutua {
+  position: fixed;
+  z-index: 4;
+  width: min(30rem, 92vw);
+  border-radius: 0.8rem;
+  box-shadow:
+    0 0 0 1px var(--fio),
+    0 1rem 2.6rem rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+#flutua:active {
+  cursor: grabbing;
+}
+#flutua header {
+  display: flex;
+  align-items: center;
+  padding: 0.2rem 0.3rem 0.2rem 0.8rem;
+  border-radius: 0.8rem;
+  background: var(--sup2);
+}
+#flutua header:not(:last-child) {
+  border-radius: 0.8rem 0.8rem 0 0;
+}
+#flutua b {
+  flex: 1;
+  min-width: 0;
+  margin: 0 0.4rem 0 0.6rem;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#flutua .eq {
+  flex: none;
+}
+#flutua .icone {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--txt);
+}
+#flutua .icone:hover {
+  background: var(--sup);
+}
+#flutua .icone:focus-visible {
+  color: var(--acTxt);
+  background: var(--ac);
+}
+#flutua-video {
+  aspect-ratio: 16 / 9;
+}
+/* a janelinha do Android mostra só o vídeo */
+.na-janela :is(#osd, #lista, #dialogo, #aviso) {
+  display: none;
+}
+/* no dedo, botões maiores */
+@media (pointer: coarse) {
+  #flutua .icone {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+}
