@@ -1,7 +1,7 @@
 ' A cena junta tudo: liga os eventos, decide que tela aparece e reparte as teclas do controle.
 
 sub init()
-    m.site = "https://feijoiptv.lovable.app"
+    m.site = "https://feijoflix.lovable.app"
     m.n = {}
     juntar(m.top)
     a = CreateObject("roHttpAgent")

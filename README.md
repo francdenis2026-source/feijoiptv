@@ -19,7 +19,7 @@ Depois disso, cada envio para a `main` publica sozinho.
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://feijoiptv.lovable.app
+**Live app**: https://feijoflix.lovable.app
 
 ## Build with Lovable
 

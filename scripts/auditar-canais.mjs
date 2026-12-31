@@ -16,7 +16,7 @@ async function testar(c) {
     const r = await fetch(c.url, {
       signal: ctrl.signal,
       redirect: "follow",
-      headers: { "user-agent": "Mozilla/5.0", origin: "https://feijoiptv.lovable.app" },
+      headers: { "user-agent": "Mozilla/5.0", origin: "https://feijoflix.lovable.app" },
     });
     if (!r.ok) {
       await r.body?.cancel();
