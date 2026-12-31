@@ -825,49 +825,12 @@ button.assinatura:focus-visible {
   }
 }
 
-#tv .dev header .monograma {
-  width: 3.6rem;
-  height: 3.6rem;
-  margin-right: 1.2rem;
-}
 @media (max-height: 520px) and (orientation: landscape) {
   #intro .intro-cena {
     height: 58%;
   }
 }
 
-/* ---------- tamanho do catálogo ---------- */
-.soma {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 0 1.1rem;
-}
-.soma div {
-  display: flex;
-  flex-direction: column-reverse;
-  padding-right: 1.4rem;
-  margin-right: 1.4rem;
-  border-right: 1px solid var(--fio);
-}
-.soma div:last-child {
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-.soma dt {
-  font-size: 1rem;
-  color: var(--txt2);
-}
-.soma dd {
-  margin: 0;
-  font-size: 1.9rem;
-  line-height: 1.15;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-.soma div:first-child dd {
-  color: var(--ac);
-}
 .total {
   flex: none;
   padding: 0.5rem 0.8rem;
@@ -882,33 +845,6 @@ button.assinatura:focus-visible {
 }
 .total:hover {
   background: var(--sup);
-}
-@media (max-width: 700px) and (orientation: portrait) {
-  .mural {
-    min-height: 29rem;
-  }
-  .mural-texto h1 {
-    margin: 0 0 0.8rem;
-  }
-  .soma {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-  .soma div {
-    flex: 0 1 auto;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    justify-content: flex-end;
-  }
-  .soma dt {
-    font-size: 0.85rem;
-    line-height: 1.2;
-    max-width: 5rem;
-  }
-  .soma dd {
-    font-size: 1.5rem;
-  }
 }
 
 /* ---------- troca de categoria e de canal ----------
@@ -1018,7 +954,11 @@ button.assinatura:focus-visible {
 
 /* ---------- guia de programação ---------- */
 .programa {
+  min-width: 0;
+  max-width: 30rem;
   margin: 0.45rem 0 1rem;
+  font-size: 0.98rem;
+  line-height: 1.35;
 }
 /* no destaque curto o programa no ar entra no lugar da descrição, para nada ficar cortado */
 .heroi .programa {
@@ -1063,35 +1003,17 @@ button.assinatura:focus-visible {
   bottom: auto;
 }
 
-/* ---------- de quem é o PIN ---------- */
-/* logo abaixo da marca, no vão do topo: não tira espaço das abas */
-.topo {
-  position: relative;
+/* sair da conta: com a palavra ao lado enquanto houver lugar */
+.topo .sair {
+  width: auto;
+  padding: 0 0.7rem;
+  font-weight: 600;
 }
-.ola {
-  position: absolute;
-  left: 0.2rem;
-  top: calc(100% - 0.45rem);
-  display: flex;
-  align-items: center;
-  max-width: 16rem;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--txt2);
+.topo .sair span {
+  margin-left: 0.5rem;
 }
-.ola svg {
-  flex: none;
-  width: 1.05rem;
-  height: 1.05rem;
-  margin-right: 0.4rem;
-  color: var(--ac);
-}
-.ola b {
-  margin-left: 0.3rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--txt);
+#app.com-mini .sair span {
+  display: none;
 }
 /* ---------- tela do PIN: parede curva de telas acima das poltronas ---------- */
 .mural {
@@ -1249,18 +1171,9 @@ button.assinatura:focus-visible {
 }
 
 @media (max-width: 900px) and (orientation: portrait) {
-  /* no telefone o nome ganha uma linha só dele */
-  .topo:has(.ola) {
-    flex-wrap: wrap;
-    height: auto;
-  }
-  .ola {
-    position: static;
-    order: 9;
-    flex-basis: 100%;
-    max-width: 100%;
-    margin: 0.2rem 0 0 0.2rem;
-    font-size: 1.1rem;
+  /* no telefone, sair fica no menu da conta */
+  .topo .sair {
+    display: none;
   }
 }
 
@@ -1356,4 +1269,857 @@ button.assinatura:focus-visible {
     flex: 0 1 auto;
     min-width: 44px;
   }
+}
+
+/* ---------- sobre: os créditos finais, na sala de cinema ---------- */
+.creditos {
+  position: relative;
+  flex: 1.35;
+  min-width: 0;
+  margin-right: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: #020203;
+  color: #f5f4f1;
+  text-align: center;
+  --ac: #f6b94a;
+  --acTxt: #1a1204;
+}
+.creditos .sala i {
+  top: 24%;
+}
+/* escurece o fim da ficha e o rodapé; as poltronas aparecem no meio */
+.creditos .sala::after {
+  background: linear-gradient(#020203 42%, rgba(2, 2, 3, 0.35) 78%, rgba(2, 2, 3, 0.9) 90%);
+}
+/* a luz do projetor, que vem do alto */
+.telao {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem 2rem;
+  background: radial-gradient(ellipse at 50% 40%, rgba(246, 185, 74, 0.13), transparent 62%);
+}
+#tv .telao .monograma {
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-bottom: 1.2rem;
+}
+.telao > p {
+  font-size: 1.35rem;
+  color: #c9ccd5;
+}
+/* o nome chega desfocado e o projetor acerta o foco */
+.telao h1 {
+  margin: 0.2rem 0 2rem;
+  font-size: 7.4rem;
+  animation: foca 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes foca {
+  from {
+    opacity: 0;
+    filter: blur(1.1rem);
+    transform: scale(1.06);
+  }
+}
+.telao dl {
+  width: 100%;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.75;
+}
+.telao dl div {
+  display: flex;
+  justify-content: center;
+  animation: sobe 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.telao dl div:nth-child(1) {
+  animation-delay: 0.7s;
+}
+.telao dl div:nth-child(2) {
+  animation-delay: 0.85s;
+}
+.telao dl div:nth-child(3) {
+  animation-delay: 1s;
+}
+.telao dl div:nth-child(4) {
+  animation-delay: 1.15s;
+}
+.telao dt,
+.telao dd {
+  flex: 1 1 0;
+  margin: 0;
+}
+.telao dt {
+  padding-right: 1rem;
+  text-align: right;
+  color: #b3b7c2;
+}
+.telao dd {
+  padding-left: 1rem;
+  text-align: left;
+  font-weight: 700;
+}
+.creditos footer {
+  position: relative;
+  padding: 0 2rem 1.6rem;
+}
+.creditos footer p {
+  color: #d2d5dd;
+}
+.creditos .traz {
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+.creditos .bt {
+  margin: 1.1rem auto 0;
+}
+.saiba {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 2.2rem;
+  border-radius: var(--raio);
+  background: var(--sup);
+}
+#tv .saiba h2 {
+  font-size: 2.7rem;
+  text-wrap: balance;
+}
+.soma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.4rem;
+  margin: 1.5rem 0 1.8rem;
+}
+.soma div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.soma dt {
+  color: var(--txt2);
+}
+.soma dd {
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.temas {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+.temas .filtro {
+  padding: 1rem 1.1rem;
+  font-size: 1.2rem;
+  box-shadow: inset 0 0 0 1px var(--fio);
+}
+.tema {
+  margin-top: 1.6rem;
+  font-size: 1.35rem;
+  line-height: 1.55;
+  max-width: 62ch;
+  user-select: text;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .creditos {
+    flex: none;
+    margin: 0 0 0.8rem;
+  }
+  .telao {
+    padding: 2.4rem 1rem 2rem;
+  }
+  .telao h1 {
+    font-size: 3.9rem;
+    margin-bottom: 1.4rem;
+  }
+  .telao > p,
+  .telao dl {
+    font-size: 1.05rem;
+  }
+  .creditos footer {
+    padding: 0 1rem 1.6rem;
+  }
+  .saiba {
+    flex: none;
+    padding: 1.4rem 1.1rem;
+  }
+  #tv .saiba h2 {
+    font-size: 1.8rem;
+  }
+  .soma {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 0.6rem;
+  }
+  .soma dt {
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .temas .filtro {
+    padding: 0.8rem;
+    font-size: 1.05rem;
+  }
+  .tema {
+    font-size: 1.1rem;
+    min-height: 14rem;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #tv .telao .monograma {
+    display: none;
+  }
+  .telao {
+    padding: 0.8rem;
+  }
+  .telao h1 {
+    font-size: 3.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .telao > p,
+  .telao dl {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .creditos footer {
+    padding-bottom: 0.8rem;
+  }
+  .creditos footer .traz {
+    display: none;
+  }
+  .creditos footer > p {
+    display: none;
+  }
+  .saiba {
+    padding: 1rem 1.2rem;
+    overflow-y: auto;
+  }
+  #tv .saiba h2 {
+    font-size: 1.5rem;
+  }
+  .soma {
+    gap: 0.6rem 1.2rem;
+    margin: 0.7rem 0 0.8rem;
+  }
+  .soma dd {
+    font-size: 1.4rem;
+  }
+  .temas .filtro {
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+  }
+  .tema {
+    margin-top: 0.8rem;
+    font-size: 1.05rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .telao h1,
+  .telao dl div {
+    animation: none;
+  }
+}
+
+/* ---------- conta: de quem é o PIN, com os atalhos ---------- */
+.conta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: 0.6rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+  border-radius: 2rem;
+  background: var(--sup);
+  transition: background-color 0.2s;
+}
+.conta:hover {
+  background: var(--sup2);
+}
+.conta:focus-visible {
+  color: var(--acTxt);
+  background: var(--ac);
+}
+.inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  font:
+    800 1.15rem Brico,
+    sans-serif;
+  color: var(--acTxt);
+  background: var(--ac);
+}
+.conta b {
+  max-width: 10rem;
+  margin: 0 0.4rem 0 0.7rem;
+  overflow: hidden;
+  font-size: 1.05rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#tv .conta svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--txt2);
+}
+#app.com-mini .conta b {
+  display: none;
+}
+#dialogo.menu {
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 5.2rem 2.6rem 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+.menu .caixa {
+  width: 19rem;
+  padding: 0.7rem;
+  border-radius: 1.1rem;
+  transform-origin: 85% 0;
+}
+.menu .caixa h2 {
+  margin: 0.5rem 0.9rem 0.7rem;
+  overflow: hidden;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+.menu .botoes {
+  display: block;
+  margin: 0;
+}
+.menu .bt,
+.menu .bt.pri {
+  width: 100%;
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  justify-content: flex-start;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  color: var(--txt);
+  background: none;
+  box-shadow: none;
+}
+.menu .bt:hover {
+  background: var(--sup2);
+}
+.menu .bt:focus-visible {
+  color: var(--acTxt);
+  background: var(--ac);
+}
+
+/* ---------- barra de categorias que recolhe ----------
+   A coluna tem sempre a mesma largura por dentro. Recolhida, só um recorte dela aparece: abrir não mexe em
+   nada do resto da tela. */
+.puxador {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.7rem;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  color: var(--txt2);
+}
+.puxador:hover {
+  color: var(--txt);
+}
+.puxador:focus-visible,
+.procura:focus-visible {
+  color: var(--acTxt);
+  background: var(--ac);
+}
+#tv .puxador svg {
+  margin-right: 0.7rem;
+}
+@media (orientation: landscape), (min-width: 901px) {
+  .quadro {
+    position: relative;
+  }
+  .lateral {
+    z-index: 4;
+    margin-right: 1.8rem;
+  }
+  .lateral.fina {
+    --aba: 4.7rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0.6rem 0.7rem;
+    background: var(--sup);
+    clip-path: inset(0 calc(100% - var(--aba)) 0 0 round 1.2rem);
+    transition: clip-path 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .quadro .fina + .miolo {
+    margin-left: 5.6rem;
+    transition: opacity 0.25s;
+  }
+  .fina .procura {
+    border-color: transparent;
+    background: none;
+  }
+  .lateral.fina {
+    width: 20.5rem;
+  }
+  /* os nomes começam depois do recorte */
+  #tv .fina :is(.puxador, .procura, .categorias) svg {
+    margin-right: 1.75rem;
+  }
+  .fina:not(:hover, :has(:focus-visible)) .marcador {
+    width: 3.3rem !important;
+  }
+  .fina .puxador,
+  .fina .procura,
+  .fina .categorias .filtro {
+    padding-left: 1rem;
+  }
+  .fina .total {
+    padding-left: 1rem;
+  }
+  .fina .assinatura {
+    padding-left: 0.5rem;
+  }
+  /* recolhida, o que é só texto sai de cena */
+  .fina .total,
+  .fina .credito,
+  .fina .assinatura .dizeres {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  /* um instante de espera, para não abrir só porque o mouse passou por cima */
+  .fina:hover {
+    clip-path: inset(0 0 0 0 round 1.2rem);
+    transition-delay: 0.12s;
+  }
+  .fina:has(:focus-visible) {
+    clip-path: inset(0 0 0 0 round 1.2rem);
+  }
+  .fina:hover :is(.total, .credito, .assinatura .dizeres) {
+    opacity: 1;
+  }
+  .fina:has(:focus-visible) :is(.total, .credito, .assinatura .dizeres) {
+    opacity: 1;
+  }
+  .fina:hover + .miolo {
+    opacity: 0.4;
+    transition-delay: 0.12s;
+  }
+  .fina:has(:focus-visible) + .miolo {
+    opacity: 0.4;
+  }
+}
+
+/* ---------- vitrine: destaque grande e uma fileira por categoria ---------- */
+.miolo.rola {
+  display: block;
+  margin-left: -0.8rem;
+  padding-left: 0.8rem;
+  overflow: hidden auto;
+}
+.miolo.rola .corrida {
+  margin-top: 0;
+  overflow: visible;
+}
+/* com vídeo, a miniatura fica à vista enquanto a lista corre por baixo */
+.miolo .heroi:has(#previa) {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  /* tampa os cantos redondos, por onde os cartões apareciam */
+  box-shadow: 0 0 0 0.8rem var(--bg);
+}
+.heroi.grande {
+  height: 25rem;
+  margin: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse 27% 48% at 73% 48%, var(--tom), transparent);
+}
+.grande .texto {
+  padding: 0 0 1.4rem 0.4rem;
+  color: var(--txt);
+  background: none;
+}
+.grande .texto::before {
+  display: none;
+}
+.grande .ficha h1 {
+  margin: 0.5rem 0 0.7rem;
+  font-size: 4.3rem;
+  line-height: 1.02;
+  -webkit-line-clamp: 2;
+}
+.grande .cat {
+  font-size: 1.2rem;
+}
+.grande .desc {
+  display: -webkit-box;
+  max-width: 38rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  white-space: normal;
+}
+.grande .programa {
+  max-width: 34rem;
+  font-size: 1.15rem;
+}
+.grande .botoes {
+  margin-top: 1.5rem;
+}
+.grande .bt {
+  padding: 0.85rem 1.7rem;
+  font-size: 1.2rem;
+}
+.grande .bt.pri {
+  color: var(--bg);
+  background: var(--txt);
+}
+.grande .bt:not(.pri) {
+  background: var(--sup2);
+}
+.grande .entra > * {
+  animation: sobe 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.grande .passos {
+  left: 0.4rem;
+  right: auto;
+  bottom: 0.6rem;
+}
+.grande .passos button:first-child {
+  margin-left: 0;
+}
+.grande .passos button::before,
+.grande .passos i {
+  background: var(--txt);
+}
+.baralho {
+  position: relative;
+  flex: none;
+  width: 48%;
+  perspective: 80rem;
+}
+.baralho .placa {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 25rem;
+  height: 14.06rem;
+  margin: -7.03rem 0 0 -15.5rem;
+  border-radius: 1.3rem;
+  box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s;
+}
+.baralho .placa::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.baralho .em-pe {
+  width: 14.4rem;
+  height: 20.4rem;
+  margin: -10.2rem 0 0 -11rem;
+}
+.baralho .placa .letreiro {
+  padding: 0 1.4rem;
+  font-size: 2.6rem;
+  text-align: center;
+}
+.baralho .p0 {
+  z-index: 4;
+  transform: rotateY(-9deg);
+}
+.baralho .p1 {
+  z-index: 3;
+  opacity: 0.8;
+  transform: translate3d(9.5rem, 0, -14rem) rotateY(-16deg);
+}
+.baralho .p2 {
+  z-index: 2;
+  opacity: 0.5;
+  transform: translate3d(20rem, 0, -30rem) rotateY(-20deg);
+}
+.baralho .p3 {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(32rem, 0, -46rem) rotateY(-24deg);
+}
+.baralho .saiu {
+  z-index: 5;
+  opacity: 0;
+  transform: translate3d(-9rem, 0, 8rem) rotateY(14deg);
+}
+.fileiras section {
+  margin: 0 0 1.1rem -0.8rem;
+  padding-left: 0.8rem;
+  /* fileira longe da tela não custa desenho */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 15rem;
+}
+.fileiras .cartazes {
+  contain-intrinsic-size: auto 21rem;
+}
+.fileiras .titulo {
+  font-size: 1.55rem !important;
+}
+.fileiras .titulo button {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0.2rem 0.5rem;
+  margin-left: -0.5rem;
+  border-radius: 0.6rem;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.fileiras .titulo small {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.8rem;
+  opacity: 0.85;
+}
+#tv .fileiras .titulo svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.2s;
+}
+.fileiras .titulo button:hover small {
+  color: var(--ac);
+}
+.fileiras .titulo button:hover svg {
+  transform: translateX(0.25rem);
+}
+.fileiras .titulo button:focus-visible {
+  color: var(--acTxt);
+  background: var(--ac);
+}
+.fileiras .titulo button:focus-visible small {
+  color: inherit;
+}
+.fileiras .fila .cartao {
+  width: 13.4rem;
+}
+.fileiras .seta {
+  height: 7.55rem;
+}
+.fileiras .cartazes .fila .cartao {
+  width: 10rem;
+}
+.fileiras .cartazes .seta {
+  height: 13.3rem;
+}
+/* os mais assistidos vêm numerados */
+.top .fila {
+  counter-reset: lugar;
+}
+.fileiras .top .fila .cartao {
+  width: 17.4rem;
+  padding-left: 4rem;
+  counter-increment: lugar;
+}
+.top .cartao::before {
+  content: counter(lugar);
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 3.75rem;
+  font:
+    800 7.2rem/1 Brico,
+    sans-serif;
+  letter-spacing: -0.08em;
+  text-indent: -0.08em;
+  text-align: right;
+  color: var(--txt2);
+  opacity: 0.4;
+}
+@media (orientation: landscape) and (min-height: 521px) {
+  /* as fileiras correm até a beirada da tela */
+  .miolo.rola {
+    margin-right: -2.6rem;
+  }
+  .miolo .corrida {
+    padding-right: 3.2rem;
+  }
+  .miolo .heroi:not(.grande) {
+    margin-right: 2.6rem;
+  }
+  .miolo .fileiras {
+    margin-right: 0;
+    padding-right: 0;
+  }
+  .fileiras .fila-caixa {
+    margin-right: 0;
+  }
+  .fileiras .fila {
+    padding-right: 2.6rem;
+  }
+  .fileiras .seta.dir {
+    right: 1.4rem;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .topo .sair span,
+  .conta b {
+    display: none;
+  }
+  .conta {
+    padding-right: 0.5rem;
+  }
+  .topo .marca {
+    margin-right: 0.8rem;
+  }
+  .abas .filtro {
+    padding: 0.6rem 0.75rem;
+  }
+  .grande .desc {
+    display: none;
+  }
+  .heroi.grande {
+    height: 15rem;
+  }
+  .grande .ficha h1 {
+    font-size: 2.6rem;
+    -webkit-line-clamp: 1;
+  }
+  .grande .botoes {
+    margin-top: 0.8rem;
+  }
+  .grande .bt {
+    padding: 0.6rem 1.2rem;
+    font-size: 1.05rem;
+  }
+  .baralho .placa {
+    width: 15rem;
+    height: 8.44rem;
+    margin: -4.22rem 0 0 -10rem;
+  }
+  .baralho .em-pe {
+    width: 8.4rem;
+    height: 11.9rem;
+    margin: -5.95rem 0 0 -7rem;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .conta {
+    padding: 0.2rem;
+  }
+  .conta b,
+  #tv .conta svg {
+    display: none;
+  }
+  #dialogo.menu {
+    padding: 4.4rem 0.8rem 0;
+  }
+  .puxador {
+    display: none;
+  }
+  .lateral {
+    margin: 0 0 0.7rem;
+  }
+  .miolo.rola {
+    flex: 1;
+    min-height: 0;
+  }
+  .heroi {
+    order: 0;
+  }
+  /* no telefone a tela fica em cima e o texto embaixo, no meio */
+  .heroi.grande {
+    flex-direction: column-reverse;
+    height: auto;
+    padding-bottom: 1rem;
+    background: radial-gradient(ellipse 50% 32% at 50% 32%, var(--tom), transparent);
+  }
+  .grande .texto {
+    display: block;
+    padding: 0;
+    text-align: center;
+  }
+  .grande .cat,
+  .grande .botoes {
+    justify-content: center;
+  }
+  .grande .ficha h1 {
+    margin: 0.3rem 0 0;
+    font-size: 2.5rem;
+    -webkit-line-clamp: 2;
+  }
+  .grande .bt {
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+  }
+  .grande .bt + .bt {
+    margin-left: 0.4rem;
+  }
+  .baralho {
+    width: 100%;
+    height: 15rem;
+    overflow: hidden;
+  }
+  .baralho .placa {
+    width: 17rem;
+    height: 9.56rem;
+    margin: -4.78rem 0 0 -10rem;
+  }
+  .baralho .em-pe {
+    width: 9rem;
+    height: 12.75rem;
+    margin: -6.4rem 0 0 -5.5rem;
+  }
+  .baralho .p1 {
+    transform: translate3d(5rem, 0, -14rem) rotateY(-16deg);
+  }
+  .baralho .p2 {
+    transform: translate3d(10rem, 0, -30rem) rotateY(-20deg);
+  }
+  .fileiras .fila {
+    display: flex;
+    gap: 0;
+  }
+  .fileiras .fila .cartao {
+    width: 11.6rem;
+    margin-right: 0.8rem;
+  }
+  .fileiras .cartazes .fila .cartao {
+    width: 8.4rem;
+  }
+  .fileiras .top .fila .cartao {
+    width: 15rem;
+    padding-left: 3.4rem;
+  }
+  .top .cartao::before {
+    width: 3.2rem;
+    font-size: 6rem;
+  }
+  .fileiras > :first-child .titulo {
+    display: block;
+  }
+}
+
+/* recolhida, o ícone é o único sinal da categoria: na skin clara ele escurece para se ler */
+[data-skin="seringal"] .fina .categorias svg {
+  filter: brightness(0.62) saturate(1.3);
 }

@@ -52,7 +52,9 @@ const hora = (t: number) =>
 export function Programacao({ canal }: { canal: Canal }) {
   const [dados, setDados] = useState<Guia | undefined>(() => cache.get(canal.id));
   const [agora, setAgora] = useState(Date.now);
-  const mapeado = (!!EPG_IDS[canal.id] || !!GLOBO_GUIAS[canal.id]) && (canal.tipo === "tv" || canal.tipo === "site");
+  const mapeado =
+    (!!EPG_IDS[canal.id] || !!GLOBO_GUIAS[canal.id]) &&
+    (canal.tipo === "tv" || canal.tipo === "site");
   useEffect(() => {
     if (!mapeado) return;
     let ativo = true;
@@ -78,11 +80,7 @@ export function Programacao({ canal }: { canal: Canal }) {
     ? Math.max(0, Math.min(100, ((agora - atual.inicio) / (atual.fim - atual.inicio)) * 100))
     : 0;
   return (
-    <div
-      className="programa"
-      aria-label="Guia de programação"
-      style={{ fontSize: "0.78rem", lineHeight: 1.35, maxWidth: "30rem", minWidth: 0 }}
-    >
+    <div className="programa" aria-label="Guia de programação">
       {atual && (
         <>
           <div style={{ display: "flex", alignItems: "baseline", minWidth: 0 }}>

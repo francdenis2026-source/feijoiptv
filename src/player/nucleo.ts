@@ -133,6 +133,8 @@ export async function pulsar(d: Record<string, unknown>, fica = false): Promise<
     { p_aparelho: aparelho, p_chave: chave, p_d: d },
     { fica },
   );
+  /* saiu da conta enquanto o pedido estava no caminho: a resposta não vale mais */
+  if (ler<Ativacao | null>("ativacao", null)?.chave !== chave) return null;
   Nucleo.online = true;
   Nucleo.impedido = o.valido ? null : (o.motivo ?? "bloqueado");
   if (o.motivo === "removido" || o.motivo === "outro") gravar("ativacao", null);
@@ -155,6 +157,11 @@ export async function iniciar() {
 export function ativado() {
   const a = ler<Ativacao | null>("ativacao", null);
   return !!a && !Nucleo.impedido && (!Nucleo.online || !!a.chave);
+}
+/** Sai da conta: o aparelho esquece o PIN e o nome. Favoritos e aparência ficam. */
+export function sairDaConta() {
+  gravar("ativacao", null);
+  gravar("quem", "");
 }
 export const codigoLocal = (codigo: string) => {
   const h = embaralhar(codigo);

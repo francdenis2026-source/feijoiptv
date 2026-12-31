@@ -273,6 +273,7 @@ export function Filtros<T extends string>({
           /* a escolha é a mesma, só mudou de lugar: a marca não passeia pelas outras */
           ...(parada ? { transition: "none" } : {}),
         });
+      else setMarca({ opacity: 0 });
     };
     medir();
     const o = new ResizeObserver(medir);
@@ -548,7 +549,8 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
 }
 
 /** Fileira que desliza para os lados, com setas no computador. */
-export function Fila({ g, ao }: { g: Grupo; ao?: (c: Canal) => void }) {
+/** `desde` conta os cartões de cima: só os primeiros da tela baixam a figura na hora. */
+export function Fila({ g, ao, desde = 0 }: { g: Grupo; ao?: (c: Canal) => void; desde?: number }) {
   const r = useRef<HTMLDivElement>(null);
   const [pontas, setPontas] = useState([true, true]);
   const medir = () => {
@@ -570,7 +572,7 @@ export function Fila({ g, ao }: { g: Grupo; ao?: (c: Canal) => void }) {
     <div className="fila-caixa">
       <div className="fila rola" ref={r} data-trava="1" key={g.id} onScroll={medir}>
         {g.itens.map((c, i) => (
-          <Cartao key={c.id} c={c} i={i} {...(ao ? { ao } : {})} />
+          <Cartao key={c.id} c={c} i={desde + i} {...(ao ? { ao } : {})} />
         ))}
       </div>
       {!pontas[0] && (
