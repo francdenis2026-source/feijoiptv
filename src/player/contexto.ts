@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { createContext, useContext, type ReactNode } from "react";
 import type { Encaixe } from "./motor";
 import type { Formato, Skin } from "./skins";
@@ -22,7 +23,7 @@ export interface Pref {
   /** Barra de categorias fixa aberta. Sem escolha, ela fica recolhida e abre quando se chega nela. */
   barra?: boolean | undefined;
 }
-export type Botao = [texto: string, ao?: () => void];
+export type Botao = [texto: string, ao?: (() => void) | undefined, Icone?: LucideIcon];
 export interface Dialogo {
   titulo: string;
   texto: string;

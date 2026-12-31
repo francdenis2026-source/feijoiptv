@@ -4,7 +4,7 @@ import { flushSync } from "react-dom";
 import type { Canal } from "./tipos";
 
 const VIVOS = ".cartao, .heroi, .creditos, .opcao, .aparelho, .teclado, #osd, #intro";
-const IMAS = ".bt, .icone, .bola, .tocar, .tecla";
+const IMAS = ".icone, .bola, .tocar, .tecla";
 const ONDAS = ".bt, .icone, .bola, .tecla, .filtro, .linha, .opcao";
 
 const tela = () => document.getElementById("tv");
@@ -21,8 +21,10 @@ function acompanhar(seletor: string, x: string, y: string) {
     }
     if (!alvo) return;
     const r = alvo.getBoundingClientRect();
-    alvo.style.setProperty(x, ((cx - r.left) / r.width - 0.5).toFixed(3));
-    alvo.style.setProperty(y, ((cy - r.top) / r.height - 0.5).toFixed(3));
+    /* se a tela mudou embaixo do ponteiro, a conta passaria do limite e tiraria a peça do lugar */
+    const parte = (n: number) => Math.max(-0.5, Math.min(0.5, n)).toFixed(3);
+    alvo.style.setProperty(x, parte((cx - r.left) / r.width - 0.5));
+    alvo.style.setProperty(y, parte((cy - r.top) / r.height - 0.5));
   };
 }
 

@@ -8,7 +8,12 @@ import {
   Expand,
   ListVideo,
   Pause,
+  Info as InfoIcone,
+  Maximize,
+  Palette,
   PictureInPicture2,
+  ShieldCheck,
+  X,
   Play,
   Radio as IconeRadio,
   Search,
@@ -56,6 +61,10 @@ import {
   ler,
   Nucleo,
   quemUsa,
+  buscarLicenca,
+  Chegada,
+  levarAoSafari,
+  licenca,
   ORIGINAL,
   buscarCatalogo,
   type Motivo,
@@ -101,6 +110,8 @@ import type { Canal } from "./tipos";
 import "./player.css";
 import "./quadro.css";
 import "./arte.css";
+import "./refino.css";
+import { resumoDaConta } from "./licenca";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "inicio", nome: "Início", Icone: IconeTv },
@@ -379,11 +390,18 @@ export default function App() {
         setCheio(false);
       };
       if (window.FeijoJanela) return tv.sobrepor();
+      if (atual && (navigator as Navigator & { standalone?: boolean }).standalone)
+        return setDialogo({
+          titulo: "A miniatura abre pelo Safari",
+          texto:
+            "O iPhone não permite a janela flutuante em aplicativos abertos pelo ícone da tela de início. No Safari funciona: você continua na sua conta e no mesmo canal.",
+          botoes: [["Abrir no Safari", () => levarAoSafari(atual.id)], ["Agora não"]],
+        });
       if (!Motor.podeSobrepor()) return flutuar();
       Motor.sobrepor().then(() => {
         if (!ler("dica-miniatura", false)) {
           gravar("dica-miniatura", true);
-          aviso("Agora você pode sair do aplicativo: o canal continua na miniatura");
+          aviso("Pode usar outros programas: o canal continua na miniatura");
         }
       }, flutuar);
     },
@@ -518,6 +536,47 @@ export default function App() {
     else setTimeout(focarPrimeiro, 60);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só ao entrar
   }, [fase]);
+  useEffect(() => {
+    if (fase === "guia") void buscarLicenca();
+  }, [fase]);
+  /* veio do aplicativo da tela de início: abre o mesmo canal e oferece a miniatura */
+  const chegou = useRef(false);
+  useEffect(() => {
+    if (fase !== "guia" || !Chegada.canal) return;
+    const c = visiveis.find((x) => x.id === Chegada.canal);
+    if (!chegou.current) {
+      chegou.current = true;
+      if (c) return tocar(c);
+    }
+    if (!c || !["tocando", "bloqueado"].includes(motor.estado)) return;
+    Chegada.canal = "";
+    setDialogo({
+      titulo: c.nome,
+      texto: "Toque para o canal ficar em uma janela pequena, por cima dos outros aplicativos.",
+      botoes: [
+        [
+          "Assistir em miniatura",
+          () => {
+            if (Motor.estado === "bloqueado") Motor.alternar();
+            tv.miniatura();
+          },
+        ],
+        ["Ficar aqui"],
+      ],
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só na chegada
+  }, [fase, visiveis, motor.estado]);
+  /* o Chrome do computador abre a miniatura sozinho ao trocar de aba, se a pessoa permitir */
+  useEffect(() => {
+    try {
+      navigator.mediaSession?.setActionHandler(
+        "enterpictureinpicture" as MediaSessionAction,
+        () => void Motor.sobrepor().catch(() => {}),
+      );
+    } catch {
+      /* navegador sem esse recurso */
+    }
+  }, []);
   /* conta uma vez, em cada aparelho, o que entrou na plataforma */
   useEffect(() => {
     if (fase !== "guia") return;
@@ -653,28 +712,29 @@ export default function App() {
     };
     setDialogo({
       titulo: quemUsa() || "Minha conta",
-      texto: "",
+      texto: licenca() ? resumoDaConta(licenca()!) : "",
       menu: true,
       botoes: [
-        /* no telefone, a barra de cima fica só com a marca, a lista e a conta */
-        ...(emPe()
+        /* a barra de cima fica só com o essencial: o resto mora aqui */
+        ...(atual && atual.tipo !== "radio" && Motor.web()
           ? ([
-              ["Modo Kids", botaoKids],
-              ...(noAplicativo()
-                ? []
-                : [
-                    ["Tela cheia", () => tv.telaCheia()],
-                    ["Painel do administrador", () => location.assign("/painel")],
-                  ]),
+              ["Assistir em miniatura", () => tv.miniatura(), PictureInPicture2],
             ] as Dialogo["botoes"])
           : []),
-        ...(atual && atual.tipo !== "radio" && Motor.web()
-          ? ([["Assistir em miniatura", () => tv.miniatura()]] as Dialogo["botoes"])
+        ["Sortear um canal", sortear, Shuffle],
+        ["Modo Kids", botaoKids, Baby],
+        ...(emPe() && !noAplicativo()
+          ? ([["Tela cheia", () => tv.telaCheia(), Maximize]] as Dialogo["botoes"])
           : []),
-        ["Aparência", ir("aparencia")],
-        ["Sobre", ir("sobre")],
-        ["Sair da conta", deslogar],
-        ["Fechar"],
+        ["Aparência", ir("aparencia"), Palette],
+        ["Sobre", ir("sobre"), InfoIcone],
+        ...(noAplicativo()
+          ? []
+          : ([
+              ["Painel do administrador", () => location.assign("/painel"), ShieldCheck],
+            ] as Dialogo["botoes"])),
+        ["Sair da conta", deslogar, LogOut],
+        ["Fechar", undefined, X],
       ],
     });
   };
@@ -892,9 +952,9 @@ export default function App() {
                     <button
                       type="button"
                       className="icone f"
-                      aria-label="Janela flutuante"
-                      title="Janela flutuante"
-                      onClick={() => tv.mudar({ flutua: true })}
+                      aria-label="Miniatura"
+                      title="Assistir em miniatura"
+                      onClick={tv.miniatura}
                     >
                       <PictureInPicture2 />
                     </button>
@@ -927,37 +987,18 @@ export default function App() {
               >
                 <ListVideo />
               </button>
-              <button
-                type="button"
-                className="icone f plano sorte"
-                aria-label="Sortear um canal"
-                title="Sortear um canal"
-                onClick={sortear}
-              >
-                <Shuffle />
-              </button>
-              <button
-                type="button"
-                className={"icone f plano kids" + (kids ? " ligado" : "")}
-                aria-label={kids ? "Sair do Modo Kids" : "Modo Kids"}
-                title={kids ? "Sair do Modo Kids" : "Modo Kids"}
-                onClick={botaoKids}
-              >
-                {kids ? <LockOpen /> : <Baby />}
-              </button>
-              {!kids && <IrAoPainel />}
-              <BotaoTelaCheia />
-              {!kids && (
+              {kids && (
                 <button
                   type="button"
-                  className="icone f sair"
-                  aria-label="Sair da conta"
-                  title="Sair da conta"
-                  onClick={deslogar}
+                  className="icone f plano kids ligado"
+                  aria-label="Sair do Modo Kids"
+                  title="Sair do Modo Kids"
+                  onClick={botaoKids}
                 >
-                  <LogOut /> <span>Sair</span>
+                  <LockOpen />
                 </button>
               )}
+              <BotaoTelaCheia />
               {!kids && <Conta ao={conta} />}
               <Relogio />
             </header>
@@ -990,13 +1031,14 @@ export default function App() {
               {dialogo.texto && <p>{dialogo.texto}</p>}
               {dialogo.extra}
               <div className="botoes" data-trava="1">
-                {dialogo.botoes.map(([t, ao], i) => (
+                {dialogo.botoes.map(([t, ao, Icone], i) => (
                   <button
                     type="button"
                     key={t}
                     className={"bt f" + (i ? "" : " pri")}
                     onClick={() => fechar(ao)}
                   >
+                    {Icone && <Icone aria-hidden="true" />}
                     {t}
                   </button>
                 ))}

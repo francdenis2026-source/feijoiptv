@@ -23,6 +23,15 @@ export function tipoDaConta(l: Licenca) {
   return l.vence ? "Com prazo" : "Sem validade";
 }
 
+/** Uma linha para o menu da conta. */
+export function resumoDaConta(l: Licenca) {
+  const p = prazo(l);
+  if (!p) return l.dono ? "Administrador" : "Conta sem validade";
+  return `${tipoDaConta(l)}, ${p.texto === "Venceu" ? "vencida" : `restam ${p.texto.toLowerCase()}`}`
+    .replace("restam 1 dia", "resta 1 dia")
+    .replace("restam menos", "menos");
+}
+
 export function prazo(l: Licenca, agora = Date.now()) {
   if (!l.vence) return null;
   const fim = new Date(l.vence);

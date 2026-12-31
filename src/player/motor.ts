@@ -60,14 +60,32 @@ interface Foto {
   estado: Estado;
   altura: number;
   denovo: boolean;
+  /** Já tentou várias vezes: o canal está mesmo fora do ar. */
+  caido: boolean;
   volume: number;
   mudo: boolean;
   idiomas: Idiomas;
 }
-let foto: Foto = { estado: "parado", altura: 0, denovo: false, volume: 1, mudo: false, idiomas };
+let foto: Foto = {
+  estado: "parado",
+  altura: 0,
+  denovo: false,
+  caido: false,
+  volume: 1,
+  mudo: false,
+  idiomas,
+};
 
 function publicar(denovo = false) {
-  foto = { estado: Motor.estado, altura: Motor.altura, denovo, volume, mudo, idiomas };
+  foto = {
+    estado: Motor.estado,
+    altura: Motor.altura,
+    denovo,
+    caido: denovo && tentativas > 3,
+    volume,
+    mudo,
+    idiomas,
+  };
   ouvintes.forEach((f) => f());
 }
 function dizer(e: Estado, i: Info = {}) {
@@ -86,15 +104,31 @@ function falhou(motivo: string) {
   const c = Motor.atual;
   if (!c) return;
   desmontar();
-  if (tentativas < 1) {
+  /* canal ao vivo cai e volta: segue tentando, sem perguntar nada, até voltar ou a pessoa trocar */
+  if (aoVivo(c) || tentativas < 2) {
+    const espera = ESPERAS[Math.min(tentativas, ESPERAS.length - 1)]!;
     tentativas++;
     const v = vez;
+    clearTimeout(religar);
+    religar = setTimeout(() => {
+      religar = undefined;
+      if (v === vez) abrir(c);
+    }, espera);
     dizer("carregando", { denovo: true });
-    setTimeout(() => v === vez && abrir(c), 1200);
     return;
   }
   dizer("erro", { motivo });
 }
+const ESPERAS = [1200, 3000, 6000, 10000, 15000];
+const aoVivo = (c: Canal) => c.tipo === "tv" || c.tipo === "radio";
+let religar: ReturnType<typeof setTimeout> | undefined;
+/* a internet do aparelho voltou: não espera a próxima tentativa */
+window.addEventListener("online", () => {
+  if (!religar || !Motor.atual) return;
+  clearTimeout(religar);
+  religar = undefined;
+  abrir(Motor.atual);
+});
 function contarIdiomas(i: Idiomas) {
   idiomas = i;
   publicar(foto.denovo);
@@ -179,7 +213,7 @@ async function abrirWeb(c: Canal, comCors: boolean) {
     dizer("carregando");
     vigiar(20000);
   });
-  quando("ended", () => dizer("fim"));
+  quando("ended", () => (aoVivo(c) ? falhou("O sinal caiu.") : dizer("fim")));
   quando("resize", () => {
     Motor.altura = v.videoHeight;
     publicar();
@@ -529,6 +563,8 @@ export const Motor = {
   /** A tela troca esta função para reagir às mudanças. */
   aviso: (_e: Estado, _i: Info): void => {},
   web: () => !nativo && !tizenAV,
+  /** Para o painel saber que o canal caiu, mesmo com o player ainda tentando. */
+  semSinal: () => foto.caido,
   iniciar(el: HTMLElement) {
     palco = el;
     if (pronto) return;
@@ -555,6 +591,8 @@ export const Motor = {
   },
   tocar(c: Canal, de = 0) {
     vez++;
+    clearTimeout(religar);
+    religar = undefined;
     desmontar();
     Motor.atual = c;
     Motor.pos = Motor.dur = Motor.altura = 0;
@@ -566,6 +604,8 @@ export const Motor = {
   },
   parar() {
     vez++;
+    clearTimeout(religar);
+    religar = undefined;
     Motor.atual = null;
     desmontar();
     protetorDeTela(true);
@@ -693,7 +733,8 @@ export const Motor = {
       }
       return;
     }
-    if (e === "erro") return falhou(i.motivo || "O sinal não abriu.");
+    if (e === "erro" || (e === "fim" && aoVivo(Motor.atual)))
+      return falhou(i.motivo || "O sinal não abriu.");
     if (e === "tocando") {
       limparVigia();
       tentativas = 0;
@@ -732,7 +773,7 @@ export const useMotor = () =>
 
 /** O que dizer enquanto o canal abre. Depois de um tempo, avisa que a demora é do canal. */
 export function useRecado() {
-  const { estado, denovo } = useMotor();
+  const { estado, denovo, caido } = useMotor();
   const [demora, setDemora] = useState(false);
   useEffect(() => {
     setDemora(false);
@@ -740,6 +781,7 @@ export function useRecado() {
     const t = setTimeout(() => setDemora(true), 8000);
     return () => clearTimeout(t);
   }, [estado]);
-  if (demora) return "Este canal está demorando para abrir…";
-  return denovo ? "Tentando de novo…" : "Sintonizando…";
+  if (caido) return "O canal está fora do ar. Aguarde, vamos continuar tentando.";
+  if (denovo) return "Reconectando. Aguarde…";
+  return demora ? "Quase lá. Aguarde…" : "Sintonizando…";
 }

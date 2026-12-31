@@ -142,8 +142,9 @@ export function Contas({ m }: { m: Mesa }) {
               <input name="quantos" type="number" min={1} max={200} defaultValue={1} required />
             </label>
             <label>
-              Aparelhos ao mesmo tempo por código (0 = sem limite)
+              Aparelhos conectados ao mesmo tempo
               <input name="limite" type="number" min={0} max={999} defaultValue={1} required />
+              <small>1: ao entrar em outro aparelho, o anterior sai. 0: sem limite.</small>
             </label>
             <Validade padrao={30} />
             <label>
@@ -202,7 +203,7 @@ export function Contas({ m }: { m: Mesa }) {
           {!c.dono && (
             <div className="duas">
               <label>
-                Aparelhos ao mesmo tempo (0 = sem limite)
+                Aparelhos conectados ao mesmo tempo
                 <input
                   name="limite"
                   type="number"
@@ -211,6 +212,7 @@ export function Contas({ m }: { m: Mesa }) {
                   defaultValue={c.limite}
                   required
                 />
+                <small>1: ao entrar em outro aparelho, o anterior sai. 0: sem limite.</small>
               </label>
               <Validade padrao={c.dias} />
             </div>

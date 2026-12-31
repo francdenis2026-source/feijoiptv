@@ -19,7 +19,7 @@ export function ligarPulso(ao: (o: Ordem) => void) {
     return {
       canal: c?.id ?? "",
       nome: c?.nome ?? "",
-      estado: Motor.estado,
+      estado: Motor.semSinal() ? "erro" : Motor.estado,
       altura: Math.round(Motor.altura),
       kbps: Motor.estado === "tocando" ? Math.round((m.bytes * 8) / 1000 / passou) : 0,
       bytes: Math.round(m.bytes),

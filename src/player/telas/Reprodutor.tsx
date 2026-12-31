@@ -21,11 +21,10 @@ import { Assinatura } from "../assinatura";
 import { subtitulo, tempo, useTv } from "../contexto";
 import { focar } from "../foco";
 import { Motor, useMotor, type Encaixe } from "../motor";
-import { emPe } from "../tela-cheia";
 import { BotaoIcone, BotaoTelaCheia, Figura, Marca, pintar } from "../pecas";
 import { ANIMACOES } from "../skins";
 import { ecoar, Resposta, Sintonia, type Sentido } from "./Sintonia";
-import { EscolhaIdioma } from "./EscolhaIdioma";
+import { abrirIdiomas, temIdiomas } from "./EscolhaIdioma";
 import { Programacao } from "../Programacao";
 
 const ENCAIXES: [Encaixe, string][] = [
@@ -263,32 +262,16 @@ export function Reprodutor() {
               />
             </div>
           )}
-          {(m.idiomas.audios.length > 1 || m.idiomas.legendas.length > 0) && (
+          {temIdiomas(m.idiomas) && (
             <BotaoIcone
               Icone={Captions}
-              texto="Idioma"
+              texto="Áudio e legenda"
               ligado={m.idiomas.legenda !== "nao"}
-              ao={() =>
-                tv.dialogo({
-                  titulo: "Áudio e legenda",
-                  texto: "",
-                  lado: true,
-                  botoes: [["Pronto"]],
-                  extra: <EscolhaIdioma />,
-                })
-              }
+              ao={() => abrirIdiomas(tv)}
             />
           )}
           {Motor.web() && (
-            <BotaoIcone
-              Icone={PictureInPicture2}
-              texto={emPe() ? "Miniatura" : "Flutuar"}
-              ao={() => {
-                if (emPe()) return tv.miniatura();
-                tv.mudar({ flutua: true });
-                tv.setCheio(false);
-              }}
-            />
+            <BotaoIcone Icone={PictureInPicture2} texto="Miniatura" ao={tv.miniatura} />
           )}
           <BotaoIcone
             Icone={Heart}

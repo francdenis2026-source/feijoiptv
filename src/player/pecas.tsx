@@ -27,6 +27,7 @@ import {
   type ReactNode,
 } from "react";
 import { sobreIdiomas } from "./idiomas";
+import { abrirIdiomas, temIdiomas } from "./telas/EscolhaIdioma";
 import { ehClipe, ehNovo, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
 import { focar } from "./foco";
 import { aquecer, Motor, useMotor, useRecado, type Estado } from "./motor";
@@ -309,7 +310,9 @@ export function Filtros<T extends string>({
             ? { onPointerEnter: () => perto(o.id), onFocus: () => perto(o.id) }
             : undefined)}
         >
-          {o.Icone && <o.Icone style={o.tinta ? { color: o.tinta } : undefined} />}
+          {o.Icone && (
+            <o.Icone style={o.tinta ? ({ "--tinta": o.tinta } as CSSProperties) : undefined} />
+          )}
           <span>{o.nome}</span>
           {o.conta != null && <small>{o.conta}</small>}
         </button>
@@ -330,10 +333,10 @@ const TONS = ["#1d2436", "#12302f", "#331a33", "#1a2550", "#17303f"];
 /** Cores da emissora: `--cor` atrás do logotipo, `--tom` na luz e `--fim` no fundo do destaque. */
 export const pintar = (c: Canal) => {
   const tom = c.tom ?? c.cor ?? TONS[c.numero % TONS.length]!;
-  const cor = c.cor ?? (c.logo ? (c.escuro ? "#23283a" : "#eef0f4") : tom);
+  const cor = c.cor ?? (c.logo ? (c.escuro ? "#23283a" : "#e6e9ee") : tom);
   /* logotipo com fundo próprio pede a cor exata; os outros dividem dois fundos só, um claro e um escuro */
   const claro = canais(cor).reduce((s, v) => s + v, 0) > 460;
-  const fundo = c.cheia ? cor : claro ? "#eef0f4" : misturar(cor, "#171c29", 0.5);
+  const fundo = c.cheia ? cor : claro ? "#e6e9ee" : misturar(cor, "#171c29", 0.5);
   return {
     "--cor": fundo,
     "--tom": tom,
@@ -637,7 +640,7 @@ export function NoAr() {
 /** O lugar do vídeo dentro do guia. Fica transparente: o vídeo de verdade está atrás. */
 export function Previa({ vazio }: { vazio: string }) {
   const tv = useTv();
-  const { estado } = useMotor();
+  const { estado, idiomas } = useMotor();
   const toca = estado === "tocando" || estado === "carregando";
   if (!tv.atual || tv.flutuando)
     return (
@@ -676,6 +679,17 @@ export function Previa({ vazio }: { vazio: string }) {
         >
           <Square />
         </button>
+        {temIdiomas(idiomas) && (
+          <button
+            type="button"
+            className="icone f"
+            aria-label="Áudio e legenda"
+            title="Áudio e legenda"
+            onClick={() => abrirIdiomas(tv)}
+          >
+            <Captions />
+          </button>
+        )}
         {Motor.web() && tv.atual.tipo !== "radio" && (
           <button
             type="button"

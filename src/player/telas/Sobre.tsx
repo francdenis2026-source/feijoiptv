@@ -56,6 +56,18 @@ function SuaConta() {
           <dt>Tipo de conta</dt>
           <dd>{tipoDaConta(l)}</dd>
         </div>
+        {l.limite !== undefined && (
+          <div>
+            <dt>Aparelhos</dt>
+            <dd>
+              {l.limite === 0
+                ? "Sem limite"
+                : l.limite === 1
+                  ? "1 por vez"
+                  : `Até ${l.limite} ao mesmo tempo`}
+            </dd>
+          </div>
+        )}
         <div>
           <dt>Vencimento</dt>
           <dd>{p ? p.data : "Não vence"}</dd>
