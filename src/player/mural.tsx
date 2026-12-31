@@ -1,36 +1,68 @@
-/* Tela de cinema curva feita com os cartazes dos filmes do catálogo (domínio público ou licença livre). */
+/* Parede curva de telas atrás do PIN: canais do catálogo e cenas, alternados.
+   Cenas de Sintel, Tears of Steel, Big Buck Bunny e Caminandes: Blender Foundation, CC BY. */
 import type { CSSProperties } from "react";
+import { Nucleo } from "./nucleo";
+import { Figura, pintar } from "./pecas";
 import { imagem } from "./sitio";
 
-const CARTAZES = [
-  "jejum-de-amor",
-  "metropolis",
-  "sherlock-jr",
-  "o-homem-mosca",
-  "a-general",
-  "o-gabinete-do-dr-caligari",
-  "gertie-a-dinossauro",
-  "tears-of-steel",
-  "o-fantasma-da-opera",
-  "big-buck-bunny",
-  "a-curva-do-destino",
-  "em-busca-do-ouro",
+/* 15 de cada: cinco colunas com três de cada, sem repetir */
+const CENAS = [
   "sintel",
-  "popeye-encontra-simbad",
-  "o-grande-roubo-do-trem",
+  "show",
+  "bunny",
+  "tears-neon",
+  "vale",
+  "lhama",
+  "planeta",
+  "tears-ponte",
+  "projetor",
+  "bunny-campo",
+  "aurora",
+  "lhama-por-do-sol",
+  "ceu",
+  "sintel-manha",
+  "lhama-cerca",
 ];
-const POR_COLUNA = 4;
+const CANAIS = [
+  "tv-brasil",
+  "fifa",
+  "kartoon-channel",
+  "sbt",
+  "wildearth",
+  "tv-cultura",
+  "tv-a-critica",
+  "amazon-sat",
+  "moviesphere",
+  "vevo-pop",
+  "rede-brasil",
+  "curiosity-now",
+  "trace-urban",
+  "rede-minas",
+  "baby-shark-tv",
+];
+/* número par, para a emenda da subida não juntar duas telas iguais */
+const POR_COLUNA = 6;
 
 export function Mural() {
+  const canais = CANAIS.flatMap(
+    (id) => Nucleo.db.canais.find((c) => c.id === id && !c.oculto) ?? [],
+  );
   return (
     <div className="mural" aria-hidden="true">
-      {[-3, -2, -1, 0, 1, 2, 3].map((k, c) => (
+      {[-2, -1, 0, 1, 2].map((k, col) => (
         <div key={k} style={{ "--k": k } as CSSProperties}>
           <b>
             {/* a lista vai duas vezes para a subida emendar sem salto */}
             {Array.from({ length: POR_COLUNA * 2 }, (_, i) => {
-              const n = CARTAZES[(c * POR_COLUNA + (i % POR_COLUNA)) % CARTAZES.length];
-              const url = imagem(`/img/cartazes/${n}.webp`);
+              const n = col * 3 + ((i % POR_COLUNA) >> 1);
+              const c = (col + i) % 2 ? canais[n % canais.length] : undefined;
+              if (c)
+                return (
+                  <i key={i} style={pintar(c)}>
+                    <Figura c={c} nome ja />
+                  </i>
+                );
+              const url = imagem(`/img/cenas/${CENAS[n % CENAS.length]}.webp`);
               return <i key={i} style={{ backgroundImage: `url(${url})` }} />;
             })}
           </b>

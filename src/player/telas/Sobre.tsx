@@ -57,7 +57,7 @@ export function Sobre() {
       id: "filmes",
       nome: "Filmes",
       texto:
-        "Os filmes e desenhos estão em domínio público ou têm licença Creative Commons, e vêm do Internet Archive. A licença aparece na ficha de cada título.",
+        "Os filmes e desenhos estão em domínio público ou têm licença Creative Commons, e vêm do Internet Archive. A licença aparece na ficha de cada título. As cenas da tela do PIN são de Sintel, Tears of Steel, Big Buck Bunny e Caminandes, da Blender Foundation (CC BY).",
     },
     {
       id: "dados",
