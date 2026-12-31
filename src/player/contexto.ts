@@ -19,6 +19,8 @@ export interface Pref {
   movimento?: string | undefined;
   /** O vídeo fica numa janela solta por cima do guia. */
   flutua?: boolean | undefined;
+  /** Barra de categorias fixa aberta. Sem escolha, ela fica recolhida e abre quando se chega nela. */
+  barra?: boolean | undefined;
 }
 export type Botao = [texto: string, ao?: () => void];
 export interface Dialogo {
@@ -28,6 +30,8 @@ export interface Dialogo {
   extra?: ReactNode;
   /** Abre no canto, sem escurecer o vídeo. */
   lado?: boolean;
+  /** Lista de atalhos embaixo do nome de quem usa. */
+  menu?: boolean;
   /** O canal que não abriu: a janela mostra a marca dele. */
   fora?: Canal;
 }

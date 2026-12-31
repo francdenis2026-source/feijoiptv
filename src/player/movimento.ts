@@ -83,7 +83,9 @@ let passagem = 0;
     "lista" troca o destaque e a grade; "grade" e "destaque", só um deles. `sentido` diz de onde a grade chega. */
 export function trocar(oque: "lista" | "grade" | "destaque", muda: () => void, sentido = 1) {
   const d = document as Document & { startViewTransition?: (f: () => void) => Passagem };
-  if (!d.startViewTransition || calmo() || document.hidden) return muda();
+  /* no destaque grande as telas já andam de um canal para o outro */
+  const andam = oque === "destaque" && d.querySelector(".heroi.grande");
+  if (!d.startViewTransition || calmo() || document.hidden || andam) return muda();
   const h = document.documentElement;
   const eu = ++passagem;
   h.dataset["troca"] = oque;

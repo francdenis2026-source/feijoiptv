@@ -1,13 +1,12 @@
 /* O player: escolhe a tela, manda no vídeo e escuta teclado e controle remoto. */
 import {
   Baby,
+  ChevronDown,
   Clapperboard,
   LockOpen,
   MonitorPlay,
   Expand,
-  Info,
   ListVideo,
-  Palette,
   Pause,
   PictureInPicture2,
   Play,
@@ -17,7 +16,6 @@ import {
   Square,
   Tv as IconeTv,
   LogOut,
-  UserRound,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -107,8 +105,6 @@ const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "filmes", nome: "Filmes", Icone: Clapperboard },
   { id: "series", nome: "Séries", Icone: MonitorPlay },
   { id: "busca", nome: "Buscar", Icone: Search },
-  { id: "aparencia", nome: "Aparência", Icone: Palette },
-  { id: "sobre", nome: "Sobre", Icone: Info },
 ];
 const PARTES: Record<Tela, () => React.JSX.Element> = {
   inicio: Inicio,
@@ -214,7 +210,7 @@ export default function App() {
   };
   /** Os favoritos à vista. Vazio quando a pessoa está em outra categoria. */
   const meus = () => {
-    if (formato !== "fileiras" || cats[tela] !== "favoritos") return [];
+    if (formato !== "fileiras" || (cats[tela] || cats["fila"]) !== "favoritos") return [];
     const daqui = gruposDe(tela, db, visiveis).flatMap((g) => g.itens);
     return favoritos.flatMap((id) => daqui.find((c) => c.id === id) ?? []);
   };
@@ -232,7 +228,9 @@ export default function App() {
     if (c) {
       setFoco(c);
       const t = tela === "busca" ? tela : telaDe(c);
-      const fica = t === "busca" || meus().some((x) => x.id === c.id);
+      /* quem saiu da vitrine volta para ela, não para a categoria do canal */
+      const vitrine = formato === "fileiras" && t === tela && !cats[t];
+      const fica = t === "busca" || vitrine || meus().some((x) => x.id === c.id);
       if (!fica && !((tela === "filmes" || tela === "series") && c.tipo === "tv")) {
         setTela(t);
         setCats((x) => ({ ...x, [t]: c.serie ? idTemporada(c) : c.cat }));
@@ -617,6 +615,26 @@ export default function App() {
       ],
     });
 
+  const conta = () => {
+    const ir = (t: Tela) => () => {
+      setRumo("vai");
+      setTela(t);
+      setFoco(null);
+      setTimeout(focarPrimeiro, 60);
+    };
+    setDialogo({
+      titulo: quemUsa() || "Minha conta",
+      texto: "",
+      menu: true,
+      botoes: [
+        ["Aparência", ir("aparencia")],
+        ["Sobre", ir("sobre")],
+        ["Sair da conta", deslogar],
+        ["Fechar"],
+      ],
+    });
+  };
+
   /* ---------- controle remoto e teclado ---------- */
   const sair = () => {
     if (!window.EnviraNativo && !window.tizen) return false;
@@ -881,7 +899,7 @@ export default function App() {
                   <LogOut /> <span>Sair</span>
                 </button>
               )}
-              <Ola />
+              {!kids && <Conta ao={conta} />}
               <Relogio />
             </header>
             <main className={atual ? "" : rumo} key={tela + (tela === "inicio" ? formato : "")}>
@@ -897,7 +915,9 @@ export default function App() {
         {dialogo && (
           <div
             id="dialogo"
-            className={dialogo.lado ? "de-lado" : dialogo.fora ? "fora" : ""}
+            className={
+              dialogo.lado ? "de-lado" : dialogo.menu ? "menu" : dialogo.fora ? "fora" : ""
+            }
             onClick={(e) => e.target === e.currentTarget && acoes.current.voltar()}
           >
             <div className="caixa" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
@@ -934,14 +954,23 @@ export default function App() {
   );
 }
 
-/** De quem é o PIN usado neste aparelho. */
-function Ola() {
-  const [nome] = useState(quemUsa);
-  return nome ? (
-    <span className="ola" title={nome}>
-      <UserRound /> <span>Olá,</span> <b>{nome}</b>
-    </span>
-  ) : null;
+/** De quem é o PIN usado neste aparelho; abre os atalhos da conta. */
+function Conta({ ao }: { ao: () => void }) {
+  const [nome] = useState(() => quemUsa() || "Minha conta");
+  return (
+    <button
+      type="button"
+      className="conta f"
+      aria-haspopup="dialog"
+      aria-label={`Conta: ${nome}`}
+      title={nome}
+      onClick={ao}
+    >
+      <span className="inicial">{nome[0]}</span>
+      <b>{nome}</b>
+      <ChevronDown />
+    </button>
+  );
 }
 
 /** As cores da animação vêm da skin em uso. */

@@ -24,7 +24,7 @@ export function focar(e: HTMLElement | null | undefined) {
 }
 export const focarPrimeiro = () => {
   const c = camada();
-  focar($("[data-canal]", c) ?? $(".ativa.f", c) ?? $(".f", c));
+  focar($(".heroi.grande .bt", c) ?? $("[data-canal]", c) ?? $(".ativa.f", c) ?? $(".f", c));
 };
 
 export function mover(d: Direcao) {
@@ -35,6 +35,8 @@ export function mover(d: Direcao) {
   const A = a.getBoundingClientRect();
   const tr = a.closest<HTMLElement>("[data-trava]");
   const lista = tr?.dataset["trava"] === "lista";
+  /* recolhida, a barra de categorias é mais larga do que o pedaço que aparece */
+  const naBarra = h && !!a.closest(".fina");
   let melhor: HTMLElement | null = null;
   let nota = 1e9;
   const varre = (raiz: ParentNode) =>
@@ -44,7 +46,8 @@ export function mover(d: Direcao) {
       let dist: number;
       let desv: number;
       if (h) {
-        if (d === "right" ? B.left < A.right - 4 : B.right > A.left + 4) return;
+        if (d === "right" ? B.left < (naBarra ? A.left + 9 : A.right - 4) : B.right > A.left + 4)
+          return;
         dist = Math.abs(B.left - A.left);
         desv =
           Math.max(0, B.top - A.bottom, A.top - B.bottom) * 4 +
@@ -66,8 +69,11 @@ export function mover(d: Direcao) {
   /* coluna de categorias e grade: para os lados troca de uma para a outra; para cima, sai pelas abas */
   const regiao = a.closest<HTMLElement>(".lateral, .miolo");
   if (regiao) {
-    if (!melhor) varre(regiao);
-    if (!melhor) varre((h ? regiao.parentElement : $(".topo", c)) ?? c);
+    /* numa fileira, os lados não pulam para outra; antes do primeiro cartão vem a barra de categorias */
+    const fileira = h && tr?.closest(".fileiras");
+    if (!melhor && !fileira && !naBarra) varre(regiao);
+    if (!melhor && d === "left" && regiao.matches(".miolo")) melhor = $(".lateral .ativa.f", c);
+    if (!melhor && !fileira) varre((h ? regiao.parentElement : $(".topo", c)) ?? c);
   } else if (!melhor) varre(c);
   const alvo = melhor as HTMLElement | null;
   if (!alvo) return;

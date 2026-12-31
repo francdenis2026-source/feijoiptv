@@ -2,10 +2,14 @@ import { Assinatura } from "../assinatura";
 import { MARCAS } from "../categorias";
 import {
   ArrowLeft,
+  ChevronRight,
   Expand,
   ExternalLink,
   Heart,
+  LayoutGrid,
   ListVideo,
+  PanelLeftClose,
+  PanelLeftOpen,
   Play,
   RotateCcw,
   Search,
@@ -37,7 +41,8 @@ import { imagem } from "../sitio";
 
 function descricao(c: Canal) {
   return (
-    c.desc ||
+    /* a anotação de onde veio a lista importada interessa ao painel, não a quem assiste */
+    (!c.desc?.startsWith("Fonte da lista") && c.desc) ||
     (c.tipo === "radio" ? "Rádio ao vivo, direto da emissora." : "Canal ao vivo, com sinal aberto.")
   );
 }
@@ -131,10 +136,19 @@ function useVez(g: Grupo | undefined) {
   const anda = !tv.atual && !tv.cheio && !tv.calmo && n > 1;
   useEffect(() => setVez(0), [g?.id, tv.foco?.id]);
   useEffect(() => {
+    heroi.current?.parentElement?.scrollTo({ top: 0, behavior: "instant" });
+  }, [g?.id]);
+  /* o foco com que a tela abre não segura o destaque; o de quem chegou nele pelo teclado, sim */
+  const parado = useRef(false);
+  useEffect(() => {
     if (!anda) return;
     const t = setInterval(() => {
       const h = heroi.current;
-      if (!document.hidden && !h?.matches(":hover") && !h?.contains(document.activeElement))
+      if (
+        !document.hidden &&
+        !h?.matches(":hover") &&
+        !(parado.current && h?.contains(document.activeElement))
+      )
         trocar("destaque", () => setVez((v) => v + 1));
     }, PASSO);
     return () => clearInterval(t);
@@ -144,13 +158,14 @@ function useVez(g: Grupo | undefined) {
     lista,
     anda,
     i: n ? (inicio + vez) % n : 0,
+    parar: () => (parado.current = true),
     ir: (k: number) => trocar("destaque", () => setVez(k - inicio + n)),
     mudou: vez > 0,
   };
 }
 const PASSO = 6000;
 
-/** Coluna com todas as categorias à vista. No telefone vira uma faixa. */
+/** Barra de categorias: recolhida mostra os ícones e abre com o mouse ou o controle. No telefone vira uma faixa. */
 function Lateral({
   tela,
   gs,
@@ -163,8 +178,24 @@ function Lateral({
   resto?: ReactNode;
 }) {
   const tv = useTv();
+  const fixa = !!tv.pref.barra || !!resto;
+  const Puxador = fixa ? PanelLeftClose : PanelLeftOpen;
   return (
-    <aside className="lateral">
+    <aside className={"lateral" + (fixa ? "" : " fina")}>
+      {!resto && (
+        <button
+          type="button"
+          className="puxador f"
+          aria-pressed={fixa}
+          onClick={(e) => {
+            tv.mudar({ barra: !fixa });
+            e.currentTarget.blur();
+          }}
+        >
+          <Puxador aria-hidden="true" />
+          <span>{fixa ? "Recolher o menu" : "Manter o menu aberto"}</span>
+        </button>
+      )}
       <button
         type="button"
         className="procura f"
@@ -186,6 +217,7 @@ function Lateral({
         rotulo="Categorias"
         classe="categorias"
         itens={gs.map((x) => {
+          if (!x.id) return { id: "", nome: x.nome, Icone: LayoutGrid };
           const m = MARCAS[x.id.startsWith("temp:") ? "series" : x.id.replace(/-vivo$/, "")];
           return {
             id: x.id,
@@ -253,6 +285,71 @@ function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
   );
 }
 
+/** Uma fileira por categoria, que corre para o lado. O nome abre a categoria inteira. */
+function Fileiras({ tela, gs }: { tela: Tela; gs: Grupo[] }) {
+  const tv = useTv();
+  return (
+    <div className="corrida fileiras">
+      {gs.map((g, k) => (
+        <section
+          key={g.id}
+          className={
+            (g.id === "mais" ? "top" : "") +
+            (g.itens.every((x) => x.tipo === "filme") ? " cartazes" : "")
+          }
+          /* guarda de que fileira o canal saiu: nos favoritos, o próximo também é um favorito */
+          onClickCapture={() => tv.setCat("fila", g.id)}
+        >
+          <h2 className="titulo">
+            {/* sem a classe "f": no controle remoto as categorias já estão na barra ao lado */}
+            <button type="button" onClick={() => trocar("lista", () => tv.setCat(tela, g.id))}>
+              {g.nome}
+              <small>
+                Ver tudo <ChevronRight />
+              </small>
+            </button>
+          </h2>
+          <Fila g={{ ...g, itens: g.itens.slice(0, POR_FILEIRA) }} desde={k * POR_FILEIRA} />
+        </section>
+      ))}
+    </div>
+  );
+}
+const POR_FILEIRA = 18;
+
+/** As próximas atrações do destaque, como telas em fila: a da frente é a do texto. */
+function Baralho({ c, lista }: { c: Canal; lista: Canal[] }) {
+  const i = lista.findIndex((x) => x.id === c.id);
+  const n = lista.length;
+  const cartas = [c];
+  for (let k = 1; k < Math.min(n, 4); k++) {
+    const x = lista[(i + k) % n]!;
+    if (!cartas.includes(x)) cartas.push(x);
+  }
+  /* quem acabou de sair da frente vai embora pela esquerda */
+  const saiu = i >= 0 && n > 4 ? lista[(i - 1 + n) % n] : undefined;
+  return (
+    <div className="baralho" aria-hidden="true">
+      {[...cartas, ...(saiu ? [saiu] : [])].map((x) => {
+        const cena = ehClipe(x) ? x.logo?.replace("mqdefault", "hq720") : undefined;
+        return (
+          <span
+            key={x.id}
+            className={
+              "placa " +
+              (x === saiu ? "saiu" : "p" + cartas.indexOf(x)) +
+              (x.tipo === "filme" ? " em-pe" : "")
+            }
+            style={pintar(x)}
+          >
+            <Figura c={cena && x.altura ? { ...x, logo: cena } : x} nome ja />
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Quadro ao lado do texto: o vídeo que toca ou a marca do canal. */
 function Quadro({ c }: { c: Canal }) {
   const tv = useTv();
@@ -282,7 +379,14 @@ function Quadro({ c }: { c: Canal }) {
 function Destaque({ tela }: { tela: Tela }) {
   const tv = useTv();
   const gs = comPessoais(tela, gruposDe(tela, tv.db, tv.visiveis, tv.cats[tela]), tv);
-  const g = gs.find((x) => x.id === tv.cats[tela]) ?? gs.find((x) => !PESSOAIS.includes(x.id));
+  /* sem categoria escolhida, a tela é uma vitrine: um destaque de cada categoria e uma fileira para cada uma */
+  const comuns = gs.filter((x) => !PESSOAIS.includes(x.id));
+  const tudo: Grupo | undefined =
+    comuns.length > 1 && !serieAberta(tv.cats[tela])
+      ? { id: "", nome: "Tudo", itens: [...new Set(comuns.map((x) => x.itens[0]!))] }
+      : undefined;
+  const g = gs.find((x) => x.id === tv.cats[tela]) ?? tudo ?? comuns[0];
+  const vitrine = !!tudo && g === tudo;
   const vez = useVez(g);
   if (!g) return <SemCanais />;
   /* com vídeo na miniatura, o texto ao lado é sempre o do que está tocando */
@@ -291,11 +395,18 @@ function Destaque({ tela }: { tela: Tela }) {
     (vez.mudou && vez.lista[vez.i]) ||
     gs.flatMap((x) => x.itens).find((x) => x.id === tv.foco?.id) ||
     g.itens[0]!;
+  const porta = vitrine || (comuns.length === 1 && g === comuns[0] && !serieAberta(tv.cats[tela]));
+  const grande = porta && (!tv.atual || tv.flutuando);
   return (
     <div className="quadro">
-      <Lateral tela={tela} gs={gs} sel={g.id} />
-      <section className="miolo">
-        <section className="heroi" ref={vez.heroi} style={pintar(c)}>
+      <Lateral tela={tela} gs={tudo ? [tudo, ...gs] : gs} sel={g.id} />
+      <section className="miolo rola">
+        <section
+          className={"heroi" + (grande ? " grande" : "")}
+          ref={vez.heroi}
+          onKeyUp={vez.parar}
+          style={pintar(c)}
+        >
           <div className="texto">
             <Ficha c={c} />
             {vez.anda && (
@@ -314,9 +425,9 @@ function Destaque({ tela }: { tela: Tela }) {
               </div>
             )}
           </div>
-          <Quadro c={c} />
+          {grande ? <Baralho c={c} lista={vez.lista} /> : <Quadro c={c} />}
         </section>
-        <Grade g={g} gs={gs} />
+        {vitrine ? <Fileiras tela={tela} gs={gs} /> : <Grade g={g} gs={gs} />}
       </section>
     </div>
   );
