@@ -2,14 +2,14 @@
    Quando a imagem chega, a cena se abre em círculo e mostra o vídeo. */
 import { LoaderCircle, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useMotor } from "../motor";
+import { useMotor, useRecado } from "../motor";
 import { Figura, pintar } from "../pecas";
 import type { Canal } from "../tipos";
 
 export type Sentido = -1 | 0 | 1;
 
 export function Sintonia({ c, sentido }: { c: Canal; sentido: Sentido }) {
-  const { estado, denovo } = useMotor();
+  const { estado } = useMotor();
   const [cena, setCena] = useState<"cobre" | "abre" | "">(
     estado === "tocando" || estado === "pausado" ? "" : "cobre",
   );
@@ -23,7 +23,7 @@ export function Sintonia({ c, sentido }: { c: Canal; sentido: Sentido }) {
     const t = setTimeout(() => setCena(""), 900);
     return () => clearTimeout(t);
   }, [cena]);
-  const recado = denovo ? "Tentando de novo…" : "Sintonizando…";
+  const recado = useRecado();
   if (!cena)
     return estado === "carregando" ? (
       <div className="espera">

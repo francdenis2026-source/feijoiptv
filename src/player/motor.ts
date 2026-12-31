@@ -1,6 +1,6 @@
 /* Motor de reprodução. Escolhe sozinho: AVPlay (Samsung), ExoPlayer (app Android) ou hls.js/<video> (web e LG). */
 import type HlsTipo from "hls.js";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ligarIdiomas, SEM_IDIOMAS, type Idiomas } from "./idiomas";
 import { DIRETOS, SITIO } from "./sitio";
 import { ligarFaixasTizen } from "./tizen-faixas";
@@ -230,6 +230,9 @@ async function abrirWeb(c: Canal, comCors: boolean) {
         backBufferLength: 30,
         capLevelToPlayerSize: false,
         renderTextTracksNatively: false,
+        /* abre com uma imagem mais leve, já baixando o primeiro trecho, e sobe conforme a internet */
+        startFragPrefetch: true,
+        abrEwmaDefaultEstimate: 1_500_000,
       });
       hls = h;
       if (palco) {
@@ -242,7 +245,8 @@ async function abrirWeb(c: Canal, comCors: boolean) {
         Motor.medida.bytes += d.frag.stats.loaded;
       });
       h.on(Hls.Events.MANIFEST_PARSED, () => {
-        aplicarQualidade();
+        /* no automático, mexer na qualidade aqui faria baixar o começo duas vezes */
+        if (qualidade !== "auto") aplicarQualidade();
         partir(v);
       });
       h.on(Hls.Events.ERROR, (_, d) => {
@@ -480,6 +484,20 @@ function aplicarQualidade() {
   hls.currentLevel = k;
 }
 
+const quentes = new Set<string>();
+/** Deixa a conexão com a emissora pronta enquanto a pessoa ainda escolhe. */
+export function aquecer(c: Canal) {
+  if (!Motor.web() || c.tipo === "youtube" || !c.url.startsWith("https:")) return;
+  const { origin } = new URL(c.url);
+  if (quentes.has(origin)) return;
+  quentes.add(origin);
+  const l = document.createElement("link");
+  l.rel = "preconnect";
+  l.href = origin;
+  l.crossOrigin = "anonymous";
+  document.head.append(l);
+}
+
 export const Motor = {
   estado: "parado" as Estado,
   atual: null as Canal | null,
@@ -525,6 +543,7 @@ export const Motor = {
         },
         true,
       );
+    if (Motor.web()) setTimeout(() => void import("hls.js").catch(() => {}), 2500);
     window.Motor = Motor; // o app Android chama Motor.evento
   },
   tocar(c: Canal, de = 0) {
@@ -547,6 +566,7 @@ export const Motor = {
   },
   alternar() {
     if (!Motor.atual) return;
+    if (Motor.estado === "erro") return Motor.tocar(Motor.atual);
     const toca = Motor.estado === "tocando" || Motor.estado === "carregando";
     if (quadro) {
       comandoYt(toca ? "pauseVideo" : "playVideo");
@@ -692,3 +712,17 @@ export const useMotor = () =>
     () => foto,
     () => foto,
   );
+
+/** O que dizer enquanto o canal abre. Depois de um tempo, avisa que a demora é do canal. */
+export function useRecado() {
+  const { estado, denovo } = useMotor();
+  const [demora, setDemora] = useState(false);
+  useEffect(() => {
+    setDemora(false);
+    if (estado !== "carregando") return;
+    const t = setTimeout(() => setDemora(true), 8000);
+    return () => clearTimeout(t);
+  }, [estado]);
+  if (demora) return "Este canal está demorando para abrir…";
+  return denovo ? "Tentando de novo…" : "Sintonizando…";
+}

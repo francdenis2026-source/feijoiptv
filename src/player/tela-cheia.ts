@@ -43,7 +43,9 @@ export function telaCheiaNoPrimeiroToque() {
     return () => {};
   const nomes = ["pointerup", "touchend", "click", "keydown"];
   const parar = () => nomes.forEach((n) => window.removeEventListener(n, tentar, true));
-  function tentar() {
+  function tentar(e: Event) {
+    /* entrar em tela cheia gasta o toque, e a instalação precisa dele */
+    if ((e.target as Element | null)?.closest?.(".instalar")) return;
     if (emTelaCheia()) return parar();
     entrarTelaCheia().then(parar, () => {});
   }

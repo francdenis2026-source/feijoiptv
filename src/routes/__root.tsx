@@ -110,6 +110,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/img/icone-192.png?v=4" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
+    /* o navegador faz o convite uma vez só, às vezes antes de o player carregar */
+    scripts: [
+      {
+        children:
+          'addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.convite=e})',
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

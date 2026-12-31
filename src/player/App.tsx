@@ -516,7 +516,11 @@ export default function App() {
       aviso(c.nome + " não pode ser reproduzido no player.");
     }
     if (e === "erro") {
-      if (!cheio) return aviso(c.nome + " não respondeu.");
+      /* com a miniatura à vista, ela mesma avisa e oferece o que fazer */
+      if (!cheio)
+        return document.querySelector("#previa, #flutua-video")
+          ? undefined
+          : aviso(c.nome + " não respondeu.");
       setDialogo({
         titulo: c.nome,
         texto: i.motivo + (c.geo ? " Este sinal só abre no Brasil." : ""),

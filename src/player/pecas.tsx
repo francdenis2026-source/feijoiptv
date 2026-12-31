@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
+  LoaderCircle,
   Maximize,
   Minimize,
   Pause,
@@ -27,7 +28,7 @@ import {
 import { sobreIdiomas } from "./idiomas";
 import { ehClipe, ehNovo, subtitulo, useTv, type Grupo, type Tv } from "./contexto";
 import { focar } from "./foco";
-import { Motor, useMotor } from "./motor";
+import { aquecer, Motor, useMotor, useRecado, type Estado } from "./motor";
 import { foto } from "./skins";
 import { imagem } from "./sitio";
 import { noAplicativo, useTelaCheia } from "./tela-cheia";
@@ -437,8 +438,13 @@ function useCanal(c: Canal) {
     favorito: tv.favoritos.includes(c.id),
     eventos: {
       "data-canal": c.id,
-      onFocus: () => tv.setFoco(c),
+      onFocus: () => {
+        aquecer(c);
+        tv.setFoco(c);
+      },
+      onPointerDown: () => aquecer(c),
       onMouseEnter: () => {
+        aquecer(c);
         espera.current = setTimeout(() => {
           if (tv.atual || tv.foco?.id === c.id) tv.setFoco(c);
           else trocar("destaque", () => tv.setFoco(c));
@@ -465,6 +471,11 @@ export function SeloIdioma({ c }: { c: Canal }) {
     </span>
   );
 }
+const ANDAMENTO: Partial<Record<Estado, string>> = {
+  tocando: "Tocando agora",
+  pausado: "Pausado",
+  erro: "Não abriu",
+};
 export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => void }) {
   const { tv, tocando, favorito, eventos } = useCanal(c);
   const estado = useMotor().estado;
@@ -488,7 +499,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
         {tocando ? (
           <span className="no-ar">
             <Tocando parado={estado !== "tocando"} />
-            {estado === "tocando" ? "Tocando agora" : estado === "pausado" ? "Pausado" : "Abrindo"}
+            {ANDAMENTO[estado] ?? "Abrindo"}
           </span>
         ) : (
           <>
@@ -588,6 +599,38 @@ export function Fila({ g, ao }: { g: Grupo; ao?: (c: Canal) => void }) {
   );
 }
 
+/** Por cima do vídeo pequeno: diz que o canal está abrindo e, se ele não abrir, o que fazer. */
+export function NoAr() {
+  const tv = useTv();
+  const { estado } = useMotor();
+  const recado = useRecado();
+  const c = tv.atual;
+  if (!c || c.tipo === "radio") return null;
+  if (estado === "carregando")
+    return (
+      <div className="espera" role="status">
+        <LoaderCircle className="gira" />
+        {recado}
+      </div>
+    );
+  if (estado !== "erro") return null;
+  return (
+    <div className="caiu" data-trava="1" onClick={(e) => e.stopPropagation()}>
+      <p role="alert">
+        <b>{c.nome}</b> {c.geo ? "só abre no Brasil ou está fora do ar" : "não abriu agora"}
+      </p>
+      <span>
+        <button type="button" className="bt pri f" onClick={() => tv.tocarAqui(c)}>
+          Tentar de novo
+        </button>
+        <button type="button" className="bt f" onClick={() => tv.vizinho(1)}>
+          {c.tipo === "filme" ? "Próximo filme" : "Próximo canal"}
+        </button>
+      </span>
+    </div>
+  );
+}
+
 /** O lugar do vídeo dentro do guia. Fica transparente: o vídeo de verdade está atrás. */
 export function Previa({ vazio }: { vazio: string }) {
   const tv = useTv();
@@ -607,6 +650,7 @@ export function Previa({ vazio }: { vazio: string }) {
       title="Abrir em tela cheia"
       onClick={() => tv.atual && tv.abrirCheio(tv.atual)}
     >
+      <NoAr />
       {/* os botões não abrem a tela cheia, que é o clique no resto do quadro */}
       <div className="legenda" data-trava="1" onClick={(e) => e.stopPropagation()}>
         <Tocando parado={estado !== "tocando"} />
