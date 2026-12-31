@@ -289,7 +289,10 @@ export default function Painel() {
     }
   }, []);
   const atualizar = useCallback(async () => {
-    setVivo(await banco<Vivo>("tv_painel"));
+    const v = await banco<Vivo>("tv_painel");
+    const nomes = new Map(v.codigos.map((c) => [c.codigo, c.nome]));
+    for (const a of v.aparelhos) a.conta = nomes.get(a.codigo) ?? "";
+    setVivo(v);
     setAtrasado(false);
   }, [banco]);
   const abrir = useCallback(async () => {
