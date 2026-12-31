@@ -4,6 +4,8 @@ import { useTv } from "./contexto";
 
 const SERVICOS = ["Aplicativos", "Sites", "Players de TV", "Sistemas"];
 const PASSO = 5000;
+/** De onde é o desenvolvedor; aparece na abertura. */
+export const CIDADE = "Feijó, Acre";
 
 /** O F e o D dividem a mesma haste; o contorno do D é uma tela. */
 export function Monograma() {

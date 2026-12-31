@@ -62,7 +62,68 @@
   color: #eceef2;
 }
 .intro-dev {
-  color: #a4a9b6;
+  display: flex;
+  align-items: center;
+  margin-top: 2.2rem;
+  color: #eceef2;
+  text-align: left;
+}
+#tv .intro-dev .monograma {
+  width: 4rem;
+  height: 4rem;
+  animation: some 0.3s 2s backwards;
+}
+.intro-dev .monograma path {
+  animation-delay: 2s;
+  animation-fill-mode: backwards;
+}
+.intro-dev .monograma circle {
+  animation-delay: 2.7s;
+}
+.intro-dev > i {
+  width: 1px;
+  height: 4.6rem;
+  margin: 0 1.3rem;
+  background: linear-gradient(transparent, var(--ac, #f6b94a), transparent);
+  animation: abre-linha 0.6s 2.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes abre-linha {
+  from {
+    transform: scaleY(0);
+  }
+}
+.intro-dev p {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  animation: sai-da-linha 0.7s 2.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes sai-da-linha {
+  from {
+    opacity: 0;
+    transform: translateX(-0.9rem);
+  }
+}
+.intro-dev small,
+.intro-dev span {
+  font-size: 1.1rem;
+  color: #b3b7c2;
+}
+.intro-dev b {
+  font:
+    700 1.9rem/1.25 Brico,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.intro-dev span {
+  display: flex;
+  align-items: center;
+}
+#tv .intro-dev span svg {
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.35rem;
+  color: var(--ac, #f6b94a);
 }
 
 /* ---------- entrada do código ---------- */
@@ -211,10 +272,6 @@
 }
 .heroi .bt:not(.pri):hover {
   background: rgba(255, 255, 255, 0.24);
-}
-.heroi .bt.ligado svg {
-  fill: #ff4d6d;
-  color: #ff4d6d;
 }
 .vitrine-tv {
   background: var(--fim);
@@ -758,12 +815,6 @@ button.assinatura:focus-visible {
 #ativar .assinatura b {
   color: #eceef2;
 }
-.intro-dev.assinatura {
-  justify-content: center;
-  margin-top: 1.6rem;
-  color: #eceef2;
-  --txt2: #a4a9b6;
-}
 @media (max-width: 900px) and (orientation: portrait) {
   #tv .assinatura.fim {
     display: flex;
@@ -984,4 +1035,30 @@ button.assinatura:focus-visible {
   .heroi .programa {
     display: none;
   }
+}
+
+/* ---------- canal novo ---------- */
+.novo {
+  flex: none;
+  padding: 0.1rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1204;
+  background: #ffd257;
+}
+.capa .novo {
+  position: absolute;
+  z-index: 1;
+  left: 0.5rem;
+  top: 0.5rem;
+}
+.linha .novo {
+  margin-left: 0.8rem;
+}
+
+/* no vídeo em tela inteira, o recado fica no alto para não cobrir os botões */
+#tv:has(#osd) #aviso {
+  top: 6.5rem;
+  bottom: auto;
 }

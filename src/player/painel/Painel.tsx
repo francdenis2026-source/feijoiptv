@@ -34,8 +34,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { semAcento } from "../contexto";
-import { contar } from "../contexto";
+import { contar, datarNovos, ehNovo, semAcento } from "../contexto";
 import { escreverM3U, lerM3U } from "../m3u";
 import { aplicarAtualizacaoCanais } from "../atualizacao-canais";
 import { removidosDoPacote, semRetirados } from "../busca-canais";
@@ -329,6 +328,7 @@ export default function Painel() {
   async function mudar(f: (d: Catalogo) => void, ok = "Salvo.") {
     const novo = structuredClone(db!);
     f(novo);
+    datarNovos(db!.canais, novo.canais);
     try {
       if (online) {
         const v = await banco<number>("tv_catalogo_salvar", { p_dados: soCatalogo(novo) });
@@ -373,7 +373,12 @@ export default function Painel() {
         (c) =>
           (!cat || c.cat === cat) &&
           (!t || semAcento(`${c.nome} ${c.regiao} ${c.url}`).includes(t)) &&
-          (!situacao || (situacao === "oculto" ? c.oculto : saude[c.id]?.ok === false)),
+          (!situacao ||
+            (situacao === "oculto"
+              ? c.oculto
+              : situacao === "novo"
+                ? ehNovo(c)
+                : saude[c.id]?.ok === false)),
       )
       .sort(
         (a, b) =>
@@ -393,6 +398,7 @@ export default function Painel() {
 
   /* a marca continua valendo quando a busca muda: dá para juntar canais de várias buscas */
   const escolhidos = db.canais.filter((c) => marcados.has(c.id));
+  const novos = db.canais.filter(ehNovo).length;
   const todosMarcados = filtrados.length > 0 && filtrados.every((c) => marcados.has(c.id));
   const marcar = (l: Canal[], liga: boolean) =>
     setMarcados((m) => {
@@ -554,7 +560,7 @@ export default function Painel() {
               rotulo="Número no controle"
               type="number"
               min={0}
-              max={999}
+              max={9999}
               defaultValue={n.numero}
             />
             <Campo nome="regiao" rotulo="Estado ou país" defaultValue={n.regiao} />
@@ -801,6 +807,10 @@ export default function Painel() {
             </div>
           ))}
           <div>
+            <dt>Novos em 7 dias</dt>
+            <dd>{novos}</dd>
+          </div>
+          <div>
             <dt>Ocultos</dt>
             <dd>{db.canais.filter((c) => c.oculto).length}</dd>
           </div>
@@ -831,6 +841,7 @@ export default function Painel() {
             onChange={(e) => setSituacao(e.target.value)}
           >
             <option value="">Todos</option>
+            <option value="novo">Novos</option>
             <option value="oculto">Ocultos</option>
             <option value="mal">Com falha</option>
           </select>
@@ -867,7 +878,8 @@ export default function Painel() {
                 onClick={async () => {
                   const voltou = await mudar((d) => {
                     const tem = new Set(d.canais.map((c) => c.id));
-                    d.canais.push(...apagados.filter((c) => !tem.has(c.id)));
+                    for (const c of apagados)
+                      if (!tem.has(c.id)) d.canais.push({ ...c, em: c.em ?? 0 });
                   }, "Os canais voltaram.");
                   if (voltou) setApagados([]);
                 }}
@@ -923,6 +935,14 @@ export default function Painel() {
                   <button className="nome" title="Editar" onClick={() => editar(c)}>
                     {c.nome}
                   </button>
+                  {ehNovo(c) && (
+                    <span
+                      className="novo"
+                      title={"Adicionado em " + new Date(c.em!).toLocaleString("pt-BR")}
+                    >
+                      Novo
+                    </span>
+                  )}
                   <small title={c.url}>{c.url}</small>
                 </td>
                 <td>{db.categorias.find((x) => x.id === c.cat)?.nome}</td>
@@ -1250,7 +1270,11 @@ export default function Painel() {
                       "Restaurar esta cópia?",
                       `Ela troca os ${db.canais.length} canais atuais por ${j.canais.length}. Os códigos não mudam.`,
                       "Restaurar cópia",
-                      () => mudar((d) => Object.assign(d, soCatalogo(j)), "Cópia restaurada."),
+                      () =>
+                        mudar((d) => {
+                          Object.assign(d, soCatalogo(j));
+                          d.canais = d.canais.map((c) => ({ ...c, em: c.em ?? 0 }));
+                        }, "Cópia restaurada."),
                     );
                   } catch {
                     avisar("Esse arquivo não é uma cópia do player.", true);
@@ -1305,6 +1329,11 @@ export default function Painel() {
               onClick={() => setPag(id)}
             >
               <Icone /> <span>{nome}</span>
+              {id === "canais" && novos > 0 && (
+                <b className="novo" title="Adicionados nos últimos 7 dias">
+                  {plural(novos, "novo", "novos")}
+                </b>
+              )}
             </button>
           ))}
         </nav>

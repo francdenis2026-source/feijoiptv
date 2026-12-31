@@ -633,9 +633,9 @@
   height: 1.6rem;
   animation: none;
 }
-#tv .amar.ligado svg {
-  fill: #ff4d6d;
-  color: #ff4d6d;
+/* já era favorito quando a tela abriu: fica cheio, sem bater em todos os cartões de uma vez */
+#tv .amar.ligado:not(.bate) .lucide-heart {
+  animation: none;
 }
 /* favoritou: o coração encolhe, enche e um anel se abre. Tirou: ele murcha. */
 #tv .amar.bate svg {

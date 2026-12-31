@@ -18,6 +18,7 @@ import {
   ehClipe,
   gruposDe,
   idSerie,
+  novidades,
   serieAberta,
   subtitulo,
   tempo,
@@ -320,8 +321,8 @@ function Destaque({ tela }: { tela: Tela }) {
     </div>
   );
 }
-const PESSOAIS = ["favoritos", "recentes"];
-/** Mais assistidos, favoritos e vistos por último entram como categorias quando existem. */
+const PESSOAIS = ["novos", "favoritos", "recentes"];
+/** Mais assistidos, novidades, favoritos e vistos por último entram como categorias quando existem. */
 function comPessoais(tela: Tela, gs: Grupo[], tv: Tv): Grupo[] {
   const daqui = new Map(gs.flatMap((x) => x.itens).map((c) => [c.id, c]));
   /* na lista de séries, o episódio visto vale pela capa da série */
@@ -336,9 +337,15 @@ function comPessoais(tela: Tela, gs: Grupo[], tv: Tv): Grupo[] {
     return itens.length && tela !== "radio" ? [{ id, nome, itens }] : [];
   };
   const mais = pegar("mais", "Mais assistidos", tv.mais);
-  if (tv.formato !== "fileiras") return [...mais, ...gs];
+  const novos = pegar(
+    "novos",
+    "Novidades",
+    novidades(tv.visiveis).map((c) => c.id),
+  );
+  if (tv.formato !== "fileiras") return [...mais, ...novos, ...gs];
   return [
     ...mais,
+    ...novos,
     ...pegar("favoritos", "Favoritos", tv.favoritos),
     ...pegar("recentes", "Vistos por último", tv.recentes),
     ...gs,

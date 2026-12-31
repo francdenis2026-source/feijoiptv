@@ -4,7 +4,15 @@ import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 import { routeTree } from "@/routeTree.gen";
 import catalogo from "./catalogo.json";
-import { capasDe, gruposDe, idTemporada, maisAssistidos, paraKids } from "./contexto";
+import {
+  capasDe,
+  datarNovos,
+  gruposDe,
+  idTemporada,
+  maisAssistidos,
+  novidades,
+  paraKids,
+} from "./contexto";
 import { escreverM3U, lerM3U } from "./m3u";
 import { sha256 } from "./sha256";
 import type { Canal, Catalogo } from "./tipos";
@@ -15,6 +23,17 @@ describe("player", () => {
   it("calcula o mesmo sha256 do Node", () => {
     for (const t of ["", "abc", "x".repeat(55), "x".repeat(56), "y".repeat(200)])
       expect(sha256(t)).toBe(createHash("sha256").update(t).digest("hex"));
+  });
+  it("só o canal que entrou agora é novidade", () => {
+    const c = (id: string, em?: number): Canal => ({ ...db.canais[0]!, id, em }) as Canal;
+    const depois = [
+      c("antigo"),
+      c("entrou"),
+      c("voltou", 0),
+      c("mes-passado", Date.now() - 30 * 864e5),
+    ];
+    datarNovos([c("antigo"), c("mes-passado")], depois);
+    expect(novidades(depois).map((x) => x.id)).toEqual(["entrou"]);
   });
   it("lê de volta a lista M3U que escreve", () => {
     const lidos = lerM3U(escreverM3U(db.canais, db.categorias, "https://site.com"));

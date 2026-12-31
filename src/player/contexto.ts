@@ -118,6 +118,17 @@ export const maisAssistidos = (segundos: Record<string, number>) =>
     .sort((a, b) => b[1] - a[1])
     .map(([id]) => id);
 
+/* ---------- novidades ---------- */
+const NOVO_POR = 7 * 24 * 3600 * 1000;
+export const ehNovo = (c: Canal) => Date.now() - (c.em ?? 0) < NOVO_POR;
+/** Anota a data nos canais que não estavam na lista. Quem volta com `em: 0` não é novidade. */
+export function datarNovos(antes: Canal[], depois: Canal[]) {
+  const tinha = new Set(antes.map((c) => c.id));
+  for (const c of depois) if (!tinha.has(c.id)) c.em ??= Date.now();
+}
+/** Os novos, do mais recente para o mais antigo. */
+export const novidades = (l: Canal[]) => l.filter(ehNovo).sort((a, b) => (b.em ?? 0) - (a.em ?? 0));
+
 /* ---------- Modo Kids ---------- */
 export const INFANTIL = "infantil";
 /** Estão em "Desenhos e infantil", mas não são para criança pequena. */
@@ -150,6 +161,7 @@ export function capasDe(l: Canal[]): Canal[] {
       numero: 0,
       nome: serie,
       logo: eps.find((c) => c.logo)?.logo ?? "",
+      em: Math.max(...eps.map((c) => c.em ?? 0)),
       regiao: `${quantos(temps, "temporada", "temporadas")} · ${quantos(eps.length, "episódio", "episódios")}`,
       desc: "Abra para escolher a temporada e o episódio.",
     };
