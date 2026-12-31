@@ -1093,7 +1093,130 @@ button.assinatura:focus-visible {
   text-overflow: ellipsis;
   color: var(--txt);
 }
-/* ---------- tela do PIN: cidade e ano ---------- */
+/* ---------- tela do PIN: tela curva de cartazes acima das poltronas ---------- */
+.mural {
+  --l: 13vw; /* largura do cartaz */
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 84%;
+  overflow: hidden;
+  perspective: calc(var(--l) * 6);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+/* as colunas ficam em volta de quem olha, como numa tela de cinema curva */
+.mural div {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--l);
+  margin-left: calc(var(--l) / -2);
+  transform: translateZ(calc(var(--l) * 3.8)) rotateY(calc(var(--k) * -16deg))
+    translateZ(calc(var(--l) * -3.8));
+}
+.mural b {
+  display: block;
+  animation: passa-cartazes 140s linear infinite;
+}
+.mural div:nth-child(even) b {
+  animation-direction: reverse;
+}
+@keyframes passa-cartazes {
+  to {
+    transform: translateY(-50%);
+  }
+}
+.mural i {
+  display: block;
+  height: calc(var(--l) * 1.48);
+  margin-bottom: calc(var(--l) * 0.07);
+  border-radius: calc(var(--l) * 0.04);
+  background: #15161c center / cover;
+}
+/* escurece atrás do texto e do teclado; no meio os cartazes aparecem */
+.mural::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 2, 3, 0.93) 10%,
+    rgba(2, 2, 3, 0.86) 40%,
+    rgba(2, 2, 3, 0.22) 54%,
+    rgba(2, 2, 3, 0.22) 64%,
+    rgba(2, 2, 3, 0.62) 90%
+  );
+}
+#ativar .teclado {
+  background: rgba(8, 9, 14, 0.94);
+}
+#ativar .canto .icone:not(:hover):not(:focus-visible) {
+  background: rgba(8, 9, 14, 0.82);
+  opacity: 1;
+}
+.resposta:empty {
+  display: none;
+}
+.resposta.dica {
+  justify-content: center;
+  color: #b9bbc6;
+}
+.traz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.3rem;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.traz li {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#tv .traz svg {
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.45rem;
+  color: var(--ac);
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .mural {
+    --l: 27vw;
+    height: 46%;
+  }
+  .mural::after {
+    background: rgba(2, 2, 3, 0.76);
+  }
+  #ativar .sala::after {
+    background: linear-gradient(rgba(2, 2, 3, 0.86) 45%, rgba(2, 2, 3, 0.7));
+  }
+  .traz {
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  /* os botões do canto têm a faixa de cima só para eles */
+  #ativar {
+    padding-top: 4.8rem;
+  }
+}
+/* telefone baixo ou deitado: o que importa é caber o teclado */
+@media (max-height: 520px) and (orientation: landscape),
+  (max-height: 760px) and (max-width: 900px) and (orientation: portrait) {
+  .traz {
+    display: none;
+  }
+}
+
+/* ---------- tela do PIN: cidade e data ---------- */
 .lugar {
   position: absolute;
   left: 0;

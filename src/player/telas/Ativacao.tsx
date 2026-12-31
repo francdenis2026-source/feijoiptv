@@ -1,7 +1,18 @@
-import { Check, Delete, LoaderCircle } from "lucide-react";
+import {
+  Baby,
+  Check,
+  Clapperboard,
+  Delete,
+  LoaderCircle,
+  MonitorPlay,
+  Radio,
+  Tv,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { focar } from "../foco";
+import { useHoje } from "../hoje";
 import { Instalar } from "../instalar";
+import { Mural } from "../mural";
 import { ativar, quemUsa, type Motivo } from "../nucleo";
 import { Selo } from "../assinatura";
 import { Sala } from "../sala";
@@ -16,6 +27,14 @@ const PORQUE: Record<Motivo, string> = {
   vencido: "Seu acesso venceu. Peça a renovação a quem passou o PIN.",
 };
 
+const TRAZ = [
+  { nome: "TV ao vivo", Icone: Tv },
+  { nome: "Rádio", Icone: Radio },
+  { nome: "Filmes", Icone: Clapperboard },
+  { nome: "Séries", Icone: MonitorPlay },
+  { nome: "Modo Kids", Icone: Baby },
+];
+
 export function Ativacao({
   cfg,
   impedido,
@@ -28,6 +47,7 @@ export function Ativacao({
   const [codigo, setCodigo] = useState("");
   const [estado, setEstado] = useState<"digitando" | "conferindo" | "certo">("digitando");
   const [erro, setErro] = useState(impedido ? PORQUE[impedido] : "");
+  const hoje = useHoje();
   const cinco = useRef<HTMLButtonElement>(null);
   useEffect(() => focar(cinco.current), []);
 
@@ -67,6 +87,7 @@ export function Ativacao({
   return (
     <div id="ativar">
       <Sala />
+      <Mural />
       <div className="canto">
         <Instalar />
         <IrAoPainel grande />
@@ -79,6 +100,13 @@ export function Ativacao({
           São os 6 números que você recebeu. O PIN funciona em um aparelho por vez: ao entrar aqui,
           o anterior sai.
         </p>
+        <ul className="traz">
+          {TRAZ.map(({ nome, Icone }) => (
+            <li key={nome}>
+              <Icone /> {nome}
+            </li>
+          ))}
+        </ul>
         <div className="assinatura">
           <Selo dev={cfg.dev} texto="Desenvolvimento de aplicativos" />
         </div>
@@ -137,8 +165,11 @@ export function Ativacao({
           )}
           {erro}
         </p>
+        {estado === "digitando" && !erro && (
+          <p className="resposta dica">Sem PIN? Fale com o administrador.</p>
+        )}
       </div>
-      <p className="lugar">Feijó-AC, 2026</p>
+      <p className="lugar">Feijó-AC{hoje && `, ${hoje}`}</p>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
   novidades,
   paraKids,
 } from "./contexto";
+import { dataDeBrasilia } from "./hoje";
 import { escreverM3U, lerM3U } from "./m3u";
 import { sha256 } from "./sha256";
 import type { Canal, Catalogo } from "./tipos";
@@ -92,6 +93,10 @@ describe("player", () => {
   });
   it("mais assistidos vêm do maior tempo para o menor, sem as espiadas", () => {
     expect(maisAssistidos({ a: 90, espiada: 55, b: 4000, c: 60 })).toEqual(["b", "a", "c"]);
+  });
+  it("a data é a de Brasília, não a de Londres nem a do aparelho", () => {
+    expect(dataDeBrasilia(Date.UTC(2027, 0, 1, 2, 59))).toBe("31 de dezembro de 2026");
+    expect(dataDeBrasilia(Date.UTC(2027, 0, 1, 3, 0))).toBe("1 de janeiro de 2027");
   });
   it("só guarda códigos embaralhados", () => {
     expect(JSON.stringify(catalogo.codigos)).not.toMatch(/"\d{6}"/);
