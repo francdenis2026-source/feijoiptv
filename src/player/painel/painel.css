@@ -27,6 +27,10 @@
   --fio: rgba(255, 255, 255, 0.1);
   position: fixed;
   inset: 0;
+  /* a borda guarda o lugar do relógio e do recorte da câmera */
+  border: 0 solid transparent;
+  border-width: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0
+    env(safe-area-inset-left, 0px);
   display: flex;
   overflow: hidden;
   background: var(--bg);

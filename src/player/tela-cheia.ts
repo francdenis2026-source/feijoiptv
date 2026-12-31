@@ -11,6 +11,19 @@ export const ehTv = () =>
     navigator.userAgent,
   );
 export const ehCelular = () => !ehTv() && matchMedia("(pointer: coarse)").matches;
+/** Telefone ou tablet em pé: a mesma medida que o CSS usa. */
+export const emPe = () => matchMedia("(max-width: 900px) and (orientation: portrait)").matches;
+/** Vira a tela junto com o vídeo. O iPhone não deixa: lá quem vira é a pessoa. */
+export async function deitar(sim: boolean) {
+  const o = screen.orientation as
+    (ScreenOrientation & { lock?: (x: string) => Promise<void> }) | undefined;
+  try {
+    if (sim) await o?.lock?.("landscape");
+    else o?.unlock();
+  } catch {
+    /* o aparelho não deixou: a tela continua como está */
+  }
+}
 export const instalado = () =>
   matchMedia("(display-mode: standalone)").matches ||
   (navigator as Navigator & { standalone?: boolean }).standalone === true;

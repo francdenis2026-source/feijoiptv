@@ -97,8 +97,10 @@ export function Ativacao({
         <Marca nome={cfg.nome} />
         <h1>Digite seu PIN</h1>
         <p>
-          São os 6 números que você recebeu. O PIN funciona em um aparelho por vez: ao entrar aqui,
-          o anterior sai.
+          São os 6 números que você recebeu.{" "}
+          <span className="regra">
+            O PIN funciona em um aparelho por vez: ao entrar aqui, o anterior sai.
+          </span>
         </p>
         <ul className="traz">
           {TRAZ.map(({ nome, Icone }) => (
@@ -122,7 +124,8 @@ export function Ativacao({
               key={i}
               className={"casa" + (i === codigo.length ? " vez" : "") + (codigo[i] ? " cheia" : "")}
             >
-              {codigo[i]}
+              {/* o número não aparece: quem está perto da tela não lê o PIN */}
+              {codigo[i] && "•"}
             </span>
           ))}
         </div>

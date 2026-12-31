@@ -1608,6 +1608,7 @@ button.assinatura:focus-visible {
 .menu .bt.pri {
   width: 100%;
   margin: 0;
+  border: 0;
   padding: 0.75rem 0.9rem;
   justify-content: flex-start;
   border-radius: 0.7rem;
@@ -2122,4 +2123,556 @@ button.assinatura:focus-visible {
 /* recolhida, o ícone é o único sinal da categoria: na skin clara ele escurece para se ler */
 [data-skin="seringal"] .fina .categorias svg {
   filter: brightness(0.62) saturate(1.3);
+}
+
+/* ---------- telefone: a tela Início ----------
+   Um cartaz grande com o canal, categorias em pílulas e fileiras de formatos diferentes. */
+.agora,
+.baralho .aura {
+  display: none;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .topo .kids:not(.ligado),
+  .topo .telacheia,
+  .topo .discreto,
+  /* a busca já está na barra de baixo */
+  .procura:has(.lucide-search) {
+    display: none;
+  }
+  .abas .marcador {
+    background: none;
+  }
+  .categorias .filtro {
+    margin-right: 0.45rem;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    box-shadow: inset 0 0 0 1px var(--fio);
+    font-size: 1.05rem;
+  }
+  .categorias .marcador {
+    border-radius: 2rem;
+    background: var(--txt);
+  }
+  #tv .categorias .filtro.ativa {
+    color: var(--bg);
+    box-shadow: none;
+  }
+  #tv .categorias :is(svg, small) {
+    display: none;
+  }
+
+  .heroi.grande {
+    display: block;
+    height: 29.5rem;
+    margin: 0;
+    padding: 0;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    background: linear-gradient(var(--tom), var(--fim));
+    touch-action: pan-y;
+  }
+  .baralho {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  /* o fundo é o próprio logotipo, enorme e desfocado: cada canal traz as suas cores */
+  .baralho .aura {
+    display: block;
+    position: absolute;
+    left: -30%;
+    top: -14%;
+    width: 160%;
+    height: 90%;
+    object-fit: cover;
+    opacity: 0.55;
+    filter: blur(2.6rem) saturate(1.5);
+  }
+  .baralho .placa {
+    top: 31%;
+    width: 18rem;
+    height: 10.13rem;
+    margin: -5.06rem 0 0 -9rem;
+    border-radius: 1.1rem;
+    box-shadow: 0 1.4rem 2.6rem rgba(0, 0, 0, 0.42);
+  }
+  .baralho .p0 {
+    transform: none;
+  }
+  .baralho .p1 {
+    opacity: 0.75;
+    transform: translateX(17rem) scale(0.84);
+  }
+  .baralho :is(.p2, .p3) {
+    opacity: 0;
+    transform: translateX(32rem) scale(0.84);
+  }
+  .baralho .saiu {
+    z-index: 3;
+    opacity: 0.75;
+    transform: translateX(-17rem) scale(0.84);
+  }
+  /* o cartaz de filme ocupa o quadro inteiro */
+  .baralho .em-pe {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+  .baralho .em-pe:not(.p0) {
+    opacity: 0;
+  }
+  .baralho .em-pe .poster {
+    object-position: 50% 0;
+  }
+  .grande .texto {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3.4rem 1.2rem 2.1rem;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(transparent, rgba(6, 7, 11, 0.78) 38%, rgba(6, 7, 11, 0.94));
+  }
+  .grande .cat {
+    justify-content: flex-start;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .grande .ficha h1 {
+    margin: 0.5rem 0 0;
+    font-size: 2.7rem;
+    line-height: 1.04;
+  }
+  .grande .programa {
+    display: block;
+    max-width: none;
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+  }
+  .grande .desc {
+    display: none;
+  }
+  .grande .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  .grande .bt,
+  .grande .bt + .bt,
+  .heroi.grande .bt:has(.lucide-heart) {
+    flex: 1 1 40%;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    padding: 0.85rem 0.6rem;
+    border-radius: 0.8rem;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+  .grande .bt.pri {
+    color: #0b0c12;
+    background: #fff;
+  }
+  .grande .bt:not(.pri) {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .heroi.grande .bt .lucide-heart {
+    margin-right: 0.5rem;
+  }
+  .grande .passos {
+    display: flex;
+    left: 0;
+    right: 0;
+    bottom: 0.35rem;
+    justify-content: center;
+  }
+  .grande .passos button::before,
+  .grande .passos i {
+    background: #fff;
+  }
+
+  .miolo .fileiras {
+    margin-top: 1.7rem;
+  }
+  .fileiras section {
+    margin-bottom: 1.7rem;
+  }
+  .fileiras .titulo button {
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+    padding: 0.2rem 0;
+  }
+  .fileiras .cartao .nome {
+    font-size: 1.02rem;
+  }
+  .fileiras .top .fila .cartao {
+    width: 13.6rem;
+    padding-left: 1.9rem;
+  }
+  .top .cartao::before {
+    z-index: 1;
+    top: 2.35rem;
+    left: -0.1rem;
+    width: auto;
+    font-size: 5.2rem;
+    text-indent: 0;
+    color: var(--txt);
+    opacity: 1;
+    text-shadow:
+      0.16rem 0.16rem 0 var(--bg),
+      -0.16rem 0.16rem 0 var(--bg),
+      0.16rem -0.16rem 0 var(--bg),
+      -0.16rem -0.16rem 0 var(--bg);
+  }
+  /* favoritos: atalhos redondos */
+  .fileiras .redondos .fila .cartao {
+    width: 5.6rem;
+    text-align: center;
+  }
+  .redondos .capa {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .redondos .capa::after {
+    border-radius: 50%;
+  }
+  .fileiras .redondos .cartao .nome {
+    padding: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .redondos :is(.sub, .amar) {
+    display: none;
+  }
+
+  .agora {
+    display: block;
+  }
+  .agora .titulo {
+    margin-bottom: 0.6rem;
+  }
+  .agora button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.6rem 0;
+    text-align: left;
+  }
+  .agora button + button {
+    border-top: 1px solid var(--fio);
+  }
+  .agora .placa {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 6.2rem;
+    height: 3.5rem;
+    margin: 0 0.9rem 0 0;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: var(--cor);
+  }
+  .agora .placa .logo {
+    max-width: 70%;
+    max-height: 62%;
+    object-fit: contain;
+  }
+  .dados {
+    flex: 1;
+    min-width: 0;
+  }
+  .dados :is(b, small) {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .dados b {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .dados small {
+    margin: 0.15rem 0 0.4rem;
+    font-size: 0.95rem;
+    color: var(--txt2);
+  }
+  .dados i {
+    display: block;
+    height: 0.2rem;
+    border-radius: 0.2rem;
+    background: var(--sup2);
+  }
+  .dados i i {
+    background: var(--ac);
+  }
+
+  /* ---------- telefone: a tela do PIN ---------- */
+  #ativar {
+    padding-top: calc(4.8rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .canto {
+    top: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+  .mural {
+    height: 52%;
+  }
+  .mural::after {
+    background: linear-gradient(rgba(2, 2, 3, 0.35), rgba(2, 2, 3, 0.72) 60%, #020203);
+  }
+  #ativar .texto {
+    display: contents;
+  }
+  #ativar .texto > * {
+    position: relative;
+  }
+  #ativar .marca {
+    align-self: center;
+    margin: auto 0 0;
+    font-size: 2.5rem;
+  }
+  #ativar h1 {
+    margin: 1.2rem 0 0.2rem;
+    font-size: 1.6rem;
+  }
+  #ativar .texto > p {
+    margin: 0;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  .regra,
+  #ativar .traz {
+    display: none;
+  }
+  #ativar .teclado {
+    order: 1;
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 1.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  #ativar .teclado.certo {
+    box-shadow: none;
+  }
+  #ativar .casas {
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+  }
+  #ativar .casa {
+    width: 3.1rem;
+    height: 3.7rem;
+    line-height: 3.7rem;
+  }
+  #ativar .assinatura {
+    order: 2;
+    margin: auto 0 0;
+    padding-top: 1rem;
+  }
+  #ativar .lugar {
+    order: 3;
+    margin-top: 0.5rem;
+  }
+}
+
+/* ---------- relógio, bateria e recorte da câmera ----------
+   Instalado no telefone, o aplicativo ocupa a tela inteira, inclusive atrás do relógio. A borda guarda esse
+   espaço por cima de qualquer margem que cada tamanho de tela já tenha. */
+#app {
+  border: 0 solid transparent;
+  border-width: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0
+    env(safe-area-inset-left, 0px);
+}
+/* o iPhone escreve a hora em branco: na skin clara, o lugar dela é escuro */
+[data-skin="seringal"] #app {
+  border-top-color: #1f2f1e;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #osd .alto {
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+  #osd .barra {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .radio-nome {
+    top: calc(1.6rem + env(safe-area-inset-top, 0px));
+  }
+  #dialogo.menu {
+    padding-top: calc(4.4rem + env(safe-area-inset-top, 0px));
+  }
+  #dialogo.de-lado {
+    padding-bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
+  }
+  #tv:has(#osd) #aviso {
+    top: calc(6.5rem + env(safe-area-inset-top, 0px));
+  }
+  .lc {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #app {
+    border-bottom-width: env(safe-area-inset-bottom, 0px);
+  }
+  #osd :is(.alto, .barra) {
+    padding-right: max(1.6rem, env(safe-area-inset-right, 0px));
+    padding-left: max(1.6rem, env(safe-area-inset-left, 0px));
+  }
+}
+
+/* ---------- telefone em pé, com um canal aberto ----------
+   O vídeo fica preso no alto, limpo e de ponta a ponta. Só a lista de baixo rola. */
+#tv .rola {
+  overscroll-behavior: contain;
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  /* o canal já está à vista: a barrinha com o nome dele sobra */
+  #app:has(#previa) .mini {
+    display: none;
+  }
+  #app.com-mini:has(#previa) {
+    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+  }
+  #app:has(.heroi #previa) {
+    padding-top: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+  #app:has(.heroi #previa) .topo {
+    height: 0;
+    margin: 0;
+  }
+  #app:has(.heroi #previa) .topo > :not(.abas) {
+    display: none;
+  }
+  .quadro:has(.heroi #previa) .miolo.rola {
+    display: contents;
+  }
+  .miolo .heroi:has(#previa) {
+    position: relative;
+    order: -1;
+    margin: 0;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .heroi:has(#previa) .previa {
+    overflow: visible;
+    border-radius: 0;
+  }
+  #tv:has(.heroi #previa) #fundo {
+    border-radius: 0;
+  }
+  .heroi:has(#previa) .texto {
+    padding: 0.9rem 1rem 0;
+    color: var(--txt);
+    background: none;
+  }
+  .heroi:has(#previa) .texto::before {
+    display: none;
+  }
+  .heroi:has(#previa) .ficha h1 {
+    margin: 0;
+    /* ao lado ficam pausar e parar */
+    padding-right: 7rem;
+    font-size: 1.7rem;
+    line-height: 2.8rem;
+    -webkit-line-clamp: 1;
+  }
+  /* o que vem a seguir fica para a tela cheia */
+  .heroi .programa > div:nth-of-type(3) {
+    display: none !important;
+  }
+  .heroi:has(#previa) .programa {
+    display: block;
+    max-width: none;
+    margin-top: 0.3rem;
+  }
+  .heroi:has(#previa) .botoes {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.7rem;
+  }
+  .heroi:has(#previa) .bt,
+  .heroi:has(#previa) .bt:has(.lucide-heart) {
+    flex: 1;
+    justify-content: center;
+    width: auto;
+    margin: 0;
+    padding: 0.7rem 0.6rem;
+    border-radius: 0.8rem;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .heroi:has(#previa) .bt.pri {
+    color: var(--bg);
+    background: var(--txt);
+  }
+  .heroi:has(#previa) .bt:not(.pri) {
+    color: var(--txt);
+    background: var(--sup2);
+  }
+  .heroi:has(#previa) .bt .lucide-heart {
+    margin-right: 0.5rem;
+  }
+  /* os botões saem de cima do vídeo e vão para a linha do nome */
+  .heroi #previa .legenda {
+    top: calc(100% + 0.9rem);
+    right: 1rem;
+    bottom: auto;
+    padding: 0;
+    color: var(--txt);
+    background: none;
+  }
+  .heroi #previa .legenda :is(b, .eq) {
+    display: none;
+  }
+  .heroi #previa .legenda .icone {
+    width: 2.9rem;
+    height: 2.9rem;
+    margin-left: 0.4rem;
+    border-radius: 50%;
+    background: var(--sup2);
+  }
+  .quadro:has(.heroi #previa) .lateral {
+    margin: 0.9rem 0 0;
+    padding: 0 0 0.7rem 1rem;
+    border-bottom: 1px solid var(--fio);
+  }
+  .quadro:has(.heroi #previa) .corrida {
+    order: 1;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 1rem 1rem 0;
+    overflow: hidden auto;
+  }
+
+  /* tela inteira em pé: o vídeo sobe para o nome e os botões ficarem embaixo dele, não em cima */
+  .cheio #palco video {
+    object-position: 50% 30%;
+  }
+  #osd .volume,
+  #osd .alto .assinatura,
+  #osd .acao:is(:has(.lucide-picture-in-picture-2), :has(.lucide-proportions)) {
+    display: none;
+  }
 }
