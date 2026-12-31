@@ -1093,9 +1093,9 @@ button.assinatura:focus-visible {
   text-overflow: ellipsis;
   color: var(--txt);
 }
-/* ---------- tela do PIN: tela curva de cartazes acima das poltronas ---------- */
+/* ---------- tela do PIN: parede curva de telas acima das poltronas ---------- */
 .mural {
-  --l: 13vw; /* largura do cartaz */
+  --l: 21vw; /* largura de uma tela */
   position: absolute;
   left: 0;
   top: 0;
@@ -1106,7 +1106,7 @@ button.assinatura:focus-visible {
   -webkit-mask-image: linear-gradient(#000 55%, transparent);
   mask-image: linear-gradient(#000 55%, transparent);
 }
-/* as colunas ficam em volta de quem olha, como numa tela de cinema curva */
+/* as colunas ficam em volta de quem olha, como numa parede de monitores curva */
 .mural div {
   position: absolute;
   left: 50%;
@@ -1130,12 +1130,25 @@ button.assinatura:focus-visible {
 }
 .mural i {
   display: block;
-  height: calc(var(--l) * 1.48);
-  margin-bottom: calc(var(--l) * 0.07);
-  border-radius: calc(var(--l) * 0.04);
-  background: #15161c center / cover;
+  height: calc(var(--l) * 0.5625);
+  margin-bottom: calc(var(--l) * 0.06);
+  border-radius: calc(var(--l) * 0.03);
+  background: var(--cor, #15161c) center / cover;
+  text-align: center;
+  font-style: normal;
 }
-/* escurece atrás do texto e do teclado; no meio os cartazes aparecem */
+.mural .logo {
+  display: block;
+  width: 52%;
+  height: 100%;
+  margin: 0 auto;
+  padding: 10% 0;
+  object-fit: contain;
+}
+.mural .letreiro {
+  line-height: calc(var(--l) * 0.5625);
+}
+/* escurece atrás do texto e do teclado; no meio as telas aparecem */
 .mural::after {
   content: "";
   position: absolute;
@@ -1145,11 +1158,12 @@ button.assinatura:focus-visible {
   height: 100%;
   background: linear-gradient(
     90deg,
-    rgba(2, 2, 3, 0.93) 10%,
-    rgba(2, 2, 3, 0.86) 40%,
-    rgba(2, 2, 3, 0.22) 54%,
-    rgba(2, 2, 3, 0.22) 64%,
-    rgba(2, 2, 3, 0.62) 90%
+    rgba(2, 2, 3, 0.9) 10%,
+    rgba(2, 2, 3, 0.82) 40%,
+    rgba(2, 2, 3, 0.5) 46%,
+    rgba(2, 2, 3, 0.12) 54%,
+    rgba(2, 2, 3, 0.12) 66%,
+    rgba(2, 2, 3, 0.42) 90%
   );
 }
 #ativar .teclado {
@@ -1189,11 +1203,11 @@ button.assinatura:focus-visible {
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .mural {
-    --l: 27vw;
+    --l: 46vw;
     height: 46%;
   }
   .mural::after {
-    background: rgba(2, 2, 3, 0.76);
+    background: rgba(2, 2, 3, 0.68);
   }
   #ativar .sala::after {
     background: linear-gradient(rgba(2, 2, 3, 0.86) 45%, rgba(2, 2, 3, 0.7));
