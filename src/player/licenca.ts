@@ -49,6 +49,8 @@ export function prazo(l: Licenca, agora = Date.now()) {
           : restam === 1
             ? "1 dia"
             : `${restam} dias`,
+    /** Para o botão da conta, onde cabe pouco. */
+    curto: falta <= 0 ? "0d" : falta < DIA ? "<1d" : `${restam}d`,
     /** De 0 a 1; sem a duração contratada, não há como medir. */
     parte: l.dias ? Math.min(1, Math.max(0, falta / (l.dias * DIA))) : null,
     acabando: falta < 5 * DIA,

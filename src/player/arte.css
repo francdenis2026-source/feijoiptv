@@ -1507,8 +1507,36 @@ button.assinatura:focus-visible {
   height: 1rem;
   color: var(--txt2);
 }
-#app.com-mini .conta b {
+#app.com-mini .conta .quem {
   display: none;
+}
+/* quanto falta para o acesso vencer; onde não cabe o nome, fica só o selo */
+.conta .quem {
+  min-width: 0;
+  text-align: left;
+}
+.conta b {
+  display: block;
+}
+.conta small {
+  display: block;
+  margin: 0.1rem 0.4rem 0 0.7rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--txt2);
+}
+.conta:focus-visible small {
+  color: inherit;
+}
+.conta .dias {
+  display: none;
+}
+.conta.acabando:not(:focus-visible) small {
+  font-weight: 600;
+  color: #ff8f7a;
+}
+[data-skin="seringal"] .conta.acabando:not(:focus-visible) small {
+  color: #b3261e;
 }
 #dialogo.menu {
   align-items: flex-start;
@@ -1929,7 +1957,7 @@ button.assinatura:focus-visible {
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .topo .sair span,
-  .conta b {
+  .conta .quem {
     display: none;
   }
   .conta {
@@ -1973,7 +2001,7 @@ button.assinatura:focus-visible {
   .conta {
     padding: 0.2rem;
   }
-  .conta b,
+  .conta .quem,
   #tv .conta svg {
     display: none;
   }
@@ -2586,7 +2614,25 @@ body::before {
     min-height: 44px;
   }
   #tv .conta {
+    position: relative;
     justify-content: center;
+  }
+  .conta .dias {
+    position: absolute;
+    right: -4px;
+    bottom: -3px;
+    display: block;
+    padding: 2px 5px;
+    border-radius: 99px;
+    font:
+      700 11px/1.2 Figtree,
+      sans-serif;
+    color: #fff;
+    background: #2b3242;
+  }
+  .conta.acabando .dias {
+    color: #201400;
+    background: #ffb84d;
   }
   #tv .topo .marca,
   #tv .filtro,

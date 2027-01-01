@@ -6,7 +6,7 @@ import {
   Trash2,
   type LucideIcon,
 } from "lucide-react";
-import { faz, modeloDe, nomeDe, Numero, plural, tempoDe, type Mesa } from "./vivo";
+import { faz, modeloDe, nomeDe, Numero, plural, tempoDe, vencendo, type Mesa } from "./vivo";
 
 export const ICONE_EVENTO: Record<string, LucideIcon> = {
   ativacao: MonitorSmartphone,
@@ -30,6 +30,15 @@ export function Geral({ m, ir }: { m: Mesa; ir: (p: "aparelhos" | "seguranca") =
           sub={`de ${plural(v.aparelhos.length, "aparelho", "aparelhos")}`}
         />
         <Numero t="Contas ativas" n={ativas} sub={`de ${v.codigos.length}`} />
+        <Numero
+          t="Vencem em 5 dias"
+          n={v.codigos.filter((c) => vencendo(c, v.agora)).length}
+          sub={plural(
+            v.codigos.filter((c) => c.situacao === "vencido").length,
+            "conta já vencida",
+            "contas já vencidas",
+          )}
+        />
         <Numero t="Tentativas recusadas" n={v.recusas} sub="nas últimas 24 horas" />
       </div>
       <div className="metades">
