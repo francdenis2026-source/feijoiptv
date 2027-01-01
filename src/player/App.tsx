@@ -113,7 +113,7 @@ import "./quadro.css";
 import "./arte.css";
 import "./refino.css";
 import "./guia.css";
-import { resumoDaConta } from "./licenca";
+import { prazo, resumoDaConta } from "./licenca";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
   { id: "inicio", nome: "Início", Icone: IconeTv },
@@ -758,6 +758,8 @@ export default function App() {
     });
 
   const conta = () => {
+    const l = licenca();
+    const p = l && prazo(l);
     const ir = (t: Tela) => () => {
       setRumo("vai");
       setTela(t);
@@ -766,7 +768,10 @@ export default function App() {
     };
     setDialogo({
       titulo: quemUsa() || "Minha conta",
-      texto: licenca() ? resumoDaConta(licenca()!) : "",
+      texto: l
+        ? resumoDaConta(l) +
+          (p ? `. ${p.texto === "Venceu" ? "Venceu" : "Vence"} em ${p.data}.` : "")
+        : "",
       menu: true,
       botoes: [
         /* a barra de cima fica só com o essencial: o resto mora aqui */
@@ -1114,17 +1119,34 @@ export default function App() {
 /** De quem é o PIN usado neste aparelho; abre os atalhos da conta. */
 function Conta({ ao }: { ao: () => void }) {
   const [nome] = useState(() => quemUsa() || "Minha conta");
+  const [l, setL] = useState(licenca);
+  useEffect(() => {
+    const ver = () => setL(licenca());
+    void buscarLicenca().then(ver);
+    /* o pulso já traz o vencimento: aqui é só reler */
+    const t = setInterval(ver, 30_000);
+    return () => clearInterval(t);
+  }, []);
+  const p = l && prazo(l);
   return (
     <button
       type="button"
-      className="conta f"
+      className={"conta f" + (p?.acabando ? " acabando" : "")}
       aria-haspopup="dialog"
-      aria-label={`Conta: ${nome}`}
-      title={nome}
+      aria-label={`Conta: ${nome}${l && p ? `. ${resumoDaConta(l)}` : ""}`}
+      title={p ? `${nome}: vence em ${p.data}` : nome}
       onClick={ao}
     >
       <span className="inicial">{nome[0]}</span>
-      <b>{nome}</b>
+      <span className="quem">
+        <b>{nome}</b>
+        {l && p && <small>{resumoDaConta(l).replace(/^.*?, /, "")}</small>}
+      </span>
+      {p && (
+        <i className="dias" aria-hidden="true">
+          {p.curto}
+        </i>
+      )}
       <ChevronDown />
     </button>
   );

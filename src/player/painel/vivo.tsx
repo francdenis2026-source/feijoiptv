@@ -1,6 +1,7 @@
 /* Dados ao vivo do painel: tipos, contas e peças que várias páginas usam. */
 import { type ReactNode } from "react";
 import { semAcento } from "../contexto";
+import { prazo } from "../licenca";
 
 export interface Aparelho {
   id: string;
@@ -122,6 +123,9 @@ export function faz(quando: string, agora: string) {
 }
 export const dataHora = (s: string) =>
   new Date(s).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+/** Conta em dia que vence em menos de 5 dias. */
+export const vencendo = (c: Conta, agora: string) =>
+  c.situacao === "ativo" && !!prazo(c, Date.parse(agora))?.acabando;
 export const dia = (s: string) => new Date(s).toLocaleDateString("pt-BR");
 /** O aparelho se registra como "Maria · TV Samsung". */
 const partes = (a: { nome: string }) => {

@@ -13,9 +13,10 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { semAcento } from "../contexto";
+import { prazo } from "../licenca";
 import { nomePessoa } from "../nucleo";
 import { PUBLICO } from "../sitio";
-import { copiar, dia, plural, Selo, tempoDe, type Conta, type Mesa } from "./vivo";
+import { copiar, dia, plural, Selo, tempoDe, vencendo, type Conta, type Mesa } from "./vivo";
 
 const SITUACAO: Record<Conta["situacao"], [string, string]> = {
   ativo: ["Ativa", "ok"],
@@ -45,6 +46,8 @@ const Validade = ({ padrao }: { padrao: number | null }) => (
     </select>
   </label>
 );
+const resta = (t: string) =>
+  t === "Venceu" || t.startsWith("Menos") ? t : t === "1 dia" ? "Falta 1 dia" : `Faltam ${t}`;
 const convite = (c: string) =>
   `Seu acesso ao FeijoFlix está pronto.\nEndereço: ${PUBLICO}\nPIN: ${c}`;
 
@@ -55,9 +58,15 @@ export function Contas({ m }: { m: Mesa }) {
   const [conferir, setConferir] = useState("");
   const [marcados, setMarcados] = useState<string[]>([]);
   const t = semAcento(q.trim());
+  const falta = (c: Conta) => prazo(c, Date.parse(v.agora));
   const lista = v.codigos.filter(
     (c) =>
-      (!so || (so === "livre" ? !c.usado && !c.dono : c.situacao === so)) &&
+      (!so ||
+        (so === "livre"
+          ? !c.usado && !c.dono
+          : so === "acabando"
+            ? vencendo(c, v.agora)
+            : c.situacao === so)) &&
       (!t || semAcento(`${c.codigo} ${c.nome} ${c.nota}`).includes(t)),
   );
   const vivos = marcados.filter((x) => v.codigos.some((c) => c.codigo === x));
@@ -343,7 +352,9 @@ export function Contas({ m }: { m: Mesa }) {
                   {achado.nome || "Sem nome"}. {plural(achado.aparelhos, "aparelho", "aparelhos")}
                   {achado.limite ? ` de ${achado.limite}` : ", sem limite"}.
                   {cheio ? " Quem entrar agora tira o aparelho mais antigo." : ""}
-                  {achado.vence ? ` Vence em ${dia(achado.vence)}.` : ""}
+                  {achado.vence
+                    ? ` ${resta(falta(achado)!.texto)}, ${achado.situacao === "vencido" ? "em" : "até"} ${dia(achado.vence)}.`
+                    : ""}
                 </p>
               </>
             )}
@@ -361,6 +372,7 @@ export function Contas({ m }: { m: Mesa }) {
         <select aria-label="Situação" value={so} onChange={(e) => setSo(e.target.value)}>
           <option value="">Todas as contas</option>
           <option value="ativo">Ativas</option>
+          <option value="acabando">Vencem em 5 dias</option>
           <option value="livre">Ainda não usadas</option>
           <option value="vencido">Vencidas</option>
           <option value="bloqueado">Bloqueadas</option>
@@ -419,11 +431,18 @@ export function Contas({ m }: { m: Mesa }) {
                   {c.limite ? `${c.aparelhos} de ${c.limite}` : `${c.aparelhos}, sem limite`}
                 </td>
                 <td data-rotulo="Validade">
-                  {c.vence
-                    ? dia(c.vence)
-                    : c.dias
-                      ? plural(c.dias, "dia após ativar", "dias após ativar")
-                      : "Sem validade"}
+                  {c.vence ? (
+                    <span className={"falta" + (falta(c)?.acabando ? " pouco" : "")}>
+                      <b>{resta(falta(c)!.texto)}</b>
+                      <small>
+                        {c.situacao === "vencido" ? "em" : "até"} {dia(c.vence)}
+                      </small>
+                    </span>
+                  ) : c.dias ? (
+                    plural(c.dias, "dia após ativar", "dias após ativar")
+                  ) : (
+                    "Sem validade"
+                  )}
                 </td>
                 <td>
                   {c.dono ? (

@@ -1167,6 +1167,16 @@
 .guia .b {
   margin-top: 12px;
 }
+.falta b {
+  font-weight: 600;
+}
+.falta small {
+  display: block;
+  color: var(--txt2);
+}
+.falta.pouco b {
+  color: #ffb84d;
+}
 .nota-registros {
   flex: none;
   margin: -4px 0 12px;
