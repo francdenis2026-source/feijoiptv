@@ -19,6 +19,7 @@ vi.mock("../motor", () => ({
 
 let raiz: ReturnType<typeof createRoot>;
 beforeEach(() => {
+  vi.clearAllMocks();
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   raiz = createRoot(document.body.appendChild(document.createElement("div")));
 });
@@ -71,4 +72,41 @@ it("preserva a reprodução ao ampliar e encerra o sinal ao fechar", () => {
   expect(props.fechar).toHaveBeenCalledTimes(1);
   renderizar(null);
   expect(Motor.parar).toHaveBeenCalledTimes(1);
+});
+
+it("arrasta a miniatura, respeita as bordas e mantém a posição ao voltar da tela cheia", () => {
+  const props = { canal, mudar: vi.fn(), fechar: vi.fn() };
+  renderizar(<PreviaCanal {...props} grande={false} />);
+  const janela = document.querySelector<HTMLElement>(".previa-admin")!;
+  const topo = janela.querySelector<HTMLElement>(".previa-topo")!;
+  Object.defineProperties(janela, {
+    offsetWidth: { value: 320 },
+    offsetHeight: { value: 260 },
+  });
+  const apontar = (tipo: string, x: number, y: number, alvo: Element = topo) =>
+    act(() => {
+      const e = new MouseEvent(tipo, { bubbles: true, clientX: x, clientY: y });
+      Object.assign(e, { pointerId: 1, isPrimary: true, pointerType: "touch" });
+      alvo.dispatchEvent(e);
+    });
+  const x = () => janela.style.getPropertyValue("--previa-x");
+  const y = () => janela.style.getPropertyValue("--previa-y");
+
+  apontar("pointerdown", 60, 10, topo.querySelector("button")!);
+  apontar("pointermove", 150, 100);
+  expect(x()).toBe("");
+  apontar("pointerdown", 60, 10);
+  apontar("pointermove", 62, 12);
+  expect(x()).toBe("");
+  apontar("pointermove", 150, 100);
+  expect([x(), y()]).toEqual(["90px", "90px"]);
+  apontar("pointermove", -1, 2000);
+  expect([x(), y()]).toEqual(["0px", window.innerHeight - 260 + "px"]);
+  apontar("pointercancel", 0, 0);
+  apontar("pointermove", 110, 50);
+  expect(x()).toBe("0px");
+  renderizar(<PreviaCanal {...props} grande />);
+  renderizar(<PreviaCanal {...props} grande={false} />);
+  expect([x(), y()]).toEqual(["0px", window.innerHeight - 260 + "px"]);
+  expect(Motor.tocar).toHaveBeenCalledTimes(1);
 });

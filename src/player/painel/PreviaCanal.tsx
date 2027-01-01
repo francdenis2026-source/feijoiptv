@@ -1,5 +1,6 @@
 import {
   Expand,
+  GripVertical,
   Maximize,
   Minimize,
   Minimize2,
@@ -12,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useArrastar } from "./arrastar";
 import { Motor, useMotor, useRecado } from "../motor";
 import { alternarTelaCheia, emTelaCheia, podeTelaCheia, useTelaCheia } from "../tela-cheia";
 import type { Canal } from "../tipos";
@@ -90,7 +92,7 @@ export function PreviaCanal({
   mudar: (grande: boolean) => void;
   fechar: () => void;
 }) {
-  const quadro = useRef<HTMLElement>(null);
+  const { quadro, arrastar, teclado, moveu } = useArrastar(grande);
   const palco = useRef<HTMLDivElement>(null);
   const { estado, mudo, volume, altura } = useMotor();
   const recado = useRecado();
@@ -129,7 +131,7 @@ export function PreviaCanal({
       if (document.fullscreenElement === caixa) void document.exitFullscreen().catch(() => {});
       if (anterior?.isConnected) anterior.focus({ preventScroll: true });
     };
-  }, []);
+  }, [quadro]);
 
   useLayoutEffect(() => {
     // Alterações de nome, categoria ou visibilidade não reiniciam o vídeo.
@@ -160,7 +162,7 @@ export function PreviaCanal({
       window.removeEventListener("keydown", sair);
       document.removeEventListener("fullscreenchange", voltou);
     };
-  }, [grande, mudar, fechar]);
+  }, [grande, mudar, fechar, quadro]);
 
   useLayoutEffect(() => {
     const el = quadro.current!;
@@ -174,7 +176,7 @@ export function PreviaCanal({
         // Em navegadores sem suporte, o CSS ocupa toda a área disponível.
       });
     }
-  }, [grande]);
+  }, [grande, quadro]);
 
   const acao = repetir ? "Tentar novamente" : tocando ? "Pausar" : "Reproduzir";
   const tamanho = grande ? "Voltar à miniatura" : "Tela cheia do vídeo";
@@ -188,8 +190,16 @@ export function PreviaCanal({
       tabIndex={-1}
       aria-label={"Reprodução de " + canal.nome}
     >
-      <div className="previa-topo">
-        <strong title={canal.nome}>{canal.nome}</strong>
+      <div className="previa-topo" {...arrastar}>
+        {!grande && <GripVertical aria-hidden="true" className="previa-alca" />}
+        <strong
+          title={grande ? canal.nome : "Arraste para mover · " + canal.nome}
+          tabIndex={grande ? undefined : 0}
+          aria-label={grande ? undefined : canal.nome + " · Use as setas para mover a miniatura"}
+          onKeyDown={teclado}
+        >
+          {canal.nome}
+        </strong>
         <button
           className="ic"
           type="button"
@@ -209,7 +219,13 @@ export function PreviaCanal({
           <X />
         </button>
       </div>
-      <div className="previa-imagem" onDoubleClick={() => mudar(!grande)}>
+      <div
+        className="previa-imagem"
+        {...arrastar}
+        onDoubleClick={() => {
+          if (grande || !moveu.current) mudar(!grande);
+        }}
+      >
         <div ref={palco} className="previa-palco" />
         {tipo === "radio" && <Radio className="previa-radio" />}
         {estado === "carregando" && <span className="previa-espera" aria-hidden="true" />}

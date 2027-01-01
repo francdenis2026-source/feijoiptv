@@ -1761,6 +1761,26 @@
   border-radius: 16px;
   box-shadow: 0 16px 48px #000a;
 }
+#painel .previa-admin[data-posicionada]:not(.ampliada):not(:fullscreen) {
+  left: var(--previa-x);
+  top: var(--previa-y);
+  right: auto;
+  bottom: auto;
+}
+#painel .previa-admin:not(.ampliada) :is(.previa-topo, .previa-imagem) {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#painel .previa-admin[data-arrastando] :is(.previa-topo, .previa-imagem) {
+  cursor: grabbing;
+}
+#painel .previa-alca {
+  flex: none;
+  width: 16px;
+  color: var(--txt2);
+}
 #painel .previa-admin.ampliada,
 #painel .previa-admin:fullscreen {
   inset: 0;
