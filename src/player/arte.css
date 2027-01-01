@@ -3258,3 +3258,79 @@ body::before {
     padding-left: 0.2rem;
   }
 }
+
+/* ---------- barra de cima: quem desenvolveu, miúdo embaixo do nome ---------- */
+.topo .marca span {
+  display: block;
+  text-align: left;
+}
+.topo .marca small {
+  display: block;
+  margin-top: 0.1rem;
+  font:
+    400 max(0.75rem, 10.5px) / 1.2 Figtree,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--txt2);
+}
+
+/* ---------- telefone: cartaz compacto, para os canais aparecerem já na primeira tela ---------- */
+@media (max-width: 900px) and (orientation: portrait) {
+  #tv .topo {
+    margin-bottom: 0;
+  }
+  #tv .miolo .heroi.grande {
+    height: 17.6rem;
+    border-radius: 1.1rem;
+  }
+  .lateral {
+    margin-bottom: 0.5rem;
+  }
+  .baralho .placa:not(.em-pe) {
+    top: 27%;
+    width: 12.4rem;
+    height: 6.98rem;
+    margin: -3.49rem 0 0 -6.2rem;
+    border-radius: 0.8rem;
+    box-shadow: 0 0.8rem 1.6rem rgba(0, 0, 0, 0.35);
+  }
+  .baralho .p1:not(.em-pe) {
+    transform: translateX(12.6rem) scale(0.84);
+  }
+  .baralho .saiu:not(.em-pe) {
+    transform: translateX(-12.6rem) scale(0.84);
+  }
+  #tv .grande .texto {
+    padding: 2.2rem 1rem 1.5rem;
+  }
+  .grande .cat {
+    font-size: 0.95rem;
+  }
+  #tv .grande .ficha h1 {
+    margin-top: 0.2rem;
+    font-size: 1.75rem;
+    -webkit-line-clamp: 1;
+  }
+  #tv .grande .programa {
+    display: none;
+  }
+  .grande .botoes {
+    margin-top: 0.7rem;
+  }
+  #tv .grande .bt {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .miolo .fileiras {
+    margin-top: 1.1rem;
+  }
+  /* cartão fora da tela não custa desenho, nem para baixo nem para os lados */
+  .fileiras section:not(.top) .fila .cartao,
+  .corrida .grade .cartao {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 9rem;
+  }
+  .corrida .cartazes .cartao {
+    contain-intrinsic-size: auto 12rem;
+  }
+}

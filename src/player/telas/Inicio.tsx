@@ -156,7 +156,10 @@ function useVez(g: Grupo | undefined) {
     if (!anda) return;
     const t = setInterval(() => {
       const h = heroi.current;
+      /* quem já desceu a lista não vê o destaque: trocar ali só faria a rolagem engasgar */
+      const noTopo = (h?.parentElement?.scrollTop ?? 0) < 40;
       if (
+        noTopo &&
         !document.hidden &&
         !h?.matches(":hover") &&
         !(parado.current && h?.contains(document.activeElement))

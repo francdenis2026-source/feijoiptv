@@ -972,6 +972,7 @@ export default function App() {
             <header className="topo">
               <Marca
                 nome={cfg.nome}
+                dev={cfg.dev}
                 ao={() => {
                   setRumo("volta");
                   setTela("inicio");
