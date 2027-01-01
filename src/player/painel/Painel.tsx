@@ -42,6 +42,7 @@ import { admin, entrar as entrarNoBanco, ErroBanco, sair as sairDoBanco, sessao 
 import { buscarCatalogo, codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
 import { ligarOffline } from "../offline";
 import { Marca } from "../pecas";
+import { AcoesPrevia, PreviaCanal, TelaCheiaPainel } from "./PreviaCanal";
 import { Aparelhos } from "./Aparelhos";
 import { Contas } from "./Contas";
 import { Geral } from "./Geral";
@@ -279,6 +280,16 @@ export default function Painel() {
   const [pronto, setPronto] = useState(false);
   const [db, setDb] = useState<Catalogo | null>(null);
   const [pag, setPag] = useState<Pag>("geral");
+  const [previa, setPrevia] = useState<{ id: string; grande: boolean } | null>(null);
+  const ativo = db?.canais.find((c) => c.id === previa?.id && c.tipo !== "site");
+  const reproduzir = (c: Canal, grande: boolean) => setPrevia({ id: c.id, grande });
+  const fecharPrevia = useCallback(() => setPrevia(null), []);
+  const ampliar = useCallback((grande: boolean) => {
+    setPrevia((p) => (p && p.grande !== grande ? { ...p, grande } : p));
+  }, []);
+  useEffect(() => {
+    if (!ativo) fecharPrevia();
+  }, [ativo, fecharPrevia]);
   const [nota, setNota] = useState<{ t: string; mal: boolean } | null>(null);
   const [janela, setJanela] = useState<Janela | null>(null);
   const [saude, setSaude] = useState<Record<string, Saude>>({});
@@ -410,6 +421,7 @@ export default function Painel() {
     }
   };
   const sair = () => {
+    fecharPrevia();
     if (online) sairDoBanco();
     setVivo(null);
     setDb(null);
@@ -783,8 +795,11 @@ export default function Painel() {
   };
   const Topo = ({ children }: { children?: ReactNode }) => (
     <header className="cab">
-      <h1>{PAGS.find((p) => p[0] === pag)![1]}</h1>
-      <div>{children}</div>
+      <div className="cab-titulo">
+        <h1>{PAGS.find((p) => p[0] === pag)![1]}</h1>
+        <TelaCheiaPainel />
+      </div>
+      <div className="cab-acoes">{children}</div>
     </header>
   );
 
@@ -1027,6 +1042,7 @@ export default function Painel() {
                   )}
                 </td>
                 <td className="ac">
+                  <AcoesPrevia canal={c} abrir={reproduzir} />
                   {testaveis.includes(c) && (
                     <button
                       className="ic"
@@ -1112,7 +1128,14 @@ export default function Painel() {
       </>
     ),
     titulos: () => (
-      <Titulos db={db} mudar={mudar} janela={setJanela} confirmar={confirmar} avisar={avisar} />
+      <Titulos
+        db={db}
+        reproduzir={reproduzir}
+        mudar={mudar}
+        janela={setJanela}
+        confirmar={confirmar}
+        avisar={avisar}
+      />
     ),
     categorias: () => (
       <>
@@ -1409,7 +1432,7 @@ export default function Painel() {
   };
   return (
     <div id="painel">
-      <aside>
+      <aside inert={previa?.grande}>
         <Marca nome={db.config.nome} href="/" />
         <nav>
           {PAGS.map(([id, nome, Icone]) => (
@@ -1417,7 +1440,10 @@ export default function Painel() {
               key={id}
               className={id === pag ? "on" : ""}
               aria-current={id === pag ? "page" : undefined}
-              onClick={() => setPag(id)}
+              onClick={() => {
+                fecharPrevia();
+                setPag(id);
+              }}
             >
               <Icone /> <span>{nome}</span>
               {id === "canais" && novos > 0 && (
@@ -1441,7 +1467,12 @@ export default function Painel() {
           Por <b>{db.config.dev}</b>
         </p>
       </aside>
-      <main key={pag}>{paginas[pag]()}</main>
+      <main key={pag} inert={previa?.grande}>
+        {paginas[pag]()}
+      </main>
+      {ativo && previa && (
+        <PreviaCanal canal={ativo} grande={previa.grande} mudar={ampliar} fechar={fecharPrevia} />
+      )}
       {janela && (
         <Dialogo erro={nota?.mal ? nota.t : ""} j={janela} fechar={() => setJanela(null)} />
       )}

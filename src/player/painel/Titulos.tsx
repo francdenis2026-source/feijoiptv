@@ -3,6 +3,7 @@ import { Eye, EyeOff, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { capasDe, episodiosDe, idSerie, semAcento } from "../contexto";
 import type { Canal, Catalogo } from "../tipos";
+import { AcoesPrevia, TelaCheiaPainel } from "./PreviaCanal";
 import { MarcaKids, marcarKids } from "./Kids";
 import { Campo, idLivre, plural, slug, Tabela, type Janela, type Mesa } from "./vivo";
 
@@ -16,12 +17,14 @@ const generosDe = (db: Catalogo) =>
 
 export function Titulos({
   db,
+  reproduzir,
   mudar,
   janela,
   confirmar,
   avisar,
 }: {
   db: Catalogo;
+  reproduzir: (canal: Canal, grande: boolean) => void;
   mudar: (f: (d: Catalogo) => void, ok?: string) => Promise<boolean>;
   janela: (j: Janela) => void;
   confirmar: Mesa["confirmar"];
@@ -202,6 +205,7 @@ export function Titulos({
   );
   const acoes = (c: Canal) => (
     <td className="ac">
+      <AcoesPrevia canal={c} abrir={reproduzir} />
       <button
         className="ic"
         aria-label={(c.oculto ? "Mostrar " : "Ocultar ") + c.nome}
@@ -258,8 +262,11 @@ export function Titulos({
   return (
     <>
       <header className="cab">
-        <h1>Filmes e séries</h1>
-        <div>
+        <div className="cab-titulo">
+          <h1>Filmes e séries</h1>
+          <TelaCheiaPainel />
+        </div>
+        <div className="cab-acoes">
           <button className="b pri" onClick={() => editar()}>
             <Plus /> {aba === "filmes" ? "Adicionar filme" : "Adicionar episódio"}
           </button>

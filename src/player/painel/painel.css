@@ -1678,7 +1678,7 @@
     gap: 6px;
     margin-bottom: 9px;
   }
-  #painel .cab:has(+ .soma) h1 {
+  #painel .cab:has(+ .soma) .cab-titulo {
     grid-column: 1/-1;
   }
   #painel .cab:has(+ .soma) button {
@@ -1702,7 +1702,208 @@
   }
 }
 @media (max-width: 860px) {
-  #painel .cab:has(+ .soma) > div {
+  #painel .cab:has(+ .soma) > .cab-acoes {
     display: contents;
+  }
+}
+
+/* Controles independentes da página e da reprodução. */
+#painel .cab-titulo,
+#painel .cab-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#painel .cab-titulo {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+#painel .cab-acoes {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+#painel .cab-acoes .b {
+  margin-right: 0;
+}
+#painel .pagina-cheia {
+  flex: none;
+  background: var(--sup);
+  border: 1px solid var(--fio);
+}
+#painel .pagina-cheia[aria-pressed="true"],
+#painel .ver-canal {
+  color: var(--ac);
+}
+#painel .ver-canal svg {
+  fill: currentColor;
+  width: 16px;
+}
+#painel .ac .ic:hover,
+#painel .pagina-cheia:hover {
+  background: var(--sup2);
+  color: var(--txt);
+}
+#painel .ac .ic.per:hover {
+  background: #5a1d1a;
+}
+#painel .previa-admin {
+  position: fixed;
+  z-index: 7;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  background: #141722;
+  border: 1px solid #34394b;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px #000a;
+}
+#painel .previa-admin.ampliada,
+#painel .previa-admin:fullscreen {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  background: #08090e;
+}
+#painel .previa-topo,
+#painel .previa-controles {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  background: #141722;
+}
+#painel .previa-topo strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 6px;
+  font-weight: 600;
+}
+#painel .previa-admin .ic {
+  flex: none;
+  color: var(--txt);
+}
+#painel .previa-controles span {
+  padding-inline: 6px;
+  font-size: 13px;
+  color: #c9cfdf;
+}
+#painel .previa-imagem {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#painel .ampliada .previa-imagem {
+  flex: 1;
+  aspect-ratio: auto;
+}
+#painel .previa-palco {
+  position: absolute;
+  inset: 0;
+}
+#painel .previa-palco :is(video, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+#painel .previa-imagem .previa-radio {
+  color: var(--ac);
+  width: 54px;
+  height: 54px;
+  position: relative;
+}
+#painel .previa-espera {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 3px solid #ffffff38;
+  border-top-color: var(--ac);
+  border-radius: 50%;
+  animation: p-espera 0.8s linear infinite;
+}
+@keyframes p-espera {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 860px) {
+  #painel .cab:has(+ .soma) .cab-titulo {
+    justify-content: space-between;
+  }
+  #painel .cab:has(+ .soma) .cab-titulo .pagina-cheia {
+    width: 42px;
+  }
+  #painel .previa-admin {
+    right: 12px;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    width: min(330px, calc(100vw - 24px));
+    max-height: calc(100dvh - 110px);
+  }
+  #painel .previa-admin .ic {
+    width: 42px;
+    height: 42px;
+  }
+  #painel .tabela:has(.marca-todos) td.ac {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    justify-content: end;
+    gap: 2px;
+  }
+  #painel .tabela:has(.marca-todos) td.ac .ic {
+    width: 40px;
+    min-height: 40px;
+  }
+  #painel .tabela:has(.marca-todos) .canal .nome {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 520px) {
+  #painel .previa-admin:not(.ampliada) {
+    width: min(270px, calc(100vw - 24px));
+    bottom: 12px;
+    max-height: calc(100dvh - 24px);
+  }
+}
+#painel .pagina-cheia span {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--sup2);
+  color: var(--txt);
+  z-index: 8;
+  white-space: normal;
+}
+@media (max-width: 860px) {
+  #painel .tabela:has(.ver-canal):not(:has(.marca-todos)) td.ac {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    justify-content: end;
+    gap: 2px;
+  }
+  #painel .tabela:has(.ver-canal):not(:has(.marca-todos)) td.ac .ic {
+    width: 40px;
+  }
+  #painel .tabela:has(.ver-canal):not(:has(.marca-todos)) .canal .nome {
+    overflow-wrap: anywhere;
   }
 }

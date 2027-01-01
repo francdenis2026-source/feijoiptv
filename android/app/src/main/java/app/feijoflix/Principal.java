@@ -29,23 +29,26 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Map;
+import java.util.HashMap;
+import java.util.Collections;
 
 /** Abre as telas que vão dentro do APK (assets/web) e faz o que o site publicado faria. */
 public class Principal extends Activity {
   /* não mude: a ativação de cada pessoa fica guardada neste endereço, que só existe aqui dentro */
   private static final String SITIO = "http://localhost/";
   private static final String GUIA = "https://www.open-epg.com/files/brazil.xml.gz";
-  private static final Map<String, String> TIPOS =
-      Map.of(
-          "html", "text/html",
-          "js", "text/javascript",
-          "css", "text/css",
-          "svg", "image/svg+xml",
-          "png", "image/png",
-          "jpg", "image/jpeg",
-          "webp", "image/webp",
-          "ico", "image/x-icon",
-          "woff2", "font/woff2");
+  private static final Map<String, String> TIPOS = new HashMap<>();
+  static {
+    TIPOS.put("html", "text/html");
+    TIPOS.put("js", "text/javascript");
+    TIPOS.put("css", "text/css");
+    TIPOS.put("svg", "image/svg+xml");
+    TIPOS.put("png", "image/png");
+    TIPOS.put("jpg", "image/jpeg");
+    TIPOS.put("webp", "image/webp");
+    TIPOS.put("ico", "image/x-icon");
+    TIPOS.put("woff2", "font/woff2");
+  }
 
   private FrameLayout raiz;
   private WebView tela;
@@ -158,7 +161,7 @@ public class Principal extends Activity {
           null,
           200,
           "OK",
-          Map.of("Access-Control-Allow-Origin", "*"),
+          Collections.singletonMap("Access-Control-Allow-Origin", "*"),
           c.getInputStream());
     } catch (IOException e) {
       return falha(502, "Bad Gateway");
@@ -167,7 +170,7 @@ public class Principal extends Activity {
 
   private static WebResourceResponse falha(int codigo, String motivo) {
     return new WebResourceResponse(
-        "text/plain", "utf-8", codigo, motivo, Map.of(), new ByteArrayInputStream(new byte[0]));
+        "text/plain", "utf-8", codigo, motivo, Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
   }
 
   private class TelaCheia extends WebChromeClient {
