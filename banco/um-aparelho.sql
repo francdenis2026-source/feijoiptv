@@ -131,7 +131,7 @@ language plpgsql security definer set search_path = '' as $$
 declare hoje timestamptz := date_trunc('day', now() at time zone 'America/Rio_Branco') at time zone 'America/Rio_Branco';
 begin
   perform tv.exigir();
-  delete from tv.eventos where em < now() - interval '90 days';
+  delete from tv.eventos where em < now() - interval '24 hours';
   delete from tv.consumo where hora < now() - interval '180 days';
   return jsonb_build_object(
     'agora', now(),
