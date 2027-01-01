@@ -79,6 +79,9 @@ export function mover(d: Direcao) {
   if (regiao) {
     /* numa fileira, os lados não pulam para outra; antes do primeiro cartão vem a barra de categorias */
     const fileira = h && tr?.closest(".fileiras");
+    /* a fileira de cima pode estar recolhida sob o destaque: ela vem antes dos botões dele */
+    const corrida = !h && a.closest<HTMLElement>(".corrida");
+    if (!melhor && corrida) varre(corrida);
     if (!melhor && !fileira && !naBarra) varre(regiao);
     if (!melhor && d === "left" && regiao.matches(".miolo")) melhor = $(".lateral .ativa.f", c);
     if (!melhor && !fileira) varre((h ? regiao.parentElement : $(".topo", c)) ?? c);

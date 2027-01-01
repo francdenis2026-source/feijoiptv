@@ -17,7 +17,15 @@ import {
   Search,
   Tv as IconeTv,
 } from "lucide-react";
-import { Fragment, useEffect, useRef, useState, type ReactNode, type TouchEvent } from "react";
+import {
+  Fragment,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 import {
   contar,
   ehCapa,
@@ -294,7 +302,7 @@ function Grade({ g, gs }: { g: Grupo; gs: Grupo[] }) {
 function Fileiras({ tela, gs }: { tela: Tela; gs: Grupo[] }) {
   const tv = useTv();
   return (
-    <div className="corrida fileiras">
+    <div className="corrida fileiras rola">
       {gs.map((g, k) => (
         <Fragment key={g.id}>
           <section
@@ -401,6 +409,11 @@ function Destaque({ tela }: { tela: Tela }) {
   const dedo = useRef([0, 0]);
   const comVideo = !!tv.atual && !tv.flutuando;
   const { encolhida, mudar } = useEncolher(vez.heroi, comVideo);
+  /* com vídeo quem rola é a lista, sem ele é a tela toda: o cartão escolhido continua à vista na troca */
+  useLayoutEffect(() => {
+    const a = document.activeElement;
+    if (a?.closest(".corrida")) a.scrollIntoView({ block: "center", behavior: "instant" });
+  }, [comVideo]);
   const { aviso } = tv;
   useEffect(() => {
     if (!comVideo || encolhida || !emPe() || !ehCelular() || ler("dica-encolher", false)) return;
