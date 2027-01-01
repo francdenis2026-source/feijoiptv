@@ -37,9 +37,9 @@ import {
 import { contar, datarNovos, ehNovo, semAcento } from "../contexto";
 import { escreverM3U, lerM3U } from "../m3u";
 import { aplicarAtualizacaoCanais } from "../atualizacao-canais";
-import { removidosDoPacote, semRetirados } from "../busca-canais";
+import { removidosDoPacote, apresentarCanaisMagostream } from "../busca-canais";
 import { admin, entrar as entrarNoBanco, ErroBanco, sair as sairDoBanco, sessao } from "../banco";
-import { codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
+import { buscarCatalogo, codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } from "../nucleo";
 import { ligarOffline } from "../offline";
 import { Marca } from "../pecas";
 import { Aparelhos } from "./Aparelhos";
@@ -57,7 +57,7 @@ import type { Canal, Catalogo, Config, Tipo } from "../tipos";
 import "./painel.css";
 
 interface Saude {
-  ok: boolean;
+  ok: boolean | null;
   motivo?: string;
   altura?: number;
 }
@@ -216,26 +216,54 @@ function Entrada({ cfg, ao }: { cfg: Config; ao: () => Promise<void> }) {
 }
 
 /* ---------- janela ---------- */
-function Dialogo({ j, fechar }: { j: Janela; fechar: () => void }) {
+function Dialogo({ j, fechar, erro }: { erro: string; j: Janela; fechar: () => void }) {
+  const [salvando, setSalvando] = useState(false);
   const r = useRef<HTMLDialogElement>(null);
   useEffect(() => r.current?.showModal(), []);
   return (
-    <dialog ref={r} className="janela" onClose={fechar}>
+    <dialog
+      ref={r}
+      className="janela"
+      aria-labelledby="titulo-janela"
+      onCancel={(e) => {
+        if (salvando) e.preventDefault();
+      }}
+      onClose={fechar}
+    >
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          if ((await j.ao(new FormData(e.currentTarget))) !== false) r.current?.close();
+          if (salvando) return;
+          setSalvando(true);
+          try {
+            if ((await j.ao(new FormData(e.currentTarget))) !== false) r.current?.close();
+          } finally {
+            setSalvando(false);
+          }
         }}
       >
-        <h2>{j.titulo}</h2>
+        <h2 id="titulo-janela">{j.titulo}</h2>
         {j.corpo}
+        {erro && (
+          <p className="erro-gravacao" role="alert">
+            {erro}
+          </p>
+        )}
         <footer>
           {!j.so && (
-            <button type="button" className="b" onClick={() => r.current?.close()}>
+            <button
+              type="button"
+              autoFocus={j.perigo}
+              disabled={salvando}
+              className="b"
+              onClick={() => r.current?.close()}
+            >
               Cancelar
             </button>
           )}
-          <button className={"b " + (j.perigo ? "per" : "pri")}>{j.ok}</button>
+          <button disabled={salvando} className={"b " + (j.perigo ? "per" : "pri")}>
+            {salvando ? "Aguarde…" : j.ok}
+          </button>
         </footer>
       </form>
     </dialog>
@@ -268,6 +296,8 @@ export default function Painel() {
   const [atrasado, setAtrasado] = useState(false);
   const relogio = useRef<ReturnType<typeof setTimeout>>(undefined);
   const online = Nucleo.online;
+  const gravando = useRef(false);
+  const versaoAberta = useRef(0);
 
   const avisar = useCallback((t: string, mal = false) => {
     setNota({ t, mal });
@@ -296,12 +326,16 @@ export default function Painel() {
     setAtrasado(false);
   }, [banco]);
   const abrir = useCallback(async () => {
-    if (Nucleo.online) await atualizar();
+    if (Nucleo.online) {
+      await atualizar();
+      await buscarCatalogo();
+      versaoAberta.current = ler("cache.versao", 0);
+    }
     setDb(
       structuredClone(
         Nucleo.online
           ? Nucleo.db
-          : semRetirados(ler<Catalogo | null>("db", null) ?? ORIGINAL, ORIGINAL),
+          : apresentarCanaisMagostream(ler<Catalogo | null>("db", null) ?? ORIGINAL, ORIGINAL),
       ),
     );
   }, [atualizar]);
@@ -329,23 +363,37 @@ export default function Painel() {
 
   /** Aplica a mudança numa cópia e só troca se for salva. */
   async function mudar(f: (d: Catalogo) => void, ok = "Salvo.") {
-    const novo = structuredClone(db!);
-    f(novo);
-    datarNovos(db!.canais, novo.canais);
+    if (gravando.current) return false;
+    gravando.current = true;
     try {
+      const novo = structuredClone(db!);
+      f(novo);
+      datarNovos(db!.canais, novo.canais);
+      novo.removidos = removidosDoPacote(novo.canais, ORIGINAL);
       if (online) {
+        const atual = await banco<{ versao: number }>("tv_catalogo", {
+          p_versao: versaoAberta.current,
+        });
+        if (atual.versao !== versaoAberta.current) {
+          throw new Error(
+            "O catálogo mudou em outro aparelho. Recarregue o painel antes de salvar.",
+          );
+        }
         const v = await banco<number>("tv_catalogo_salvar", { p_dados: soCatalogo(novo) });
+        versaoAberta.current = v;
         gravar("cache", soCatalogo(novo));
         gravar("cache.versao", v);
-        Nucleo.db = novo;
       } else if (!gravar("db", soCatalogo(novo)))
         throw new Error("Este navegador não deixou salvar. A memória pode estar cheia.");
+      Nucleo.db = novo;
       setDb(novo);
       avisar(ok);
       return true;
     } catch (e) {
       avisar((e as Error).message, true);
       return false;
+    } finally {
+      gravando.current = false;
     }
   }
   const acao: Mesa["acao"] = async (nome, corpo, ok) => {
@@ -365,7 +413,7 @@ export default function Painel() {
     setDb(null);
   };
   const confirmar = (titulo: string, texto: string, ok: string, ao: () => unknown) =>
-    setJanela({ titulo, ok, perigo: true, corpo: <p>{texto}</p>, ao: () => void ao() });
+    setJanela({ titulo, ok, perigo: true, corpo: <p>{texto}</p>, ao: () => ao() });
 
   const filtrados = useMemo(() => {
     const t = semAcento(q.trim());
@@ -446,7 +494,7 @@ export default function Painel() {
     (c) => c.tipo === "tv" || c.tipo === "radio" || c.tipo === "filme",
   );
   const testados = Object.values(saude);
-  const falhas = testados.filter((s) => !s.ok).length;
+  const falhas = testados.filter((s) => s.ok === false).length;
 
   async function testar(c: Canal): Promise<Saude> {
     const fim = new AbortController();
@@ -455,7 +503,7 @@ export default function Painel() {
       fetch(u, { mode, signal: prazo() });
     // Num site https o navegador nem tenta abrir endereço http.
     if (location.protocol === "https:" && c.url.startsWith("http:"))
-      return { ok: true, motivo: "Só nos aplicativos" };
+      return { ok: null, motivo: "HTTP • testar no aplicativo" };
     try {
       let r = await pedir(c.url);
       // Segue da lista até um pedaço do vídeo: há canal com lista no ar e vídeo bloqueado.
@@ -464,11 +512,17 @@ export default function Painel() {
         if (!linhas.length) return { ok: false, motivo: "lista vazia" };
         r = await pedir(new URL(linhas.at(-1)!.trim(), r.url));
       }
-      return { ok: r.ok, motivo: r.ok ? "" : "HTTP " + r.status };
+      if (!r.ok) return { ok: false, motivo: "HTTP " + r.status };
+      if (/text\/html|application\/json/i.test(r.headers.get("content-type") ?? ""))
+        return { ok: false, motivo: "resposta sem mídia" };
+      const trecho = await r.body?.getReader().read();
+      return trecho?.value?.length
+        ? { ok: true }
+        : { ok: null, motivo: "Sem dados para verificar" };
     } catch {
       // O servidor existe, mas não deixa sites lerem a resposta: não dá para dizer que falhou.
       return await pedir(c.url, "no-cors").then(
-        () => ({ ok: true, motivo: "Não deu para conferir" }),
+        () => ({ ok: null, motivo: "Não deu para conferir" }),
         () => ({ ok: false, motivo: "o servidor não respondeu" }),
       );
     } finally {
@@ -499,7 +553,7 @@ export default function Painel() {
           // 503 no repasse é falta de configuração no site: vale para todos os canais dele.
           if (repassado && r.motivo === "HTTP 503") semFonte = r;
           // Uma falha pode ser passageira: só vale depois da segunda.
-          else if (!r.ok && !repetidos.has(c.id)) {
+          else if (r.ok === false && !repetidos.has(c.id)) {
             repetidos.add(c.id);
             fila.push(c);
             continue;
@@ -584,6 +638,14 @@ export default function Painel() {
           avisar("O link precisa começar com http:// ou https://.", true);
           return false;
         }
+        if (!v("nome") || !v("cat")) {
+          avisar("Informe o nome e escolha uma categoria.", true);
+          return false;
+        }
+        if (db!.canais.some((x) => x.id !== c?.id && x.url === v("url"))) {
+          avisar("Este endereço já está cadastrado.", true);
+          return false;
+        }
         if (numero && rep) {
           avisar(`O número ${numero} já é de ${rep.nome}.`, true);
           return false;
@@ -595,6 +657,7 @@ export default function Painel() {
               id: c?.id ?? idLivre(v("nome"), d.canais),
               nome: v("nome"),
               url: v("url"),
+              ...(c && c.url !== v("url") ? { fonteEditada: true } : {}),
               tipo: v("tipo") as Tipo,
               cat: v("cat"),
               numero,
@@ -707,9 +770,12 @@ export default function Painel() {
   const Selo = ({ c }: { c: Canal }) => {
     const s = saude[c.id];
     if (!s) return <span className="fraco">Não testado</span>;
+    if (s.ok === null) return <span className="fraco">{s.motivo}</span>;
     return (
       <span className={"st " + (s.ok ? "ok" : "mal")}>
-        {s.ok ? (s.motivo || "No ar") + (s.altura ? ` ${s.altura}p` : "") : "Falhou: " + s.motivo}
+        {s.ok
+          ? (s.motivo || "Sinal recebido") + (s.altura ? ` ${s.altura}p` : "")
+          : "Falhou: " + s.motivo}
       </span>
     );
   };
@@ -967,7 +1033,7 @@ export default function Painel() {
                         avisar("Testando " + c.nome + "…");
                         const r = await testar(c);
                         setSaude((s) => ({ ...s, [c.id]: r }));
-                        avisar(r.ok ? c.nome + " está no ar." : c.nome + " não respondeu.", !r.ok);
+                        avisar(c.nome + " • " + (r.motivo || "Sinal recebido"), r.ok === false);
                       }}
                     >
                       <Zap />
@@ -1007,10 +1073,16 @@ export default function Painel() {
                         `Apagar ${c.nome}?`,
                         "O canal sai do player e da playlist.",
                         "Apagar canal",
-                        () =>
-                          mudar((d) => {
+                        async () => {
+                          const salvo = await mudar((d) => {
                             d.canais = d.canais.filter((y) => y.id !== c.id);
-                          }, c.nome + " foi apagado."),
+                          }, c.nome + " foi apagado.");
+                          if (salvo) {
+                            setApagados([c]);
+                            setMarcados(new Set());
+                          }
+                          return salvo;
+                        },
                       )
                     }
                   >
@@ -1157,7 +1229,12 @@ export default function Painel() {
               disabled={!m3uUrl.trim()}
               onClick={async () => {
                 try {
-                  setM3u(await (await fetch(m3uUrl.trim())).text());
+                  setM3u("");
+                  const resposta = await fetch(m3uUrl.trim(), { cache: "no-store" });
+                  if (!resposta.ok) throw new Error();
+                  const texto = await resposta.text();
+                  if (!lerM3U(texto).length) throw new Error();
+                  setM3u(texto);
                   avisar("Lista carregada. Confira e importe.");
                 } catch {
                   avisar("Não consegui baixar daqui. Baixe o arquivo e envie abaixo.", true);
@@ -1167,13 +1244,20 @@ export default function Painel() {
               Buscar lista
             </button>
             <label className="b arquivo">
-              Escolher arquivo
+              Escolher listas
               <input
                 type="file"
+                multiple
                 accept=".m3u,.m3u8,.txt"
                 onChange={async (e) => {
-                  const a = e.target.files?.[0];
-                  if (a) setM3u(await a.text());
+                  const arquivos = Array.from(e.target.files ?? []);
+                  e.target.value = "";
+                  if (!arquivos.length) return;
+                  try {
+                    setM3u((await Promise.all(arquivos.map((a) => a.text()))).join("\n"));
+                  } catch {
+                    avisar("Falha ao ler as listas selecionadas.", true);
+                  }
                 }}
               />
             </label>
@@ -1300,13 +1384,14 @@ export default function Painel() {
                     async () => {
                       if (online) {
                         const r = await acao("tv_catalogo_salvar", { p_dados: null }, "Pronto.");
-                        if (r === undefined) return;
+                        if (r === undefined) return false;
                         gravar("cache", null);
                         gravar("cache.versao", null);
                         Nucleo.db = ORIGINAL;
                       } else gravar("db", null);
                       await abrir();
                       avisar("Catálogo original de volta.");
+                      return true;
                     },
                   )
                 }
@@ -1354,7 +1439,9 @@ export default function Painel() {
         </p>
       </aside>
       <main key={pag}>{paginas[pag]()}</main>
-      {janela && <Dialogo j={janela} fechar={() => setJanela(null)} />}
+      {janela && (
+        <Dialogo erro={nota?.mal ? nota.t : ""} j={janela} fechar={() => setJanela(null)} />
+      )}
       <div className={"aviso" + (nota ? " on" : "") + (nota?.mal ? " mal" : "")} role="status">
         {nota?.t}
       </div>

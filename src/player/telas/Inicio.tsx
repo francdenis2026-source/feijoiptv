@@ -182,7 +182,7 @@ function Lateral({
   resto?: ReactNode;
 }) {
   const tv = useTv();
-  const fixa = !!tv.pref.barra || !!resto;
+  const fixa = (tv.pref.barra ?? true) || !!resto;
   const Puxador = fixa ? PanelLeftClose : PanelLeftOpen;
   return (
     <aside className={"lateral" + (fixa ? "" : " fina")}>
@@ -197,7 +197,7 @@ function Lateral({
           }}
         >
           <Puxador aria-hidden="true" />
-          <span>{fixa ? "Recolher o menu" : "Manter o menu aberto"}</span>
+          <span>{fixa ? "Recolher menu" : "Fixar menu"}</span>
         </button>
       )}
       <button
@@ -209,7 +209,7 @@ function Lateral({
         }}
       >
         <Search aria-hidden="true" />
-        <span>Buscar canais, filmes, séries</span>
+        <span>Buscar no catálogo</span>
       </button>
       {tela === "series" && serieAberta(sel) && (
         <button type="button" className="procura f" onClick={() => tv.setCat("series", "")}>
@@ -227,7 +227,8 @@ function Lateral({
             id: x.id,
             nome: x.nome,
             conta: x.itens.length,
-            ...(m ? { Icone: m[0], tinta: m[1] } : {}),
+            Icone: m?.[0] ?? LayoutGrid,
+            tinta: m?.[1] ?? "var(--ac)",
           };
         })}
         sel={sel}
@@ -309,7 +310,7 @@ function Fileiras({ tela, gs }: { tela: Tela; gs: Grupo[] }) {
               <button type="button" onClick={() => trocar("lista", () => tv.setCat(tela, g.id))}>
                 {g.nome}
                 <small>
-                  Ver tudo <ChevronRight />
+                  Ver tudo ({g.itens.length}) <ChevronRight />
                 </small>
               </button>
             </h2>

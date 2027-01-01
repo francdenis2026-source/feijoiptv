@@ -6,7 +6,7 @@ import {
   LockOpen,
   MonitorPlay,
   Expand,
-  ListVideo,
+  PanelsTopLeft,
   Pause,
   Info as InfoIcone,
   Maximize,
@@ -70,7 +70,7 @@ import {
   type Motivo,
   type Ordem,
 } from "./nucleo";
-import { semRetirados } from "./busca-canais";
+import { apresentarCanaisMagostream } from "./busca-canais";
 import { ligarPulso } from "./pulso";
 import {
   Animacao,
@@ -111,6 +111,7 @@ import "./player.css";
 import "./quadro.css";
 import "./arte.css";
 import "./refino.css";
+import "./guia.css";
 import { resumoDaConta } from "./licenca";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
@@ -155,7 +156,7 @@ function Relogio() {
 export default function App() {
   const [fase, setFase] = useState<"abertura" | "ativar" | "guia">("abertura");
   const [db, setDb] = useState(() =>
-    semRetirados(ler("db", null) ?? ler("cache", null) ?? Nucleo.db, ORIGINAL),
+    apresentarCanaisMagostream(ler("db", null) ?? ler("cache", null) ?? Nucleo.db, ORIGINAL),
   );
   const [tela, setTela] = useState<Tela>("inicio");
   const [cats, setCats] = useState<Record<string, string>>({});
@@ -194,7 +195,19 @@ export default function App() {
   const [kids, setKids] = useState(() => ler("kids", false));
   /* tudo o que o player mostra, busca, sorteia ou abre pelo número sai daqui */
   const visiveis = useMemo(
-    () => db.canais.filter((c) => !c.oculto && c.tipo !== "site" && (!kids || paraKids(c))),
+    () =>
+      db.canais.filter(
+        (c) =>
+          !c.oculto &&
+          c.tipo !== "site" &&
+          (!kids || paraKids(c)) &&
+          !(
+            c.id.startsWith("lista-") &&
+            c.url.startsWith("http:") &&
+            location.protocol === "https:" &&
+            Motor.web()
+          ),
+      ),
     [db, kids],
   );
   const skin = skinDe(pref.skin ?? cfg.skin);
@@ -500,6 +513,31 @@ export default function App() {
         .then(() => setDb(Nucleo.db))
         .catch(() => {});
   };
+  useEffect(() => {
+    if (fase !== "guia") return;
+    const sincronizar = (e: StorageEvent) => {
+      if (e.key !== (Nucleo.online ? "envira.cache" : "envira.db")) return;
+      const salvo = e.newValue
+        ? ler<typeof ORIGINAL | null>(Nucleo.online ? "cache" : "db", null)
+        : null;
+      Nucleo.db = apresentarCanaisMagostream(salvo ?? ORIGINAL, ORIGINAL);
+      setDb(Nucleo.db);
+    };
+    const retomar = () => {
+      if (!document.hidden && Nucleo.online)
+        void buscarCatalogo()
+          .then(() => setDb(Nucleo.db))
+          .catch(() => {});
+    };
+    window.addEventListener("storage", sincronizar);
+    document.addEventListener("visibilitychange", retomar);
+    window.addEventListener("online", retomar);
+    return () => {
+      window.removeEventListener("storage", sincronizar);
+      document.removeEventListener("visibilitychange", retomar);
+      window.removeEventListener("online", retomar);
+    };
+  }, [fase]);
   const ligado = fase === "guia" || !!impedido;
   useEffect(() => (ligado ? ligarPulso((o) => cumprir.current(o)) : undefined), [ligado]);
 
@@ -591,11 +629,8 @@ export default function App() {
     const l = novidades(visiveis).filter((c) => c.em! > visto);
     if (!l.length) return;
     gravar("novidades", l[0]!.em);
-    const nomes = l.slice(0, 2).map((c) => c.nome);
     aviso(
-      l.length === 1
-        ? `Novidade: ${nomes[0]}`
-        : `${l.length} novidades: ${nomes.join(l.length > 2 ? ", " : " e ")}${l.length > 2 ? ` e mais ${l.length - 2}` : ""}`,
+      l.length === 1 ? "Novo no catálogo • " + l[0]!.nome : l.length + " novos itens em Novidades",
     );
   }, [fase, visiveis, aviso]);
   useEffect(() => {
@@ -986,12 +1021,14 @@ export default function App() {
               )}
               <button
                 type="button"
-                className="icone f plano"
+                className="icone f plano abrir-guia"
                 aria-label="Lista de canais"
-                title="Lista de canais"
+                title="Guia de canais (L)"
+                aria-keyshortcuts="L"
                 onClick={() => setLista(true)}
               >
-                <ListVideo />
+                <PanelsTopLeft />
+                <span className="texto-guia">Guia</span>
               </button>
               {kids && (
                 <button

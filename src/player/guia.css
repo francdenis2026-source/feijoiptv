@@ -1,0 +1,328 @@
+/* Guia, compartilhado com as aparências claras e escuras */
+#tv .topo {
+  border-bottom: 1px solid var(--fio);
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.85rem;
+}
+#tv .topo .marca {
+  letter-spacing: -0.045em;
+}
+#tv :is(.topo, .lateral, .lc-cats) svg {
+  stroke-width: 1.85;
+  flex-shrink: 0;
+}
+#tv .topo .icone:not(:focus-visible),
+#tv .conta:not(:focus-visible) {
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--sup) 76%, transparent);
+  box-shadow: inset 0 0 0 1px var(--fio);
+}
+#tv .topo .icone:hover {
+  color: var(--ac);
+  background: var(--sup2);
+}
+.texto-guia {
+  display: none;
+}
+#tv .abas .marcador,
+#tv .categorias .marcador {
+  display: none;
+}
+#tv .abas .filtro.ativa:not(:focus-visible),
+#tv .categorias .filtro.ativa:not(:focus-visible) {
+  color: var(--txt);
+  background: color-mix(in srgb, var(--ac) 13%, var(--sup));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 25%, transparent);
+}
+#tv :is(.abas, .categorias) .filtro.ativa:not(:focus-visible) svg {
+  color: var(--ac);
+}
+#tv .categorias .filtro svg {
+  opacity: 1;
+  color: var(--tinta, var(--txt2));
+}
+#tv .categorias .filtro small {
+  font-size: 0.85em;
+  font-weight: 600;
+  opacity: 1;
+  color: var(--txt2);
+  font-variant-numeric: tabular-nums;
+}
+#tv .categorias .filtro:focus-visible :is(svg, small) {
+  color: inherit;
+}
+#tv .lc-cat svg {
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.65em;
+}
+#tv .lc-cat.on svg {
+  color: var(--ac);
+}
+#tv .lc-canal {
+  border-radius: 0.8rem;
+}
+#tv .cartao:not(.filme) {
+  border-radius: 1rem;
+  background: var(--sup);
+  box-shadow: inset 0 0 0 1px var(--fio);
+  padding: 0.32rem 0.32rem 0.6rem;
+  transition:
+    box-shadow 0.18s,
+    background 0.18s;
+}
+#tv .cartao:not(.filme) .capa {
+  border-radius: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+#tv .cartao:not(.filme) :is(.nome, .sub) {
+  padding-left: 0.48rem;
+  padding-right: 2.35rem;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#tv .cartao:not(.filme) .nome {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+#tv .cartao:not(.filme) .sub {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+#tv .cartao:not(.filme) .amar {
+  right: 0.05rem;
+  bottom: 0.28rem;
+}
+#tv .cartao .numero-guia {
+  position: absolute;
+  bottom: 0.42rem;
+  left: 0.42rem;
+  padding: 0.17rem 0.4rem;
+  border-radius: 0.36rem;
+  background: #101521d9;
+  color: white;
+  letter-spacing: 0.04em;
+  font:
+    600 0.81rem/1.2 Figtree,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#tv .cartao:not(.filme) .logo:not(.cheia) {
+  max-height: 64%;
+  max-width: 76%;
+  object-fit: contain;
+}
+#tv .cartao:not(.filme):is(:hover, :focus-visible, .tocando) {
+  background: var(--sup2);
+  box-shadow: inset 0 0 0 2px var(--ac);
+}
+#tv .cartao:not(.filme):hover .capa {
+  transform: none;
+  box-shadow: none;
+}
+#tv .fileiras .titulo small {
+  opacity: 1;
+  color: var(--txt2);
+  font-size: 0.74em;
+}
+@media (orientation: landscape), (min-width: 901px) {
+  #tv .topo {
+    height: 3.8rem;
+  }
+  #tv .topo .marca {
+    margin-right: 1.35rem;
+    font-size: 1.65rem;
+  }
+  #tv .abas {
+    gap: 0.18rem;
+    margin-left: 0;
+    min-width: 0;
+  }
+  #tv .abas .filtro {
+    padding: 0 0.8rem;
+    height: 2.75rem;
+    font-size: 1.06rem;
+    border-radius: 0.78rem;
+  }
+  #tv .abas .filtro svg {
+    display: block;
+    font-size: 1.17rem;
+    margin-right: 0.42rem;
+  }
+  #tv .topo .abrir-guia {
+    width: auto;
+    gap: 0.42rem;
+    padding: 0 0.8rem;
+  }
+  .texto-guia {
+    display: inline;
+    font:
+      600 1rem Figtree,
+      sans-serif;
+  }
+  #tv .topo .relogio {
+    font-size: 1.08rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  #tv .quadro .lateral {
+    border-radius: 1.2rem;
+    background: linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--ac) 5%, var(--sup)),
+      var(--sup) 40%
+    );
+    box-shadow: inset 0 0 0 1px var(--fio);
+    padding: 0.6rem 0.7rem;
+  }
+  #tv .lateral:not(.fina) {
+    width: 19rem;
+    margin-right: 1.25rem;
+  }
+  #tv .lateral .puxador {
+    font-weight: 600;
+    font-size: 0.97rem;
+  }
+  #tv .lateral .procura {
+    font-size: 1.02rem;
+    min-height: 2.85rem;
+    border-radius: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+  #tv .categorias .filtro {
+    min-height: 2.85rem;
+    margin-bottom: 0.15rem;
+    font-size: 1.06rem;
+    border-radius: 0.72rem;
+  }
+  #tv .categorias .filtro svg {
+    font-size: 1.32rem;
+  }
+  #tv .lateral:not(.fina) .categorias .filtro svg {
+    margin-right: 0.8rem;
+  }
+  #tv .lateral .total {
+    border-top: 1px solid var(--fio);
+    padding-top: 0.55rem;
+  }
+  #tv .heroi.grande:not(:has(#previa)) {
+    border-radius: 1.15rem;
+    background-color: var(--sup);
+    box-shadow: inset 0 0 0 1px var(--fio);
+  }
+}
+@media (max-width: 1100px) and (orientation: landscape),
+  (max-height: 540px) and (orientation: landscape) {
+  #tv .topo .marca {
+    margin-right: 0.65rem;
+  }
+  #tv .abas .filtro {
+    padding: 0 0.52rem;
+  }
+  #tv .abas .filtro svg,
+  .texto-guia {
+    display: none;
+  }
+  #tv .topo .abrir-guia {
+    padding: 0 0.4rem;
+  }
+  #tv .topo {
+    min-height: 45px;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  #tv .topo {
+    min-height: 49px;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+  }
+  #tv .abas {
+    background: var(--sup);
+    align-items: center;
+  }
+  #tv .abas .filtro {
+    min-width: 0;
+    font-size: clamp(10px, 2.95vw, 13px);
+    height: 54px;
+    border-radius: 12px;
+  }
+  #tv .abas .filtro svg {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  #tv .categorias .filtro {
+    border-radius: 14px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  #tv .categorias .filtro svg {
+    display: inline-block;
+    font-size: 17px;
+    margin-right: 7px;
+  }
+  #tv .cartao:not(.filme) :is(.nome, .sub) {
+    padding-left: 5px;
+    padding-right: 39px;
+  }
+  #tv .cartao:not(.filme) .nome {
+    font-size: 14px;
+  }
+  #tv .cartao:not(.filme) .amar {
+    right: 0;
+    bottom: 3px;
+  }
+  #tv .fileiras .titulo {
+    font-size: 1.32rem;
+  }
+}
+@media (min-width: 901px) and (min-height: 541px) {
+  #tv .miolo .heroi.grande {
+    height: clamp(19rem, 38vh, 24rem);
+    margin: 0 1.6rem 1.15rem 0;
+  }
+  #tv .grande .texto {
+    padding: 0 0 1rem 1.7rem;
+  }
+  #tv .grande .ficha h1 {
+    font-size: 3.25rem;
+  }
+  #tv .grande .desc {
+    font-size: 1.1rem;
+    -webkit-line-clamp: 2;
+  }
+  #tv .grande .passos {
+    margin-left: 1.25rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #tv .grande .texto {
+    padding-left: 1rem;
+  }
+  #tv .lateral:not(.fina) {
+    width: 17rem;
+  }
+}
+#tv .mais-resultados {
+  grid-column: 1/-1;
+  justify-content: center;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+}
+#tv :is(.capa, .placa):has(> .letreiro) {
+  background: radial-gradient(ellipse at 30% 0%, var(--tom), #111625 95%), #141a2b;
+}
+#tv :is(.capa, .placa) > .letreiro {
+  color: white;
+  text-shadow: 0 1px 5px #0009;
+}
+#tv .cartao:not(.filme) .capa:has(> .letreiro) {
+  background: linear-gradient(135deg, #11182799, #0e1223ed), var(--tom);
+}
+@media (orientation: landscape), (min-width: 901px) {
+  #tv .lateral:not(.fina) .categorias .filtro > span:not(.onda) {
+    white-space: normal;
+    line-height: 1.18;
+  }
+}

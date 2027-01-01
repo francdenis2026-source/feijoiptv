@@ -1,6 +1,7 @@
 import { apresentarCanaisBrasil, apresentarCanaisMagostream } from "./busca-canais";
 /* Guarda preferências, conversa com o banco quando ele responde e cuida da ativação. */
 import { ErroBanco, rpc } from "./banco";
+import listas from "./canais-listas.json";
 import embutido from "./catalogo.json";
 import { CANAIS_BR_NOVOS } from "./canais-br-novos";
 import { embaralhar } from "./sha256";
@@ -12,7 +13,7 @@ const memoria = new Map<string, unknown>();
 const base = embutido.db as Catalogo;
 export const ORIGINAL: Catalogo = {
   ...base,
-  canais: [...base.canais, ...CANAIS_BR_NOVOS],
+  canais: [...base.canais, ...CANAIS_BR_NOVOS, ...(listas as Catalogo["canais"])],
   removidos: [...(base.removidos ?? []), "iptvorg-sbt-nova-mutum"],
 };
 const CODIGOS = embutido.codigos as CodigoLocal[];

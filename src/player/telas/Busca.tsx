@@ -42,7 +42,8 @@ export function Busca() {
     ...capasDe(tv.visiveis),
     ...tv.visiveis.filter((c) => soltos || !c.serie),
   ].filter((c) => doTipo(c) && (!termo || correspondeCanal(c, termo, cat.get(c.cat))));
-  const lista = achados.slice(0, 80);
+  const [limite, setLimite] = useState(80);
+  const lista = achados.slice(0, limite);
   const titulo = termo
     ? `${achados.length} ${achados.length === 1 ? "resultado" : "resultados"}`
     : f === "favoritos"
@@ -66,6 +67,7 @@ export function Busca() {
             value={q}
             onChange={(e) => {
               if (!q && f === "favoritos") setF("tudo");
+              setLimite(80);
               setQ(e.target.value);
             }}
             placeholder="Canal, filme, série ou rádio"
@@ -85,7 +87,15 @@ export function Busca() {
             </button>
           )}
         </label>
-        <Filtros rotulo="Mostrar" itens={[...TIPOS]} sel={f} ao={setF} />
+        <Filtros
+          rotulo="Mostrar"
+          itens={[...TIPOS]}
+          sel={f}
+          ao={(tipo) => {
+            setLimite(80);
+            setF(tipo);
+          }}
+        />
       </div>
       <h2 aria-live="polite">{lista.length ? titulo : ""}</h2>
       {lista.length ? (
@@ -93,6 +103,15 @@ export function Busca() {
           {lista.map((c, i) => (
             <Cartao key={c.id} c={c} i={i} />
           ))}
+          {lista.length < achados.length && (
+            <button
+              type="button"
+              className="bt f mais-resultados"
+              onClick={() => setLimite((n) => n + 80)}
+            >
+              Mostrar mais ({lista.length} de {achados.length})
+            </button>
+          )}
         </div>
       ) : f === "favoritos" && !termo ? (
         <Vazio Icone={Heart} titulo="Guarde aqui o que você mais assiste">

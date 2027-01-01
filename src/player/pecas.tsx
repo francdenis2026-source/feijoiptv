@@ -299,6 +299,7 @@ export function Filtros<T extends string>({
           key={o.id}
           className={"filtro f" + (o.id === sel ? " ativa" : "")}
           aria-pressed={o.id === sel}
+          title={o.nome}
           onClick={(e) => {
             ao(o.id);
             /* com o mouse, a coluna não anda: só a faixa do telefone e o controle remoto centralizam */
@@ -367,8 +368,8 @@ export function Figura({
   /** Está à vista assim que a tela abre: não espera a rolagem para baixar. */
   ja?: boolean;
 }) {
-  const [falhou, setFalhou] = useState(false);
-  if (!c.logo || falhou)
+  const [falhou, setFalhou] = useState("");
+  if (!c.logo || falhou === c.logo)
     return <span className="letreiro">{nome || c.tipo === "filme" ? c.nome : sigla(c.nome)}</span>;
   return (
     <img
@@ -377,7 +378,7 @@ export function Figura({
       loading={ja ? "eager" : "lazy"}
       referrerPolicy="no-referrer"
       className={c.tipo === "filme" || ehClipe(c) ? "poster" : "logo" + (c.cheia ? " cheia" : "")}
-      onError={() => setFalhou(true)}
+      onError={() => setFalhou(c.logo ?? "")}
     />
   );
 }
@@ -494,12 +495,17 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
     >
       <span className="capa" style={pintar(c)}>
         <Figura c={c} ja={i < 18} />
+        {c.tipo === "tv" && c.numero > 0 && (
+          <span className="numero-guia">{String(c.numero).padStart(3, "0")}</span>
+        )}
         <span className="vidro">
           <Play />
         </span>
         {ehNovo(c) && <span className="novo">Novo</span>}
       </span>
-      <span className="nome">{c.nome}</span>
+      <span className="nome" title={c.nome}>
+        {c.nome}
+      </span>
       <span className="sub">
         {tocando ? (
           <span className="no-ar">
@@ -541,7 +547,9 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
       <span className="placa" style={pintar(c)} aria-hidden="true">
         <Figura c={c} />
       </span>
-      <span className="nome">{c.nome}</span>
+      <span className="nome" title={c.nome}>
+        {c.nome}
+      </span>
       {ehNovo(c) && <span className="novo">Novo</span>}
       <Amar c={c} tv={tv} favorito={favorito} />
       <span className="sub">

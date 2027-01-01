@@ -1673,3 +1673,46 @@
     height: 44px;
   }
 }
+
+#painel .erro-gravacao {color:#ffabba;font-weight:600;margin:.7rem 0}
+#painel nav button.on {box-shadow:inset 3px 0 var(--ac)}
+#painel .ic {border-radius:10px}
+#painel .ic.per {color:#ff9b9b}
+#painel .janela footer {gap:10px;flex-wrap:wrap}
+#painel .janela button:disabled {cursor:wait;opacity:.65}
+#painel .tabela tbody tr:focus-within {background:var(--sup2)}
+@media(max-width:760px){
+  #painel .janela {max-height:90dvh;overflow:auto}
+  #painel .janela .duas {grid-template-columns:minmax(0,1fr)}
+  #painel .janela footer {position:sticky;bottom:0;background:var(--sup);padding-block:8px}
+  #painel .janela .b,#painel .ac .ic {min-height:44px}
+}
+#painel > main > .soma {
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--fio);
+  border-radius: 14px;
+  background: var(--sup);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+#painel > main > .soma div {
+  flex: 1 0 auto;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+#painel > main > .soma div:first-child { background: var(--sup2) }
+#painel > main > .soma dd { font-size: 19px }
+#painel .cab button, #painel .peneira :is(input,select) { border-radius: 10px }
+#painel .tabela .canal small { max-width: 24vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+@media (max-width:860px) {
+  #painel > main > .soma {margin-bottom: 8px}
+  #painel > main > .soma div {padding:4px 8px}
+  #painel .cab:has(+ .soma) {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
+  #painel .cab:has(+ .soma) h1 {grid-column:1/-1}
+  #painel .cab:has(+ .soma) button {font-size:13px;min-height:40px;margin:0;padding:5px;justify-content:center;white-space:normal}
+  #painel nav button.on {box-shadow:inset 0 2px var(--ac)}
+  #painel .peneira select {min-width:0;padding-inline:6px;font-size:13px}
+  #painel .tabela .canal small {max-width:30vw}
+}
+@media(max-width:860px){#painel .cab:has(+ .soma)>div{display:contents}}

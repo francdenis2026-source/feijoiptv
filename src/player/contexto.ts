@@ -21,7 +21,7 @@ export interface Pref {
   movimento?: string | undefined;
   /** O vídeo fica numa janela solta por cima do guia. */
   flutua?: boolean | undefined;
-  /** Barra de categorias fixa aberta. Sem escolha, ela fica recolhida e abre quando se chega nela. */
+  /** Barra de categorias fixa aberta. Aberta por padrão no computador. */
   barra?: boolean | undefined;
 }
 export type Botao = [texto: string, ao?: (() => void) | undefined, Icone?: LucideIcon];

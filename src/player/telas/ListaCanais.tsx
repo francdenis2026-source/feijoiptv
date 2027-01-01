@@ -1,6 +1,7 @@
+import { MARCAS } from "../categorias";
 import { correspondeCanal } from "../busca-canais";
 /* Lista viva: abre por cima do vídeo, mostra número e sinal de cada canal e troca sem fechar. */
-import { ExternalLink, Search, X } from "lucide-react";
+import { ExternalLink, Search, X, LayoutGrid } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { semAcento, subtitulo, useTv } from "../contexto";
 import { focar } from "../foco";
@@ -39,13 +40,13 @@ function useSinais(itens: Canal[]) {
   useEffect(() => {
     const fim = new AbortController();
     const fila = itens.filter(
-      (c) => c.tipo !== "site" && !(Date.now() - (memoria.get(c.id)?.em ?? 0) < VALE),
+      (c) => c.tipo !== "site" && !(Date.now() - (memoria.get(c.url)?.em ?? 0) < VALE),
     );
     const trabalha = async () => {
       for (let c = fila.shift(); c && !fim.signal.aborted; c = fila.shift()) {
         const sinal = await conferir(c, fim.signal);
         if (fim.signal.aborted) return;
-        memoria.set(c.id, { sinal, em: Date.now() });
+        memoria.set(c.url, { sinal, em: Date.now() });
         bate((n) => n + 1);
       }
     };
@@ -56,9 +57,14 @@ function useSinais(itens: Canal[]) {
       fim.abort();
     };
   }, [itens]);
-  return (c: Canal): Sinal => memoria.get(c.id)?.sinal ?? "vendo";
+  return (c: Canal): Sinal => memoria.get(c.url)?.sinal ?? "vendo";
 }
 const TEXTO: Record<Sinal, string> = { vendo: "Conferindo", sim: "No ar", nao: "Sem resposta" };
+
+function IconeCategoria({ id }: { id: string }) {
+  const Icone = MARCAS[id]?.[0] ?? LayoutGrid;
+  return <Icone aria-hidden="true" />;
+}
 
 function Logo({ c }: { c: Canal }) {
   const [ruim, setRuim] = useState(false);
@@ -99,19 +105,21 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
   );
   const [cat, setCat] = useState(atual?.cat ?? grupos[0]?.id ?? "");
   const t = semAcento(q.trim());
+  const [limite, setLimite] = useState(60);
   const itens = useMemo(
     () =>
       t
-        ? visiveis
-            .filter((c) => correspondeCanal(c, t, db.categorias.find((g) => g.id === c.cat)?.nome))
-            .slice(0, 60)
+        ? visiveis.filter((c) =>
+            correspondeCanal(c, t, db.categorias.find((g) => g.id === c.cat)?.nome),
+          )
         : (grupos.find((g) => g.id === cat)?.itens ?? []),
     [t, cat, grupos, visiveis, db.categorias],
   );
-  const sinal = useSinais(itens);
-  const mostra = so ? itens.filter((c) => c.tipo !== "site" && sinal(c) === "sim") : itens;
-  const noAr = itens.filter((c) => c.tipo !== "site" && sinal(c) === "sim").length;
-  const conferindo = itens.some((c) => c.tipo !== "site" && sinal(c) === "vendo");
+  const pagina = useMemo(() => (t ? itens.slice(0, limite) : itens), [t, itens, limite]);
+  const sinal = useSinais(pagina);
+  const mostra = so ? pagina.filter((c) => c.tipo !== "site" && sinal(c) === "sim") : pagina;
+  const noAr = pagina.filter((c) => c.tipo !== "site" && sinal(c) === "sim").length;
+  const conferindo = pagina.some((c) => c.tipo !== "site" && sinal(c) === "vendo");
   const caixa = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const alvo = caixa.current?.querySelector<HTMLElement>(".lc-canal.agora, .lc-canal");
@@ -153,7 +161,10 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
             className="f"
             type="search"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={(e) => {
+              setLimite(60);
+              setQ(e.target.value);
+            }}
             placeholder="Nome ou número do canal"
             aria-label="Buscar por nome ou número"
           />
@@ -171,6 +182,7 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
                   setCat(g.id);
                 }}
               >
+                <IconeCategoria id={g.id} />
                 <span>{g.nome}</span>
                 <b>{g.itens.length}</b>
               </button>
@@ -213,6 +225,15 @@ export function ListaCanais({ fechar }: { fechar: () => void }) {
                 </button>
               );
             })}
+            {pagina.length < itens.length && (
+              <button
+                type="button"
+                className="bt f mais-resultados"
+                onClick={() => setLimite((n) => n + 60)}
+              >
+                Mostrar mais ({pagina.length} de {itens.length})
+              </button>
+            )}
             {!mostra.length && (
               <p className="lc-nada">
                 {so && conferindo
