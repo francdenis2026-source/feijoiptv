@@ -1,0 +1,41 @@
+name: Disponibilidade dos canais
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8,28,48 * * * *'
+  push:
+    branches: [main]
+    paths: ['src/player/canais*', 'src/player/catalogo.json', 'scripts/sinais.py', '.github/workflows/sinais.yml']
+permissions:
+  contents: write
+concurrency: sinais
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar fontes
+        run: |
+          curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/sinais/sinais.json" -o sinais.json || rm -f sinais.json
+          python3 scripts/sinais.py
+      - name: Publicar somente o relatório na branch sinais
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          gh auth setup-git
+          if git ls-remote --exit-code origin refs/heads/sinais; then
+            git fetch --depth=1 origin sinais
+            git read-tree FETCH_HEAD
+            parent="-p FETCH_HEAD"
+          else
+            git read-tree --empty
+            parent=""
+          fi
+          git add -f sinais.json
+          commit=$(git commit-tree "$(git write-tree)" $parent -m "Atualiza disponibilidade")
+          git push origin "$commit:refs/heads/sinais"
