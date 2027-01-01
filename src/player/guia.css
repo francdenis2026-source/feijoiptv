@@ -326,3 +326,17 @@
     line-height: 1.18;
   }
 }
+
+#tv .titulo-favoritos {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  height: auto;
+}
+#tv .titulo-favoritos small {
+  color: var(--txt2);
+  font:
+    600 0.96rem/1.25 Figtree,
+    sans-serif;
+}

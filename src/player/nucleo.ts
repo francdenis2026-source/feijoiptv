@@ -59,6 +59,8 @@ const bilhete = lerBilhete(location.hash);
 if (bilhete) {
   history.replaceState(null, "", location.pathname);
   gravar("aparelho", bilhete.aparelho);
+  gravar("pin", null);
+  gravar("favoritos", null);
   gravar("ativacao", { em: Date.now(), chave: bilhete.chave });
   Chegada.canal = String(bilhete.canal ?? "");
 }
@@ -133,7 +135,12 @@ export interface Ordem {
   catalogo?: number;
   vence?: string | null;
 }
+export function sessaoFavoritos() {
+  const a = ler<Ativacao | null>("ativacao", null);
+  return { aparelho, chave: a?.chave, pasta: a?.pasta ?? String(a?.em ?? "local") };
+}
 interface Ativacao {
+  pasta?: string;
   em: number;
   chave?: string;
 }
@@ -190,7 +197,10 @@ export async function pulsar(d: Record<string, unknown>, fica = false): Promise<
   if (ler<Ativacao | null>("ativacao", null)?.chave !== chave) return null;
   Nucleo.online = true;
   Nucleo.impedido = o.valido ? null : (o.motivo ?? "bloqueado");
-  if (o.motivo === "removido" || o.motivo === "outro") gravar("ativacao", null);
+  if (o.motivo === "removido" || o.motivo === "outro") {
+    gravar("pastaAnterior", sessaoFavoritos().pasta);
+    gravar("ativacao", null);
+  }
   if (o.vence !== undefined) gravar("licenca", { ...licenca(), vence: o.vence });
   return o;
 }
@@ -266,7 +276,15 @@ export async function ativar(codigo: string) {
       throw new Error("Código não encontrado. Confira os números e tente de novo.");
   }
   Nucleo.impedido = null;
-  gravar("ativacao", chave ? { em: Date.now(), chave } : { em: Date.now() });
+  const mesmo = codigo === pinLembrado();
+  const pasta = mesmo
+    ? ler("ativacao", null)
+      ? sessaoFavoritos().pasta
+      : ler("pastaAnterior", String(Date.now()))
+    : String(Date.now());
+  gravar("pastaAnterior", null);
+  if (!mesmo) gravar("favoritos", null);
+  gravar("ativacao", { em: Date.now(), pasta, chave });
   gravar("pin", codigo);
   gravar("quem", ""); // o PIN pode ser de outra pessoa
   gravar("licenca", null);

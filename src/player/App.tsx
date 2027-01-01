@@ -107,6 +107,7 @@ import {
   telaCheiaNoPrimeiroToque,
 } from "./tela-cheia";
 import type { Canal } from "./tipos";
+import { useFavoritos } from "./favoritos";
 import "./player.css";
 import "./quadro.css";
 import "./arte.css";
@@ -165,7 +166,11 @@ export default function App() {
   const [cheio, setCheioCru] = useState(false);
   const [lista, setLista] = useState(false);
   const [pref, setPref] = useState<Pref>(() => ler("pref", {}));
-  const [favoritos, setFavoritos] = useState<string[]>(() => ler("favoritos", []));
+  const {
+    favoritos,
+    estado: estadoFavoritos,
+    alternar,
+  } = useFavoritos(fase === "guia", tela === "favoritos");
   const [recentes, setRecentes] = useState<string[]>(() => ler("recentes", []));
   const assistido = useRef<Record<string, number>>(ler("assistido", {}));
   const [mais, setMais] = useState(() => maisAssistidos(assistido.current));
@@ -332,6 +337,7 @@ export default function App() {
     anima,
     calmo,
     favoritos,
+    estadoFavoritos,
     recentes,
     mais,
     pontos: pontos.current,
@@ -382,11 +388,7 @@ export default function App() {
     setLista,
     vizinho,
     favoritar: (c) => {
-      const tem = favoritos.includes(c.id);
-      const l = tem ? favoritos.filter((x) => x !== c.id) : [...favoritos, c.id];
-      setFavoritos(l);
-      gravar("favoritos", l);
-      aviso(tem ? "Tirado dos favoritos" : "Adicionado aos favoritos");
+      aviso(alternar(c.id) ? "Adicionado aos favoritos" : "Tirado dos favoritos");
     },
     mudar: (p) => {
       const n = { ...pref, ...p };
@@ -730,7 +732,7 @@ export default function App() {
     setDialogo({
       titulo: "Sair da sua conta?",
       texto:
-        "Este aparelho volta para a tela do PIN. Para entrar de novo, é só digitar o seu PIN. Os favoritos continuam aqui.",
+        "Este aparelho volta para a tela do PIN. Para entrar de novo, é só digitar o seu PIN. Os favoritos sincronizados ficam na sua conta.",
       botoes: [
         [
           "Sair",

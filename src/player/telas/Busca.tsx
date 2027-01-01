@@ -138,7 +138,9 @@ export function Favoritos() {
           <Previa vazio="" />
         </aside>
       )}
-      <h2 aria-live="polite">{lista.length ? "Seus favoritos" : ""}</h2>
+      <h2 className="titulo-favoritos" aria-live="polite">
+        Favoritos <small>{tv.estadoFavoritos}</small>
+      </h2>
       {lista.length ? (
         <div className="grade rola">
           {lista.map((c, i) => (

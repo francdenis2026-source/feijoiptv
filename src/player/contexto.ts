@@ -52,6 +52,7 @@ export interface Tv {
   anima: Estilo;
   calmo: boolean;
   favoritos: string[];
+  estadoFavoritos: string;
   recentes: string[];
   /** Os canais com mais tempo assistido neste aparelho. */
   mais: string[];

@@ -39,3 +39,5 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+Para sincronizar favoritos entre aparelhos, aplique [banco/favoritos.sql](banco/favoritos.sql) no mesmo projeto Supabase após a instalação. Cada aparelho envia suas marcações antigas ao abrir o guia com a conta ativa.
