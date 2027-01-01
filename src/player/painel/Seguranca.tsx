@@ -1,4 +1,4 @@
-import { Activity } from "lucide-react";
+import { Activity, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { trocarSenha } from "../banco";
 import { ICONE_EVENTO } from "./Geral";
@@ -15,6 +15,15 @@ const TIPOS: [string, string][] = [
 export function Seguranca({ m }: { m: Mesa }) {
   const [tipo, setTipo] = useState("");
   const lista = m.v.eventos.filter((e) => !tipo || e.tipo === tipo);
+  const apagar = () =>
+    m.confirmar(
+      tipo
+        ? `Apagar os registros de ${TIPOS.find((t) => t[0] === tipo)![1].toLowerCase()}?`
+        : "Apagar todos os registros?",
+      "Some só esta lista. Contas, aparelhos e o Histórico de acessos continuam. Não dá para desfazer.",
+      "Apagar registros",
+      () => m.acao("tv_registros_apagar", { p_tipo: tipo }, "Registros apagados."),
+    );
   const senha = () =>
     m.janela({
       titulo: "Trocar a senha do painel",
@@ -77,7 +86,9 @@ export function Seguranca({ m }: { m: Mesa }) {
             </button>
           ))}
         </div>
-        <span className="fraco cresce">Banco: {dados(m.v.banco)} de 500 MB no plano grátis</span>
+        <button className="b per" disabled={!lista.length} onClick={apagar}>
+          <Trash2 /> Apagar registros
+        </button>
         <button className="b" onClick={senha}>
           Trocar senha
         </button>
@@ -85,6 +96,10 @@ export function Seguranca({ m }: { m: Mesa }) {
           Trocar código do dono
         </button>
       </div>
+      <p className="fraco nota-registros">
+        Cada registro se apaga sozinho depois de 24 horas. Banco: {dados(m.v.banco)} de 500 MB no
+        plano grátis.
+      </p>
       <div className="tabela">
         <table>
           <thead>

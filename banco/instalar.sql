@@ -120,6 +120,7 @@ begin
 end $$;
 create or replace function tv.anotar(p_tipo text, p_texto text, p_aparelho text default null, p_codigo text default null)
 returns void language sql security definer set search_path = '' as $$
+  delete from tv.eventos where em < now() - interval '24 hours';
   insert into tv.eventos (tipo, texto, aparelho, codigo, ip)
   values (p_tipo, left(p_texto, 300), p_aparelho, p_codigo, tv.ip())
 $$;
@@ -277,7 +278,7 @@ language plpgsql security definer set search_path = '' as $$
 declare hoje timestamptz := date_trunc('day', now() at time zone 'America/Rio_Branco') at time zone 'America/Rio_Branco';
 begin
   perform tv.exigir();
-  delete from tv.eventos where em < now() - interval '90 days';
+  delete from tv.eventos where em < now() - interval '24 hours';
   delete from tv.consumo where hora < now() - interval '180 days';
   return jsonb_build_object(
     'agora', now(),
@@ -411,6 +412,17 @@ begin
   if exists (select 1 from tv.codigos where codigo = p_novo and not dono) then raise exception 'Este código já existe.' using errcode = 'P0001'; end if;
   update tv.codigos set codigo = p_novo where dono;
   perform tv.anotar('codigo', 'Código do dono trocado');
+end $$;
+
+-- botão Apagar registros: tudo, ou só um tipo
+create or replace function public.tv_registros_apagar(p_tipo text default '') returns int
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  perform tv.exigir();
+  delete from tv.eventos where coalesce(p_tipo, '') = '' or tipo = p_tipo;
+  get diagnostics n = row_count;
+  return n;
 end $$;
 
 -- ---------- histórico de acessos (igual ao banco/acessos.sql) ----------

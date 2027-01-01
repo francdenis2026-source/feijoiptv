@@ -1167,9 +1167,9 @@
 .guia .b {
   margin-top: 12px;
 }
-.rodape-p {
+.nota-registros {
   flex: none;
-  margin-top: 10px;
+  margin: -4px 0 12px;
 }
 #painel .senha #email:not([type="checkbox"]),
 #painel .senha #cod:not([type="checkbox"]) {

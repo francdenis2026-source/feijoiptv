@@ -403,7 +403,9 @@ export default function Painel() {
       void atualizar().catch(() => {});
       return r;
     } catch (e) {
-      avisar((e as Error).message, true);
+      /* função que o banco ainda não tem */
+      const falta = (e as ErroBanco).status === 404;
+      avisar(falta ? "Falta rodar o SQL novo no Supabase." : (e as Error).message, true);
       return undefined;
     }
   };
