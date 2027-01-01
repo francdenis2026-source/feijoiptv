@@ -3096,20 +3096,6 @@
         "cor": "#1d2436"
       },
       {
-        "id": "tv-sul-bahia",
-        "numero": 226,
-        "nome": "TV Sul Bahia",
-        "cat": "regionais",
-        "tipo": "tv",
-        "regiao": "BA",
-        "url": "https://live.cdn.upx.com/00046/myStream.sdp/playlist.m3u8",
-        "logo": "https://i.imgur.com/qM6nMWm.png",
-        "altura": 1080,
-        "cor": "#fcfcfc",
-        "tom": "#17313f",
-        "cheia": true
-      },
-      {
         "id": "tvcom-df",
         "numero": 227,
         "nome": "TVCOM DF",
@@ -11185,6 +11171,11 @@
       }
     ],
     "removidos": [
+      "tv-sul-bahia",
+      "lista-cf1bdd1e9ec62a6f",
+      "lista-75681a8e81d5ce43",
+      "lista-451ac8a79b136b75",
+      "lista-c502e6c278a914e1",
       "agrocanal",
       "agromais",
       "arte-1",

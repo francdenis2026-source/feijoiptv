@@ -131,7 +131,6 @@ export const CANAIS_BR_VERIFICADOS = new Set<string>([
   "tv-sao-raimundo",
   "tv-series-1-as-panteras",
   "tv-show-fortaleza",
-  "tv-sul-bahia",
   "tv-terceiro-anjo",
   "tv-ufop",
   "tv-universal",

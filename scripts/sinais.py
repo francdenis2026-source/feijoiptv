@@ -16,7 +16,9 @@ REPORT = Path("sinais.json")
 
 
 def fontes():
-    canais = json.loads((PLAYER / "catalogo.json").read_text())["db"]["canais"]
+    base = json.loads((PLAYER / "catalogo.json").read_text())["db"]
+    retirados = set(base.get("removidos", []))
+    canais = base["canais"]
     canais += json.loads((PLAYER / "canais-listas.json").read_text())
     canais += json.loads((PLAYER / "canais-br-novos.ts").read_text().split(" = ", 1)[1].strip().rstrip(";"))
     banco = (PLAYER / "banco.ts").read_text()
@@ -29,7 +31,7 @@ def fontes():
             canais += (json.load(res)["dados"] or {}).get("canais", [])
     except OSError:
         print("Catálogo remoto indisponível, verificando o pacote local.")
-    return {c["url"] for c in canais if c["tipo"] == "tv" and not c.get("oculto")}
+    return {c["url"] for c in canais if c["tipo"] == "tv" and c["id"] not in retirados and not c.get("oculto")}
 
 
 def verificar(url, saltos=0):
