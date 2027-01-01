@@ -1,6 +1,7 @@
 import { Check, Delete, LoaderCircle, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { contar, useTv } from "../contexto";
+import { disponiveis, useSinais } from "../disponibilidade";
 import { focar } from "../foco";
 import { useHoje } from "../hoje";
 import { Instalar } from "../instalar";
@@ -44,7 +45,9 @@ export function Ativacao({
     setAberto(false);
   };
   const hoje = useHoje();
-  const { partes } = contar(useTv().visiveis);
+  const { visiveis } = useTv();
+  const sinais = useSinais();
+  const { partes } = useMemo(() => contar(disponiveis(visiveis, sinais)), [visiveis, sinais]);
   const n = (id: string) => partes.find((p) => p.id === id)?.n ?? 0;
 
   const por = (n: string) => {
@@ -91,9 +94,9 @@ export function Ativacao({
       </header>
       <section className="convite">
         <h1>{cfg.frase}</h1>
-        <p>
-          {n("tv")} canais, {n("radio")} rádios e {n("filmes")} filmes e desenhos para assistir no
-          celular, no computador e na TV.
+        <p aria-live="polite" aria-atomic="true">
+          {n("tv")} {n("tv") === 1 ? "canal" : "canais"}, {n("radio")} rádios e {n("filmes")} filmes
+          e desenhos para assistir no celular, no computador e na TV.
         </p>
         <button
           type="button"

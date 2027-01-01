@@ -41,3 +41,9 @@ npm run dev
 ```
 
 Para sincronizar favoritos entre aparelhos, aplique [banco/favoritos.sql](banco/favoritos.sql) no mesmo projeto Supabase após a instalação. Cada aparelho envia suas marcações antigas ao abrir o guia com a conta ativa.
+
+## Contagem da tela de entrada
+
+Enquanto estiver visível, a tela consulta a versão do catálogo a cada 30 segundos e ao recuperar a conexão. Conta os itens exibíveis no aparelho antes do filtro infantil. Canais ocultos e links de sites ficam de fora.
+
+O [monitor de sinais](https://github.com/francdenis2026-source/feijoiptv/actions/workflows/sinais.yml) roda pelo GitHub Actions a cada 20 minutos, sujeito à fila do GitHub. O fluxo precisa de escrita na branch `sinais` e pode ser iniciado manualmente em Actions. O relatório público contém apenas hashes das fontes com falha e horários. O player o consulta a cada cinco minutos. Duas respostas HTTP de falha (404, 410, 500, 502, 503 ou 504) descontam a fonte sem excluir o canal. Uma resposta com mídia restabelece a contagem. Bloqueios regionais, erros de conexão e verificações inconclusivas não geram novas baixas. Sem relatório recente (até duas horas), a tela usa o catálogo. A verificação não garante reprodução em todas as regiões ou aparelhos.

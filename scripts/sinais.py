@@ -59,8 +59,15 @@ def verificar(url, saltos=0):
         if dados.lstrip().startswith(b"#EXTM3U"):
             lista = (dados + res.read(65536)).decode(errors="replace")
             itens = [l.strip() for l in lista.splitlines() if l.strip() and not l.startswith("#")]
-            if itens and ("#EXTINF" in lista or "#EXT-X-STREAM-INF" in lista):
-                return verificar(urljoin(url, itens[0]), saltos + 1)
+            if itens and "#EXT-X-STREAM-INF" in lista:
+                # Uma variante quebrada não derruba as outras resoluções.
+                ok = verificar(urljoin(url, itens[0]), saltos + 1)
+                if ok is False and len(itens) > 1:
+                    return verificar(urljoin(url, itens[-1]), saltos + 1)
+                return ok
+            if itens and "#EXTINF" in lista:
+                # Evita o primeiro segmento, que pode já ter saído da janela ao vivo.
+                return verificar(urljoin(url, itens[len(itens) // 2]), saltos + 1)
             return None
         if dados and (dados.startswith(b"G") or dados[4:8] in (b"ftyp", b"styp", b"moof")
                       or res.getheader("Content-Type", "").startswith("video/")):

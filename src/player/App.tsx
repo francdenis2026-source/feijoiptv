@@ -205,7 +205,7 @@ export default function App() {
         (c) =>
           !c.oculto &&
           c.tipo !== "site" &&
-          (!kids || paraKids(c)) &&
+          (fase === "ativar" || !kids || paraKids(c)) &&
           !(
             c.id.startsWith("lista-") &&
             c.url.startsWith("http:") &&
@@ -213,7 +213,7 @@ export default function App() {
             Motor.web()
           ),
       ),
-    [db, kids],
+    [db, kids, fase],
   );
   const skin = skinDe(pref.skin ?? cfg.skin);
   const formato = pref.formato ?? skin.formato;
@@ -516,7 +516,7 @@ export default function App() {
         .catch(() => {});
   };
   useEffect(() => {
-    if (fase !== "guia") return;
+    if (fase === "abertura") return;
     const sincronizar = (e: StorageEvent) => {
       if (e.key !== (Nucleo.online ? "envira.cache" : "envira.db")) return;
       const salvo = e.newValue
@@ -525,16 +525,26 @@ export default function App() {
       Nucleo.db = apresentarCanaisMagostream(salvo ?? ORIGINAL, ORIGINAL);
       setDb(Nucleo.db);
     };
-    const retomar = () => {
-      if (!document.hidden && Nucleo.online)
-        void buscarCatalogo()
-          .then(() => setDb(Nucleo.db))
-          .catch(() => {});
+    let buscando = false;
+    const retomar = async () => {
+      if (document.hidden || buscando || (!Nucleo.online && fase === "guia")) return;
+      buscando = true;
+      try {
+        await buscarCatalogo();
+        Nucleo.online = true;
+        setDb(Nucleo.db);
+      } catch {
+        // Mantém a última contagem durante uma falha de conexão.
+      } finally {
+        buscando = false;
+      }
     };
+    const timer = fase === "ativar" ? setInterval(retomar, 30000) : undefined;
     window.addEventListener("storage", sincronizar);
     document.addEventListener("visibilitychange", retomar);
     window.addEventListener("online", retomar);
     return () => {
+      clearInterval(timer);
       window.removeEventListener("storage", sincronizar);
       document.removeEventListener("visibilitychange", retomar);
       window.removeEventListener("online", retomar);
