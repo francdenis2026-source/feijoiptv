@@ -15,7 +15,7 @@ import { useState } from "react";
 import { semAcento } from "../contexto";
 import { nomePessoa } from "../nucleo";
 import { PUBLICO } from "../sitio";
-import { copiar, dia, plural, Selo, type Conta, type Mesa } from "./vivo";
+import { copiar, dia, plural, Selo, tempoDe, type Conta, type Mesa } from "./vivo";
 
 const SITUACAO: Record<Conta["situacao"], [string, string]> = {
   ativo: ["Ativa", "ok"],
@@ -63,6 +63,20 @@ export function Contas({ m }: { m: Mesa }) {
   const vivos = marcados.filter((x) => v.codigos.some((c) => c.codigo === x));
   const achado = v.codigos.find((c) => c.codigo === conferir);
   const cheio = !!achado && achado.limite > 0 && achado.aparelhos >= achado.limite;
+
+  /** O aparelho logado, se houver; senão, o último que saiu. */
+  const acesso = (c: Conta) => {
+    const as = v.aparelhos.filter((a) => a.codigo === c.codigo);
+    const a = as.find((x) => x.online) ?? as[0];
+    if (!a) return <span className="fraco">Nunca entrou</span>;
+    return a.online ? (
+      <>
+        <Selo t="Logado" tom="ok" /> {tempoDe(v, a)}
+      </>
+    ) : (
+      <span className="fraco">{tempoDe(v, a)}</span>
+    );
+  };
 
   function mostrar(cs: string[]) {
     const texto = cs.join("\n");
@@ -369,6 +383,7 @@ export function Contas({ m }: { m: Mesa }) {
               <th />
               <th>Código</th>
               <th>Para quem</th>
+              <th>Acesso</th>
               <th>Aparelhos</th>
               <th>Validade</th>
               <th>Situação</th>
@@ -399,6 +414,7 @@ export function Contas({ m }: { m: Mesa }) {
                   <b>{c.nome || "Sem nome"}</b>
                   {c.nota && <small title={c.nota}>{c.nota}</small>}
                 </td>
+                <td data-rotulo="Acesso">{acesso(c)}</td>
                 <td data-rotulo="Aparelhos">
                   {c.limite ? `${c.aparelhos} de ${c.limite}` : `${c.aparelhos}, sem limite`}
                 </td>

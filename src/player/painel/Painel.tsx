@@ -4,6 +4,7 @@ import {
   Clapperboard,
   Eye,
   EyeOff,
+  History,
   KeyRound,
   LayoutDashboard,
   ListMusic,
@@ -21,7 +22,6 @@ import {
   X,
   Tv,
   Zap,
-  Activity,
   Mail,
   type LucideIcon,
 } from "lucide-react";
@@ -43,9 +43,9 @@ import { buscarCatalogo, codigoLocal, gravar, iniciar, ler, Nucleo, ORIGINAL } f
 import { ligarOffline } from "../offline";
 import { Marca } from "../pecas";
 import { Aparelhos } from "./Aparelhos";
-import { Banda } from "./Banda";
 import { Contas } from "./Contas";
 import { Geral } from "./Geral";
+import { Historico } from "./Historico";
 import { Importado } from "./Importado";
 import { Seguranca } from "./Seguranca";
 import { MarcaKids, marcarKids } from "./Kids";
@@ -65,7 +65,7 @@ type Pag =
   | "geral"
   | "aparelhos"
   | "contas"
-  | "banda"
+  | "historico"
   | "canais"
   | "titulos"
   | "categorias"
@@ -76,7 +76,7 @@ const PAGS: [Pag, string, LucideIcon][] = [
   ["geral", "Visão geral", LayoutDashboard],
   ["aparelhos", "Aparelhos", MonitorSmartphone],
   ["contas", "Contas e códigos", KeyRound],
-  ["banda", "Banda", Activity],
+  ["historico", "Histórico", History],
   ["canais", "Canais", Tv],
   ["titulos", "Filmes e séries", Clapperboard],
   ["categorias", "Categorias", Shapes],
@@ -788,6 +788,7 @@ export default function Painel() {
 
   const mesa: Mesa | null = vivo && {
     v: vivo,
+    buscar: banco,
     acao,
     confirmar,
     janela: setJanela,
@@ -819,7 +820,7 @@ export default function Painel() {
     geral: comBanco((m) => <Geral m={m} ir={setPag} />),
     aparelhos: comBanco((m) => <Aparelhos m={m} />),
     contas: comBanco((m) => <Contas m={m} />),
-    banda: comBanco((m) => <Banda m={m} />),
+    historico: comBanco((m) => <Historico m={m} />),
     canais: () => (
       <>
         <Topo>

@@ -17,17 +17,14 @@ import { useState } from "react";
 import { semAcento } from "../contexto";
 import { nomePessoa } from "../nucleo";
 import {
-  banda,
   contaDe,
-  dados,
   dataHora,
-  duracao,
-  faz,
   modeloDe,
   nomeDe,
   plural,
   Selo,
   situacaoAparelho,
+  tempoDe,
   type Aparelho,
   type Mesa,
 } from "./vivo";
@@ -35,7 +32,7 @@ import {
 const ICONES: Record<string, LucideIcon> = { TV: Tv, Celular: Smartphone, Tablet };
 const FILTROS: [string, string, (a: Aparelho, agora: number) => boolean][] = [
   ["todos", "Todos", () => true],
-  ["online", "Online", (a) => a.online],
+  ["online", "Logados", (a) => a.online],
   ["saiu", "Deslogados", (a) => !!a.saiu],
   ["bloqueado", "Bloqueados", (a) => a.bloqueado],
   ["parado", "Parados há 30 dias", (a, t) => t - Date.parse(a.visto) > 30 * 864e5],
@@ -55,7 +52,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
       passa(a, agora) &&
       (!t ||
         semAcento(
-          `${nomeDe(a)} ${a.nome} ${contaDe(v, a)?.nome} ${a.codigo} ${a.ip} ${a.canal_nome} ${a.info.sistema}`,
+          `${nomeDe(a)} ${a.nome} ${contaDe(v, a)?.nome} ${a.codigo} ${a.ip} ${a.info.sistema}`,
         ).includes(t)),
   );
   const a = v.aparelhos.find((x) => x.id === aberto);
@@ -96,9 +93,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
           ? `Deslogar ${nomeDe(logados.find((x) => x.id === alvo[0])!)}?`
           : `Deslogar ${alvo.length} aparelhos?`,
       `${um ? "A imagem para" : "A imagem para em todos eles"} em até 15 segundos e o player pede o código de novo. O mesmo código continua valendo. ` +
-        (guarda
-          ? "O histórico de uso fica guardado."
-          : "Até entrar de novo, sai desta lista, e o histórico recomeça do zero."),
+        (guarda ? "O histórico de acessos fica guardado." : "Até entrar de novo, sai desta lista."),
       todos ? "Deslogar todos" : "Deslogar",
       () =>
         fazer(
@@ -140,7 +135,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
         <input
           type="search"
           aria-label="Buscar aparelhos"
-          placeholder="Buscar por nome, código, IP ou canal"
+          placeholder="Buscar por nome, código ou IP"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -203,10 +198,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
                 </th>
                 <th>Aparelho</th>
                 <th>Situação</th>
-                <th>Canal</th>
-                <th className="num">Banda</th>
-                <th className="num">Hoje</th>
-                <th>Visto</th>
+                <th>Tempo</th>
               </tr>
             </thead>
             <tbody>
@@ -245,10 +237,7 @@ export function Aparelhos({ m }: { m: Mesa }) {
                     <td>
                       <Selo t={s} tom={tom} />
                     </td>
-                    <td>{x.canal_nome ?? <span className="fraco">Nenhum</span>}</td>
-                    <td className="num">{x.online && x.kbps ? banda(x.kbps) : "0"}</td>
-                    <td className="num">{dados(x.hoje)}</td>
-                    <td>{faz(x.visto, v.agora)}</td>
+                    <td>{tempoDe(v, x)}</td>
                   </tr>
                 );
               })}
@@ -279,22 +268,16 @@ export function Aparelhos({ m }: { m: Mesa }) {
                   ["Aparelho", modeloDe(a)],
                   ["Conta", `${contaDe(v, a)?.nome || "Sem nome"} (${a.codigo})`],
                   [
-                    "Vendo",
-                    a.canal_nome
-                      ? `${a.canal_nome}${a.altura ? ` em ${a.altura}p` : ""}`
-                      : "Nada agora",
+                    "Logado",
+                    a.online && a.desde ? `${tempoDe(v, a)}, desde ${dataHora(a.desde)}` : "",
                   ],
-                  ["Banda", a.online ? banda(a.kbps) : "0"],
-                  ["30 dias", dados(a.mes)],
-                  ["Total", `${dados(a.bytes)} em ${duracao(a.segundos)}`],
-                  ["Travadas", String(a.travadas)],
                   ["Sistema", [a.info.sistema, a.info.navegador].filter(Boolean).join(", ")],
                   ["Tela", a.info.tela],
                   ["Internet", a.info.rede],
                   ["IP", a.ip + (a.pais ? ` (${a.pais})` : "")],
                   ["Identificação", a.id.slice(-12).toUpperCase()],
                   ["Ativado", dataHora(a.criado)],
-                  ["Visto", dataHora(a.visto)],
+                  ["Último sinal", dataHora(a.visto)],
                 ] as [string, string | undefined][]
               )
                 .filter((l) => l[1])
