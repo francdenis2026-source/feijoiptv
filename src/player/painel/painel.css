@@ -784,6 +784,11 @@
   display: flex;
   flex-direction: column;
 }
+.quadro > .b {
+  flex: none;
+  align-self: center;
+  margin-top: 12px;
+}
 .quadro .numeros {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   margin-bottom: 12px;
@@ -858,8 +863,7 @@
 #painel .metades h2 {
   font-size: 17px;
 }
-.lista-viva,
-.rank {
+.lista-viva {
   flex: 1;
   min-height: 0;
   display: flex;
@@ -908,113 +912,6 @@
   margin-left: auto;
   padding-left: 12px;
   text-align: right;
-}
-.rank > div {
-  flex: none;
-  padding: 5px 0;
-}
-.rank span {
-  display: flex;
-  justify-content: space-between;
-}
-.rank i {
-  display: block;
-  height: 6px;
-  min-width: 3px;
-  margin-top: 5px;
-  border-radius: 0 4px 4px 0;
-  background: var(--ac);
-  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.rank.acoes > div {
-  position: relative;
-  padding: 9px 122px 9px 0;
-}
-.rank.acoes .b {
-  position: absolute;
-  right: 0;
-  top: 8px;
-  height: 32px;
-  margin: 0;
-  padding: 0 11px;
-}
-.b.ligado {
-  border-color: var(--ac);
-  color: var(--ac);
-}
-.grafico {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.g-topo {
-  flex: none;
-  padding-bottom: 3px;
-  font-size: 13px;
-  color: var(--txt2);
-  border-bottom: 1px solid var(--fio);
-}
-.g-area {
-  position: relative;
-  flex: 1;
-  min-height: 40px;
-  display: flex;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-}
-.g-area button {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 1px;
-}
-.g-area button i {
-  width: 100%;
-  max-width: 24px;
-  border-radius: 4px 4px 0 0;
-  background: var(--ac);
-  transition:
-    height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.2s;
-}
-.g-area:hover button:not(.on) i {
-  opacity: 0.45;
-}
-.g-dica {
-  position: absolute;
-  z-index: 2;
-  top: 4px;
-  transform: translateX(-50%);
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  white-space: nowrap;
-  pointer-events: none;
-  color: var(--txt2);
-  background: var(--sup2);
-  border: 1px solid var(--fio);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
-}
-.g-dica b {
-  display: block;
-  font-size: 15px;
-  color: var(--txt);
-}
-.g-eixo {
-  flex: none;
-  display: flex;
-  padding-top: 4px;
-  font-size: 13px;
-  color: var(--txt2);
-}
-.g-eixo span {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: visible;
 }
 .escolha {
   display: flex;
@@ -1303,10 +1200,6 @@
   .metades .bloco {
     margin-bottom: 12px;
     max-height: 340px;
-  }
-  .g-area {
-    flex: none;
-    height: 130px;
   }
   .duplo {
     grid-template-columns: 1fr;
@@ -1616,7 +1509,7 @@
   #painel .contas tr {
     display: grid;
     grid-template-columns: 34px minmax(0, 1fr) auto;
-    grid-template-areas: "marca nome situacao" ". codigo codigo" ". aparelhos aparelhos" ". validade validade" ". botoes botoes";
+    grid-template-areas: "marca nome situacao" ". codigo codigo" ". acesso acesso" ". aparelhos aparelhos" ". validade validade" ". botoes botoes";
     align-items: center;
     padding: 14px;
     border-bottom: 1px solid var(--fio);
@@ -1647,15 +1540,29 @@
     white-space: normal;
   }
   #painel .contas td:nth-child(4) {
-    grid-area: aparelhos;
+    grid-area: acesso;
     margin-top: 6px;
   }
   #painel .contas td:nth-child(5) {
-    grid-area: validade;
+    grid-area: aparelhos;
   }
   #painel .contas td:nth-child(6) {
+    grid-area: validade;
+  }
+  #painel .contas td:nth-child(7) {
     grid-area: situacao;
     padding-left: 10px;
+  }
+  #painel .contas.historico tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: none;
+  }
+  #painel .contas.historico td {
+    grid-area: auto;
+    margin: 0;
+  }
+  #painel .contas.historico [data-rotulo] {
+    grid-column: 1 / -1;
   }
   #painel .contas [data-rotulo]::before {
     content: attr(data-rotulo) ": ";
@@ -1674,18 +1581,49 @@
   }
 }
 
-#painel .erro-gravacao {color:#ffabba;font-weight:600;margin:.7rem 0}
-#painel nav button.on {box-shadow:inset 3px 0 var(--ac)}
-#painel .ic {border-radius:10px}
-#painel .ic.per {color:#ff9b9b}
-#painel .janela footer {gap:10px;flex-wrap:wrap}
-#painel .janela button:disabled {cursor:wait;opacity:.65}
-#painel .tabela tbody tr:focus-within {background:var(--sup2)}
-@media(max-width:760px){
-  #painel .janela {max-height:90dvh;overflow:auto}
-  #painel .janela .duas {grid-template-columns:minmax(0,1fr)}
-  #painel .janela footer {position:sticky;bottom:0;background:var(--sup);padding-block:8px}
-  #painel .janela .b,#painel .ac .ic {min-height:44px}
+#painel .erro-gravacao {
+  color: #ffabba;
+  font-weight: 600;
+  margin: 0.7rem 0;
+}
+#painel nav button.on {
+  box-shadow: inset 3px 0 var(--ac);
+}
+#painel .ic {
+  border-radius: 10px;
+}
+#painel .ic.per {
+  color: #ff9b9b;
+}
+#painel .janela footer {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#painel .janela button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+#painel .tabela tbody tr:focus-within {
+  background: var(--sup2);
+}
+@media (max-width: 760px) {
+  #painel .janela {
+    max-height: 90dvh;
+    overflow: auto;
+  }
+  #painel .janela .duas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #painel .janela footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--sup);
+    padding-block: 8px;
+  }
+  #painel .janela .b,
+  #painel .ac .ic {
+    min-height: 44px;
+  }
 }
 #painel > main > .soma {
   gap: 6px;
@@ -1701,18 +1639,60 @@
   border-radius: 10px;
   padding: 6px 10px;
 }
-#painel > main > .soma div:first-child { background: var(--sup2) }
-#painel > main > .soma dd { font-size: 19px }
-#painel .cab button, #painel .peneira :is(input,select) { border-radius: 10px }
-#painel .tabela .canal small { max-width: 24vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-@media (max-width:860px) {
-  #painel > main > .soma {margin-bottom: 8px}
-  #painel > main > .soma div {padding:4px 8px}
-  #painel .cab:has(+ .soma) {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}
-  #painel .cab:has(+ .soma) h1 {grid-column:1/-1}
-  #painel .cab:has(+ .soma) button {font-size:13px;min-height:40px;margin:0;padding:5px;justify-content:center;white-space:normal}
-  #painel nav button.on {box-shadow:inset 0 2px var(--ac)}
-  #painel .peneira select {min-width:0;padding-inline:6px;font-size:13px}
-  #painel .tabela .canal small {max-width:30vw}
+#painel > main > .soma div:first-child {
+  background: var(--sup2);
 }
-@media(max-width:860px){#painel .cab:has(+ .soma)>div{display:contents}}
+#painel > main > .soma dd {
+  font-size: 19px;
+}
+#painel .cab button,
+#painel .peneira :is(input, select) {
+  border-radius: 10px;
+}
+#painel .tabela .canal small {
+  max-width: 24vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  #painel > main > .soma {
+    margin-bottom: 8px;
+  }
+  #painel > main > .soma div {
+    padding: 4px 8px;
+  }
+  #painel .cab:has(+ .soma) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  #painel .cab:has(+ .soma) h1 {
+    grid-column: 1/-1;
+  }
+  #painel .cab:has(+ .soma) button {
+    font-size: 13px;
+    min-height: 40px;
+    margin: 0;
+    padding: 5px;
+    justify-content: center;
+    white-space: normal;
+  }
+  #painel nav button.on {
+    box-shadow: inset 0 2px var(--ac);
+  }
+  #painel .peneira select {
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  #painel .tabela .canal small {
+    max-width: 30vw;
+  }
+}
+@media (max-width: 860px) {
+  #painel .cab:has(+ .soma) > div {
+    display: contents;
+  }
+}

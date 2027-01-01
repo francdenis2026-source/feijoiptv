@@ -1,5 +1,5 @@
 /* Dados ao vivo do painel: tipos, contas e peças que várias páginas usam. */
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { semAcento } from "../contexto";
 
 export interface Aparelho {
@@ -18,21 +18,23 @@ export interface Aparelho {
   economia: boolean;
   recado: string | null;
   estado: string;
-  canal: string | null;
-  canal_nome: string | null;
-  canal_desde: string | null;
-  altura: number;
-  kbps: number;
-  bytes: number;
-  segundos: number;
-  travadas: number;
+  /** Início do acesso atual. Falta nos bancos sem o banco/acessos.sql. */
+  desde?: string | null;
   criado: string;
   visto: string;
   online: boolean;
   /** Sessão encerrada pelo painel. Falta nos bancos sem o banco/um-aparelho.sql. */
   saiu?: boolean;
-  hoje: number;
-  mes: number;
+}
+/** Uma linha do histórico: de quando entrou até o último sinal. */
+export interface Acesso {
+  id: number;
+  codigo: string;
+  nome: string;
+  modelo: string;
+  entrou: string;
+  visto: string;
+  logado: boolean;
 }
 export interface Conta {
   codigo: string;
@@ -48,13 +50,6 @@ export interface Conta {
   situacao: "ativo" | "bloqueado" | "vencido";
   aparelhos: number;
 }
-export interface Medida {
-  em: string;
-  bytes: number;
-  segundos: number;
-  aparelhos: number;
-  travadas: number;
-}
 export interface Evento {
   id: number;
   em: string;
@@ -68,9 +63,6 @@ export interface Vivo {
   agora: string;
   aparelhos: Aparelho[];
   codigos: Conta[];
-  horas: Medida[];
-  dias: Medida[];
-  canais: { canal: string; nome: string; segundos: number; bytes: number }[];
   eventos: Evento[];
   recusas: number;
   banco: number;
@@ -89,6 +81,8 @@ export interface Janela {
 /** O que cada página recebe do painel. */
 export interface Mesa {
   v: Vivo;
+  /** Só lê do banco, sem avisar nem atualizar nada. */
+  buscar<T>(nome: string, corpo?: Record<string, unknown>): Promise<T>;
   /** Chama uma função do banco, avisa o resultado e atualiza os números. */
   acao<T>(
     nome: string,
@@ -112,13 +106,9 @@ export function dados(b: number) {
   }
   return `${n.toLocaleString("pt-BR", { maximumFractionDigits: n < 10 && i > 1 ? 1 : 0 })} ${u[i]}`;
 }
-export const banda = (k: number) =>
-  k >= 1000
-    ? (k / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " Mbps"
-    : k + " kbps";
-export function duracao(s: number) {
-  if (s < 60) return s + " s";
-  const m = Math.round(s / 60);
+export function duracao(de: string, ate: string) {
+  const m = Math.max(0, Math.round((Date.parse(ate) - Date.parse(de)) / 60000));
+  if (m < 1) return "menos de 1 min";
   if (m < 60) return m + " min";
   const h = Math.floor(m / 60);
   return m % 60 ? `${h} h ${m % 60} min` : `${h} h`;
@@ -134,25 +124,25 @@ export const dataHora = (s: string) =>
   new Date(s).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
 export const dia = (s: string) => new Date(s).toLocaleDateString("pt-BR");
 /** O aparelho se registra como "Maria · TV Samsung". */
-const partes = (a: Aparelho) => {
+const partes = (a: { nome: string }) => {
   const i = a.nome.indexOf(" · ");
   return i < 0 ? ["", a.nome] : [a.nome.slice(0, i), a.nome.slice(i + 3)];
 };
-export const modeloDe = (a: Aparelho) => partes(a)[1] || "Aparelho";
+export const modeloDe = (a: { nome: string }) => partes(a)[1] || "Aparelho";
 /** Quem usa: o apelido dado ao aparelho, o nome da conta ou o digitado nas versões antigas. */
 export const nomeDe = (a: Aparelho) => a.apelido || a.conta || partes(a)[0] || modeloDe(a);
 export const contaDe = (v: Vivo, a: Aparelho) => v.codigos.find((c) => c.codigo === a.codigo);
-export const vendo = (a: Aparelho) => a.online && a.estado === "tocando";
 export const situacaoAparelho = (a: Aparelho): [string, string] =>
   a.bloqueado
     ? ["Bloqueado", "mal"]
     : a.saiu
       ? ["Deslogado", "neutro"]
-      : vendo(a)
-        ? ["Assistindo", "ok"]
-        : a.online
-          ? ["Online", "ok"]
-          : ["Fora do ar", "neutro"];
+      : a.online
+        ? ["Logado", "ok"]
+        : ["Fora", "neutro"];
+/** "2 h 10 min" para quem está logado; "há 3 h" para quem já saiu. */
+export const tempoDe = (v: Vivo, a: Aparelho) =>
+  !a.online ? "saiu " + faz(a.visto, v.agora) : a.desde ? duracao(a.desde, v.agora) : "agora";
 
 export async function copiar(texto: string) {
   try {
@@ -183,73 +173,6 @@ export const Numero = ({
     {sub && <small>{sub}</small>}
   </div>
 );
-
-/** Colunas de uma única medida, com o valor ao passar o mouse, tocar ou usar o teclado. */
-export function Colunas({
-  itens,
-  rotulo,
-  valor,
-  nome,
-  titulo,
-}: {
-  itens: Medida[];
-  rotulo: string;
-  valor: (m: Medida) => number;
-  nome: (m: Medida, curto?: boolean) => string;
-  titulo: (n: number) => string;
-}) {
-  const [em, setEm] = useState<number | null>(null);
-  const maior = Math.max(...itens.map(valor), 1);
-  const m = em === null ? null : itens[em];
-  const cada = Math.ceil(itens.length / 6);
-  return (
-    <div className="grafico">
-      <div className="g-topo" aria-hidden="true">
-        {titulo(maior)}
-      </div>
-      <div className="g-area" role="list" aria-label={rotulo} onMouseLeave={() => setEm(null)}>
-        {itens.map((x, i) => (
-          <button
-            type="button"
-            role="listitem"
-            key={x.em}
-            aria-label={`${nome(x)}: ${titulo(valor(x))}`}
-            className={i === em ? "on" : ""}
-            onMouseEnter={() => setEm(i)}
-            onFocus={() => setEm(i)}
-            onBlur={() => setEm(null)}
-          >
-            <i style={{ height: `${(valor(x) / maior) * 100}%` }} />
-          </button>
-        ))}
-        {m && em !== null && (
-          <div
-            className="g-dica"
-            style={{ left: `${Math.min(86, Math.max(14, ((em + 0.5) / itens.length) * 100))}%` }}
-          >
-            <b>{titulo(valor(m))}</b>
-            {nome(m)}
-            <br />
-            {plural(m.aparelhos, "aparelho", "aparelhos")}, {duracao(m.segundos)}
-          </div>
-        )}
-      </div>
-      <div className="g-eixo" aria-hidden="true">
-        {itens.map((x, i) => (
-          <span key={x.em}>{i % cada === 0 ? nome(x, true) : ""}</span>
-        ))}
-      </div>
-    </div>
-  );
-}
-export const nomeHora = (m: Medida, curto?: boolean) => {
-  const h = new Date(m.em).getHours();
-  return curto ? h + "h" : `Das ${h}h às ${(h + 1) % 24}h`;
-};
-export const nomeDia = (m: Medida, curto?: boolean) => {
-  const [a = "", b = "", c = ""] = m.em.split("-");
-  return curto ? `${c}/${b}` : `${c}/${b}/${a}`;
-};
 
 export const slug = (s: string) =>
   semAcento(s)

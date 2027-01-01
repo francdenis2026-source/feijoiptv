@@ -6,20 +6,7 @@ import {
   Trash2,
   type LucideIcon,
 } from "lucide-react";
-import {
-  banda,
-  Colunas,
-  dados,
-  duracao,
-  faz,
-  modeloDe,
-  nomeDe,
-  nomeHora,
-  Numero,
-  plural,
-  vendo,
-  type Mesa,
-} from "./vivo";
+import { faz, modeloDe, nomeDe, Numero, plural, tempoDe, type Mesa } from "./vivo";
 
 export const ICONE_EVENTO: Record<string, LucideIcon> = {
   ativacao: MonitorSmartphone,
@@ -32,72 +19,38 @@ export const ICONE_EVENTO: Record<string, LucideIcon> = {
 export function Geral({ m, ir }: { m: Mesa; ir: (p: "aparelhos" | "seguranca") => void }) {
   const { v } = m;
   const online = v.aparelhos.filter((a) => a.online);
-  const vendoAgora = online.filter(vendo);
-  const total = vendoAgora.reduce((n, a) => n + a.kbps, 0);
-  const hoje = v.aparelhos.reduce((n, a) => n + a.hoje, 0);
   const ativas = v.codigos.filter((c) => c.situacao === "ativo").length;
-  const maior = Math.max(...v.canais.map((c) => c.segundos), 1);
   return (
     <div className="quadro">
       <div className="numeros">
         <Numero
           vivo
-          t="Online agora"
+          t="Logados agora"
           n={online.length}
           sub={`de ${plural(v.aparelhos.length, "aparelho", "aparelhos")}`}
         />
-        <Numero t="Assistindo" n={vendoAgora.length} sub={banda(total) + " em uso"} />
         <Numero t="Contas ativas" n={ativas} sub={`de ${v.codigos.length}`} />
-        <Numero t="Dados hoje" n={dados(hoje)} sub="baixados pelos aparelhos" />
         <Numero t="Tentativas recusadas" n={v.recusas} sub="nas últimas 24 horas" />
       </div>
       <div className="metades">
         <section className="bloco">
-          <h2>Dados por hora</h2>
-          <Colunas
-            itens={v.horas}
-            rotulo="Dados baixados em cada uma das últimas 24 horas"
-            valor={(x) => x.bytes}
-            nome={nomeHora}
-            titulo={dados}
-          />
-        </section>
-        <section className="bloco">
-          <h2>No ar agora</h2>
+          <h2>Quem está logado</h2>
           <div className="lista-viva">
             {!online.length && (
-              <p className="nada">Ninguém conectado neste momento. A lista se atualiza sozinha.</p>
+              <p className="nada">Ninguém logado neste momento. A lista se atualiza sozinha.</p>
             )}
             {online.map((a) => (
               <button type="button" key={a.id} onClick={() => ir("aparelhos")}>
-                <i className={"ponto" + (vendo(a) ? " on" : "")} />
+                <i className="ponto on" />
                 <span>
                   <b>{nomeDe(a)}</b>
                   <small>{modeloDe(a)}</small>
                 </span>
                 <span className="dir">
-                  <b>{a.canal_nome ?? "No guia"}</b>
-                  <small>
-                    {vendo(a) && a.canal_desde
-                      ? `${duracao(Math.max(0, Math.round((Date.parse(v.agora) - Date.parse(a.canal_desde)) / 1000)))}, ${banda(a.kbps)}`
-                      : faz(a.visto, v.agora)}
-                  </small>
+                  {a.desde && <small>Logado há</small>}
+                  <b>{tempoDe(v, a)}</b>
                 </span>
               </button>
-            ))}
-          </div>
-        </section>
-        <section className="bloco">
-          <h2>Mais vistos em 7 dias</h2>
-          <div className="rank">
-            {!v.canais.length && <p className="nada">Aparece aqui quando alguém assistir.</p>}
-            {v.canais.map((c) => (
-              <div key={c.canal}>
-                <span>
-                  {c.nome} <b>{duracao(c.segundos)}</b>
-                </span>
-                <i style={{ width: `${(c.segundos / maior) * 100}%` }} />
-              </div>
             ))}
           </div>
         </section>
