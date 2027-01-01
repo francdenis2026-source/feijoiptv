@@ -1,5 +1,8 @@
 /* IDs com quadros de vídeo decodificados no teste de 30/12/2026. */
 export const CANAIS_BR_VERIFICADOS = new Set<string>([
+  "tcl-spark-tv-luz-amor",
+  "tcl-masterchef-brasil",
+  "tcl-mav-tv-brasil",
   "iptvorg-fonte-tv",
   "iptvorg-kpoptv-play",
   "1001-noites",
