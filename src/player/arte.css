@@ -1670,13 +1670,29 @@ button.assinatura:focus-visible {
   margin-top: 0;
   overflow: visible;
 }
-/* com vídeo, a miniatura fica à vista enquanto a lista corre por baixo */
-.miolo .heroi:has(#previa) {
+/* com vídeo, o destaque fica parado e só a lista rola, abaixo dele: o vídeo mora atrás
+   do guia, num buraco transparente, e o que passasse por ali apareceria por cima da imagem */
+.miolo.rola:has(> .heroi #previa) {
+  display: flex;
+  overflow: hidden;
+}
+.miolo > .heroi:has(#previa) {
+  flex: none;
+  margin-bottom: 0;
+}
+.miolo.rola:has(> .heroi #previa) > .corrida {
+  overflow: hidden auto;
+}
+/* os cartões somem aos poucos ao chegar no destaque, em vez de serem cortados a seco */
+.miolo:has(> .heroi #previa) > .corrida::before {
+  content: "";
   position: sticky;
+  z-index: 2;
   top: 0;
-  z-index: 3;
-  /* tampa os cantos redondos, por onde os cartões apareciam */
-  box-shadow: 0 0 0 0.8rem var(--bg);
+  display: block;
+  height: 1.1rem;
+  background: linear-gradient(var(--bg), transparent);
+  pointer-events: none;
 }
 .heroi.grande {
   height: 25rem;
@@ -2537,7 +2553,7 @@ body::before {
     flex: 1;
     min-height: 0;
     margin: 0;
-    padding: 1rem 1rem 0;
+    padding: 0 1rem;
     overflow: hidden auto;
   }
 
