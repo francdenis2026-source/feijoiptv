@@ -17,14 +17,17 @@ import {
   Languages,
 } from "lucide-react";
 import {
+  memo,
   useEffect,
   useId,
   useLayoutEffect,
   useRef,
   useState,
+  type ComponentType,
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { sobreIdiomas } from "./idiomas";
 import { abrirIdiomas, temIdiomas } from "./telas/EscolhaIdioma";
@@ -135,7 +138,18 @@ export function partesDoNome(n: string): [string, string] {
   return m ? [m[1]!, m[2]!] : [n, ""];
 }
 /** Leva ao início: com `ao`, dentro do player; com `href`, vindo de outra página. */
-export function Marca({ nome, ao, href }: { nome: string; ao?: () => void; href?: string }) {
+export function Marca({
+  nome,
+  dev,
+  ao,
+  href,
+}: {
+  nome: string;
+  /** Quem desenvolveu, em letra miúda embaixo do nome. */
+  dev?: string;
+  ao?: () => void;
+  href?: string;
+}) {
   const [a, b] = partesDoNome(nome);
   const dentro = (
     <>
@@ -143,6 +157,7 @@ export function Marca({ nome, ao, href }: { nome: string; ao?: () => void; href?
       <span>
         {a}
         <b>{b}</b>
+        {dev && <small>por {dev}</small>}
       </span>
     </>
   );
@@ -376,6 +391,7 @@ export function Figura({
       src={imagem(c.logo)}
       alt=""
       loading={ja ? "eager" : "lazy"}
+      decoding="async"
       referrerPolicy="no-referrer"
       className={c.tipo === "filme" || ehClipe(c) ? "poster" : "logo" + (c.cheia ? " cheia" : "")}
       onError={() => setFalhou(c.logo ?? "")}
@@ -415,7 +431,7 @@ function clicar(e: MouseEvent, c: Canal, tv: Tv, ao?: (c: Canal) => void) {
 }
 
 /** O coração do cartão. No controle remoto, a tecla amarela faz o mesmo. */
-function Amar({ c, tv, favorito }: { c: Canal; tv: Tv; favorito: boolean }) {
+function Amar({ c, agora, favorito }: Pick<Item, "c" | "agora" | "favorito">) {
   const [mexeu, setMexeu] = useState(false);
   return (
     <span
@@ -426,7 +442,7 @@ function Amar({ c, tv, favorito }: { c: Canal; tv: Tv; favorito: boolean }) {
       onClick={(e) => {
         e.stopPropagation();
         setMexeu(true);
-        tv.favoritar(c);
+        agora.current.favoritar(c);
       }}
     >
       <Heart {...(favorito ? { role: "img", "aria-label": "Favorito" } : {})} />
@@ -434,30 +450,51 @@ function Amar({ c, tv, favorito }: { c: Canal; tv: Tv; favorito: boolean }) {
   );
 }
 
-function useCanal(c: Canal) {
-  const tv = useTv();
+interface Item {
+  c: Canal;
+  i: number;
+  ao?: (c: Canal) => void;
+  /** O estado mais novo, para usar nos cliques sem redesenhar o cartão a cada mudança dele. */
+  agora: RefObject<Tv>;
+  tocando: boolean;
+  favorito: boolean;
+}
+/** A tela tem centenas de cartões e o destaque muda sozinho: cada cartão só se redesenha quando ele mesmo muda. */
+function leve(Desenho: ComponentType<Item>) {
+  const Fixo = memo(Desenho);
+  return function Leve(p: Pick<Item, "c" | "i" | "ao">) {
+    const tv = useTv();
+    const agora = useRef(tv);
+    agora.current = tv;
+    return (
+      <Fixo
+        {...p}
+        agora={agora}
+        tocando={tv.atual?.id === p.c.id}
+        favorito={tv.favoritos.includes(p.c.id)}
+      />
+    );
+  };
+}
+function useEventos(c: Canal, agora: RefObject<Tv>) {
   const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(espera.current), []);
   return {
-    tv,
-    tocando: tv.atual?.id === c.id,
-    favorito: tv.favoritos.includes(c.id),
-    eventos: {
-      "data-canal": c.id,
-      onFocus: () => {
-        aquecer(c);
-        tv.setFoco(c);
-      },
-      onPointerDown: () => aquecer(c),
-      onMouseEnter: () => {
-        aquecer(c);
-        espera.current = setTimeout(() => {
-          if (tv.atual || tv.foco?.id === c.id) tv.setFoco(c);
-          else trocar("destaque", () => tv.setFoco(c));
-        }, 140);
-      },
-      onMouseLeave: () => clearTimeout(espera.current),
+    "data-canal": c.id,
+    onFocus: () => {
+      aquecer(c);
+      agora.current.setFoco(c);
     },
+    onPointerDown: () => aquecer(c),
+    onMouseEnter: () => {
+      aquecer(c);
+      espera.current = setTimeout(() => {
+        const tv = agora.current;
+        if (tv.atual || tv.foco?.id === c.id) tv.setFoco(c);
+        else trocar("destaque", () => tv.setFoco(c));
+      }, 140);
+    },
+    onMouseLeave: () => clearTimeout(espera.current),
   };
 }
 /** Marca discreta de canal com legenda ou com mais de um áudio. */
@@ -482,15 +519,27 @@ const ANDAMENTO: Partial<Record<Estado, string>> = {
   pausado: "Pausado",
   erro: "Não abriu",
 };
-export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => void }) {
-  const { tv, tocando, favorito, eventos } = useCanal(c);
-  const estado = useMotor().estado;
+/** Só o cartão que está tocando acompanha o vídeo. */
+function Andamento({ texto = true }: { texto?: boolean }) {
+  const { estado } = useMotor();
+  const eq = <Tocando parado={estado !== "tocando"} />;
+  return texto ? (
+    <span className="no-ar">
+      {eq}
+      {ANDAMENTO[estado] ?? "Abrindo"}
+    </span>
+  ) : (
+    eq
+  );
+}
+export const Cartao = leve(function Cartao({ c, i, ao, agora, tocando, favorito }) {
+  const eventos = useEventos(c, agora);
   return (
     <button
       type="button"
       className={"cartao f" + (c.tipo === "filme" ? " filme" : "") + (tocando ? " tocando" : "")}
       style={atraso(i)}
-      onClick={(e) => clicar(e, c, tv, ao)}
+      onClick={(e) => clicar(e, c, agora.current, ao)}
       {...eventos}
     >
       <span className="capa" style={pintar(c)}>
@@ -508,10 +557,7 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
       </span>
       <span className="sub">
         {tocando ? (
-          <span className="no-ar">
-            <Tocando parado={estado !== "tocando"} />
-            {ANDAMENTO[estado] ?? "Abrindo"}
-          </span>
+          <Andamento />
         ) : (
           <>
             <SeloIdioma c={c} />
@@ -519,24 +565,23 @@ export function Cartao({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => v
           </>
         )}
       </span>
-      <Amar c={c} tv={tv} favorito={favorito} />
+      <Amar c={c} agora={agora} favorito={favorito} />
     </button>
   );
-}
-export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => void }) {
-  const { tv, tocando, favorito, eventos } = useCanal(c);
-  const estado = useMotor().estado;
+});
+export const Linha = leve(function Linha({ c, i, ao, agora, tocando, favorito }) {
+  const eventos = useEventos(c, agora);
   return (
     <button
       type="button"
       className={"linha f" + (tocando ? " tocando" : "")}
       style={atraso(i)}
-      onClick={(e) => clicar(e, c, tv, ao)}
+      onClick={(e) => clicar(e, c, agora.current, ao)}
       {...eventos}
     >
       <span className="num">
         {tocando ? (
-          <Tocando parado={estado !== "tocando"} />
+          <Andamento texto={false} />
         ) : (
           <>
             <span>{c.numero}</span>
@@ -551,14 +596,14 @@ export function Linha({ c, i, ao }: { c: Canal; i: number; ao?: (c: Canal) => vo
         {c.nome}
       </span>
       {ehNovo(c) && <span className="novo">Novo</span>}
-      <Amar c={c} tv={tv} favorito={favorito} />
+      <Amar c={c} agora={agora} favorito={favorito} />
       <span className="sub">
         <SeloIdioma c={c} />
         {subtitulo(c)}
       </span>
     </button>
   );
-}
+});
 
 /** Fileira que desliza para os lados, com setas no computador. */
 /** `desde` conta os cartões de cima: só os primeiros da tela baixam a figura na hora. */
@@ -567,7 +612,8 @@ export function Fila({ g, ao, desde = 0 }: { g: Grupo; ao?: (c: Canal) => void; 
   const [pontas, setPontas] = useState([true, true]);
   const medir = () => {
     const e = r.current;
-    if (e) {
+    /* no toque não há setas: medir a cada passo do dedo só pesaria na rolagem */
+    if (e && matchMedia("(any-hover: hover)").matches) {
       const a = e.scrollLeft < 8;
       const b = e.scrollLeft + e.clientWidth > e.scrollWidth - 8;
       setPontas((p) => (p[0] === a && p[1] === b ? p : [a, b]));
