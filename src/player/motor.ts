@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { ligarIdiomas, SEM_IDIOMAS, type Idiomas } from "./idiomas";
 import { DIRETOS, SITIO } from "./sitio";
 import { ligarFaixasTizen } from "./tizen-faixas";
+import { enviarCast, fonteTv, type ControleTv } from "./transmissao";
 import type { Canal } from "./tipos";
 
 export type Estado =
@@ -23,6 +24,16 @@ export type Encaixe = "contain" | "cover" | "fill";
 
 let palco: HTMLElement | null = null;
 let video: HTMLVideoElement | null = null;
+let envio: ControleTv | null = null;
+let pedidoTv = false;
+let relogioTv: ReturnType<typeof setInterval> | undefined;
+function encerrarTv() {
+  clearInterval(relogioTv);
+  const controle = envio;
+  envio = null;
+  controle?.parar();
+}
+
 let hls: HlsTipo | null = null;
 let tsPlayer: ReturnType<typeof import("mpegts.js").default.createPlayer> | null = null;
 let quadro: HTMLIFrameElement | null = null;
@@ -57,6 +68,7 @@ let mudo = false;
 
 const ouvintes = new Set<() => void>();
 interface Foto {
+  naTv: boolean;
   estado: Estado;
   altura: number;
   denovo: boolean;
@@ -67,6 +79,7 @@ interface Foto {
   idiomas: Idiomas;
 }
 let foto: Foto = {
+  naTv: false,
   estado: "parado",
   altura: 0,
   denovo: false,
@@ -78,6 +91,7 @@ let foto: Foto = {
 
 function publicar(denovo = false) {
   foto = {
+    naTv: !!envio,
     estado: Motor.estado,
     altura: Motor.altura,
     denovo,
@@ -223,7 +237,7 @@ async function abrirWeb(c: Canal, comCors: boolean) {
     Motor.dur = isFinite(v.duration) ? v.duration : 0;
   });
   quando("loadedmetadata", () => {
-    if (desde > 5) v.currentTime = desde;
+    if (desde > 0 && c.tipo === "filme") v.currentTime = desde;
   });
   quando("error", () => {
     if (hls) return;
@@ -589,8 +603,60 @@ export const Motor = {
     if (Motor.web()) setTimeout(() => void import("hls.js").catch(() => {}), 2500);
     window.Motor = Motor; // o app Android chama Motor.evento
   },
+  naTv: () => !!envio,
+  /** O seletor nativo (AirPlay/Remote Playback) controla o próprio elemento de vídeo. */
+  seletorTv() {
+    const v = video as (HTMLVideoElement & { webkitShowPlaybackTargetPicker?: () => void }) | null;
+    if (!v || !Motor.atual || !fonteTv(Motor.atual) || v.disableRemotePlayback) return null;
+    if (v.webkitShowPlaybackTargetPicker) return () => v.webkitShowPlaybackTargetPicker!();
+    if (v.remote?.prompt && !/Electron|; wv\)/.test(navigator.userAgent))
+      return () => v.remote.prompt();
+    return null;
+  },
+  async transmitir(c: Canal) {
+    if (envio || pedidoTv || c !== Motor.atual) return;
+    let meu = vez;
+    const valido = () => meu === vez && c === Motor.atual;
+    pedidoTv = true;
+    try {
+      const controle = await enviarCast(
+        c,
+        Motor.pos,
+        valido,
+        (pausado) => {
+          if (envio && valido()) dizer(pausado ? "pausado" : "tocando");
+        },
+        (fim) => {
+          if (!envio || !valido()) return;
+          if (fim && c.tipo === "filme") {
+            encerrarTv();
+            dizer("fim");
+          } else Motor.voltarDaTv();
+        },
+      );
+      if (!controle || !valido()) return controle?.parar();
+      // O vídeo local só é desligado depois de a TV aceitar o pedido. Invalida as tentativas do HLS.
+      clearTimeout(religar);
+      religar = undefined;
+      meu = ++vez;
+      desmontar();
+      envio = controle;
+      Motor.altura = 0;
+      relogioTv = setInterval(() => {
+        if (envio && c.tipo === "filme") Motor.pos = envio.posicao();
+      }, 500);
+      dizer("tocando");
+    } finally {
+      pedidoTv = false;
+    }
+  },
+  voltarDaTv() {
+    if (envio && Motor.atual)
+      Motor.tocar(Motor.atual, Motor.atual.tipo === "filme" ? envio.posicao() : 0);
+  },
   tocar(c: Canal, de = 0) {
     vez++;
+    encerrarTv();
     clearTimeout(religar);
     religar = undefined;
     desmontar();
@@ -604,6 +670,7 @@ export const Motor = {
   },
   parar() {
     vez++;
+    encerrarTv();
     clearTimeout(religar);
     religar = undefined;
     Motor.atual = null;
@@ -613,6 +680,7 @@ export const Motor = {
   },
   alternar() {
     if (!Motor.atual) return;
+    if (envio) return envio.alternar();
     if (Motor.estado === "erro") return Motor.tocar(Motor.atual);
     const toca = Motor.estado === "tocando" || Motor.estado === "carregando";
     if (quadro) {
@@ -638,6 +706,7 @@ export const Motor = {
     if (!Motor.dur) return;
     const t = Math.max(0, Math.min(Motor.dur - 1, alvo));
     Motor.pos = t;
+    if (envio) return envio.buscar(t);
     if (nativo) nativo.buscar(Math.round(t * 1000));
     else if (tizenAV) {
       try {
@@ -666,6 +735,7 @@ export const Motor = {
     if (tizenAV) retanguloTizen();
   },
   podeSobrepor: () =>
+    !envio &&
     Motor.atual?.tipo !== "radio" &&
     (!!window.FeijoJanela ||
       (!!video && (!!document.pictureInPictureEnabled || modoApple(video as VideoApple)))),
@@ -685,6 +755,7 @@ export const Motor = {
   volume(v: number, m = false) {
     volume = Math.max(0, Math.min(1, v));
     mudo = m;
+    envio?.volume(volume, mudo);
     if (video) {
       video.volume = volume;
       video.muted = mudo;

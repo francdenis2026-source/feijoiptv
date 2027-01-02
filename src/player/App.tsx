@@ -1,6 +1,7 @@
 /* O player: escolhe a tela, manda no vídeo e escuta teclado e controle remoto. */
 import {
   Baby,
+  Cast,
   ChevronDown,
   Clapperboard,
   LockOpen,
@@ -101,6 +102,7 @@ import {
   entrarTelaCheia,
   deitar,
   ehCelular,
+  ehTv,
   emPe,
   noAplicativo,
   podeTelaCheia,
@@ -113,6 +115,7 @@ import "./quadro.css";
 import "./arte.css";
 import "./refino.css";
 import "./guia.css";
+import { abrirTransmissao, BotaoTransmitir } from "./TransmissaoTv";
 import { prazo, resumoDaConta } from "./licenca";
 
 const TELAS: { id: Tela; nome: string; Icone: LucideIcon }[] = [
@@ -427,6 +430,7 @@ export default function App() {
         }
       }, flutuar);
     },
+    transmitir: () => abrirTransmissao(tv),
     dialogo: setDialogo,
     aviso,
     telaCheia: () => {
@@ -775,7 +779,12 @@ export default function App() {
       menu: true,
       botoes: [
         /* a barra de cima fica só com o essencial: o resto mora aqui */
-        ...(atual && atual.tipo !== "radio" && Motor.web()
+        ...(atual && atual.tipo !== "radio" && !ehTv()
+          ? ([
+              [motor.naTv ? "Transmissão na TV" : "Transmitir para a TV", tv.transmitir, Cast],
+            ] as Dialogo["botoes"])
+          : []),
+        ...(atual && atual.tipo !== "radio" && !motor.naTv && Motor.web()
           ? ([
               ["Assistir em miniatura", () => tv.miniatura(), PictureInPicture2],
             ] as Dialogo["botoes"])
@@ -998,7 +1007,10 @@ export default function App() {
               {atual && !flutuando && (
                 <div className="mini" data-trava="1">
                   <Tocando parado={motor.estado !== "tocando"} />
-                  <b>{atual.nome}</b>
+                  <b>
+                    {motor.naTv ? "Na TV · " : ""}
+                    {atual.nome}
+                  </b>
                   <button
                     type="button"
                     className="icone f"
@@ -1007,7 +1019,8 @@ export default function App() {
                   >
                     {toca ? <Pause /> : <Play />}
                   </button>
-                  {Motor.web() && (
+                  <BotaoTransmitir />
+                  {Motor.web() && !motor.naTv && (
                     <button
                       type="button"
                       className="icone f"

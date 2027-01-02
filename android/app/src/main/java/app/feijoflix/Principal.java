@@ -78,11 +78,28 @@ public class Principal extends Activity {
     if (getSystemService(UiModeManager.class).getCurrentModeType()
         == Configuration.UI_MODE_TYPE_TELEVISION)
       s.setUserAgentString(s.getUserAgentString() + " AndroidTV (Android TV)");
+    else tela.addJavascriptInterface(new TelaSemFio(), "FeijoTela");
     tela.setWebViewClient(new Paginas());
     tela.setWebChromeClient(new TelaCheia());
     if (getPackageManager().hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE))
       tela.addJavascriptInterface(new Janela(), "FeijoJanela");
     tela.loadUrl(SITIO);
+  }
+
+  /* O sistema, e não o WebView, pede autorização e escolhe a tela de destino. */
+  private class TelaSemFio {
+    @JavascriptInterface
+    public void espelhar() {
+      runOnUiThread(() -> {
+        try {
+          startActivity(new Intent(android.provider.Settings.ACTION_CAST_SETTINGS));
+        } catch (ActivityNotFoundException | SecurityException e) {
+          android.widget.Toast.makeText(Principal.this,
+              "Abra os Ajustes rápidos e procure Transmitir ou Smart View.",
+              android.widget.Toast.LENGTH_LONG).show();
+        }
+      });
+    }
   }
 
   /* a janelinha por cima dos outros aplicativos; a página só pode pedir para abrir */

@@ -17,6 +17,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BotaoTransmitir } from "../TransmissaoTv";
 import { Assinatura } from "../assinatura";
 import { subtitulo, tempo, useTv } from "../contexto";
 import { focar } from "../foco";
@@ -77,7 +78,7 @@ export function Reprodutor() {
   const relogio = useRef<ReturnType<typeof setTimeout>>(undefined);
   const caixa = useRef<HTMLDivElement>(null);
   const c = tv.atual!;
-  const preso = m.estado === "pausado" || m.estado === "bloqueado" || m.estado === "erro";
+  const preso = m.naTv || m.estado === "pausado" || m.estado === "bloqueado" || m.estado === "erro";
   const presoRef = useRef(preso);
   presoRef.current = preso;
 
@@ -185,8 +186,14 @@ export function Reprodutor() {
           }}
         />
         <Assinatura ao={() => tv.setCheio(false)} />
+        <BotaoTransmitir grande />
         <BotaoTelaCheia grande />
       </div>
+      {m.naTv && (
+        <button type="button" className="bt f voltar-tv" onClick={Motor.voltarDaTv}>
+          Na TV · Voltar ao aparelho
+        </button>
+      )}
       <Resposta />
       {m.estado === "bloqueado" && (
         <button
@@ -270,7 +277,7 @@ export function Reprodutor() {
               ao={() => abrirIdiomas(tv)}
             />
           )}
-          {Motor.web() && (
+          {Motor.web() && !m.naTv && (
             <BotaoIcone Icone={PictureInPicture2} texto="Miniatura" ao={tv.miniatura} />
           )}
           <BotaoIcone
@@ -290,7 +297,8 @@ export function Reprodutor() {
               }}
             />
           ) : (
-            c.tipo !== "youtube" && (
+            c.tipo !== "youtube" &&
+            !m.naTv && (
               <BotaoIcone
                 Icone={Proportions}
                 texto="Encaixe"

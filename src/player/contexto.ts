@@ -86,6 +86,7 @@ export interface Tv {
   dialogo(d: Dialogo | null): void;
   aviso(t: string): void;
   telaCheia(): void;
+  transmitir(): void;
   /** Há uma janela flutuante com o que está tocando. */
   flutuando: boolean;
   /** Põe o vídeo por cima dos outros programas do aparelho. */

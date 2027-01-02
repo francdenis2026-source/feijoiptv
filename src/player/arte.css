@@ -3380,3 +3380,20 @@ body::before {
     contain-intrinsic-size: auto 12rem;
   }
 }
+
+/* Transmissão: o controle continua acessível mesmo sem a imagem local. */
+#tv .transmitir[aria-pressed="true"] {
+  color: var(--ac);
+}
+#osd .voltar-tv {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  #osd .alto:has(.transmitir) .assinatura {
+    display: none;
+  }
+}

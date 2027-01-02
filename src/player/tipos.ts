@@ -76,6 +76,8 @@ export interface PonteAndroid {
 declare global {
   interface Window {
     EnviraNativo?: PonteAndroid;
+    /** Abre apenas os ajustes do sistema nos celulares e tablets Android. */
+    FeijoTela?: { espelhar(): void };
     /** Só existe no aplicativo Android, em aparelhos que aceitam a janela por cima dos outros. */
     FeijoJanela?: { sobrepor(): void };
     /** O aplicativo Android avisa quando entra e sai dessa janela. */

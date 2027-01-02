@@ -1,4 +1,5 @@
 /* Peças usadas em várias telas. */
+import { BotaoTransmitir } from "./TransmissaoTv";
 import { trocar } from "./movimento";
 import {
   ChevronLeft,
@@ -694,7 +695,7 @@ export function NoAr() {
 /** O lugar do vídeo dentro do guia. Fica transparente: o vídeo de verdade está atrás. */
 export function Previa({ vazio }: { vazio: string }) {
   const tv = useTv();
-  const { estado, idiomas } = useMotor();
+  const { estado, idiomas, naTv } = useMotor();
   const toca = estado === "tocando" || estado === "carregando";
   if (!tv.atual || tv.flutuando)
     return (
@@ -714,7 +715,10 @@ export function Previa({ vazio }: { vazio: string }) {
       {/* os botões não abrem a tela cheia, que é o clique no resto do quadro */}
       <div className="legenda" data-trava="1" onClick={(e) => e.stopPropagation()}>
         <Tocando parado={estado !== "tocando"} />
-        <b>{tv.atual.nome}</b>
+        <b>
+          {naTv ? "Na TV · " : ""}
+          {tv.atual.nome}
+        </b>
         <button
           type="button"
           className="icone f"
@@ -744,7 +748,8 @@ export function Previa({ vazio }: { vazio: string }) {
             <Captions />
           </button>
         )}
-        {Motor.web() && tv.atual.tipo !== "radio" && (
+        <BotaoTransmitir />
+        {Motor.web() && !naTv && tv.atual.tipo !== "radio" && (
           <button
             type="button"
             className="icone f so-em-pe"
